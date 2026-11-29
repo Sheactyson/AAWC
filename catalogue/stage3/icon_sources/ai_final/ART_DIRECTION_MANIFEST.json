@@ -1,0 +1,857 @@
+﻿[
+    {
+        "id":  "aawc_amber_collection",
+        "source":  "aawc_amber_collection.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_apiaries",
+        "source":  "aawc_apiaries.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_archery_ranges",
+        "source":  "aawc_archery_ranges.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_archery_yards",
+        "source":  "aawc_archery_yards.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_barracks",
+        "source":  "aawc_barracks.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blacksmiths",
+        "source":  "aawc_blacksmiths.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_blight_a",
+        "source":  "aawc_blocker_blight_a.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_blight_b",
+        "source":  "aawc_blocker_blight_b.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_broken_waters_a",
+        "source":  "aawc_blocker_broken_waters_a.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_broken_waters_b",
+        "source":  "aawc_blocker_broken_waters_b.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_caves_a",
+        "source":  "aawc_blocker_caves_a.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_caves_b",
+        "source":  "aawc_blocker_caves_b.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_blocker_coasts_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_blocker_coasts_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_blocker_collapsed_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_blocker_collapsed_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_blocker_constructs_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_blocker_constructs_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_blocker_crags_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_blocker_crags_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_blocker_deepwater_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_blocker_deepwater_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_blocker_dense_growth_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_blocker_dense_growth_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_blocker_elementals_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_blocker_elementals_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_blocker_hauntings_a",
+        "source":  "sheet_blockers_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_blocker_hauntings_b",
+        "source":  "sheet_blockers_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_blocker_mires_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_blocker_mires_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_blocker_predators_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_blocker_predators_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_blocker_rivers_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_blocker_rivers_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_blocker_sorcery_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_blocker_sorcery_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_blocker_stone_fire_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_blocker_stone_fire_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_blocker_tombs_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_blocker_tombs_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_blocker_venom_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_blocker_venom_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_blocker_vermin_a",
+        "source":  "sheet_blockers_02.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_blocker_vermin_b",
+        "source":  "sheet_blockers_02.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_blocker_warfields_a",
+        "source":  "sheet_blockers_replacement_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_blocker_warfields_b",
+        "source":  "sheet_blockers_replacement_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_breweries",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_building_moat",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_burial_site",
+        "source":  "sheet_faith_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_camel_farms",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_capital_bureau",
+        "source":  "sheet_civic_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_caravanserai",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_cavalry_courses",
+        "source":  "../aawc_cavalry_courses_design_reference.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_cereal_fields",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_charnel_grounds",
+        "source":  "sheet_faith_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_citadel_shrine",
+        "source":  "sheet_faith_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_city_walls",
+        "source":  "aawc_city_walls.png",
+        "cell":  "direct"
+    },
+    {
+        "id":  "aawc_coastal_fisheries",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_common_tradeport",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_curtain_walls",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_dragon_kiln",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_duchy_agricultural_estates",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_duchy_civic_court",
+        "source":  "sheet_civic_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_duchy_grand_harbor",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_duchy_grand_hospital",
+        "source":  "sheet_civic_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_duchy_military_college",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_duchy_royal_theatre",
+        "source":  "sheet_civic_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_elephant_pens",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_examination_hall",
+        "source":  "sheet_civic_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_farm_estates",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_glass_gardens",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_godswood",
+        "source":  "sheet_faith_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_gold_mines",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_great_megalith",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_guild_halls",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_hill_farms",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_hill_forts",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_hillside_grazing",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_horse_pastures",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_hospices",
+        "source":  "sheet_civic_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_hunting_grounds",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_idjang_forts",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_infirmaries",
+        "source":  "sheet_civic_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_iron_island_mines",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_ironwood",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_irrigation_estates",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_jousting_lists",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_kora_kora_yards",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_leatherworkers",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_leisure_palace",
+        "source":  "sheet_civic_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_lighthouse",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_logging_camps",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_longhouses",
+        "source":  "sheet_civic_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_march",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_market_villages",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_megalith",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_military_academy",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_military_camps",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_monastic_schools",
+        "source":  "sheet_civic_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_monument_works",
+        "source":  "sheet_civic_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_murex_farm",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_mustering_fields",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_oath_faithful_building",
+        "source":  "sheet_faith_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_oath_poor_building",
+        "source":  "sheet_faith_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_oath_warriors_building",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_orchards",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_outposts",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_paddy_fields",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_palisades",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_pastures",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_peat_quarries",
+        "source":  "sheet_trade_replacement_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_pirate_control",
+        "source":  "sheet_resources_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_pirate_economic",
+        "source":  "sheet_resources_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_pirate_fortification",
+        "source":  "sheet_resources_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_pirate_military",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_pirate_supply",
+        "source":  "sheet_resources_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_pirate_troop",
+        "source":  "sheet_resources_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_plantations",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_powder_magazine",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_public_baths",
+        "source":  "sheet_resources_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_public_squares",
+        "source":  "sheet_civic_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_qanats",
+        "source":  "sheet_resources_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_quarries",
+        "source":  "sheet_resources_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_ramparts",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_regimental_grounds",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_river_docks",
+        "source":  "sheet_resources_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_river_fisheries",
+        "source":  "sheet_resources_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_royal_armory",
+        "source":  "sheet_military_replacement_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_royal_forest",
+        "source":  "sheet_agriculture_replacement_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_royal_garden",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_sacred_pool",
+        "source":  "sheet_faith_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_saltworks",
+        "source":  "sheet_resources_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_scholars_quarters",
+        "source":  "sheet_civic_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_scholastic_guilds",
+        "source":  "sheet_resources_01.png",
+        "cell":  11
+    },
+    {
+        "id":  "aawc_scriptorium",
+        "source":  "sheet_civic_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_sewers",
+        "source":  "sheet_resources_01.png",
+        "cell":  12
+    },
+    {
+        "id":  "aawc_shipwrights",
+        "source":  "sheet_resources_01.png",
+        "cell":  13
+    },
+    {
+        "id":  "aawc_siege_works",
+        "source":  "sheet_military_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_silver_mines",
+        "source":  "sheet_resources_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_slave_camps",
+        "source":  "sheet_civic_01.png",
+        "cell":  14
+    },
+    {
+        "id":  "aawc_slave_diplomacy",
+        "source":  "sheet_civic_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_slave_intrigue",
+        "source":  "sheet_special_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_slave_learning",
+        "source":  "sheet_special_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_slave_martial",
+        "source":  "sheet_special_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_slave_stewardship",
+        "source":  "sheet_special_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_smiths",
+        "source":  "sheet_resources_01.png",
+        "cell":  15
+    },
+    {
+        "id":  "aawc_spice_plantation",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  0
+    },
+    {
+        "id":  "aawc_stables",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_steppe_farms",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_stilted_granaries",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_tax_assessor",
+        "source":  "sheet_special_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_temple_citadel",
+        "source":  "sheet_faith_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_terraced_farms",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_tower_of_silence",
+        "source":  "sheet_faith_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_trade_guilds",
+        "source":  "sheet_special_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_tribe",
+        "source":  "sheet_special_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_urban_farms",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  4
+    },
+    {
+        "id":  "aawc_urban_tenements",
+        "source":  "sheet_special_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_vihara_halls",
+        "source":  "sheet_faith_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_village_cottages",
+        "source":  "sheet_special_01.png",
+        "cell":  8
+    },
+    {
+        "id":  "aawc_vineyard",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  5
+    },
+    {
+        "id":  "aawc_wantilan",
+        "source":  "sheet_special_01.png",
+        "cell":  9
+    },
+    {
+        "id":  "aawc_war_camps",
+        "source":  "sheet_military_01.png",
+        "cell":  1
+    },
+    {
+        "id":  "aawc_warrior_lodges",
+        "source":  "sheet_military_01.png",
+        "cell":  2
+    },
+    {
+        "id":  "aawc_watchtowers",
+        "source":  "sheet_military_01.png",
+        "cell":  3
+    },
+    {
+        "id":  "aawc_water_temples",
+        "source":  "sheet_faith_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_watermills",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  6
+    },
+    {
+        "id":  "aawc_waterworks",
+        "source":  "sheet_fortifications_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_wind_furnace",
+        "source":  "sheet_special_01.png",
+        "cell":  10
+    },
+    {
+        "id":  "aawc_windmills",
+        "source":  "sheet_agriculture_01.png",
+        "cell":  7
+    },
+    {
+        "id":  "aawc_workshops",
+        "source":  "sheet_special_01.png",
+        "cell":  11
+    }
+]

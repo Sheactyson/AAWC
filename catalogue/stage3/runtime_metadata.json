@@ -23,9 +23,9 @@
       "status": "deferred_population_scaling"
     },
     "custom_military_modifiers": {
-      "authority": "Stage 6 military lifecycle",
-      "scope": "holder/army/MAA",
-      "status": "deferred_military_lifecycle"
+      "authority": "Stage 6 audited building adapter",
+      "scope": "exact stationed holding/MAA",
+      "status": "implemented_holding_local_rate_and_capacity"
     },
     "neutral_effect_desc_bridge": {
       "authority": "rendered Stage 3 effect-description compatibility",

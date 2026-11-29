@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "installation_checked": true,
+  "version": "1.11.6.1",
+  "counts": {
+    "source": 498,
+    "archive": 498,
+    "installed": 498,
+    "manifest": 498
+  },
+  "versions": {
+    "source_inner": "1.11.6.1",
+    "source_outer": "1.11.6.1",
+    "archive_inner": "1.11.6.1",
+    "archive_outer": "1.11.6.1",
+    "installed_inner": "1.11.6.1",
+    "installed_outer": "1.11.6.1"
+  },
+  "source_to_archive": {
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "source_to_install": {
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "manifest": {
+    "malformed_lines": [],
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "archive": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC-dev\\release\\stage6-diagnostic\\1.11.6.1\\AGOT_Alternate_World_Compatch_1.11.6.1.zip",
+    "sha256": "FC33A0647DE7B8BB90D0ED39F5EF8DD0F8CE27E26078B9C7B7A55C47DDD59854",
+    "bad_crc_entry": null
+  },
+  "manifest_file": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC-dev\\release\\stage6-diagnostic\\1.11.6.1\\AGOT_Alternate_World_Compatch_1.11.6.1.manifest.sha256",
+    "sha256": "5145D9D04F766A209CC05312AEED75118304A8B68FED97D8D210AA2595211DCC"
+  }
+}

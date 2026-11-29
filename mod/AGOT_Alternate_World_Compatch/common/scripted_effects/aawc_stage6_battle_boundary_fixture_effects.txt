@@ -1,0 +1,52 @@
+﻿# Default-off native boundary observation. Does not mark/close receipts,
+# classify casualties, modify troops or weaken the production endpoint guard.
+aawc_s6_fixture_observe_finished_slot_effect = {
+    if = {
+        limit = { has_variable = aawc_s6_casualty_slot_$SLOT$_active }
+        set_variable = { name = aawc_s6_boundary_$SLOT$_active_at_finished value = 1 }
+        set_variable = { name = aawc_s6_boundary_$SLOT$_entry value = var:aawc_s6_casualty_slot_$SLOT$_entry_count }
+        set_variable = { name = aawc_s6_casualty_slot_valid value = 1 }
+        aawc_s6_casualty_validate_endpoint_effect = { SLOT = $SLOT$ }
+        set_variable = { name = aawc_s6_boundary_$SLOT$_attached value = var:aawc_s6_casualty_slot_valid }
+        if = {
+            limit = { var:aawc_s6_casualty_slot_valid = 1 }
+            set_variable = { name = aawc_s6_boundary_$SLOT$_count value = var:aawc_s6_casualty_slot_$SLOT$_regiment.maa_current_troops_count }
+            error_log = "AAWC S6 BOUNDARY 1.11.6.41 ARMY FINISHED ATTACHED EXACT REGIMENT"
+        }
+        else = { error_log = "AAWC S6 BOUNDARY 1.11.6.41 ARMY FINISHED DETACHED OR AMBIGUOUS REGIMENT" }
+        remove_variable = aawc_s6_casualty_slot_valid
+    }
+}
+
+aawc_s6_fixture_observe_army_finished_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+        error_log = "AAWC S6 BOUNDARY 1.11.6.41 ARMY FINISHED HOOK ENTERED"
+        if = { limit = { NOT = { has_variable = aawc_s6_boundary_finished_calls } } set_variable = { name = aawc_s6_boundary_finished_calls value = 0 } }
+        change_variable = { name = aawc_s6_boundary_finished_calls add = 1 }
+        save_scope_as = aawc_s6_casualty_owner
+        if = {
+            limit = { exists = scope:combat_side.combat }
+            scope:combat_side.combat = { save_scope_as = aawc_s6_casualty_end_battle }
+            aawc_s6_fixture_observe_finished_slot_effect = { SLOT = 01 }
+            aawc_s6_fixture_observe_finished_slot_effect = { SLOT = 02 }
+        }
+        else = { error_log = "AAWC S6 BOUNDARY 1.11.6.41 ARMY FINISHED NO COMBAT LINK" }
+    }
+}
+
+# Runs the real processor twice without fabricating an end signal or receipt.
+# Accepted/rejected closed receipts must remain unchanged. This cannot establish
+# a positive casualty commit when the native battle has not supplied one.
+aawc_s6_fixture_repeat_casualty_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+        save_scope_as = aawc_s6_casualty_owner
+        aawc_s6_casualty_process_owner_effect = yes
+        aawc_s6_casualty_process_owner_effect = yes
+        if = { limit = { NOT = { has_variable = aawc_s6_fixture_casualty_repeats } } set_variable = { name = aawc_s6_fixture_casualty_repeats value = 0 } }
+        change_variable = { name = aawc_s6_fixture_casualty_repeats add = 1 }
+        aawc_s6_local_fixture_snapshot_effect = yes
+        error_log = "AAWC S6 BOUNDARY 1.11.6.41 REPEATED REAL CASUALTY PROCESSOR TWICE"
+    }
+}

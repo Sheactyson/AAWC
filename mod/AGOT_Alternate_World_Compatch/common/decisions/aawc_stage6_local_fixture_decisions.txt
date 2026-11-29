@@ -1,0 +1,184 @@
+﻿aawc_s6_local_fixture_prepare_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_prepare_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_prepare_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes }
+	effect = { hidden_effect = { aawc_s6_local_fixture_prepare_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_create_a_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_create_a_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_create_a_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes exists = var:aawc_s6_fixture_province_a NOT = { has_character_flag = aawc_s6_fixture_created_a } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_create_a_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_rate_only_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_rate_only_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_rate_only_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b NOT = { has_character_flag = aawc_s6_fixture_created_a } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_rate_only_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_capacity_only_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_capacity_only_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_capacity_only_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b NOT = { has_character_flag = aawc_s6_fixture_created_a } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_capacity_only_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_military_center_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_military_center_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_military_center_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b NOT = { has_character_flag = aawc_s6_fixture_created_a } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_military_center_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_create_b_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_create_b_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_create_b_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes exists = var:aawc_s6_fixture_province_b NOT = { has_character_flag = aawc_s6_fixture_created_b } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_create_b_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_adapt_retained_slots_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_adapt_retained_slots_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_adapt_retained_slots_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = {
+		has_game_rule = aawc_reforging_disposable_fixtures
+		is_ai = no
+		is_landed = yes
+		has_variable = aawc_s6_local_slot_01_regiment
+		NOT = { has_variable = aawc_s6_local_slot_01_lifecycle_state }
+	}
+	effect = { hidden_effect = { aawc_s6_local_fixture_adapt_retained_slots_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_scale_casualty_slot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_scale_casualty_slot_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_scale_casualty_slot_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = {
+		has_game_rule = aawc_reforging_disposable_fixtures
+		is_ai = no
+		is_landed = yes
+		has_variable = aawc_s6_local_slot_01_lifecycle_state
+		NOT = { has_character_flag = aawc_s6_fixture_casualty_scaled }
+	}
+	effect = {
+		hidden_effect = {
+			save_scope_as = aawc_s6_fixture_owner
+			aawc_s6_local_fixture_scale_casualty_slot_effect = yes
+		}
+	}
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_new_pulse_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_new_pulse_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_new_pulse_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes exists = var:aawc_s6_fixture_province_a }
+	effect = { hidden_effect = { aawc_s6_local_fixture_new_pulse_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_repeat_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_repeat_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_repeat_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_variable = aawc_s6_local_slot_01_regiment }
+	effect = { hidden_effect = { aawc_s6_local_fixture_repeat_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_deplete_b_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_deplete_b_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_deplete_b_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes exists = var:aawc_s6_fixture_province_b var:aawc_s6_fixture_province_b = { NOT = { has_variable = aawc_s6_local_fixture_depleted } } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_deplete_b_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_snapshot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_snapshot_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_snapshot_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes exists = var:aawc_s6_fixture_province_a }
+	effect = { hidden_effect = { aawc_s6_local_fixture_snapshot_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_local_fixture_noncombat_drop_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	desc = aawc_s6_local_fixture_noncombat_drop_decision_desc
+	selection_tooltip = aawc_s6_local_fixture_noncombat_drop_decision_tooltip
+	confirm_text = aawc_s6_local_fixture_decision_confirm
+	ai_check_interval = 0
+	is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_variable = aawc_s6_local_slot_01_regiment NOT = { has_variable = aawc_s6_casualty_slot_01_active } }
+	effect = { hidden_effect = { aawc_s6_local_fixture_noncombat_drop_effect = yes } }
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+aawc_s6_fixture_repeat_casualty_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_fixture_repeat_casualty_decision_desc
+    selection_tooltip = aawc_s6_fixture_repeat_casualty_decision_tooltip
+    confirm_text = aawc_s6_local_fixture_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_variable = aawc_s6_casualty_capture_total }
+    effect = { hidden_effect = { aawc_s6_fixture_repeat_casualty_effect = yes } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}

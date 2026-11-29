@@ -1,0 +1,60 @@
+{
+  "candidate": "1.11.6.1",
+  "recorded_utc": "2026-11-24T03:07:52.806001+00:00",
+  "checkpoint": "playtest/stage6-native-20261123/1.11.6.1/10-distinct-holding.ck3",
+  "sha256": "14bda7067fecdaa2fa53f3670fc28f8f9b60eed41752501100bc04fdf1d5af9a",
+  "origin_before": 4715,
+  "origin_after": 5436,
+  "regiment": 16786629,
+  "owner": 34693,
+  "native_excerpt": "{\n\t\t\ttype=battering_ram\n\t\t\torigin=5436\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+  "assertions": [
+    {
+      "name": "original_origin_4715",
+      "result": "PASS"
+    },
+    {
+      "name": "new_origin_5436",
+      "result": "PASS"
+    },
+    {
+      "name": "same_owner_34693",
+      "result": "PASS"
+    },
+    {
+      "name": "same_zero_current_and_max10",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate_remains_distinct_unstationed",
+      "result": "PASS"
+    },
+    {
+      "name": "probe_reference_preserved",
+      "result": "PASS"
+    }
+  ],
+  "live": [
+    "Loaded preserved AAWC_S6_REINFORCEMENT_BRANCH (original damage checkpoint 03).",
+    "Native stand-down; debug Take Domain from Chieftain Simon Valatar transferred Rustbarren to player; domain 2/1. This is test setup, not proof of regiment ownership transfer.",
+    "Native station picker showed Fieldmont and Rustbarren; selected Rustbarren. UI displayed Stationed in: Rustbarren, 0/10. Debug province tooltip identified b_rustbarren 5436.",
+    "Native save written at 7899.8.19 and preserved as checkpoint10. Previous save slot was identical to preserved07-destroy before overwrite.",
+    "Declared native debug war against Chieftain Gwayne Hopeo of Cresthaven; raised and marched army. Resolved setup events with Fielderidge, Bellicose, Andal, Agrarian and Seven seed faith.",
+    "By 7900.2.13 (13th Second Moon 2 A.D.), army besieged Cresthaven. Siege UI showed 1457 besiegers,129 garrison,10 siege weapons and tooltip 14 casualties every month due to Attrition. This is army-level UI evidence only, not exact regiment loss attribution. Enemy901 remained separately visible; no battle observed."
+  ],
+  "capture_blocker": [
+    "Sky: previous capture conversion is still completing; copy Direct3D surface to SoftwareBitmap failed: capture conversion did not complete: capture request deadline expired.",
+    "Window reselection recovered earlier failures; final reselection retry again returned previous capture conversion is still completing.",
+    "Alternative cua_repl entrypoint recovered siege screenshot, then failed at field-army selection: window capture timed out: timed out waiting on channel. No further input sent."
+  ],
+  "resume": "CK3 remains running, last observed date7900.2.13; pause was requested and date remained unchanged over subsequent observations. Final army-selection result unknown. Preserved checkpoint10 is safe reload branch with second holding and reassignment, before war. Original checkpoints01-09 unchanged.",
+  "gate": "BLOCKED / UNVERIFIED / NO FALLBACK",
+  "limits": [
+    "Serialized exact origin and distinct-holding transition PASS; callable origin accessor still UNPROVEN.",
+    "No new callable-reference snapshot after reassignment.",
+    "Real battle, classified regiment loss, eligible-government natural reinforcement, personal/title/pirate regiment transfer/recreation, final cleanup/closeout unfinished."
+  ],
+  "payload_changed": false,
+  "repairs": false,
+  "publication": false
+}

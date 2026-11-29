@@ -65,6 +65,39 @@ class AdapterTests(unittest.TestCase):
         actual.append(vm.vars['aawc_stage2_space_percent'])
         self.assertEqual(actual, [int(float(row[field])*S) for field in adapter.FIELDS])
 
+    def test_tribe_and_temple_citadel_aliases_share_one_bounded_contribution(self):
+        """The reported native-ID overlaps are aliases, not extra contributions."""
+        targets = {
+            'aawc_tribe': {'tribe_01', 'tribe_02'},
+            'aawc_temple_citadel': {
+                'temple_citadel_01', 'temple_citadel_02',
+                'temple_citadel_03', 'temple_citadel_04',
+            },
+        }
+        audited = 0
+        for chain, expected_aliases in targets.items():
+            rows = [row for row in adapter.rows() if row['chain'] == chain]
+            self.assertEqual({row['legacy_building'] for row in rows}, expected_aliases)
+            for row in rows:
+                vm = SourceVM()
+                vm.buildings = {row['building'], row['legacy_building']}
+                for dimension in adapter.DIMENSIONS:
+                    vm.vars['aawc_stage2_structural_'+dimension] = 0
+                vm.vars['aawc_stage2_space_percent'] = 0
+                vm.call('aawc_stage2_building_contributions_effect')
+                actual = [
+                    vm.vars['aawc_stage2_structural_'+field]
+                    for field in adapter.DIMENSIONS
+                ]
+                actual.append(vm.vars['aawc_stage2_space_percent'])
+                with self.subTest(building=row['building']):
+                    self.assertEqual(
+                        actual,
+                        [int(float(row[field]) * S) for field in adapter.FIELDS],
+                    )
+                audited += 1
+        self.assertEqual(audited, 6)
+
     def test_absent_powder_magazine_legacy_ids_are_never_probed(self):
         runtime = adapter.rows()
         powder = [row for row in runtime if row['chain'] == 'aawc_powder_magazine']

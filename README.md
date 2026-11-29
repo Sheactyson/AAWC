@@ -4,7 +4,7 @@ Development repository for AGOT Alternate World Compatch. The checkout is Git-fi
 
 ## Current layout
 
-- `mod/` — current AAWC source and transport descriptor (`1.11.5.14`).
+- `mod/` — current AAWC source and transport descriptor (`1.11.6.9`, holding-local Light Footmen lifecycle candidate over the accepted `1.11.6.8` local-sourcing slice and completed `1.11.6.2` icon redraw; Stage 6 diagnostic baseline `1.11.6.1`; production baseline `1.11.5.17`).
 - `dependencies/` — current Dependencies source and descriptor (`1.1.2`). Large binary art is tracked with Git LFS.
 - `docs/` — authoritative master documentation.
 - `evidence/stage2/` — the small retained Stage 2 validation and rendered-continuation records.
@@ -13,7 +13,7 @@ Development repository for AGOT Alternate World Compatch. The checkout is Git-fi
 - `catalogue/stage5/` - authoritative Stage 5 identity-migration policy contract.
 - `evidence/stage3/` - hash-verified historical catalogue inputs and focused compiler/package receipts.
 - `scripts/` — current packaging, installation, staging, and Stage 1/2 validation tools and the Stage 3 catalogue compiler.
-- `release/` — only the current AAWC package and manifest. Large dependency archives belong on GitHub Releases and are ignored locally after publication.
+- `release/` — the retained `1.11.5.17` baseline package/manifest and the local `stage6-diagnostic/` candidates pending lifecycle validation. Large dependency archives belong on GitHub Releases and are ignored locally after publication.
 - `archive/pre-cleanup-2026-11-11/` — recovery metadata and restore tooling for the one-time pre-Git snapshot.
 
 The former `versions/`, historical `playtest/`, duplicated extraction, older-stage evidence, and obsolete test/tool trees are not part of the current layout.
@@ -53,4 +53,4 @@ identity-aware neighboring destinations, war displacement, and conservative
 CaFG marginal reconciliation. The adapter is not active in `.0`; implementation
 and live CK3 validation belong to subsequent `1.11.5.x` builds.
 
-Stage 5 physical identity transaction integration is complete in `1.11.5.12`. Native adjacent routing now commits exact AAWC cohort transfers and independent CaFG culture/faith debt and credit, with persistent recovery, guarded refunds, retry protection and one refresh per changed county/axis. All 89 focused Stage 5 tests pass. Direct CK3 testing and native-save audits confirm save/load recovery, normalized factors, conserved residents and identity-neutral births/deaths/aging. The `1.11.5.14` manual-test transport release preserves that gameplay payload while recording a precise launcher-normalization boundary from the preceding install. Exact hashes, bounded live evidence, cleanup evidence, and the restored-profile receipt are recorded in the [master documentation](docs/AGOT_Alternate_World_Compatch_Documentation_Master.md).
+Stage 5 physical identity transaction integration is complete in `1.11.5.12`. Native adjacent routing now commits exact AAWC cohort transfers and independent CaFG culture/faith debt and credit, with persistent recovery, guarded refunds, retry protection and one refresh per changed county/axis. All 89 focused Stage 5 tests pass. Direct CK3 testing and native-save audits confirm save/load recovery, normalized factors, conserved residents and identity-neutral births/deaths/aging. The current `1.11.5.17` package carries the Stage 3 population-display repairs, flavor cleanup, and refreshed chain-specific construction icons; no contribution or balance value changed. Exact hashes, audit scope, and the native-render boundary are recorded in the [master documentation](docs/AGOT_Alternate_World_Compatch_Documentation_Master.md).

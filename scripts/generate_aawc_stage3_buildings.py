@@ -19,6 +19,7 @@ BUILDINGS = MOD / 'common/buildings/zz_aawc_stage3_catalogue.txt'
 LOC = MOD / 'localization/english/aawc_stage3_buildings_l_english.yml'
 RETAINED_LOC = MOD / 'localization/english/aawc_retained_building_presentation_l_english.yml'
 METADATA = ROOT / 'catalogue/stage3/runtime_metadata.json'
+STAGE6_MILITARY_POLICY = ROOT / 'catalogue/stage6/military_building_audit_policy.json'
 STANDARD_HOLDINGS = MOD / 'common/holdings/00_holdings.txt'
 REGIONAL_HOLDINGS = MOD / 'common/holdings/zz_aawc_regional_blocker_holdings.txt'
 HOLDING_TARGETS = {
@@ -170,7 +171,7 @@ EFFECTS_POLICY = {
     'custom_holding_modifiers': {'status': 'deferred_population_scaling', 'scope': 'this holding', 'authority': 'Stage 7 native output policy'},
     'custom_county_modifiers': {'status': 'deferred_population_scaling', 'scope': 'this county', 'authority': 'Stage 7 native output policy'},
     'custom_holder_modifiers': {'status': 'deferred_population_scaling', 'scope': 'holder', 'authority': 'Stage 7 native output policy'},
-    'custom_military_modifiers': {'status': 'deferred_military_lifecycle', 'scope': 'holder/army/MAA', 'authority': 'Stage 6 military lifecycle'},
+    'custom_military_modifiers': {'status': 'implemented_holding_local_rate_and_capacity', 'scope': 'exact stationed holding/MAA', 'authority': 'Stage 6 audited building adapter'},
     'neutral_effect_desc_bridge': {'status': 'implemented_non_gameplay', 'scope': 'presentation only', 'authority': 'rendered Stage 3 effect-description compatibility'},
     'retained_main_line_native_modifiers': {'status': 'implemented_preserved', 'scope': 'upstream-defined holding/county/holder semantics', 'authority': 'effective CK3/AGOT definitions'},
     'retained_old_growth_capacity_effect_desc': {'status': 'removed', 'scope': 'retained main-line buildings', 'authority': 'superseded by Stage 2 conditions and settlement space'},
@@ -179,7 +180,8 @@ EFFECTS_POLICY = {
 
 # The descriptions deliberately follow CK3/AGOT's compact building-copy shape:
 # one material image, one social consequence, and no out-of-character design
-# commentary.  The exact structural values remain in effect_desc, not prose.
+# commentary. The exact structural values remain in effect_desc, not prose;
+# do not append an effects-location instruction to the visible flavor copy.
 FAMILY_FLAVOR = {
     'barrack': 'Drill yards, storehouses, and hard-used quarters gather the people who keep a host ready for war.',
     'brew': 'The smell of mash and woodsmoke hangs over vats where grain is turned into drink, wages, and trade.',
@@ -278,6 +280,14 @@ RETAINED_MAIN_LINE = {
     'tribe': (2, 'Hearths, halls, and gathering grounds give scattered kin a defensible center for counsel, trade, and common life.'),
 }
 
+# Retained native building definitions and the Population tab must render from
+# the same reviewed contribution rows.  Only entries listed here are bridged:
+# the other retained main lines do not have a Stage 3 contribution authority.
+RETAINED_CONTRIBUTION_CHAINS = {
+    'temple_citadel': 'aawc_temple_citadel',
+    'tribe': 'aawc_tribe',
+}
+
 RETAINED_RUINS = {
     'small_ruined_holding': 'A broken minor holding lies beneath weeds and fallen masonry; every cleared chamber reveals how much work remains.',
     'medium_ruined_holding': 'Collapsed streets and roofless halls mark a substantial settlement whose recovery demands sustained labor and guarded exploration.',
@@ -291,11 +301,7 @@ def flavor_description(chain, level):
     maturity = TIER_MATURITY[min(level['tier'], len(TIER_MATURITY)) - 1]
     # Native-role identities are proposal-only Stage 6/7 design metadata.  Do
     # not describe them as live output before those systems implement them.
-    return (
-        f'#F {opening} {maturity}#!\n\n'
-        'Its current functional effects are the structural-condition and '
-        'settlement-space values shown below.'
-    )
+    return f'#F {opening} {maturity}#!'
 
 
 def signed_value(value, suffix=''):
@@ -319,6 +325,31 @@ def dimension_lines(conditions, space_percent, include_zero=False):
     return rows
 
 
+def stage6_military_lines(policy, chain_id, tier):
+    assignment = policy['assignments'].get(chain_id)
+    if not assignment:
+        return []
+    ladder = policy['ladders'][assignment['ladder']]
+    index = tier - 1
+    young_rate = ladder['young_rate_bonus_pct'][index]
+    older_rate = ladder['older_rate_bonus_pct'][index]
+    young_cap = ladder['young_capacity_pp'][index]
+    older_cap = ladder['older_capacity_pp'][index]
+    rows = ['', '#T Stage 6 Military Population#!']
+    if young_rate or older_rate:
+        rows += [
+            f'@soldier_icon! Young-adult Training Rate: #P +{young_rate}%#!',
+            f'@soldier_icon! Older-adult Training Rate: #P +{older_rate}%#!',
+        ]
+    if young_cap or older_cap:
+        rows += [
+            f'@soldier_icon! Young-adult Standing Capacity: #P +{young_cap} percentage points#!',
+            f'@soldier_icon! Older-adult Standing Capacity: #P +{older_cap} percentage points#!',
+        ]
+    rows.append('#weak Training Rate changes refill throughput only. Standing Capacity changes the cohort cap only. Children and elderly adults are not eligible recruits. The current tier replaces, rather than stacks with, its lower tier.#!')
+    return rows
+
+
 def prerequisite_lines(rows):
     result = []
     for row in rows:
@@ -327,20 +358,35 @@ def prerequisite_lines(rows):
     return result
 
 
-def retained_localization():
+def retained_localization(data):
     loc = ['l_english:']
+    contribution_chains = {chain['id']: chain for chain in data['chains']}
     for chain, (tiers, flavor) in RETAINED_MAIN_LINE.items():
         for tier in range(1, tiers + 1):
             bid = f'{chain}_{tier:02}'
-            conditions = {
-                'sustenance': 0,
-                'habitation': (tier - 1) * 3,
-                'opportunity': tier - 1,
-                'health': 0,
-                'security': 0,
-                'amenities': 0,
-            }
-            effects = ['#T AAWC Structural Conditions#!', *dimension_lines(conditions, 0, include_zero=True)]
+            contribution_id = RETAINED_CONTRIBUTION_CHAINS.get(chain)
+            if contribution_id:
+                contribution_chain = contribution_chains[contribution_id]
+                level = next(
+                    level for level in contribution_chain['levels']
+                    if level['legacy_id'] == bid
+                )
+                conditions = level['conditions']
+                space_percent = level['capacity']['space_percent']
+            else:
+                conditions = {
+                    'sustenance': 0,
+                    'habitation': (tier - 1) * 3,
+                    'opportunity': tier - 1,
+                    'health': 0,
+                    'security': 0,
+                    'amenities': 0,
+                }
+                space_percent = 0
+            effects = [
+                '#T AAWC Structural Conditions#!',
+                *dimension_lines(conditions, space_percent, include_zero=True),
+            ]
             description = f'#F {flavor} {TIER_MATURITY[tier - 1]}#!'
             for key in (f'building_{bid}_desc', f'building_type_{bid}_desc'):
                 loc.append(' ' + key + ':0 ' + json.dumps(description, ensure_ascii=False))
@@ -576,6 +622,7 @@ def compile_buildings(data, contract):
     require(set(contract)=={'schema_version','policy','symbols','chains'} and contract['schema_version']==1 and contract['policy']=='authorized_identity_ecology_v1', 'construction schema/policy mismatch')
     require(set(contract['symbols'])=={'scripted_triggers','culture/innovations','buildings'},'engine symbol schema')
     chains = {c['id']:c for c in data['chains']}
+    military_policy = json.loads(STAGE6_MILITARY_POLICY.read_text(encoding='utf-8'))
     require(set(contract['chains'])==set(chains),'construction chain coverage mismatch')
     mapping = {l['legacy_id']:l['id'] for c in chains.values() for l in c['levels'] if l['legacy_id']}
     # Main holdings stay main holdings; an annex is not a substitute holding tier.
@@ -658,6 +705,7 @@ def compile_buildings(data, contract):
             effect_lines = [
                 '#T AAWC Structural Conditions#!',
                 *dimension_lines(l['conditions'], l['capacity']['space_percent']),
+                *stage6_military_lines(military_policy, cid, l['tier']),
             ]
             requirement_lines = prerequisite_lines(progression_rows)
             if requirement_lines:
@@ -679,7 +727,7 @@ def compile_buildings(data, contract):
     artifacts = {
         BUILDINGS: ('\n'.join(script)+'\n').encode('utf-8-sig'),
         LOC: ('\n'.join(loc)+'\n').encode('utf-8-sig'),
-        RETAINED_LOC: retained_localization(),
+        RETAINED_LOC: retained_localization(data),
         METADATA: json_bytes({'policy':contract['policy'],'target_definitions':771,'chains':131,'construction_status':'source_activated','rendered_certification':True,'effects_policy':EFFECTS_POLICY,'levels':metadata}),
     }
     for path, holdings in HOLDING_TARGETS.items():

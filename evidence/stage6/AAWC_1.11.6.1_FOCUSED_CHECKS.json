@@ -1,0 +1,31 @@
+{
+  "candidate": "1.11.6.1",
+  "gate": "BLOCKED / UNVERIFIED / NO FALLBACK",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/test_aawc_stage6_probe.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "output": "test_all_decisions_manual_default_off_and_ai_disabled (__main__.ProbeBoundaryTests.test_all_decisions_manual_default_off_and_ai_disabled) ... ok\ntest_cleanup_all_persistent_probe_state (__main__.ProbeBoundaryTests.test_cleanup_all_persistent_probe_state) ... ok\ntest_completed_stage_payload_preserved (__main__.ProbeBoundaryTests.test_completed_stage_payload_preserved) ... ok\ntest_fixture_rule_defaults_disabled (__main__.ProbeBoundaryTests.test_fixture_rule_defaults_disabled) ... ok\ntest_localization_encoding_and_structure (__main__.ProbeBoundaryTests.test_localization_encoding_and_structure) ... ok\ntest_no_production_callers (__main__.ProbeBoundaryTests.test_no_production_callers) ... ok\ntest_reference_not_recaptured_after_destruction (__main__.ProbeBoundaryTests.test_reference_not_recaptured_after_destruction) ... ok\ntest_snapshot_read_only_and_uncertainty (__main__.ProbeBoundaryTests.test_snapshot_read_only_and_uncertainty) ... ok\ntest_stimuli_guarded_and_target_exact_reference (__main__.ProbeBoundaryTests.test_stimuli_guarded_and_target_exact_reference) ... ok\ntest_training_inputs_remain_inactive (__main__.ProbeBoundaryTests.test_training_inputs_remain_inactive) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.025s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "output": ""
+    }
+  ],
+  "live_1_11_6_1": "NOT RUN",
+  "package_parity_receipt": "AAWC_1.11.6.1_PACKAGE_PARITY.json",
+  "install_parity_receipt": "AAWC_1.11.6.1_INSTALL_PARITY.json",
+  "next": "Fresh CK3 Test with disposable fixtures enabled; manually invoke TEST S6 decisions and complete native lifecycle; do not use scripted requests as classified native causes."
+}

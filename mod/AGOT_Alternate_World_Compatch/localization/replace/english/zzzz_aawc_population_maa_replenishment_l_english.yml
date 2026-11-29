@@ -153,7 +153,7 @@
  aawc_population_maa_replenishment_cost_landsknecht:0 "#Y Replenishment Cost:#! @soldier_icon! #high 9#! Population"
  aawc_population_maa_replenishment_cost_lastborne:0 "#Y Replenishment Cost:#! @soldier_icon! #high 10#! Population"
  aawc_population_maa_replenishment_cost_library_guard:0 "#Y Replenishment Cost:#! @soldier_icon! #high 8#! Population"
- aawc_population_maa_replenishment_cost_light_footmen:0 "#Y Replenishment Cost:#! @soldier_icon! #high 8#! Population"
+ aawc_population_maa_replenishment_cost_light_footmen:0 "#Y Local Support Cost:#! @soldier_icon! #high 6#! eligible adults per supported soldier"
  aawc_population_maa_replenishment_cost_light_horsemen:0 "#Y Replenishment Cost:#! @soldier_icon! #high 7#! Population"
  aawc_population_maa_replenishment_cost_lions_of_night:0 "#Y Replenishment Cost:#! @soldier_icon! #high 12#! Population"
  aawc_population_maa_replenishment_cost_lockstep_legion:0 "#Y Replenishment Cost:#! @soldier_icon! #high 10#! Population"

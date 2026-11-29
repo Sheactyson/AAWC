@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "installation_checked": false,
+  "version": "1.11.6.12",
+  "counts": {
+    "source": 503,
+    "archive": 503,
+    "installed": null,
+    "manifest": 503
+  },
+  "versions": {
+    "source_inner": "1.11.6.12",
+    "source_outer": "1.11.6.12",
+    "archive_inner": "1.11.6.12",
+    "archive_outer": "1.11.6.12"
+  },
+  "source_to_archive": {
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "source_to_install": null,
+  "manifest": {
+    "malformed_lines": [],
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "archive": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC-dev\\release\\AGOT_Alternate_World_Compatch_1.11.6.12.zip",
+    "sha256": "51F77175C82FECEEED97F82D2A53B6168A1C4E80821B78150DED9AAF06105472",
+    "bad_crc_entry": null
+  },
+  "manifest_file": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC-dev\\release\\AGOT_Alternate_World_Compatch_1.11.6.12.manifest.sha256",
+    "sha256": "0B51426A5594F8612E3EE280115EFD2031A59E4A765EAC56144D6DB57DC9C49A"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "recorded_local": "2026-11-23T15:42:26.827512-05:00",
+  "candidate": "1.11.6.1",
+  "process_id": 41856,
+  "game_version": "1.19.0.6",
+  "fresh_launch": true,
+  "debug_mode": true,
+  "main_menu": "DIRECTLY OBSERVED",
+  "fresh_campaign": "NOT RUN",
+  "lifecycle": "NOT RUN",
+  "loaded_probe_marker": "NOT EXECUTED",
+  "package_install_parity": "PASS 498/498/498/498; AAWC_1.11.6.1_RESUMED_PARITY.json",
+  "focused_checks": "PASS 10/10 on this continuation",
+  "load_selection": {
+    "enabled_mods": [
+      "mod/ugc_2962333032.mod",
+      "mod/AGOT_Alternate_World_Compatch.mod",
+      "mod/AAWC_Dependencies_Modpack.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "blocking_dialog": "Account Linking: existing Paradox account linked to different Steam account; asks overwrite link",
+  "blocked_action": "User must dismiss with No; Computer Use prohibits automating authentication dialogs",
+  "gate": "BLOCKED / UNVERIFIED / NO FALLBACK",
+  "logs_are_live_snapshots": true,
+  "logs": {
+    "debug.log": {
+      "sha256": "F73A986261EB18969705EF9B1DDCB5E056678C89B4A4C2D90773799A195C5021",
+      "bytes": 16848040
+    },
+    "error.log": {
+      "sha256": "561E9AB862F5663244FEF99B09F4BDF1C6B8DB44E8640478D16BE801BD0AA691",
+      "bytes": 386591
+    }
+  },
+  "stage6_errors": []
+}

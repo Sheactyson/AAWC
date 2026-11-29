@@ -1,0 +1,109 @@
+{
+  "recorded_utc": "2026-11-23T20:47:57.086901+00:00",
+  "candidate": "1.11.6.1",
+  "authoritative_checkout": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC-dev",
+  "branch": "1.11",
+  "preserved_older_checkout": "C:\\Users\\sheac\\OneDrive\\Desktop\\AAWC",
+  "older_checkout_tracked_dirty_paths": 12,
+  "scope": "Stage 6 native lifecycle feasibility; no Stage 7 or completed-stage changes",
+  "source_payload_changed_this_continuation": false,
+  "automated": {
+    "command": "python -X utf8 -B scripts/test_aawc_stage6_probe.py -v",
+    "result": "PASS",
+    "passed": 10,
+    "failed": 0,
+    "test_source_sha256": "ADC29505DF91FC73A85BE2D4621865F8512880D051FA801C687271A899041DBC",
+    "per_test_reference": "AAWC_1.11.6.1_FOCUSED_CHECKS.json"
+  },
+  "parity": {
+    "command": "python -X utf8 -B scripts/verify_aawc_release_candidate.py --workspace mod --archive release/stage6-diagnostic/1.11.6.1/AGOT_Alternate_World_Compatch_1.11.6.1.zip --manifest release/stage6-diagnostic/1.11.6.1/AGOT_Alternate_World_Compatch_1.11.6.1.manifest.sha256 --install-root \"C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\mod\" --version 1.11.6.1",
+    "result": "PASS",
+    "counts": {
+      "source": 498,
+      "archive": 498,
+      "manifest": 498,
+      "install": 498
+    },
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "crc": "PASS",
+    "archive_sha256": "FC33A0647DE7B8BB90D0ED39F5EF8DD0F8CE27E26078B9C7B7A55C47DDD59854"
+  },
+  "live": {
+    "process_id": 41856,
+    "command_line": "ck3.exe -debug_mode",
+    "screen": "CK3 1.19.0.6 main menu; Account Linking asks to overwrite existing Steam link",
+    "observed_again": true,
+    "input_sent": false,
+    "process_preserved": true,
+    "fresh_campaign": "NOT RUN",
+    "loaded_runtime_marker": "NOT RUN",
+    "all_lifecycle_steps": "NOT RUN",
+    "blocker": "User dismissal of Account Linking prompt required; do not automate authentication dialogs"
+  },
+  "native_source_findings": [
+    {
+      "finding": "AGOT pirate death path copies type into newly created regiments and destroys original scopes twice, via dummy owner and chosen successor. Same type is not identity.",
+      "grade": "STATIC SOURCE ONLY",
+      "source": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1158310\\2962333032\\common\\on_action\\agot_on_actions\\agot_death.txt",
+        "sha256": "71FEBD1D1B5A9D8B917265DBA00F1F1E11229FB16C6AE402DFD537FB2627E1C4",
+        "excerpts": [
+          {
+            "first_line": 651,
+            "last_line": 667,
+            "text": "\t\t\t\tevery_maa_regiment = {\n\t\t\t\t\tsave_scope_as = maa_regiment_to_transfer\n\t\t\t\t\tsave_scope_value_as = {\n\t\t\t\t\t\tname = maa_size_scope_value\n\t\t\t\t\t\tvalue = scope:maa_regiment_to_transfer.maa_size\n\t\t\t\t\t}\n\t\t\t\t\tscope:pirate_dummy_to_transfer_maas = {\n\t\t\t\t\t\tcreate_maa_regiment = {\n\t\t\t\t\t\t\ttype_of = scope:maa_regiment_to_transfer\n\t\t\t\t\t\t\tcheck_can_recruit = no\n\t\t\t\t\t\t\tsize = 1\n\t\t\t\t\t\t}\n\t\t\t\t\t\tscope:maa_regiment_to_transfer = {\n\t\t\t\t\t\t\tdestroy_maa_regiment = yes\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}"
+          },
+          {
+            "first_line": 686,
+            "last_line": 710,
+            "text": "\t\t\t# Maa transfer 2\n\t\t\tclear_saved_scope = maa_size_scope_value\n\t\t\tclear_saved_scope = maa_regiment_to_transfer\n\t\t\tscope:pirate_dummy_to_transfer_maas ?= {\n\t\t\t\tevery_maa_regiment = {\n\t\t\t\t\tsave_scope_as = maa_regiment_to_transfer\n\t\t\t\t\tsave_scope_value_as = {\n\t\t\t\t\t\tname = maa_size_scope_value\n\t\t\t\t\t\tvalue = scope:maa_regiment_to_transfer.maa_size\n\t\t\t\t\t}\n\t\t\t\t\tscope:chosen_successor = {\n\t\t\t\t\t\tcreate_maa_regiment = {\n\t\t\t\t\t\t\ttype_of = scope:maa_regiment_to_transfer\n\t\t\t\t\t\t\tcheck_can_recruit = no\n\t\t\t\t\t\t\tsize = 1\n\t\t\t\t\t\t}\n\t\t\t\t\t\tscope:maa_regiment_to_transfer = {\n\t\t\t\t\t\t\tdestroy_maa_regiment = yes\n\t\t\t\t\t\t}\n\t\t\t\t\t\tadd_character_modifier = {\n\t\t\t\t\t\t\tmodifier = maa_recruitment_boon\n\t\t\t\t\t\t\tyears = 3\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}"
+          }
+        ]
+      }
+    },
+    {
+      "finding": "Combat start/end hooks expose Combat/Combat-side roots, joining army and wipe scope; these declarations do not establish exact stationed-holding or classified per-regiment loss bridge.",
+      "grade": "STATIC SOURCE ONLY; NOT ENGINE IMPOSSIBILITY PROOF",
+      "source": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Crusader Kings III\\game\\common\\on_action\\combat_on_actions.txt",
+        "sha256": "B35D696F472E801BB332D7204AA46008349E8AFBFDB38985C781EB099BBFB233",
+        "excerpts": [
+          {
+            "first_line": 1,
+            "last_line": 15,
+            "text": "# Root = Combat\n# Executed on combat start, when all starting armies have already been added to relevant sides\non_combat_start = {\n}\n\n# Root = Combat side\n# scope:army = army joining side\n# Executed after an army joins combat, after the combat has already started\non_combat_unit_join_side = {\n}\n\n# Root = Winning combat side\n# scope:wipe - Was this a wipe?\non_combat_end_winner = {\n\tevents = {"
+          },
+          {
+            "first_line": 515,
+            "last_line": 525,
+            "text": "}\n\n# Root = Losing combat side\n# scope:wipe - Was this a wipe?\non_combat_end_loser = {\n\tevents = {\n\t\tcombat_event.0002 # Defeated commander loses shot at getting 'The Undefeated' nickname.\n\t\talmohad.0003 # Check whether Ibn Tumert should die\n\t\tfp1_shieldmaiden.0031 # Track shieldmaiden levelling.\n\t\tcombat_event.2111 # Battle Lost: glory goes down.\n\t}"
+          }
+        ]
+      }
+    },
+    {
+      "finding": "The stationed_holding text found in CK3 and AGOT common/events .txt/.info scans is a game-concept alias, not demonstrated script scope. No stationed_province or stationed_title string found in scanned CK3/AGOT/Dependencies/AAWC common/events. Negative text searches do not prove API absence.",
+      "grade": "BOUNDED SOURCE SEARCH ONLY",
+      "source": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Crusader Kings III\\game\\common\\game_concepts\\00_game_concepts.txt",
+        "sha256": "4949D29640C2C8E58422BB6814E8C714EEE8B46F4D5DB58273559DFF5D6377CA",
+        "excerpts": [
+          {
+            "first_line": 528,
+            "last_line": 540,
+            "text": "\talias = { regiments }\n}\nstationed_regiment = {\n\tparent = regiment\n\ttexture = \"gfx/interface/icons/message_feed/marshal_job.dds\"\n\talias = { station_regiment stationed station stationed_holding }\n}\nrealm = {\n\ttexture = \"gfx/interface/skinned/hud_maintab/maintab_my_realm.dds\"\n\tframesize = { 132 108 }\n\n\tframe = 3\n\talias = { realms realm_possessive }"
+          }
+        ]
+      }
+    }
+  ],
+  "gate": "BLOCKED / UNVERIFIED / NO FALLBACK",
+  "separate_design_prerequisites": [
+    "approved per-level military-building allowances",
+    "approved building/type support-cost mapping",
+    "approved training throughput"
+  ],
+  "remote_actions": []
+}

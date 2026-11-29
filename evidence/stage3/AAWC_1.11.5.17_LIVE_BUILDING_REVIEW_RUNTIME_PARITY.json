@@ -1,0 +1,122 @@
+{
+  "schema": "aawc-live-building-review-runtime-parity-v1",
+  "recorded_date": "2026-11-23",
+  "candidate": {
+    "version": "1.11.5.17",
+    "archive": "release/AGOT_Alternate_World_Compatch_1.11.5.17.zip",
+    "archive_sha256": "CAB198937A67D8738D43B96E542F6857702A4E2B2A97661215527EC0A27E580C",
+    "manifest_sha256": "EA695C529F5182CF34A4009F308DF22E089958D31CAA358351CAB61B871C0E2F",
+    "source_entries": 495,
+    "archive_entries": 495,
+    "manifest_entries": 495,
+    "archive_crc_clean": true,
+    "package_evidence": "evidence/stage3/AAWC_1.11.5.17_STAGE3_ICON_READABILITY_PACKAGE_PARITY.json"
+  },
+  "active_install": {
+    "profile": "C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III",
+    "install_root": "C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod",
+    "receipt": "evidence/stage3/AAWC_1.11.5.17_LIVE_BUILDING_REVIEW_ACTIVE_INSTALL_RECEIPT/selection.json",
+    "receipt_status": "installed",
+    "receipt_entries": 495,
+    "current_entries": 495,
+    "missing_entries": 0,
+    "extra_entries": 0,
+    "byte_identical_inner_and_payload_entries": 494,
+    "outer_descriptor_byte_difference": "The controlled installer rewrote the outer descriptor path to the absolute active install and the launcher normalized block ordering.",
+    "descriptor_semantic_parity": {
+      "inner_version": "1.11.5.17",
+      "outer_version": "1.11.5.17",
+      "supported_version": "1.19.0.6",
+      "name_dependencies_replace_paths_match_source": true,
+      "inner_descriptor_sha256": "60EFFB375FEFD8B264D882AF4FDA6EE8EB2E163DDDE9FFAE674227ED3A5DEAD3",
+      "inner_descriptor_byte_identical_to_source": true,
+      "outer_descriptor_install_path_resolves_to_active_candidate": true
+    },
+    "launcher_observation": "The Test playset visibly listed and enabled A Game of Thrones 0.5.2.1, AAWC 1.11.5.17, and AAWC Dependencies Modpack 1.1.2 before launch.",
+    "exact_candidate_confirmed": true
+  },
+  "direct_ck3_observations": {
+    "application": "Crusader Kings III 1.19.0.6",
+    "ui_scale_for_review": "100%",
+    "tribe": {
+      "holding": "Tribe of Runvane Hall",
+      "building": "Tribal Hold",
+      "building_display": {
+        "habitation": 7,
+        "health": 1,
+        "settlement_space_percent": 10
+      },
+      "population_contributor": "Tribe 1: Habitation +7, Health +1, Settlement space +10%",
+      "agreement": true,
+      "icon_observation": "Readable log-hall silhouette at normal scale.",
+      "visible_flavor": "Constructed out of logs and rough-hewn stone, this hold is imposing despite its small size.",
+      "effects_location_boilerplate_visible": false
+    },
+    "regular": {
+      "holding": "Pennon",
+      "building": "Horse Pastures 6",
+      "building_display": {
+        "habitation": -2,
+        "opportunity": 4,
+        "security": 1,
+        "settlement_space_percent": -6
+      },
+      "population_contributor": "Horse Pastures 6: Habitation -2, Opportunity +4, Security +1, Settlement space -6%",
+      "agreement": true,
+      "icon_observation": "Clear horse silhouette, readable and chain-appropriate at normal scale.",
+      "effects_location_boilerplate_visible": false
+    },
+    "duchy": {
+      "holding": "Still Flats in the native Duchy Capital Musklight",
+      "construction_panel": "Construct New Duchy Building",
+      "sampled_chains": [
+        {
+          "name": "High Court And Revenue Offices",
+          "icon_observation": "Distinct institutional colonnade/court silhouette, readable at normal scale.",
+          "preview_effects": "Opportunity +4, Health -1, Amenities +1, Settlement Space 0%",
+          "effects_location_boilerplate_visible": false
+        },
+        {
+          "name": "Regional University Hospital",
+          "icon_observation": "Distinct institutional-complex silhouette, readable and distinguishable from the court at normal scale."
+        }
+      ]
+    },
+    "remaining_observed_display_mismatch": null,
+    "game_closed_normally": true,
+    "disposable_tribal_campaign_saved": false,
+    "ui_scale_restored": "130%"
+  },
+  "automated_validation": {
+    "generate_aawc_stage3_icons_check": "PASS: 131 chain-specific icons",
+    "test_aawc_stage3_icons": "3/3 passed",
+    "test_aawc_stage3_presentation": "9/9 passed",
+    "test_aawc_stage3_buildings": "16/16 passed",
+    "generate_aawc_stage3_buildings_check": "PASS: 131 chains / 771 definitions"
+  },
+  "closed_session_log_review": {
+    "custom_aawc_dds_missing_or_failed_load_diagnostics": 0,
+    "known_unrelated_native_icon_diagnostics": "Four missing icon_building_type_military.dds references from horse_04, horse_06, horse_08, and militia_04; none targets an AAWC chain-specific DDS.",
+    "error_log_sha256": "08E9C5EADA6F9D61DC91F7FB3A0F8788DD4378FBE73BF2A6792B01A2EEF710A8",
+    "game_log_sha256": "EDD908D4CA8909FDA679293F18B74E29513C0F1A145C2E525BF2BB16956D1193"
+  },
+  "profile_discovery_cleanup": {
+    "changed_assumption": "The active CK3 profile is the OneDrive Documents profile, not the similarly named local Documents profile.",
+    "inactive_profile_restored_version": "1.11.2.10",
+    "inactive_profile_restored_entries": 343,
+    "restore_parity": "exact",
+    "obsolete_wrong_profile_receipt": "moved to the Windows Recycle Bin after verified restoration"
+  },
+  "limitations": [
+    "This was a focused normal-scale live sample, not manual inspection of all 131 chains or 771 tiers.",
+    "Temple Citadel was covered by the automated all-chain display audit but was not reopened in this final live session.",
+    "The outer launcher descriptor is semantically identical but intentionally not byte-identical because its path must name the active absolute install and the launcher may normalize ordering."
+  ],
+  "publication": {
+    "commit_created": false,
+    "tag_created": false,
+    "remote_push": false,
+    "published_to_synchronize": false,
+    "disposition": "verified candidate ready for human review"
+  }
+}

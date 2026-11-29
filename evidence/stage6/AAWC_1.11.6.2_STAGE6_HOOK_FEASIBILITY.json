@@ -1,0 +1,105 @@
+{
+  "recorded_date": "2026-11-26",
+  "scope": "Stage 6 exact-build Men-at-Arms hook and casualty-source feasibility",
+  "candidate": "1.11.6.2",
+  "target_build": {
+    "display_version": "CK3 1.19.0.6",
+    "titus_branch": "q2-26/fix/dlc_fix",
+    "titus_revision": "6b540d23dbb0ae5f6a2ccc155338feabbaf64bbc",
+    "jomini_branch": "titus/release/1.19.0",
+    "jomini_revision": "dd929f86eb389a5a01102593e080f181b5c01986",
+    "ck3_exe_sha256": "2D00FF3101EF70B566F2FCBAE292F09263199C80E9DC8F139B82D7D96F83DB86"
+  },
+  "named_candidates": {
+    "regiment_station": {
+      "verdict": "USABLE exact regiment-to-station scope link",
+      "evidence": "The exact target ck3.exe embedded script documentation contains regiment_station with the description 'Get regiment's station province'. This is distinct from the stationed_holding game-concept alias.",
+      "scope_contract": "From an exact Men-at-Arms regiment scope, regiment_station returns the exact station Province; a missing link means unstationed.",
+      "state_strategy": "Persist the last reconciled station Province in the exact regiment ledger. Compare it with the current regiment_station result. A changed Province routes the next debit to the new holding and leaves the old stored holding available for the documented unstation/return cleanup; a null result forbids recruitment or refill.",
+      "live_corroboration": "AAWC_1.11.6.1_DISTINCT_HOLDING_CONTINUATION.json observed durable regiment 16786629 move from serialized origin Province 4715 to 5436 without changing owner or troop counts.",
+      "limitation": "The embedded target-build API contract is exact static evidence. The prior 1.11.6.1 live fixture did not execute a scripted regiment_station read, so the Stage 6 implementation candidate must retain a focused runtime assertion that the returned Province matches the native station UI/save before activation."
+    },
+    "every_army_maa_regiment": {
+      "verdict": "USABLE for exact regiments carried by a scoped Army; not a canonical owner inventory",
+      "evidence": "Vanilla army_on_actions.txt lines 586-605 uses every_army_in_location followed by every_army_maa_regiment, tests maa_current_troops_count, and changes only those regiment troop counts. The exact binary documents the iterator and its include_hired option.",
+      "strategy": "Use owner every_maa_regiment for the durable personal-regiment inventory. Use every_army_maa_regiment with include_hired = no only after an exact Army has been identified for battle participation, especially scope:army from on_combat_unit_join_side. Never use enumeration order or type as identity.",
+      "source_sha256": "61D70DE16951700F961624DF56FFBA4576B887A669CE2F592BF023F541EC54B0"
+    },
+    "on_combat_unit_join_side": {
+      "verdict": "USABLE late-arrival hook",
+      "evidence": "combat_on_actions.txt lines 6-10 declares root = Combat side, scope:army = the joining Army, and execution after that Army joins an already-started combat.",
+      "strategy": "on_combat_start registers the identified battle and captures starting armies. on_combat_unit_join_side adds the exact joining Army's personal Men-at-Arms at their join-time counts, so late arrivals do not inherit the battle-start baseline.",
+      "source_sha256": "B35D696F472E801BB332D7204AA46008349E8AFBFDB38985C781EB099BBFB233"
+    },
+    "maa_current_troops_count": {
+      "verdict": "USABLE exact current-count value on a regiment scope",
+      "evidence": "The exact target binary documents maa_current_troops_count as 'Get current number of soldiers in MaA regiment' and maa_max_troops_count as the maximum. Vanilla and AAWC source use both, and the retained 1.11.6.1 live lifecycle evidence observed exact durable-regiment changes, resize, refill, save/reload, and destruction behavior.",
+      "strategy": "Snapshot current and maximum counts only against the exact saved regiment reference. A maximum change, count increase, or explicit refill/resize marker inside the battle window invalidates a casualty estimate.",
+      "live_evidence_sha256": "5DEDD69D4DA422F75753D0308F3CA91266B5A6F31D60FD0F22CC33FEA44A3ECA"
+    },
+    "refill_maa_with_provisions_effect": {
+      "verdict": "SCRIPTED POSITIVE CONTROL ONLY",
+      "evidence": "Vanilla 07_dlc_ep3_scripted_effects.txt lines 9958-9988 explicitly spends domicile provisions and calls change_maa_troops_count on selected eligible regiments. It is invoked by scripted interactions, not an observer or disable switch for native background refill.",
+      "strategy": "It may prove that a deliberately invoked refill changes a regiment, but it must never be cited as proof that background refill is disabled. Stage 6 must use conditional_maa_refill = yes across every supported effective government and perform AAWC troop additions only after a successful exact-holding population debit.",
+      "source_sha256": "D2F5FE80E7BC000A749642CD26BDE1626DBEA7409C39314B8583547AE43DB43D"
+    }
+  },
+  "durable_identity_strategy": {
+    "canonical_inventory": "Enumerate each owner with every_maa_regiment, but bind each ledger slot to a saved exact regiment scope reference. The reference, not list position, owner/type pair, or serialized type, is the identity.",
+    "proved_behavior": "The 1.11.6.1 live probe retained the exact regiment reference through stationing, troop mutation, resize, stand-down, save/reload, and personal succession. Destruction invalidated that reference and did not substitute a same-type duplicate.",
+    "recreation_rule": "AGOT pirate ownership handling can destroy and recreate regiments. An invalid exact reference closes the old ledger without casualty booking; a recreated regiment is a new identity and must be registered from its own exact scope and current regiment_station.",
+    "parallel_battles": "Use bounded owner-side indexed ledger slots containing exact regiment reference, exact combat reference/sequence, station Province, owner, pre-count, max-count, and invalidation flags. This avoids reliance on enumeration order and allows different regiments of one owner to be in different battles."
+  },
+  "starting_and_late_battle_capture": {
+    "start": "At on_combat_start (root Combat, starting armies already assigned), visit combat_attacker and combat_defender, enumerate each side participant's armies, retain only armies whose involved_combat_side equals that exact side, then enumerate each exact Army with every_army_maa_regiment include_hired = no.",
+    "late_join": "At on_combat_unit_join_side, use the provided scope:army after it joins and capture each exact personal regiment's join-time count and station. If the same exact regiment is already registered for the same battle, do not create a second record.",
+    "end": "Process from on_combat_end_winner only, traversing both winner and enemy sides, so the loser callback cannot book the same battle again. Require the same exact combat reference/sequence and an unprocessed record, then clear the record after either commit or rejection.",
+    "late_arrival_requirement": "A regiment first seen through the late-join hook uses its join-time count, never the combat-start count or another regiment's count."
+  },
+  "direct_casualty_source": {
+    "verdict": "NO DIRECT RELIABLE PER-REGIMENT CASUALTY SOURCE IS USABLE IN THE EXPOSED 1.19.0.6 SCRIPT SURFACE",
+    "search_result": "The exact executable contains no on_maa, on_regiment, on_army_casual*, on_combat_casual*, maa_casual*, regiment_casual*, maa_losses, or regiment_losses callback/value token. The common/on_action corpus declares no MAA/regiment casualty on-action.",
+    "combat_limits": "on_combat_end_winner/loser expose a Combat-side root and wipe flag, not per-regiment losses. The retained completed battle stores phase/type aggregates while durable regiment records store current counts, with no persistent link between the two. Ongoing-save soft_casualties and internal binary GetHardCasualties/GetSoftCasualties strings do not provide a demonstrated callable per-regiment cause bridge.",
+    "prior_live_evidence_sha256": "495AE5AEDBE5D8C5C0AB0FA89A7378D2FF6216418B8688884C0EC4479EE74A91",
+    "scope_limit": "This is a bounded finding for the exposed exact-build script API, not a claim of engine-wide impossibility."
+  },
+  "bounded_casualty_estimator": {
+    "classification": "ESTIMATE, never a direct death or classified casualty record",
+    "formula": "estimated_battle_loss = pre_or_join_count - end_count for the same exact durable regiment, only when the result is positive and every boundary check passes",
+    "required_boundaries": [
+      "The battle is identified by its exact on_combat_start combat scope/sequence and is processed once from the winner end hook.",
+      "The exact regiment reference is captured from an exact participating Army; late arrivals are captured by on_combat_unit_join_side at their join-time count.",
+      "The exact regiment reference remains valid at end and still has the same owner, type sanity value, station Province, and maximum count.",
+      "No count increase, AAWC refill, vanilla/scripted refill, resize, transfer, unstation/reassignment, disband, destruction, or recreation occurs inside the window.",
+      "No pre-start or post-end attrition interval is included; a regiment without a matching active battle record cannot book a casualty.",
+      "Known simultaneous/overlapping battle or multi-army ambiguity rejects the record rather than guessing.",
+      "A noncombat troop drop, an invalid reference, an ambiguous delta, or a type-only candidate rejects the record.",
+      "The record has not already been processed; repeated end/pulse processing is idempotent and cannot book the battle twice."
+    ],
+    "forbidden_fallbacks": [
+      "matching by Men-at-Arms type",
+      "matching by owner plus type",
+      "matching by enumeration position",
+      "rounding completed-battle type aggregates into regiment deaths",
+      "including siege or march attrition outside the exact battle window",
+      "treating refill or resize deltas as casualties",
+      "carrying identity across a destroyed/recreated regiment"
+    ]
+  },
+  "vanilla_refill_control": {
+    "control": "conditional_maa_refill = yes is the effective government rule used by the target sources for conditional/manual refill. The 1.11.6.1 live negative branch showed a flagged tribal ruler remain 0/10 across two month boundaries with the UI stating manual-only reinforcement; the unflagged republic/city fixture naturally increased 161/200 to 181/200.",
+    "implementation_requirement": "The Stage 6 candidate must ensure every supported effective government is conditional/manual and then make AAWC the sole refill path for supported regiments. The implementation must add troops only after exact-station eligible-adult debit succeeds, and live validation must still test an unstationed/depleted holding because source configuration alone is not proof.",
+    "positive_control_limit": "refill_maa_with_provisions_effect is only a deliberately invoked positive control."
+  },
+  "source_hashes": {
+    "army_on_actions": "61D70DE16951700F961624DF56FFBA4576B887A669CE2F592BF023F541EC54B0",
+    "combat_on_actions": "B35D696F472E801BB332D7204AA46008349E8AFBFDB38985C781EB099BBFB233",
+    "ep3_scripted_effects": "D2F5FE80E7BC000A749642CD26BDE1626DBEA7409C39314B8583547AE43DB43D",
+    "vanilla_governments": "4AA234FD63CE8BBE73DAE4369A7E80FE8A33E779A22B41B80C3998F0FEE6D656",
+    "aawc_governments": "A131FFEE09B140713D17A61FDA697F66A2CF7B85E031430520E4844676560D55",
+    "aawc_agot_governments": "D6289026757A3559A2390BBBB2A874C4F0C5ACCDC142E1F81038411FABA686DC"
+  },
+  "shipping_payload_changed": false,
+  "stage6_complete": false,
+  "remaining_validation": "The implementation candidate must execute and log regiment_station against the native UI/save, exercise start and late-join capture, prove idempotent end processing, and demonstrate that a comparable noncombat drop is rejected."
+}

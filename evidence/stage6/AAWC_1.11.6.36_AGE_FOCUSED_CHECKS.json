@@ -1,0 +1,9 @@
+{
+  "version": "1.11.6.36",
+  "passed": 25,
+  "failed": 0,
+  "migration_tests": 5,
+  "local_maa_tests": 19,
+  "stage1_parent_conservation_tests": 1,
+  "native_acceptance": "NOT RUN"
+}

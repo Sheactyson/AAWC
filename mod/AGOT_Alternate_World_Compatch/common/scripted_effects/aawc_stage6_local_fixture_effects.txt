@@ -1,0 +1,486 @@
+﻿# Default-off, player-only acceptance fixture for the Stage 6 local Light
+# Footmen slice. It is reachable only under the disposable-fixtures game rule.
+# The fixture simulates separate monthly boundaries while the campaign remains
+# paused; it never supplies a production caller or a fallback source.
+
+aawc_s6_local_fixture_clear_slot_effect = {
+	remove_variable = aawc_s6_local_slot_$SLOT$_regiment
+	remove_variable = aawc_s6_local_slot_$SLOT$_station
+	remove_variable = aawc_s6_local_slot_$SLOT$_support_cost
+	remove_variable = aawc_s6_local_slot_$SLOT$_supported_troops
+	remove_variable = aawc_s6_local_slot_$SLOT$_young_alloc
+	remove_variable = aawc_s6_local_slot_$SLOT$_older_alloc
+	remove_variable = aawc_s6_local_slot_$SLOT$_training_credit
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_15_19
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_20_24
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_25_29
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_30_34
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_35_39
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_40_44
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_45_49
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_50_54
+	remove_variable = aawc_s6_local_slot_$SLOT$_alloc_age_55_59
+	remove_variable = aawc_s6_local_slot_$SLOT$_lifecycle_state
+	remove_character_flag = aawc_s6_local_slot_$SLOT$_processed
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_active
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_side
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_sequence
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_count
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_max
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_supported
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_lifecycle
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_station
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_late
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_invalid
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_last_receipt
+}
+
+# Province scope. Seed a transparent, population-conserving acceptance ledger:
+# every adult parent band is 600 (children and elderly remain 120), every
+# military overlay is zero, and no Stage 4
+# reservation can hide adults from the local-source test.
+aawc_s6_local_fixture_seed_province_effect = {
+	set_variable = { name = aawc_reforging_cohort_age_00_04 value = 120 }
+	set_variable = { name = aawc_reforging_cohort_age_05_09 value = 120 }
+	set_variable = { name = aawc_reforging_cohort_age_10_14 value = 120 }
+	set_variable = { name = aawc_reforging_cohort_age_15_19 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_20_24 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_25_29 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_30_34 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_35_39 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_40_44 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_45_49 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_50_54 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_55_59 value = 600 }
+	set_variable = { name = aawc_reforging_cohort_age_60_plus value = 120 }
+	set_variable = { name = aawc_reforging_military_age_15_19 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_20_24 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_25_29 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_30_34 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_35_39 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_40_44 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_45_49 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_50_54 value = 0 }
+	set_variable = { name = aawc_reforging_military_age_55_59 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_15_19 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_20_24 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_25_29 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_30_34 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_35_39 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_40_44 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_45_49 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_50_54 value = 0 }
+	set_variable = { name = aawc_stage4_reserved_age_55_59 value = 0 }
+	set_variable = { name = aawc_reforging_cohort_stage1_initialized value = 1 }
+	set_variable = { name = aawc_reforging_cohort_production_initialized value = 1 }
+	aawc_reforging_cohort_reconcile_effect = yes
+	aawc_reforging_cohort_refresh_mirrors_effect = yes
+	aawc_reforging_cohort_sync_legacy_population_effect = yes
+	set_variable = { name = aawc_s6_fixture_seed_total value = aawc_reforging_cohort_band_sum }
+	set_variable = { name = aawc_s6_local_fixture_seeded value = 1 }
+}
+
+# Province scope. Remove only the three fixture-injected audited comparison
+# tiers; production construction and every unrelated building are untouched.
+aawc_s6_local_fixture_clear_channel_buildings_effect = {
+	if = { limit = { has_building = aawc_regimental_grounds_08 } remove_building = aawc_regimental_grounds_08 }
+	if = { limit = { has_building = aawc_pirate_military_06 } remove_building = aawc_pirate_military_06 }
+	if = { limit = { has_building = aawc_military_academy_03 } remove_building = aawc_military_academy_03 }
+	remove_variable = aawc_s6_fixture_military_center_override
+}
+
+# Character scope. Clear only this fixture's exact-regiment records and its two
+# disposable Light Footmen regiments, then retain two distinct Province
+# references inside the first directly held county. The county capital is A;
+# the first other county Province is B. If that Province is empty, the fixture
+# makes it a disposable tribal holding; an existing holding is retained.
+# This keeps the Test-rule one-county ruler viable without weakening exact
+# station identity: the production processor still sees two different holding
+# Provinces and has no county-, owner-, realm-, or regiment-type fallback.
+aawc_s6_local_fixture_prepare_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes }
+		save_scope_as = aawc_s6_fixture_owner
+		every_maa_regiment = {
+			limit = { is_maa_type = light_footmen }
+			destroy_maa_regiment = yes
+		}
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 01 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 02 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 03 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 04 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 05 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 06 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 07 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 08 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 09 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 10 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 11 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 12 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 13 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 14 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 15 }
+		aawc_s6_local_fixture_clear_slot_effect = { SLOT = 16 }
+		remove_variable = aawc_s6_local_pulse_recent
+		remove_variable = aawc_s6_local_total_charged_soldiers
+		remove_variable = aawc_s6_local_total_classified_adults
+		remove_variable = aawc_s6_local_lifecycle_returned_total
+		remove_variable = aawc_s6_local_lifecycle_lost_total
+		remove_variable = aawc_s6_local_lifecycle_closures
+		remove_variable = aawc_s6_local_unstationings
+		remove_variable = aawc_s6_local_reassignments
+		remove_variable = aawc_s6_casualty_next_sequence
+		remove_variable = aawc_s6_casualty_capture_total
+		remove_variable = aawc_s6_casualty_commits_total
+		remove_variable = aawc_s6_casualty_estimated_losses_total
+		remove_variable = aawc_s6_casualty_returned_total
+		remove_variable = aawc_s6_casualty_dead_total
+		remove_variable = aawc_s6_casualty_rejections_total
+		remove_variable = aawc_s6_casualty_rejected_overlap_total
+		remove_variable = aawc_s6_fixture_noncombat_drops
+		remove_variable = aawc_s6_fixture_province_a
+		remove_variable = aawc_s6_fixture_province_b
+		remove_character_flag = aawc_s6_fixture_created_a
+		remove_character_flag = aawc_s6_fixture_created_b
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				exists = title_province
+				title_province = { has_holding = yes }
+			}
+			save_scope_as = aawc_s6_fixture_county
+			title_province = {
+				save_scope_as = aawc_s6_fixture_current_province
+				save_scope_as = aawc_s6_fixture_province_a_scope
+				aawc_s6_local_fixture_clear_channel_buildings_effect = yes
+				aawc_s6_local_fixture_seed_province_effect = yes
+			}
+			scope:aawc_s6_fixture_owner = {
+				set_variable = { name = aawc_s6_fixture_province_a value = scope:aawc_s6_fixture_current_province }
+			}
+		}
+		scope:aawc_s6_fixture_county = {
+		random_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_barony
+					title_province = { NOT = { this = scope:aawc_s6_fixture_province_a_scope } }
+				}
+				title_province = {
+					save_scope_as = aawc_s6_fixture_current_province
+					if = { limit = { has_holding = no } set_holding_type = tribal_holding }
+					aawc_s6_local_fixture_clear_channel_buildings_effect = yes
+					aawc_s6_local_fixture_seed_province_effect = yes
+				}
+				scope:aawc_s6_fixture_owner = {
+					set_variable = { name = aawc_s6_fixture_province_b value = scope:aawc_s6_fixture_current_province }
+				}
+			}
+		}
+		if = {
+			limit = { exists = var:aawc_s6_fixture_province_a exists = var:aawc_s6_fixture_province_b }
+			error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 PREPARED TWO EXACT HOLDINGS IN ONE DIRECT COUNTY"
+		}
+		else = { error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 REFUSED FEWER THAN TWO DISTINCT HOLDING PROVINCES" }
+	}
+}
+
+# Character scope. The two holdings remain otherwise identical; only exact B
+# receives the named current tier. Run after Prepare and before creating MAA.
+aawc_s6_local_fixture_rate_only_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b }
+		var:aawc_s6_fixture_province_b = {
+			aawc_s6_local_fixture_clear_channel_buildings_effect = yes
+			add_building = aawc_regimental_grounds_08
+			aawc_s6_building_refresh_channels_effect = yes
+		}
+		error_log = "AAWC S6 BUILDING FIXTURE 1.11.6.18 RATE ONLY B: YOUNG 140 OLDER 124; CAP 5 2"
+	}
+}
+
+aawc_s6_local_fixture_capacity_only_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b }
+		var:aawc_s6_fixture_province_b = {
+			aawc_s6_local_fixture_clear_channel_buildings_effect = yes
+			add_building = aawc_pirate_military_06
+			aawc_s6_building_refresh_channels_effect = yes
+		}
+		error_log = "AAWC S6 BUILDING FIXTURE 1.11.6.18 CAPACITY ONLY B: RATE 100 100; CAP 23 14"
+	}
+}
+
+aawc_s6_local_fixture_military_center_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_a }
+		# Military Academy is a duchy-capital chain. Fresh random Test rulers do
+		# not reliably own their de jure duchy capital, so this disposable-only
+		# adapter exercises the exact audited Academy III channel values without
+		# placing an illegal building or weakening production placement rules.
+		var:aawc_s6_fixture_province_a = {
+			aawc_s6_local_fixture_clear_channel_buildings_effect = yes
+			set_variable = { name = aawc_s6_fixture_military_center_override value = 1 }
+			aawc_s6_building_refresh_channels_effect = yes
+			error_log = "AAWC S6 BUILDING FIXTURE 1.11.6.18 MILITARY CENTER A ADAPTER: RATE 160 145; CAP 20 14"
+		}
+	}
+}
+
+aawc_s6_local_fixture_create_a_effect = {
+	if = {
+		limit = {
+			has_game_rule = aawc_reforging_disposable_fixtures
+			is_ai = no
+			exists = var:aawc_s6_fixture_province_a
+			NOT = { has_character_flag = aawc_s6_fixture_created_a }
+		}
+		create_maa_regiment = { type = light_footmen check_can_recruit = no size = 1 }
+		add_character_flag = aawc_s6_fixture_created_a
+		error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 CREATED NATIVE-INITIAL LIGHT FOOTMEN A"
+	}
+}
+
+aawc_s6_local_fixture_create_b_effect = {
+	if = {
+		limit = {
+			has_game_rule = aawc_reforging_disposable_fixtures
+			is_ai = no
+			exists = var:aawc_s6_fixture_province_b
+			NOT = { has_character_flag = aawc_s6_fixture_created_b }
+		}
+		create_maa_regiment = { type = light_footmen check_can_recruit = no size = 1 }
+		add_character_flag = aawc_s6_fixture_created_b
+		error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 CREATED NATIVE-INITIAL LIGHT FOOTMEN B"
+	}
+}
+
+# Character scope. Test-only migration for the retained disposable campaign
+# whose exact save evidence established the same 11/12/7 young allocation at
+# each station. Zero bands are absent CK3 variables, so only the three proven
+# nonzero ledgers are materialized. No population or regiment value is changed.
+aawc_s6_local_fixture_adapt_retained_slot_effect = {
+	if = {
+		limit = {
+			has_variable = aawc_s6_local_slot_$SLOT$_regiment
+			has_variable = aawc_s6_local_slot_$SLOT$_station
+			has_variable = aawc_s6_local_slot_$SLOT$_support_cost
+			has_variable = aawc_s6_local_slot_$SLOT$_supported_troops
+			has_variable = aawc_s6_local_slot_$SLOT$_young_alloc
+			NOT = { var:aawc_s6_local_slot_$SLOT$_older_alloc > 0 }
+			NOT = { var:aawc_s6_local_slot_$SLOT$_lifecycle_state > 0 }
+			NOT = { var:aawc_s6_local_slot_$SLOT$_alloc_age_15_19 > 0 }
+			var:aawc_s6_local_slot_$SLOT$_support_cost = 6
+			var:aawc_s6_local_slot_$SLOT$_supported_troops = 5
+			var:aawc_s6_local_slot_$SLOT$_young_alloc = 30
+			var:aawc_s6_local_slot_$SLOT$_regiment = {
+				exists = regiment_station
+				regiment_owner = { this = scope:aawc_s6_fixture_owner }
+				regiment_station = { this = scope:aawc_s6_fixture_owner.var:aawc_s6_local_slot_$SLOT$_station }
+				maa_current_troops_count <= scope:aawc_s6_fixture_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+			}
+			var:aawc_s6_local_slot_$SLOT$_station = {
+				var:aawc_reforging_military_age_15_19 = 0
+				var:aawc_reforging_military_age_20_24 = 11
+				var:aawc_reforging_military_age_25_29 = 12
+				var:aawc_reforging_military_age_30_34 = 7
+				var:aawc_reforging_military_age_35_39 = 0
+				var:aawc_reforging_military_age_40_44 = 0
+				var:aawc_reforging_military_age_45_49 = 0
+				var:aawc_reforging_military_age_50_54 = 0
+				var:aawc_reforging_military_age_55_59 = 0
+			}
+		}
+		set_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_age_20_24 value = 11 }
+		set_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_age_25_29 value = 12 }
+		set_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_age_30_34 value = 7 }
+		set_variable = { name = aawc_s6_local_slot_$SLOT$_lifecycle_state value = 1 }
+		change_variable = { name = aawc_s6_fixture_adapted_retained_slots add = 1 }
+		error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTED RETAINED EXACT SLOT WITHOUT POPULATION MUTATION"
+	}
+	else = {
+		if = { limit = { NOT = { var:aawc_s6_local_slot_$SLOT$_support_cost = 6 } } error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT SUPPORT COST" }
+		if = { limit = { NOT = { var:aawc_s6_local_slot_$SLOT$_supported_troops = 5 } } error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT SUPPORTED TROOPS" }
+		if = { limit = { NOT = { var:aawc_s6_local_slot_$SLOT$_young_alloc = 30 } } error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT YOUNG ALLOCATION" }
+		if = { limit = { var:aawc_s6_local_slot_$SLOT$_older_alloc > 0 } error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT NONZERO OLDER ALLOCATION" }
+		if = {
+			limit = {
+				var:aawc_s6_local_slot_$SLOT$_regiment = {
+					OR = {
+						NOT = { exists = regiment_station }
+						NOT = { regiment_owner = { this = scope:aawc_s6_fixture_owner } }
+						NOT = { regiment_station = { this = scope:aawc_s6_fixture_owner.var:aawc_s6_local_slot_$SLOT$_station } }
+						maa_current_troops_count > scope:aawc_s6_fixture_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+					}
+				}
+			}
+			error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT REGIMENT IDENTITY STATION OWNER OR STRENGTH"
+		}
+		if = {
+			limit = {
+				var:aawc_s6_local_slot_$SLOT$_station = {
+					OR = {
+						NOT = { var:aawc_reforging_military_age_15_19 = 0 }
+						NOT = { var:aawc_reforging_military_age_20_24 = 11 }
+						NOT = { var:aawc_reforging_military_age_25_29 = 12 }
+						NOT = { var:aawc_reforging_military_age_30_34 = 7 }
+						NOT = { var:aawc_reforging_military_age_35_39 = 0 }
+						NOT = { var:aawc_reforging_military_age_40_44 = 0 }
+						NOT = { var:aawc_reforging_military_age_45_49 = 0 }
+						NOT = { var:aawc_reforging_military_age_50_54 = 0 }
+						NOT = { var:aawc_reforging_military_age_55_59 = 0 }
+					}
+				}
+			}
+			error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 ADAPTER REJECT EXACT STATION MILITARY DISTRIBUTION"
+		}
+		if = {
+			limit = {
+				has_variable = aawc_s6_local_slot_$SLOT$_regiment
+				NOT = { var:aawc_s6_local_slot_$SLOT$_lifecycle_state > 0 }
+			}
+			change_variable = { name = aawc_s6_fixture_rejected_retained_slots add = 1 }
+			error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 REJECTED RETAINED SLOT ADAPTER PREFLIGHT"
+		}
+	}
+}
+
+aawc_s6_local_fixture_adapt_retained_slots_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes }
+		save_scope_as = aawc_s6_fixture_owner
+		if = { limit = { NOT = { has_variable = aawc_s6_fixture_adapted_retained_slots } } set_variable = { name = aawc_s6_fixture_adapted_retained_slots value = 0 } }
+		if = { limit = { NOT = { has_variable = aawc_s6_fixture_rejected_retained_slots } } set_variable = { name = aawc_s6_fixture_rejected_retained_slots value = 0 } }
+		aawc_s6_local_fixture_adapt_retained_slot_effect = { SLOT = 01 }
+		aawc_s6_local_fixture_adapt_retained_slot_effect = { SLOT = 02 }
+		aawc_s6_local_fixture_snapshot_effect = yes
+	}
+}
+
+# Disposable battle setup uses the existing production local-funding path.
+# No synthetic military allocation or direct strength write is permitted here.
+# Thirty simulated authority windows stop naturally at local capacity/availability.
+aawc_s6_local_fixture_scale_casualty_slot_effect = {
+    if = {
+        limit = {
+            has_game_rule = aawc_reforging_disposable_fixtures
+            is_ai = no
+            is_landed = yes
+            NOT = { has_character_flag = aawc_s6_fixture_casualty_scaled }
+            has_variable = aawc_s6_local_slot_01_regiment
+            has_variable = aawc_s6_local_slot_02_regiment
+            NOT = { has_variable = aawc_s6_casualty_slot_01_active }
+            NOT = { has_variable = aawc_s6_casualty_slot_02_active }
+            NOT = { any_army = { always = yes } }
+        }
+        set_variable = { name = aawc_s6_fixture_training_windows value = 0 }
+        while = {
+            limit = { var:aawc_s6_fixture_training_windows < 30 }
+            aawc_s6_local_fixture_new_pulse_effect = yes
+            change_variable = { name = aawc_s6_fixture_training_windows add = 1 }
+        }
+        add_character_flag = aawc_s6_fixture_casualty_scaled
+        error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.41 THIRTY LOCAL AUTHORITY WINDOWS COMPLETED"
+    }
+    else = { error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.41 TRAINING SETUP REJECTED: REQUIRE TWO SLOTS AND NO RAISED ARMY OR OPEN BATTLE" }
+}
+
+# Simulate the next authoritative monthly boundary without advancing the live
+# campaign date. This bypass is fixture-gated and absent from production calls.
+aawc_s6_local_fixture_new_pulse_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+		remove_variable = aawc_s6_local_pulse_recent
+		aawc_s6_local_monthly_character_effect = yes
+		aawc_s6_local_fixture_snapshot_effect = yes
+	}
+}
+
+# Re-run the processor inside the same receipt window. Counts and allocation
+# must remain unchanged.
+aawc_s6_local_fixture_repeat_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+		aawc_s6_local_process_character_effect = yes
+		aawc_s6_local_fixture_snapshot_effect = yes
+		error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 REPEATED SAME RECEIPT WINDOW"
+	}
+}
+
+# Remove every civilian adult from exact fixture holding B while preserving its
+# already classified military subsets inside the parent bands.
+aawc_s6_local_fixture_deplete_b_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no exists = var:aawc_s6_fixture_province_b }
+		var:aawc_s6_fixture_province_b = {
+			set_variable = { name = aawc_reforging_cohort_age_15_19 value = var:aawc_reforging_military_age_15_19 }
+			set_variable = { name = aawc_reforging_cohort_age_20_24 value = var:aawc_reforging_military_age_20_24 }
+			set_variable = { name = aawc_reforging_cohort_age_25_29 value = var:aawc_reforging_military_age_25_29 }
+			set_variable = { name = aawc_reforging_cohort_age_30_34 value = var:aawc_reforging_military_age_30_34 }
+			set_variable = { name = aawc_reforging_cohort_age_35_39 value = var:aawc_reforging_military_age_35_39 }
+			set_variable = { name = aawc_reforging_cohort_age_40_44 value = var:aawc_reforging_military_age_40_44 }
+			set_variable = { name = aawc_reforging_cohort_age_45_49 value = var:aawc_reforging_military_age_45_49 }
+			set_variable = { name = aawc_reforging_cohort_age_50_54 value = var:aawc_reforging_military_age_50_54 }
+			set_variable = { name = aawc_reforging_cohort_age_55_59 value = var:aawc_reforging_military_age_55_59 }
+			aawc_reforging_cohort_reconcile_effect = yes
+			aawc_reforging_cohort_refresh_mirrors_effect = yes
+			aawc_reforging_cohort_sync_legacy_population_effect = yes
+			set_variable = { name = aawc_s6_local_fixture_depleted value = 1 }
+		}
+		error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.18 DEPLETED EXACT HOLDING B"
+	}
+}
+
+# Deliberately reduce the exact durable regiment outside any battle window.
+# With no matching active side receipt, this must never release allocation.
+aawc_s6_local_fixture_noncombat_drop_effect = {
+	if = {
+		limit = {
+			has_game_rule = aawc_reforging_disposable_fixtures
+			is_ai = no
+			has_variable = aawc_s6_local_slot_01_regiment
+			NOT = { has_variable = aawc_s6_casualty_slot_01_active }
+			var:aawc_s6_local_slot_01_regiment = { maa_current_troops_count > 0 }
+		}
+		var:aawc_s6_local_slot_01_regiment = { change_maa_troops_count = -1 }
+		if = { limit = { NOT = { has_variable = aawc_s6_fixture_noncombat_drops } } set_variable = { name = aawc_s6_fixture_noncombat_drops value = 0 } }
+		change_variable = { name = aawc_s6_fixture_noncombat_drops add = 1 }
+		aawc_s6_local_fixture_snapshot_effect = yes
+					error_log = "AAWC S6 CASUALTY FIXTURE 1.11.6.35 NONCOMBAT DROP NO CASUALTY RECEIPT"
+	}
+}
+
+# Persist compact observations into the disposable save so closed-session save
+# extraction can corroborate the visible regiment UI and runtime log.
+aawc_s6_local_fixture_snapshot_slot_effect = {
+	if = {
+		limit = { has_variable = aawc_s6_local_slot_$SLOT$_regiment }
+		var:aawc_s6_local_slot_$SLOT$_regiment = {
+			scope:aawc_s6_fixture_owner = {
+				set_variable = { name = aawc_s6_fixture_slot_$SLOT$_count value = prev.maa_current_troops_count }
+			}
+		}
+	}
+}
+
+aawc_s6_local_fixture_snapshot_province_effect = {
+	aawc_s6_building_refresh_channels_effect = yes
+	set_variable = { name = aawc_s6_fixture_observed_total value = aawc_reforging_cohort_band_sum }
+	set_variable = { name = aawc_s6_fixture_observed_military value = aawc_reforging_military_overlay_sum }
+	set_variable = { name = aawc_s6_fixture_observed_civilians value = aawc_reforging_civilian_available_adults }
+	set_variable = { name = aawc_s6_fixture_observed_young_rate value = var:aawc_s6_young_training_rate_x100 }
+	set_variable = { name = aawc_s6_fixture_observed_older_rate value = var:aawc_s6_older_training_rate_x100 }
+	set_variable = { name = aawc_s6_fixture_observed_young_cap value = var:aawc_s6_young_capacity_pct }
+	set_variable = { name = aawc_s6_fixture_observed_older_cap value = var:aawc_s6_older_capacity_pct }
+}
+
+aawc_s6_local_fixture_snapshot_effect = {
+	if = {
+		limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+		save_scope_as = aawc_s6_fixture_owner
+		aawc_s6_local_fixture_snapshot_slot_effect = { SLOT = 01 }
+		aawc_s6_local_fixture_snapshot_slot_effect = { SLOT = 02 }
+		if = { limit = { exists = var:aawc_s6_fixture_province_a } var:aawc_s6_fixture_province_a = { aawc_s6_local_fixture_snapshot_province_effect = yes } }
+		if = { limit = { exists = var:aawc_s6_fixture_province_b } var:aawc_s6_fixture_province_b = { aawc_s6_local_fixture_snapshot_province_effect = yes } }
+	error_log = "AAWC S6 LOCAL FIXTURE 1.11.6.35 SNAPSHOT EXACT SLOTS HOLDINGS AND CASUALTY RECEIPTS"
+	}
+}

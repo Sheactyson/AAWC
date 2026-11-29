@@ -1,0 +1,12 @@
+{
+  "prior": "1.11.6.35",
+  "candidate": "1.11.6.36",
+  "changed_or_added": [
+    "AGOT_Alternate_World_Compatch.mod",
+    "AGOT_Alternate_World_Compatch/common/scripted_effects/aawc_reforging_cohort_rounding_effects.txt",
+    "AGOT_Alternate_World_Compatch/common/scripted_effects/aawc_stage6_allocation_aging_effects.txt",
+    "AGOT_Alternate_World_Compatch/descriptor.mod"
+  ],
+  "removed": [],
+  "icons_preserved": true
+}

@@ -19,7 +19,11 @@ the unavailable or disabled plate can gray out normally.
 
 The silhouettes are original deterministic AAWC primitives rather than
 extracted CK3 or AGOT art. `scripts/aawc_stage3_icon_primitives.ps1` owns their
-subject families and chain-specific identity details.
+subject families, including explicit beehive, target, tool, barrel, tomb,
+animal, scroll, vessel, fish, lighthouse, tree, mill, bath, theatre-mask,
+temple, chain, grain, and amber silhouettes. Similar chains retain distinct,
+broad architectural foundations; no identity is carried by colour, dots, or
+fragile hairline detail.
 `scripts/generate_aawc_stage3_icons.ps1` rebuilds both the nine transparent
 source atlases and the runtime assets in exactly the blocker icons' 256×256
 uncompressed BGRA DDS layout.

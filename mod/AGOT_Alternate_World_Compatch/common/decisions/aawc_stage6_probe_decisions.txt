@@ -1,0 +1,125 @@
+﻿aawc_s6_probe_enable_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_enable_decision_desc
+    selection_tooltip = aawc_s6_probe_enable_decision_tooltip
+    confirm_text = aawc_s6_probe_enable_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes  }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no  } add_character_flag = aawc_s6_probe_enabled aawc_s6_probe_snapshot_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_snapshot_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_snapshot_decision_desc
+    selection_tooltip = aawc_s6_probe_snapshot_decision_tooltip
+    confirm_text = aawc_s6_probe_snapshot_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_snapshot_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_duplicate_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_duplicate_decision_desc
+    selection_tooltip = aawc_s6_probe_duplicate_decision_tooltip
+    confirm_text = aawc_s6_probe_duplicate_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_duplicate_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_damage_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_damage_decision_desc
+    selection_tooltip = aawc_s6_probe_damage_decision_tooltip
+    confirm_text = aawc_s6_probe_damage_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_damage_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_refill_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_refill_decision_desc
+    selection_tooltip = aawc_s6_probe_refill_decision_tooltip
+    confirm_text = aawc_s6_probe_refill_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_refill_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_grow_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_grow_decision_desc
+    selection_tooltip = aawc_s6_probe_grow_decision_tooltip
+    confirm_text = aawc_s6_probe_grow_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_grow_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_shrink_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_shrink_decision_desc
+    selection_tooltip = aawc_s6_probe_shrink_decision_tooltip
+    confirm_text = aawc_s6_probe_shrink_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_shrink_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_destroy_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_destroy_decision_desc
+    selection_tooltip = aawc_s6_probe_destroy_decision_tooltip
+    confirm_text = aawc_s6_probe_destroy_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes has_character_flag = aawc_s6_probe_enabled }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled } aawc_s6_probe_destroy_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}
+
+aawc_s6_probe_cleanup_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+    desc = aawc_s6_probe_cleanup_decision_desc
+    selection_tooltip = aawc_s6_probe_cleanup_decision_tooltip
+    confirm_text = aawc_s6_probe_cleanup_decision_confirm
+    ai_check_interval = 0
+    is_shown = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no is_landed = yes  }
+    effect = { hidden_effect = {
+        if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no  } aawc_s6_probe_cleanup_effect = yes }
+    } }
+    ai_potential = { always = no }
+    ai_will_do = { base = 0 }
+}

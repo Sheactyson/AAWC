@@ -1,0 +1,592 @@
+﻿# Province scope: validate every repaired per-age allocation before ANY mutation.
+aawc_s6_casualty_validate_ledger_band_effect = {
+    if = {
+        limit = { NOT = { scope:aawc_s6_casualty_owner = { has_variable = aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ } } }
+        set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+    }
+    else = {
+        set_variable = { name = aawc_s6_casualty_check value = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ }
+        if = {
+            limit = { OR = {
+                var:aawc_s6_casualty_check < 0
+                NOT = { has_variable = aawc_reforging_military_age_$AGE$ }
+                NOT = { has_variable = aawc_reforging_cohort_age_$AGE$ }
+            } }
+            set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+        }
+        else_if = {
+            limit = { OR = {
+                var:aawc_s6_casualty_check > var:aawc_reforging_military_age_$AGE$
+                var:aawc_reforging_military_age_$AGE$ > var:aawc_reforging_cohort_age_$AGE$
+            } }
+            set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+        }
+        change_variable = { name = aawc_s6_casualty_check_$BUCKET$ add = var:aawc_s6_casualty_check }
+        remove_variable = aawc_s6_casualty_check
+    }
+}
+
+# Reforged Stage 6: fail-closed bounded Men-at-Arms battle-loss estimator.
+#
+# CK3 1.19.0.6 exposes no direct per-regiment casualty value or callback. This
+# authority therefore records an ESTIMATE only between an identified Combat
+# entry snapshot and the winner-side end callback carrying the same engine-
+# retained numeric battle token. Exact Combat scope references do not survive
+# the delayed winner callback on this build; the token is written onto the
+# Combat itself and copied into each exact-regiment slot instead.
+# Exact saved regiment, station, owner, maximum, support, and lifecycle state
+# must all remain stable. A token alone NEVER qualifies an endpoint: the exact
+# captured Army and live combat-side membership must still exist at processing.
+# The known delayed callback therefore closes a rejected receipt, not a loss.
+# Any ambiguity rejects the record without touching cohorts or allocations.
+
+# Province scope. Preflight the deterministic per-band release plan without
+# changing population. The same order is used by the commit effect.
+aawc_s6_casualty_preflight_band_effect = {
+	if = {
+		limit = {
+			var:aawc_s6_casualty_remaining > 0
+			scope:aawc_s6_casualty_owner = { has_variable = aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ }
+		}
+		set_variable = { name = aawc_s6_casualty_band_take value = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ }
+		if = {
+			limit = { var:aawc_s6_casualty_band_take > var:aawc_s6_casualty_remaining }
+			set_variable = { name = aawc_s6_casualty_band_take value = var:aawc_s6_casualty_remaining }
+		}
+		set_variable = { name = aawc_s6_casualty_band_take value = { value = var:aawc_s6_casualty_band_take min = 0 floor = yes } }
+		if = {
+			limit = { var:aawc_s6_casualty_band_take > 0 }
+			if = {
+				limit = { NOT = { has_variable = $MILITARY$ } }
+				set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+				set_variable = { name = aawc_s6_casualty_band_take value = 0 }
+			}
+			else_if = {
+				limit = { var:$MILITARY$ < var:aawc_s6_casualty_band_take }
+				set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+			}
+		}
+		change_variable = { name = aawc_s6_casualty_remaining add = { value = var:aawc_s6_casualty_band_take multiply = -1 } }
+		remove_variable = aawc_s6_casualty_band_take
+	}
+}
+
+# Province scope. Release one planned band. The parity carry makes the complete
+# six-adult packet exactly 50% civilian return / 50% death even when individual
+# band allocations are odd.
+aawc_s6_casualty_commit_band_effect = {
+	if = {
+		limit = {
+			var:aawc_s6_casualty_remaining > 0
+			scope:aawc_s6_casualty_owner = { has_variable = aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ }
+		}
+		set_variable = { name = aawc_s6_casualty_band_take value = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ }
+		if = {
+			limit = { var:aawc_s6_casualty_band_take > var:aawc_s6_casualty_remaining }
+			set_variable = { name = aawc_s6_casualty_band_take value = var:aawc_s6_casualty_remaining }
+		}
+		set_variable = { name = aawc_s6_casualty_band_take value = { value = var:aawc_s6_casualty_band_take min = 0 floor = yes } }
+		if = {
+			limit = { var:aawc_s6_casualty_band_take > 0 }
+			set_variable = { name = aawc_s6_casualty_half_work value = var:aawc_s6_casualty_band_take }
+			change_variable = { name = aawc_s6_casualty_half_work add = var:aawc_s6_casualty_half_carry }
+			set_variable = { name = aawc_s6_casualty_band_return value = var:aawc_s6_casualty_half_work }
+			change_variable = { name = aawc_s6_casualty_band_return multiply = 0.5 }
+			set_variable = { name = aawc_s6_casualty_band_return value = { value = var:aawc_s6_casualty_band_return floor = yes } }
+			set_variable = { name = aawc_s6_casualty_half_carry value = var:aawc_s6_casualty_half_work }
+			change_variable = { name = aawc_s6_casualty_half_carry add = { value = var:aawc_s6_casualty_band_return multiply = -2 } }
+			set_variable = { name = aawc_s6_casualty_band_death value = var:aawc_s6_casualty_band_take }
+			change_variable = { name = aawc_s6_casualty_band_death add = { value = var:aawc_s6_casualty_band_return multiply = -1 } }
+
+			aawc_reforging_cohort_release_military_effect = { BAND = $BAND$ MILITARY = $MILITARY$ AMOUNT = var:aawc_s6_casualty_band_take }
+			aawc_reforging_cohort_death_effect = { BAND = $BAND$ AMOUNT = var:aawc_s6_casualty_band_death }
+			scope:aawc_s6_casualty_owner = {
+				change_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ add = { value = prev.var:aawc_s6_casualty_band_take multiply = -1 } }
+				change_variable = { name = aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc add = { value = prev.var:aawc_s6_casualty_band_take multiply = -1 } }
+				change_variable = { name = aawc_s6_casualty_returned_total add = prev.var:aawc_s6_casualty_band_return }
+				change_variable = { name = aawc_s6_casualty_dead_total add = prev.var:aawc_s6_casualty_band_death }
+			}
+			change_variable = { name = aawc_s6_casualty_remaining add = { value = var:aawc_s6_casualty_band_take multiply = -1 } }
+			remove_variable = aawc_s6_casualty_half_work
+			remove_variable = aawc_s6_casualty_band_return
+			remove_variable = aawc_s6_casualty_band_death
+		}
+		remove_variable = aawc_s6_casualty_band_take
+	}
+}
+
+# Province scope at the exact unchanged station. This is the only population-
+# changing casualty path and runs only after the full release has preflighted.
+aawc_s6_casualty_commit_loss_effect = {
+	set_variable = { name = aawc_s6_casualty_remaining value = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_required_adults }
+	set_variable = { name = aawc_s6_casualty_half_carry value = 0 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 BUCKET = young BAND = aawc_reforging_cohort_age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 BUCKET = young BAND = aawc_reforging_cohort_age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 BUCKET = young BAND = aawc_reforging_cohort_age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 BUCKET = young BAND = aawc_reforging_cohort_age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 BUCKET = young BAND = aawc_reforging_cohort_age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 BUCKET = older BAND = aawc_reforging_cohort_age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 BUCKET = older BAND = aawc_reforging_cohort_age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 BUCKET = older BAND = aawc_reforging_cohort_age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 BUCKET = older BAND = aawc_reforging_cohort_age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
+	aawc_reforging_cohort_reconcile_effect = yes
+	aawc_reforging_cohort_refresh_mirrors_effect = yes
+	aawc_reforging_cohort_sync_legacy_population_effect = yes
+	remove_variable = aawc_s6_casualty_remaining
+	remove_variable = aawc_s6_casualty_half_carry
+}
+
+# Character scope. Clear the active window after either commit or rejection and
+# persist a one-use receipt sequence across save/reload.
+aawc_s6_casualty_close_slot_effect = {
+	set_variable = { name = aawc_s6_casualty_slot_$SLOT$_last_battle value = var:aawc_s6_casualty_slot_$SLOT$_battle_token }
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_regiment
+	set_variable = { name = aawc_s6_casualty_slot_$SLOT$_last_receipt value = var:aawc_s6_casualty_slot_$SLOT$_sequence }
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_active
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_army
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_side
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_battle_token
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_sequence
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_count
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_max
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_supported
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_entry_lifecycle
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_station
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_late
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_end_seen
+	remove_variable = aawc_s6_casualty_slot_$SLOT$_invalid
+}
+
+# Character scope. Snapshot one exact persisted slot when its exact regiment is
+# observed in an exact participating Army. A second battle-side window is an
+# overlap ambiguity and invalidates the older record rather than overwriting it.
+aawc_s6_casualty_capture_slot_effect = {
+	if = {
+		limit = {
+			has_variable = aawc_s6_local_slot_$SLOT$_regiment
+			exists = scope:aawc_s6_casualty_battle
+			scope:aawc_s6_casualty_battle = { has_variable = aawc_s6_casualty_battle_token }
+			OR = {
+				NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_last_battle }
+				var:aawc_s6_casualty_slot_$SLOT$_last_battle < scope:aawc_s6_casualty_battle.var:aawc_s6_casualty_battle_token
+			}
+			scope:aawc_s6_casualty_regiment = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_regiment }
+		}
+		if = {
+			limit = { has_variable = aawc_s6_casualty_slot_$SLOT$_active }
+			if = {
+				limit = { NOT = { scope:aawc_s6_casualty_side = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_side } } }
+				set_variable = { name = aawc_s6_casualty_slot_$SLOT$_invalid value = 1 }
+				change_variable = { name = aawc_s6_casualty_rejected_overlap_total add = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = aawc_s6_local_slot_$SLOT$_station
+				has_variable = aawc_s6_local_slot_$SLOT$_support_cost
+				has_variable = aawc_s6_local_slot_$SLOT$_supported_troops
+				has_variable = aawc_s6_local_slot_$SLOT$_lifecycle_state
+				var:aawc_s6_local_slot_$SLOT$_lifecycle_state = 1
+				var:aawc_s6_local_slot_$SLOT$_supported_troops > 0
+				scope:aawc_s6_casualty_regiment = {
+					is_maa_type = light_footmen
+					exists = regiment_station
+					regiment_owner = { this = scope:aawc_s6_casualty_owner }
+					regiment_station = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_station }
+					maa_current_troops_count > 0
+					maa_current_troops_count <= scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+				}
+			}
+			change_variable = { name = aawc_s6_casualty_next_sequence add = 1 }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_active value = 1 }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_regiment value = scope:aawc_s6_casualty_regiment }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_army value = scope:aawc_s6_casualty_army }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_side value = scope:aawc_s6_casualty_side }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_battle_token value = scope:aawc_s6_casualty_battle.var:aawc_s6_casualty_battle_token }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_sequence value = var:aawc_s6_casualty_next_sequence }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_entry_count value = scope:aawc_s6_casualty_regiment.maa_current_troops_count }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_entry_max value = scope:aawc_s6_casualty_regiment.maa_max_troops_count }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_entry_supported value = var:aawc_s6_local_slot_$SLOT$_supported_troops }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_entry_lifecycle value = var:aawc_s6_local_slot_$SLOT$_lifecycle_state }
+			set_variable = { name = aawc_s6_casualty_slot_$SLOT$_station value = var:aawc_s6_local_slot_$SLOT$_station }
+			if = { limit = { has_variable = aawc_s6_casualty_capture_late_context } set_variable = { name = aawc_s6_casualty_slot_$SLOT$_late value = 1 } }
+			change_variable = { name = aawc_s6_casualty_capture_total add = 1 }
+			if = {
+				limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } }
+				if = { limit = { has_variable = aawc_s6_casualty_capture_late_context } error_log = "AAWC S6 CASUALTY 1.11.6.39 CAPTURED LATE JOIN EXACT REGIMENT AT JOIN COUNT" }
+				else = { error_log = "AAWC S6 CASUALTY 1.11.6.39 CAPTURED STARTING EXACT REGIMENT" }
+			}
+		}
+	}
+}
+
+# Character scope with exact regiment and side scopes supplied.
+aawc_s6_casualty_ensure_owner_effect = {
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_next_sequence } } set_variable = { name = aawc_s6_casualty_next_sequence value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_capture_total } } set_variable = { name = aawc_s6_casualty_capture_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_commits_total } } set_variable = { name = aawc_s6_casualty_commits_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_estimated_losses_total } } set_variable = { name = aawc_s6_casualty_estimated_losses_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_returned_total } } set_variable = { name = aawc_s6_casualty_returned_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_dead_total } } set_variable = { name = aawc_s6_casualty_dead_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_rejections_total } } set_variable = { name = aawc_s6_casualty_rejections_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_casualty_rejected_overlap_total } } set_variable = { name = aawc_s6_casualty_rejected_overlap_total value = 0 } }
+}
+
+aawc_s6_casualty_capture_regiment_effect = {
+	aawc_s6_casualty_ensure_owner_effect = yes
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 01 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 02 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 03 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 04 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 05 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 06 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 07 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 08 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 09 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 10 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 11 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 12 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 13 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 14 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 15 }
+	aawc_s6_casualty_capture_slot_effect = { SLOT = 16 }
+}
+
+# Army scope. Enumerate exact personal regiments only; hired regiments never
+# enter this owner-side population ledger.
+aawc_s6_casualty_capture_army_effect = {
+	save_scope_as = aawc_s6_casualty_army
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 MATCHED EXACT COMBAT-SIDE ARMY" }
+	every_army_maa_regiment = {
+		save_scope_as = aawc_s6_casualty_regiment
+		regiment_owner = { save_scope_as = aawc_s6_casualty_owner }
+		scope:aawc_s6_casualty_owner = { aawc_s6_casualty_capture_regiment_effect = yes }
+	}
+}
+
+# Army scope from on_combat_unit_join_side. Regiment scope does not support
+# variables on CK3 1.19.0.6, so a synchronous owner-character context marker
+# distinguishes the join snapshot without relying on type or enumeration order.
+aawc_s6_casualty_capture_late_army_effect = {
+	save_scope_as = aawc_s6_casualty_army
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 LATE-JOIN HOOK EXACT ARMY" }
+	every_army_maa_regiment = {
+		save_scope_as = aawc_s6_casualty_regiment
+		regiment_owner = { save_scope_as = aawc_s6_casualty_owner }
+		scope:aawc_s6_casualty_owner = {
+			set_variable = { name = aawc_s6_casualty_capture_late_context value = 1 }
+			aawc_s6_casualty_capture_regiment_effect = yes
+			remove_variable = aawc_s6_casualty_capture_late_context
+		}
+	}
+}
+
+# Character scope with the ending Combat supplied. Combat-side objects, Army
+# involved_combat_side links, and saved Combat scope references are already
+# invalid by the delayed winner callback on 1.19.0.6. The numeric token stored
+# on the Combat remains readable, so only the exact token copied into a slot at
+# entry may close here. Closing does not authorize a debit: the independent
+# endpoint guard rejects the known delayed/invalid-side case before troop reads.
+aawc_s6_casualty_mark_end_slot_effect = {
+	if = {
+		limit = {
+			has_variable = aawc_s6_casualty_slot_$SLOT$_active
+			has_variable = aawc_s6_casualty_slot_$SLOT$_battle_token
+			scope:aawc_s6_casualty_end_battle = { has_variable = aawc_s6_casualty_battle_token }
+			var:aawc_s6_casualty_slot_$SLOT$_battle_token = scope:aawc_s6_casualty_end_battle.var:aawc_s6_casualty_battle_token
+		}
+		set_variable = { name = aawc_s6_casualty_slot_$SLOT$_end_seen value = 1 }
+		if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 MATCHED IDENTIFIED COMBAT TOKEN AT END" }
+	}
+}
+
+aawc_s6_casualty_mark_end_owner_effect = {
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 01 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 02 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 03 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 04 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 05 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 06 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 07 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 08 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 09 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 10 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 11 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 12 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 13 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 14 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 15 }
+	aawc_s6_casualty_mark_end_slot_effect = { SLOT = 16 }
+}
+
+# Combat-side scope. Scan raised armies owned by rulers and retain only the
+# Armies whose involved_combat_side is this exact side. This avoids relying on
+# war-participant traversal while preserving exact combat-side membership.
+aawc_s6_casualty_capture_start_side_effect = {
+	save_scope_as = aawc_s6_casualty_side
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 START HOOK EXACT SIDE" }
+	every_ruler = {
+		every_army = {
+			limit = { exists = involved_combat_side involved_combat_side = { this = scope:aawc_s6_casualty_side } }
+			aawc_s6_casualty_capture_army_effect = yes
+		}
+	}
+}
+
+# Character scope. Fail closed before reading any endpoint troop count.
+# A retained token is a receipt key, not proof that the battle is still bounded.
+# Require the captured Army, side and Combat links plus exactly one occurrence
+# of the captured Regiment. Missing/dead scopes and split/duplicate membership
+# cannot qualify. No timeout or post-combat polling can grant this permission.
+aawc_s6_casualty_validate_endpoint_effect = {
+    set_variable = { name = aawc_s6_casualty_endpoint_matches value = 0 }
+    if = {
+        limit = {
+            exists = var:aawc_s6_casualty_slot_$SLOT$_army
+            exists = var:aawc_s6_casualty_slot_$SLOT$_side
+            exists = var:aawc_s6_casualty_slot_$SLOT$_regiment
+            exists = scope:aawc_s6_casualty_end_battle
+        }
+        every_army = {
+            limit = {
+                this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_army
+                exists = involved_combat_side
+                involved_combat_side = {
+                    this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_side
+                    exists = combat
+                    combat = { this = scope:aawc_s6_casualty_end_battle }
+                }
+            }
+            every_army_maa_regiment = {
+                limit = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_regiment }
+                scope:aawc_s6_casualty_owner = {
+                    change_variable = { name = aawc_s6_casualty_endpoint_matches add = 1 }
+                }
+            }
+        }
+    }
+    if = {
+        limit = { NOT = { var:aawc_s6_casualty_endpoint_matches = 1 } }
+        set_variable = { name = aawc_s6_casualty_slot_valid value = 0 }
+    }
+    remove_variable = aawc_s6_casualty_endpoint_matches
+}
+
+# Character scope. Validate and, only when every check passes, commit one exact
+# slot estimate. Failure closes the receipt without demographic changes.
+aawc_s6_casualty_process_slot_effect = {
+	if = {
+		limit = {
+			has_variable = aawc_s6_casualty_slot_$SLOT$_active
+			has_variable = aawc_s6_casualty_slot_$SLOT$_end_seen
+		}
+		set_variable = { name = aawc_s6_casualty_slot_valid value = 1 }
+		aawc_s6_casualty_validate_endpoint_effect = { SLOT = $SLOT$ }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = aawc_s6_local_slot_$SLOT$_regiment }
+					NOT = { has_variable = aawc_s6_local_slot_$SLOT$_station }
+					NOT = { has_variable = aawc_s6_local_slot_$SLOT$_supported_troops }
+					NOT = { has_variable = aawc_s6_local_slot_$SLOT$_lifecycle_state }
+					NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_station }
+					NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_entry_max }
+					NOT = { exists = var:aawc_s6_casualty_slot_$SLOT$_regiment }
+					NOT = { has_variable = aawc_s6_local_slot_$SLOT$_support_cost }
+					NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_entry_count }
+					NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_entry_supported }
+					NOT = { has_variable = aawc_s6_casualty_slot_$SLOT$_entry_lifecycle }
+					has_variable = aawc_s6_casualty_slot_$SLOT$_invalid
+				}
+			}
+			set_variable = { name = aawc_s6_casualty_slot_valid value = 0 }
+		}
+		if = {
+			limit = {
+				var:aawc_s6_casualty_slot_valid = 1
+				OR = {
+					NOT = { var:aawc_s6_local_slot_$SLOT$_support_cost = 6 }
+					NOT = { var:aawc_s6_local_slot_$SLOT$_supported_troops = var:aawc_s6_casualty_slot_$SLOT$_entry_supported }
+					NOT = { var:aawc_s6_local_slot_$SLOT$_lifecycle_state = var:aawc_s6_casualty_slot_$SLOT$_entry_lifecycle }
+				}
+			}
+			set_variable = { name = aawc_s6_casualty_slot_valid value = 0 }
+		}
+		if = {
+			limit = { var:aawc_s6_casualty_slot_valid = 1 }
+			var:aawc_s6_local_slot_$SLOT$_regiment = { save_scope_as = aawc_s6_casualty_regiment }
+			if = {
+				limit = {
+					NOT = {
+						scope:aawc_s6_casualty_regiment = {
+							is_maa_type = light_footmen
+							this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_regiment
+							exists = regiment_station
+							regiment_owner = { this = scope:aawc_s6_casualty_owner }
+							regiment_station = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_station }
+							regiment_station = { this = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_station }
+							maa_max_troops_count = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_entry_max
+							maa_current_troops_count <= scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_slot_$SLOT$_entry_count
+						}
+					}
+				}
+				set_variable = { name = aawc_s6_casualty_slot_valid value = 0 }
+			}
+		}
+		if = {
+			limit = { var:aawc_s6_casualty_slot_valid = 1 }
+			set_variable = { name = aawc_s6_casualty_estimated_loss value = var:aawc_s6_casualty_slot_$SLOT$_entry_count }
+			change_variable = { name = aawc_s6_casualty_estimated_loss add = { value = scope:aawc_s6_casualty_regiment.maa_current_troops_count multiply = -1 } }
+			if = {
+				limit = { var:aawc_s6_casualty_estimated_loss > 0 var:aawc_s6_casualty_estimated_loss <= var:aawc_s6_local_slot_$SLOT$_supported_troops }
+				set_variable = { name = aawc_s6_casualty_required_adults value = var:aawc_s6_casualty_estimated_loss }
+				change_variable = { name = aawc_s6_casualty_required_adults multiply = var:aawc_s6_local_slot_$SLOT$_support_cost }
+				var:aawc_s6_casualty_slot_$SLOT$_station = {
+					set_variable = { name = aawc_s6_casualty_remaining value = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_required_adults }
+					set_variable = { name = aawc_s6_casualty_preflight_valid value = 1 }
+					set_variable = { name = aawc_s6_casualty_check_young value = 0 }
+					set_variable = { name = aawc_s6_casualty_check_older value = 0 }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 15_19 BUCKET = young }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 20_24 BUCKET = young }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 25_29 BUCKET = young }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 30_34 BUCKET = young }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 35_39 BUCKET = young }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 40_44 BUCKET = older }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 45_49 BUCKET = older }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 50_54 BUCKET = older }
+					aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 55_59 BUCKET = older }
+
+                    if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures }
+                        set_variable = { name = aawc_s6_fixture_preflight_ledger_valid value = var:aawc_s6_casualty_preflight_valid }
+                        set_variable = { name = aawc_s6_fixture_preflight_young value = var:aawc_s6_casualty_check_young }
+                        set_variable = { name = aawc_s6_fixture_preflight_older value = var:aawc_s6_casualty_check_older }
+                        set_variable = { name = aawc_s6_fixture_preflight_slot value = $SLOT$ }
+                    }
+                    if = { limit = { OR = {
+                        NOT = { var:aawc_s6_casualty_check_young = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_young_alloc }
+                        NOT = { var:aawc_s6_casualty_check_older = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_older_alloc }
+                    } } set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 } }
+
+                    if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures }
+                        set_variable = { name = aawc_s6_fixture_preflight_bucket_valid value = var:aawc_s6_casualty_preflight_valid }
+                    }
+                    change_variable = { name = aawc_s6_casualty_check_young add = var:aawc_s6_casualty_check_older }
+                    set_variable = { name = aawc_s6_casualty_check_expected value = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops }
+                    change_variable = { name = aawc_s6_casualty_check_expected multiply = 6 }
+                    if = { limit = { NOT = { var:aawc_s6_casualty_check_young = var:aawc_s6_casualty_check_expected } } set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 } }
+
+                    if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures }
+                        set_variable = { name = aawc_s6_fixture_preflight_packet_valid value = var:aawc_s6_casualty_preflight_valid }
+                        set_variable = { name = aawc_s6_fixture_preflight_sum value = var:aawc_s6_casualty_check_young }
+                        set_variable = { name = aawc_s6_fixture_preflight_expected value = var:aawc_s6_casualty_check_expected }
+                    }
+                    remove_variable = aawc_s6_casualty_check_young
+                    remove_variable = aawc_s6_casualty_check_older
+                    remove_variable = aawc_s6_casualty_check_expected
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
+					aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
+					if = { limit = { var:aawc_s6_casualty_remaining > 0 } set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 } }
+
+                    if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures }
+                        set_variable = { name = aawc_s6_fixture_preflight_remaining value = var:aawc_s6_casualty_remaining }
+                        set_variable = { name = aawc_s6_fixture_preflight_result value = var:aawc_s6_casualty_preflight_valid }
+                        set_variable = { name = aawc_s6_fixture_preflight_required value = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_required_adults }
+                    }
+					scope:aawc_s6_casualty_owner = { set_variable = { name = aawc_s6_casualty_preflight_result value = prev.var:aawc_s6_casualty_preflight_valid } }
+					remove_variable = aawc_s6_casualty_remaining
+					remove_variable = aawc_s6_casualty_preflight_valid
+				}
+				if = {
+					limit = { var:aawc_s6_casualty_preflight_result = 1 }
+					var:aawc_s6_casualty_slot_$SLOT$_station = { aawc_s6_casualty_commit_loss_effect = { SLOT = $SLOT$ } }
+					change_variable = { name = aawc_s6_local_slot_$SLOT$_supported_troops add = { value = var:aawc_s6_casualty_estimated_loss multiply = -1 } }
+					change_variable = { name = aawc_s6_casualty_estimated_losses_total add = var:aawc_s6_casualty_estimated_loss }
+					change_variable = { name = aawc_s6_casualty_commits_total add = 1 }
+			if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 COMMITTED ESTIMATED EXACT-REGIMENT BATTLE LOSS FIFTY PERCENT RETURN" }
+				}
+				else = {
+					change_variable = { name = aawc_s6_casualty_rejections_total add = 1 }
+			if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 REJECTED ESTIMATE ALLOCATION PREFLIGHT" }
+				}
+				remove_variable = aawc_s6_casualty_preflight_result
+				remove_variable = aawc_s6_casualty_required_adults
+			}
+			else = { set_variable = { name = aawc_s6_casualty_slot_valid value = 0 } }
+		}
+		if = {
+			limit = { var:aawc_s6_casualty_slot_valid = 0 }
+			change_variable = { name = aawc_s6_casualty_rejections_total add = 1 }
+		if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 REJECTED AMBIGUOUS OR NONPOSITIVE BATTLE DELTA" }
+		}
+		remove_variable = aawc_s6_casualty_slot_valid
+		remove_variable = aawc_s6_casualty_estimated_loss
+		aawc_s6_casualty_close_slot_effect = { SLOT = $SLOT$ }
+	}
+}
+
+# Character scope. Process all exact active slots for the winner/loser side pair.
+aawc_s6_casualty_process_owner_effect = {
+	aawc_s6_casualty_ensure_owner_effect = yes
+	aawc_s6_casualty_process_slot_effect = { SLOT = 01 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 02 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 03 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 04 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 05 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 06 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 07 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 08 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 09 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 10 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 11 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 12 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 13 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 14 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 15 }
+	aawc_s6_casualty_process_slot_effect = { SLOT = 16 }
+}
+
+# On-action entry points.
+aawc_s6_casualty_on_combat_start_effect = {
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 COMBAT START HOOK ENTERED" }
+	if = {
+		limit = { exists = combat_war NOT = { has_variable = aawc_s6_casualty_battle_token } }
+		if = {
+			limit = { NOT = { exists = global_var:aawc_s6_casualty_battle_sequence } }
+			set_global_variable = { name = aawc_s6_casualty_battle_sequence value = 0 }
+		}
+		change_global_variable = { name = aawc_s6_casualty_battle_sequence add = 1 }
+		set_variable = { name = aawc_s6_casualty_battle_token value = global_var:aawc_s6_casualty_battle_sequence }
+		if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 ASSIGNED IDENTIFIED COMBAT TOKEN" }
+		save_scope_as = aawc_s6_casualty_battle
+		combat_attacker = { aawc_s6_casualty_capture_start_side_effect = yes }
+		combat_defender = { aawc_s6_casualty_capture_start_side_effect = yes }
+	}
+}
+
+aawc_s6_casualty_on_late_join_effect = {
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 COMBAT LATE-JOIN HOOK ENTERED" }
+	save_scope_as = aawc_s6_casualty_side
+	combat = { save_scope_as = aawc_s6_casualty_battle }
+	scope:army = { aawc_s6_casualty_capture_late_army_effect = yes }
+}
+
+aawc_s6_casualty_on_combat_end_effect = {
+	if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 COMBAT END WINNER HOOK ENTERED" }
+	combat = { save_scope_as = aawc_s6_casualty_end_battle }
+	if = { limit = { scope:aawc_s6_casualty_end_battle = { has_variable = aawc_s6_casualty_battle_token } OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 CASUALTY 1.11.6.39 END COMBAT RETAINED IDENTIFIED TOKEN" }
+	every_ruler = {
+		save_scope_as = aawc_s6_casualty_owner
+		aawc_s6_casualty_mark_end_owner_effect = yes
+		if = {
+			limit = { OR = { has_variable = aawc_s6_casualty_slot_01_end_seen has_variable = aawc_s6_casualty_slot_02_end_seen has_variable = aawc_s6_casualty_slot_03_end_seen has_variable = aawc_s6_casualty_slot_04_end_seen has_variable = aawc_s6_casualty_slot_05_end_seen has_variable = aawc_s6_casualty_slot_06_end_seen has_variable = aawc_s6_casualty_slot_07_end_seen has_variable = aawc_s6_casualty_slot_08_end_seen has_variable = aawc_s6_casualty_slot_09_end_seen has_variable = aawc_s6_casualty_slot_10_end_seen has_variable = aawc_s6_casualty_slot_11_end_seen has_variable = aawc_s6_casualty_slot_12_end_seen has_variable = aawc_s6_casualty_slot_13_end_seen has_variable = aawc_s6_casualty_slot_14_end_seen has_variable = aawc_s6_casualty_slot_15_end_seen has_variable = aawc_s6_casualty_slot_16_end_seen } }
+			aawc_s6_casualty_process_owner_effect = yes
+		}
+	}
+}

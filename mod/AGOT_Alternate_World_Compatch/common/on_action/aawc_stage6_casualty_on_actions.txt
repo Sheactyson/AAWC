@@ -1,0 +1,35 @@
+﻿# CK3 1.19.0.6 exposes no direct per-regiment casualty callback. These hooks
+# implement the documented exact-regiment bounded estimator. Only the winner
+# end callback commits, so the loser callback cannot double-book the battle.
+on_combat_start = {
+	on_actions = { aawc_s6_casualty_capture_combat_start }
+}
+
+on_combat_unit_join_side = {
+	on_actions = { aawc_s6_casualty_capture_late_join }
+}
+
+on_combat_end_winner = {
+	on_actions = { aawc_s6_casualty_commit_combat_end }
+}
+
+aawc_s6_casualty_capture_combat_start = {
+	effect = { aawc_s6_casualty_on_combat_start_effect = yes }
+}
+
+aawc_s6_casualty_capture_late_join = {
+	effect = { aawc_s6_casualty_on_late_join_effect = yes }
+}
+
+aawc_s6_casualty_commit_combat_end = {
+	effect = { aawc_s6_casualty_on_combat_end_effect = yes }
+}
+
+# Observation only until native timing and attached membership are established.
+on_army_combat_finished = {
+    on_actions = { aawc_s6_fixture_observe_army_finished }
+}
+aawc_s6_fixture_observe_army_finished = {
+    trigger = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no }
+    effect = { aawc_s6_fixture_observe_army_finished_effect = yes }
+}

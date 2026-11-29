@@ -1,0 +1,85 @@
+﻿# Province scope; invoked only at Stage 1's successful military-aging commit.
+# Only eligible-to-eligible transitions. Retirement is not a new recruitment.
+# Consume the actual whole-person mover budget once across persisted slots.
+# The persisted station is authoritative even if reassignment awaits processing.
+# Living registry owners are searched, never inferred from current title owner.
+aawc_s6_local_age_allocations_effect = {
+    set_variable = { name = aawc_s6_age_remaining value = $AMOUNT$ }
+    if = {
+        limit = { var:aawc_s6_age_remaining > 0 }
+        save_scope_as = aawc_s6_age_station
+        every_living_character = {
+            limit = { OR = {
+                has_variable = aawc_s6_local_slot_01_regiment
+                has_variable = aawc_s6_local_slot_02_regiment
+                has_variable = aawc_s6_local_slot_03_regiment
+                has_variable = aawc_s6_local_slot_04_regiment
+                has_variable = aawc_s6_local_slot_05_regiment
+                has_variable = aawc_s6_local_slot_06_regiment
+                has_variable = aawc_s6_local_slot_07_regiment
+                has_variable = aawc_s6_local_slot_08_regiment
+                has_variable = aawc_s6_local_slot_09_regiment
+                has_variable = aawc_s6_local_slot_10_regiment
+                has_variable = aawc_s6_local_slot_11_regiment
+                has_variable = aawc_s6_local_slot_12_regiment
+                has_variable = aawc_s6_local_slot_13_regiment
+                has_variable = aawc_s6_local_slot_14_regiment
+                has_variable = aawc_s6_local_slot_15_regiment
+                has_variable = aawc_s6_local_slot_16_regiment
+            } }
+            aawc_s6_local_age_slot_effect = { SLOT = 01 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 02 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 03 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 04 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 05 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 06 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 07 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 08 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 09 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 10 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 11 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 12 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 13 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 14 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 15 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+            aawc_s6_local_age_slot_effect = { SLOT = 16 FROM = $FROM$ TO = $TO$ FROM_BUCKET = $FROM_BUCKET$ TO_BUCKET = $TO_BUCKET$ }
+        }
+    }
+    remove_variable = aawc_s6_age_remaining
+}
+
+# Character scope. No regiment type or holding-owner approximation is used.
+aawc_s6_local_age_slot_effect = {
+    if = {
+        limit = {
+            has_variable = aawc_s6_local_slot_$SLOT$_regiment
+            has_variable = aawc_s6_local_slot_$SLOT$_station
+            var:aawc_s6_local_slot_$SLOT$_station = scope:aawc_s6_age_station
+            has_variable = aawc_s6_local_slot_$SLOT$_alloc_$FROM$
+            var:aawc_s6_local_slot_$SLOT$_alloc_$FROM$ > 0
+            scope:aawc_s6_age_station = { var:aawc_s6_age_remaining > 0 }
+        }
+        set_variable = { name = aawc_s6_age_take value = var:aawc_s6_local_slot_$SLOT$_alloc_$FROM$ }
+        if = {
+            limit = { var:aawc_s6_age_take > scope:aawc_s6_age_station.var:aawc_s6_age_remaining }
+            set_variable = { name = aawc_s6_age_take value = scope:aawc_s6_age_station.var:aawc_s6_age_remaining }
+        }
+        change_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_$FROM$ add = { value = var:aawc_s6_age_take multiply = -1 } }
+        # Materialize absent or present-empty destinations before incrementing.
+        if = { limit = { var:aawc_s6_local_slot_$SLOT$_alloc_$TO$ > 0 }
+            change_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_$TO$ add = var:aawc_s6_age_take }
+        }
+        else = { set_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_$TO$ value = var:aawc_s6_age_take } }
+        change_variable = { name = aawc_s6_local_slot_$SLOT$_$FROM_BUCKET$_alloc add = { value = var:aawc_s6_age_take multiply = -1 } }
+        # Materialize absent or present-empty destinations before incrementing.
+        if = { limit = { var:aawc_s6_local_slot_$SLOT$_$TO_BUCKET$_alloc > 0 }
+            change_variable = { name = aawc_s6_local_slot_$SLOT$_$TO_BUCKET$_alloc add = var:aawc_s6_age_take }
+        }
+        else = { set_variable = { name = aawc_s6_local_slot_$SLOT$_$TO_BUCKET$_alloc value = var:aawc_s6_age_take } }
+        save_scope_as = aawc_s6_age_owner
+        scope:aawc_s6_age_station = {
+            change_variable = { name = aawc_s6_age_remaining add = { value = scope:aawc_s6_age_owner.var:aawc_s6_age_take multiply = -1 } }
+        }
+        remove_variable = aawc_s6_age_take
+    }
+}

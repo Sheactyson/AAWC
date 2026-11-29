@@ -1,0 +1,26 @@
+﻿{
+    "date":  "2026-11-23T15:18:55.2087360-05:00",
+    "candidate":  "1.11.6.0",
+    "process_id":  43016,
+    "launcher_playset":  "Test",
+    "launcher_mod_order":  [
+                               "AGOT 0.5.2.1",
+                               "AAWC 1.11.6.0",
+                               "AAWC Dependencies 1.1.2"
+                           ],
+    "main_menu_reached":  true,
+    "game_version":  "1.19.0.6",
+    "debug_mode":  true,
+    "fresh_campaign":  "NOT RUN",
+    "lifecycle":  "NOT RUN",
+    "gate":  "BLOCKED / UNVERIFIED / NO FALLBACK",
+    "blocker":  "Account Linking modal requires user dismissal; Computer Use skill forbids automating authentication dialogs",
+    "native_probe_messages":  [
+                                  "[15:16:09][E][lexer.cpp:306]: File \u0027common/scripted_effects/aawc_stage6_probe_effects.txt\u0027 should be in utf8-bom encoding (will try to use it anyways)",
+                                  "[15:17:24][E][jomini_effect.cpp:1161]: Variable \u0027aawc_s6_probe_enabled\u0027 is used but is never set. Setting it in an unused scripted trigger or effect does not count",
+                                  "[15:17:37][E][jomini_effect.cpp:1161]: Variable \u0027aawc_s6_probe_enabled\u0027 is used but is never set. Setting it in an unused scripted trigger or effect does not count"
+                              ],
+    "payload_parity":  "495 inner files exact; outer descriptor path normalized by launcher",
+    "focused_tests":  "3/3 PASS",
+    "loaded_probe_execution":  "NOT RUN"
+}

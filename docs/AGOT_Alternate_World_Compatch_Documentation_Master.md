@@ -1,72 +1,1990 @@
 # AGOT Alternate World Compatch
 
-## Local manual-test installation - 1.11.5.14 (complete)
+Current disposition (2026-11-28): **1.11.6.43** is installed for the bounded
+casualty release-clamp repair; its live acceptance is pending. The migrated
+allocation/release/save-reload slice retains firsthand **1.11.6.40** acceptance. See [the current lifecycle record](#111640-allocation-lifecycle-activation-and-native-acceptance-2026-11-28).
+Dated candidate and pending-status statements below are historical; this does
+not mark all of Stage 6 complete.
 
-After CK3 and the Paradox launcher were confirmed closed on 2026-11-22, AAWC
-**1.11.5.14** was packaged and installed into the standard local CK3 mod
-directory. This is a versioned transport-and-record correction: the mod
-payload differs from `1.11.5.13` only in the matching inner and outer version
-descriptors, while the prior release's launcher normalization is now recorded
-accurately below. It does not alter Stage 2, Stage 3, Stage 5, or any gameplay
-formula.
+## 1.11.6.43 Git test-package publication (2026-11-28)
 
-The current package is
-`release/AGOT_Alternate_World_Compatch_1.11.5.14.zip`, SHA-256
-`79062D7781C3F3E06BCB13B19284A965FDADED9D5A307C1DC0E0CB966CE32A9D`; its
-495-entry manifest SHA-256 is
-`C8050BF3B7BEEC18883A5B70D3E726BE5F1750D3EFD64EBBA8F61352A91280EA`.
-Focused source/archive/manifest verification passes **495/495/495** with
-matching `1.11.5.14` inner and outer descriptors and clean archive CRC.
-Immediately after controlled installation, exact
-source/archive/install/manifest verification also passes **495/495/495** with
-no missing, extra, or changed entries. The selected-package receipt and both
-checks are
-`evidence/stage5/AAWC_1.11.5.14_MANUAL_TEST_INSTALL_RECEIPT/selection.json`,
-`evidence/stage5/AAWC_1.11.5.14_PREINSTALL_PARITY.json`, and
-`evidence/stage5/AAWC_1.11.5.14_MANUAL_TEST_INSTALL_PARITY.json`.
+The validated **1.11.6.43** payload is promoted to the repository's
+single-current release slot for main-PC testing. This publication does not
+change the shipping payload, so the version remains `1.11.6.43` under the
+versioning policy. The current installable files are
+`release/AGOT_Alternate_World_Compatch_1.11.6.43.zip` and its adjacent
+`.manifest.sha256` file.
 
-The retained `previous-install` copy is deliberately ignored as a
-machine-local rollback duplicate; the compact receipt and parity evidence are
-versioned. CK3 runtime, UI, save, and gameplay behavior were not exercised by
-this installation task. A future launcher session may again normalize the
-outer local descriptor as documented in the `1.11.5.13` historical receipt;
-that is not a substitute for the clean, pre-launch `1.11.5.14` parity check.
-
-## Local manual-test installation - 1.11.5.13 (historical receipt corrected)
-
-On 2026-11-22, the authoritative remote `main` and `1.11` release commit
-`1c30215f46cc28d9c895f9d18017816fd23a6978` (`v1.11.5.13`) was fast-forwarded
-into the local checkout and installed with the controlled installer into the
-standard local CK3 mod directory. CK3 and the Paradox launcher were confirmed
-closed before the replacement. The installed inner and outer descriptors both
-report `1.11.5.13`.
-
-The selected archive was
-`release/AGOT_Alternate_World_Compatch_1.11.5.13.zip`, SHA-256
-`4714176E6C270A85C9EA628E606BC05FBDE80B3C82113BD220C462AD7EC88CDC`; its
+The standard builder reproduced the already validated release-clamp archive
+byte-for-byte. Source/archive/manifest parity is exact **507/507/507**; both
+descriptors report `1.11.6.43`; the archive has no CRC failure. Archive
+SHA-256 is
+`73C112558A0F5F316BCB4B348C42CA43E10BB6762C0667AC430154BF0DA89E08` and
 manifest SHA-256 is
-`5417192D024401C76A762388750C0E1A434AEA70F760DABEAC13CE7092D27054`.
-Pre-install source/archive/manifest parity passed at **495/495**, and the
-archive CRC was clean. The immediate installer receipt recorded all 495
-selected entries as installed. After the launcher used the Test playset, the
-post-install exact-byte checker correctly found one changed entry: the outer
-`AGOT_Alternate_World_Compatch.mod`. Its inner descriptor and all other 494
-payload entries remained byte-identical to the selected archive. The launcher
-had rewritten the local `path` from the portable
-`mod/AGOT_Alternate_World_Compatch` form to the local absolute CK3 mod path and
-reordered independent descriptor fields; both inner and outer descriptors
-still report `1.11.5.13`. This is launcher-managed metadata normalization, not
-a gameplay-payload difference. The compact selection receipt and parity reports
-are
-`evidence/stage5/AAWC_1.11.5.13_MANUAL_TEST_INSTALL_RECEIPT/selection.json`,
-`evidence/stage5/AAWC_1.11.5.13_PREINSTALL_PARITY.json`, and
-`evidence/stage5/AAWC_1.11.5.13_MANUAL_TEST_INSTALL_PARITY.json`. The
-installer's rollback copy remains ignored as machine-local duplicate data.
+`CB95ECACA2F1AAE3A3A08D659326D54C5DD0BAE4253612F48D7CC83F19D26526`.
+The machine-readable publication receipt is
+`evidence/stage6/AAWC_1.11.6.43_GIT_PACKAGE_PARITY.json`.
 
-This historical receipt proves the selected package was present and
-identity-consistent for manual testing, subject to the explicit
-launcher-normalization boundary above; it is not CK3 launch, UI, save, or
-gameplay certification.
+The Git publication set contains the maintained source, catalogues,
+generators, regressions, concise evidence, and single-current archive and
+manifest. Intermediate version archives, controlled-install copies, CK3
+saves/logs, and other machine-local playtest material remain outside the
+commit. This makes the remote branch suitable for pulling and installing on a
+second PC without publishing redundant test environments.
+
+## Stage 6 active-building military audit contract (2026-11-26)
+
+The current Stage 3 catalogue was audited exhaustively for Stage 6 adult
+military training throughput and percentage standing capacity. The audit covers
+the exact **131 active chains / 771 active levels** in
+`catalogue/stage3/catalogue.json`. Fourteen chains have a catalogue-supported
+effect in one or both channels; 117 chains are explicitly excluded. The
+machine-readable tier-by-tier result is
+`evidence/stage6/AAWC_STAGE6_BUILDING_MILITARY_AUDIT.csv`, generated from
+`catalogue/stage6/military_building_audit_policy.json`. Regenerate or fail
+closed with `scripts/generate_aawc_stage6_building_audit.ps1`; the focused
+regression is `scripts/test_aawc_stage6_building_audit.py`.
+
+This is the Stage 6 implementation contract for building inputs. It does not
+activate the deferred military lifecycle by itself and does not alter any
+building definition, localisation, icon, package, or active installation. The
+shipping candidate therefore remains **1.11.6.2**; the existing versioning
+policy does not create a new package for a documentation/evidence-only change.
+This current section supersedes the dated Stage 0 statement that per-level
+military-building mapping remained future design work; the lifecycle itself is
+still inactive until the Stage 6 implementation consumes this contract.
+
+### Baselines, formulas, and non-stacking rule
+
+- Young-adult standing capacity begins at **5%** of the holding's young-adult
+  cohort; older-adult standing capacity begins at **2%** of the holding's
+  older-adult cohort. These retained documented baselines are independent.
+- Training throughput begins at **1.00x** the Stage 6 base cohort-training
+  pulse. Building rate bonuses add to that multiplier. This audit deliberately
+  does not redefine the pulse into “every eighth adult,” `capacity / 12`, or
+  any other illustrative or retired absolute schedule.
+- A capacity value is an additive percentage-point allowance for its named
+  cohort. A rate value is an additive percentage bonus to training throughput
+  for its named cohort. Rate never raises the cap; capacity never accelerates
+  training.
+- Only the holding's **current building tier** contributes the cumulative row
+  below. An upgrade replaces its lower tier; tiers 1 through N are never summed.
+  Different active chains may stack because they occupy distinct building
+  identities.
+- Children and elderly adults are ineligible in every row. Military adults stay
+  inside their parent young- or older-adult cohort and total population, while
+  Stage 6 excludes their allocation from civilian availability.
+- The implementation formulas are `cohort cap = cohort population ×
+  clamp(base percentage + sum(current-tier capacity pp), 0%, 100%)` and
+  `training multiplier = 1.00 + sum(current-tier rate bonus / 100)`. Rounding
+  belongs to the authoritative Stage 6 holding ledger, not to the building
+  adapter.
+
+The tier values are cumulative within one chain and intentionally give older
+adults a smaller ordinary-building throughput progression while allowing
+professional institutions to retain experienced adults. A maximized specialized
+holding with Barracks VIII, Military Camps VIII, and either Military Academy III
+or Professional Military College III reaches **56% young-adult capacity** and
+**34% older-adult capacity**, with **2.40x / 1.93x** young/older training
+throughput. Thus an otherwise comparable military center both trains/refills
+faster and supports more troops, while the two channels remain arithmetically
+independent.
+
+### Relevant regular chains: rate and capacity
+
+`aawc_barracks` (Barracks) and `aawc_military_camps` (Military Camps) use the
+same soldier-support ladder because the catalogue explicitly assigns both
+“military capacity and recruitment.”
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +5% | +3% | +2 pp | +1 pp |
+| 2 | +10% | +6% | +4 pp | +2 pp |
+| 3 | +15% | +9% | +6 pp | +3 pp |
+| 4 | +20% | +12% | +8 pp | +4 pp |
+| 5 | +25% | +15% | +10 pp | +5 pp |
+| 6 | +30% | +18% | +12 pp | +6 pp |
+| 7 | +35% | +21% | +15 pp | +8 pp |
+| 8 | +40% | +24% | +18 pp | +10 pp |
+
+`aawc_war_camps` (War Camps) is the short tribal soldier-support chain and also
+has both explicit channels.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +10% | +6% | +6 pp | +3 pp |
+| 2 | +20% | +12% | +12 pp | +6 pp |
+
+### Relevant regular chains: rate only
+
+`aawc_regimental_grounds` (Regimental Grounds), `aawc_warrior_lodges`
+(Warrior Lodges), and `aawc_archery_yards` (Archer Training Grounds) explicitly
+provide military recruitment speed but no general troop-housing capacity.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +5% | +3% | 0 pp | 0 pp |
+| 2 | +10% | +6% | 0 pp | 0 pp |
+| 3 | +15% | +9% | 0 pp | 0 pp |
+| 4 | +20% | +12% | 0 pp | 0 pp |
+| 5 | +25% | +15% | 0 pp | 0 pp |
+| 6 | +30% | +18% | 0 pp | 0 pp |
+| 7 | +35% | +21% | 0 pp | 0 pp |
+| 8 | +40% | +24% | 0 pp | 0 pp |
+
+`aawc_oath_warriors_building` (Oath Warriors Building) is the shorter
+oathbound recruitment chain.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +10% | +6% | 0 pp | 0 pp |
+| 2 | +20% | +12% | 0 pp | 0 pp |
+| 3 | +30% | +18% | 0 pp | 0 pp |
+| 4 | +40% | +24% | 0 pp | 0 pp |
+
+`aawc_pirate_troop` (Pirate Troop) is rate-only because its distinct catalogue
+identity is sea-raider troop recruitment, not housing.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +7% | +4% | 0 pp | 0 pp |
+| 2 | +14% | +8% | 0 pp | 0 pp |
+| 3 | +21% | +12% | 0 pp | 0 pp |
+| 4 | +28% | +16% | 0 pp | 0 pp |
+| 5 | +35% | +20% | 0 pp | 0 pp |
+| 6 | +42% | +24% | 0 pp | 0 pp |
+
+### Relevant duchy and pirate institutions
+
+`aawc_archery_ranges` (Archery Ranges) and `aawc_jousting_lists` (Jousting
+Lists) are specialist training institutions. They change rate only.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +15% | +10% | 0 pp | 0 pp |
+| 2 | +30% | +20% | 0 pp | 0 pp |
+| 3 | +45% | +30% | 0 pp | 0 pp |
+
+`aawc_military_academy` (Military Academy) and
+`aawc_duchy_military_college` (Professional Military College) are full military
+centers. Their permanent staff, instruction, and support organization justify
+both independent channels.
+
+| Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +20% | +15% | +5 pp | +4 pp |
+| 2 | +40% | +30% | +10 pp | +8 pp |
+| 3 | +60% | +45% | +15 pp | +12 pp |
+
+`aawc_pirate_military` (Pirate Military) and `aawc_slave_martial` (Slave
+Martial) change capacity only: the former is raider logistics, and the latter
+is coercive military administration. Neither is treated as voluntary civilian
+training throughput.
+
+| Chain | Current tier | Young rate | Older rate | Young capacity | Older capacity |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pirate Military | 1 | 0% | 0% | +3 pp | +2 pp |
+| Pirate Military | 2 | 0% | 0% | +6 pp | +4 pp |
+| Pirate Military | 3 | 0% | 0% | +9 pp | +6 pp |
+| Pirate Military | 4 | 0% | 0% | +12 pp | +8 pp |
+| Pirate Military | 5 | 0% | 0% | +15 pp | +10 pp |
+| Pirate Military | 6 | 0% | 0% | +18 pp | +12 pp |
+| Slave Martial | 1 | 0% | 0% | +5 pp | +4 pp |
+| Slave Martial | 2 | 0% | 0% | +10 pp | +8 pp |
+| Slave Martial | 3 | 0% | 0% | +15 pp | +12 pp |
+
+### Explicit exclusions and tooltip contract
+
+Every excluded tier has a nonempty reason in the audit CSV. The 117 excluded
+chains reconcile as: 89 civilian/economic/health/faith/learning/supply/
+development/transport/amenity chains; seven fortification chains; four mounted
+husbandry/stable chains; two forge chains; two watch chains; and thirteen named
+exceptions. The named exceptions are Mounted Training Fields, Civilian Levy
+Muster Organization, Blacksmiths, March, Royal Armory, Siege Works, Dragon
+Kiln, Powder Magazine, Pirate Control, Pirate Economic, Pirate Fortification,
+Pirate Supply, and Kora Kora Yards.
+
+Two exclusions are intentional boundaries rather than oversights. Mounted
+Training Fields retains its catalogue-authorized mounted stationing/support-
+efficiency role, which belongs to regiment-type support cost rather than the
+general adult rate/cap adapter. Civilian Levy Muster Organization is explicitly
+separate from professional Men-at-Arms and therefore cannot enlarge the
+standing military class. Forts, garrison potential, equipment, siege output,
+stationed combat bonuses, supply, and raid/maritime bonuses likewise do not
+become rate or capacity by implication.
+
+Stage 6 building tooltips must display only nonzero current-tier rows using the
+cohort and channel names, for example `Young-adult military training rate:
++20%`, `Older-adult military training rate: +12%`, `Young-adult standing
+capacity: +8 percentage points`, and `Older-adult standing capacity: +4
+percentage points`. Capacity-only and rate-only buildings must omit the other
+channel rather than showing a misleading zero effect. A shared footer must say
+that children and elderly adults are not recruited and that upgrades replace,
+not stack with, the prior tier.
+
+## 1.11.6.18 audited building channels — current candidate (2026-11-27)
+
+Candidate **1.11.6.18** activates the complete audited building policy for the
+bounded holding-local Light Footmen path. A generated Province-scope adapter
+reads only the exact current tier of each of the 14 approved chains and exposes
+four independent values: young-adult and older-adult training-rate multipliers,
+plus young-adult and older-adult standing-cap percentages. The 117 excluded
+chains never appear in this adapter. The baseline remains 1.00x training with
+5% young / 2% older capacity; current-tier values are cumulative within one
+chain and lower replaced tiers are not summed.
+
+The superseded 1.11.6.10, 1.11.6.11, and 1.11.6.12 live attempts are rejected
+evidence. CK3 reported that zero-valued per-age commit variables were empty
+scopes when copied into a regiment ledger; neither `has_variable` nor a guarded
+positive comparison made an empty variable safe as a `change_variable` value.
+Candidate 1.11.6.18 therefore never passes a per-age province variable as the
+right-hand value. A bounded helper tests thresholds 1 through 6 and applies one
+literal increment for each threshold met. This preserves the exact six-adult
+age distribution while empty bands fail every threshold and are never read as
+values.
+
+The 1.11.6.14 and 1.11.6.15 military-centre comparisons are rejected evidence.
+Both placed Military Academy III in ordinary comparison holding B; CK3's error
+log correctly rejected that operation because the province had no duchy-capital
+building slot. Their 1.60x/1.45x and 20%/14% decision text was a fixture
+description, not a dynamic proof that the building had been installed, and the
+resulting 5/5 troops were therefore two baseline holdings. The first 1.11.6.17
+Pruttand comparison is likewise rejected evidence: its county capital was not
+the de jure duchy capital, CK3 correctly refused the Academy, and the observed
+5/5 result proved both holdings remained baseline. Candidate 1.11.6.18 keeps
+production placement unchanged and instead gives holding A a disposable-Test-
+rule-only Academy III channel adapter. The adapter invokes the exact audited
+1.60x/1.45x rate and 20%/14% capacity branch without placing an illegal building;
+holding B remains the comparable 1.00x and 5%/2% baseline. The runtime scales the
+owner-local rate copy before adding it to durable credit, while disposable
+markers record whether the selected rate reached the 1.60, 1.40, or baseline
+threshold.
+
+The 1.11.6.16 Roundtowers attempt is also rejected evidence. Its county already
+contained developed baronies, but the acceptance fixture incorrectly accepted
+only an empty comparator barony; preparation therefore failed before the
+military-centre effect or two-regiment comparison could run. Candidate 1.11.6.18
+selects any non-capital barony in the same county, preserves an existing
+holding, and creates a disposable tribal holding only when the selected barony
+is empty. Production sourcing behavior is unchanged.
+
+The exact-station pulse now earns bounded per-regiment training credit from the
+rate of the first eligible cohort supplying its next six-adult transaction.
+Young adults remain first in the documented funding order; when their capacity
+is exhausted, the older-adult multiplier becomes authoritative. A whole credit
+and a full six-adult exact-holding classification must commit together before
+one soldier is added. Up to three credits can be spent in one pulse, covering
+the audited maximum 2.40x multiplier, while a full or locally depleted cohort
+cannot bank a later burst. Capacity calculation independently uses the two
+audited percentage caps and never modifies training credit.
+
+Every relevant building tier's rendered effect description now names its
+nonzero young- and older-adult Training Rate and/or Standing Capacity values.
+The shared footer explicitly states that rate changes refill throughput only,
+capacity changes the cohort cap only, children and elderly adults are
+ineligible, and an upgrade replaces rather than stacks with its lower tier.
+
+Focused source validation passed 33/33 assertions: 7/7 generated runtime,
+7/7 complete-audit, and 19/19 local-sourcing/lifecycle checks. It also passed
+the bounded compatibility regressions: Stage 6 probe
+10/10, Stage 1 population accounting 11/11, and Stage 4 cohort reservations
+18/18. The versioned candidate contains 503 archive entries and was installed from
+`release/AGOT_Alternate_World_Compatch_1.11.6.18.zip`; its archive SHA-256 is
+`0DEB04207C10D53158EF199D9B0040535FFA7D2E707879DB68E97E8C9A7FEB9E`
+and its manifest SHA-256 is
+`404225B4204B451FD4C50CA74713BE5049CE234490A2B87EA8E63E961161E74B`.
+Active-install selection and payload hashes are retained under
+`evidence/stage6/AAWC_1.11.6.18_BUILDING_CHANNELS_ACTIVE_INSTALL_ONEDRIVE/`.
+Archive/manifest parity passed 503/503, and post-live installed payload parity
+passed 502/502. CK3 normalized only the outer `.mod` path and field order while
+preserving version, dependencies, replace paths, and supported version.
+
+Fresh CK3 `1.19.0.6` / AGOT `0.5.2.1` live validation closed the remaining
+military-centre comparison. Chieftain Lancel Turner's two comparable exact
+holdings, Lansdale Watch and Berrygrove, received same-type Light Footmen.
+The player-facing Academy fixture text visibly stated young/older training
+rates of 1.60x/1.45x, young/older standing caps of 20%/14%, the unchanged real
+duchy-capital production-placement requirement, and child/elderly exclusion.
+After five exact authority pulses, the Military panel showed **8/100** at the
+Academy-channel holding and **5/100** at the 1.00x baseline holding. The runtime
+log independently recorded five Academy-rate selections, five baseline-rate
+selections, and thirteen exact six-adult commits, reconciling the visible 8+5
+soldiers without cross-channel borrowing.
+
+The already-valid 1.11.6.13 focused controls remain authoritative and were not
+rerun: Regimental Grounds VIII changed only rate (1.40x/1.24x, caps still 5%/2%)
+and produced 5/7 troops after five pulses; Pirate Military VI changed only caps
+(23%/14%, rates still 1.00x) and produced 5/5 troops. Together those controls
+prove that greater rate does not change capacity and greater capacity does not
+change training speed. Complete live evidence, rejected-attempt boundaries,
+package hashes, and the post-shutdown log reconciliation are retained in
+`evidence/stage6/AAWC_1.11.6.18_BUILDING_CHANNELS_LIVE_20261127/live_validation.json`.
+CK3 exited without retaining the disposable campaign.
+
+This closes only the audited building-channel objective. It does not certify
+Stage 6 as a whole and does not replace the separate lifecycle, casualty,
+all-unit, or cohort-aging acceptance work.
+
+## 1.11.6.33 bounded battle-casualty estimator — implementation candidate (2026-11-27)
+
+Candidate **1.11.6.33** implements the approved fail-closed fallback because
+the exact CK3 1.19.0.6 script surface exposes no direct per-regiment casualty
+value or callback. Every accepted result is explicitly an **estimate**, never a
+direct death record. `on_combat_start` requires an identified war and scans
+ruler-owned Armies whose `involved_combat_side` equals the exact
+attacker or defender side. `on_combat_unit_join_side` snapshots the supplied
+exact late Army at join time. Both paths enumerate its personal regiments with
+`every_army_maa_regiment` and bind only the same exact
+durable regiment reference already held by the Stage 6 owner slot. Regiment
+type and enumeration position are never identity.
+
+The rejected **1.11.6.19** load proved that `include_hired = no` is not accepted
+as a nested iterator effect by the exact-build parser. Candidate .20 omits that
+invalid syntax and instead requires the regiment's exact `regiment_owner` to be
+the owner of the already persisted durable Stage 6 slot; hired or foreign
+regiments therefore have no matching support record and cannot qualify.
+
+The first **1.11.6.20** live battle reached an authentic battle result but
+produced no supported-regiment capture trace. Its war-participant traversal was
+therefore rejected as an unproved starting-Army discovery path and booked no
+population change. Candidate .21 instead scans all ruler-owned raised Armies and
+retains only exact `involved_combat_side` matches. Verbose/Test-rule traces now
+record start, exact-side, exact-Army, late-join, and winner-end boundaries so a
+missing boundary cannot be confused with a qualifying zero-loss result.
+
+The first **1.11.6.21** live battle proved the replacement start traversal:
+the start hook found the exact combat-side Army and exact durable regiment.
+It also exposed two exact-build integration defects and was rejected without a
+population commit. Regiment scope does not support variables, so its temporary
+late marker produced an unsupported-scope error; a newly registered exact slot
+also lacked the lifecycle variable read by the estimator. Candidate .22 moves
+the synchronous late context to the supported owner-character scope and
+initializes lifecycle state when the exact active slot is registered. Capture
+now requires an existing active lifecycle value of `1`, and end processing
+tests every variable's existence before comparing it. Missing state therefore
+rejects without an unset-variable error or demographic mutation. Rejected .21
+logs are retained under
+`evidence/stage6/AAWC_1.11.6.21_CASUALTY_REJECTED_20261127/`.
+
+The sole commit path is `on_combat_end_winner`; no loser callback is registered.
+For the same exact durable regiment, the estimate is entry-or-join count minus
+end count. The record is rejected without population or allocation changes if
+identity is missing, the exact owner or station changes, maximum size changes,
+supported count or lifecycle state changes, the count rises, an overlapping
+battle is observed, allocation preflight cannot release the whole packet, or
+the delta is zero/negative. Transfer, unstation/reassignment, resize, disband,
+destruction, recreation, unsupported troops, and noncombat changes therefore
+cannot qualify. Starting capture deliberately requires an identified
+`combat_war`; an unsupported or unidentifiable battle is missed rather than
+guessed.
+
+An accepted loss releases `loss x recorded_support_cost` adults from the exact
+unchanged station and exact persisted per-age allocations. A deterministic
+cross-band parity carry returns exactly 50% to civilian availability and
+classifies exactly 50% as death; with the current six-adult Light Footmen cost,
+each supported soldier loss releases six adults, returns three civilians, and
+removes three adults from their parent cohorts and total population. The slot's
+young/older and per-band allocations plus supported troop count decrease in the
+same transaction. Full preflight precedes the first mutation, so a partial
+release cannot be booked.
+
+Each exact slot receives a monotonically increasing persisted sequence at
+capture. Commit or rejection copies it to a durable last-receipt field and
+clears the active window. Repeated processing and save/reload therefore cannot
+book the same battle twice. The default-off Test fixture adds only one negative
+control: an exact-regiment troop drop outside any active battle window. It has
+no casualty caller and must leave allocation and civilian/parent population
+unchanged.
+
+The residual engine limitation is explicit: the exposed API cannot reveal a
+transient external refill followed by larger losses inside one battle window.
+AAWC training cannot refill a raised regiment, global native monthly refill is
+zero, maximum changes and end-count increases reject, and every AAWC lifecycle
+change is checked; an otherwise invisible third-party mid-window mutation can
+only be excluded operationally, not proven from a nonexistent callback. This
+limitation is fail-closed wherever observable and is not permission to infer
+losses from completed-battle type aggregates.
+
+Shipping source is
+`common/scripted_effects/aawc_stage6_casualty_effects.txt` with hook registration
+in `common/on_action/aawc_stage6_casualty_on_actions.txt`. Focused static,
+packaging, installation, and required live battle/late-join/repeat/reload/
+noncombat evidence are recorded below when completed; this implementation
+record alone is not live acceptance and does not declare all of Stage 6 done.
+
+The rejected **1.11.6.22** live run proved the start hook, exact participating
+Army scan, late-join hook, and winner callback, but the combat-side object saved
+at entry was not a stable comparable identity at the end callback. The estimator
+therefore made no demographic change, as required by its fail-closed contract.
+The **1.11.6.23** live continuation reached the real winner callback four days
+after CK3 first displayed its victory panel. It also proved that Armies have
+already lost their `involved_combat_side` link at that callback, so .23's ending
+side scan found no exact Army and correctly made no demographic change. That
+candidate is rejected. **1.11.6.24** then proved in a second real Battle of the
+Rocky Pass that the Combat scope saved at entry is also not comparable through
+the delayed winner callback: start, exact Armies, a one-day late arrival, and
+the winner hook all executed, but no end match or demographic change occurred.
+That candidate is rejected. **1.11.6.25** assigns a monotonic global numeric
+token to the Combat at `on_combat_start`, copies that token into every exact
+starting or late-joining regiment slot, and reads the same engine-retained
+Combat variable through the winner callback's documented `combat` link. Only
+an equal numeric token marks the identified battle end-observed. The unchanged exact
+regiment is then re-read from its durable slot before its delta can qualify. A
+different battle, missing Combat token, missing or recreated regiment,
+transfer, or any other unidentifiable state stays excluded with no population
+or allocation change.
+
+The first **1.11.6.25** live battle run is retained as a rejected test setup,
+not as a product failure or acceptance result. The Battle of the Rocky Pass
+started with 767 troops and accepted a one-day-late 586-troop army, but the
+previously raised armies did not contain either exact fixture-supported Light
+Footmen regiment. The start and late-join Army hooks therefore found no durable
+supported slot to snapshot; the end hook retained its Combat token and the
+estimator correctly made no demographic change. Repeated snapshots, reload,
+and the noncombat drop likewise booked no casualty. Logs are retained at
+`evidence/stage6/AAWC_1.11.6.25_CASUALTY_LIVE_20261127/rejected_unqualified_army_logs.zip`.
+The qualifying rerun must disband and re-raise the armies after the exact
+supported regiments exist, then prove those same durable slots participate.
+
+Candidate **1.11.6.26** adds only a default-off disposable-fixture control for
+that rerun: in the player Character scope it enumerates the current Armies and
+invokes CK3's exposed Army-scope `disband_army` effect, after which the ordinary
+Military UI must re-raise the already supported durable regiments. The control
+is gated by `aawc_reforging_disposable_fixtures`, has no production caller, and
+does not synthesize a casualty or bypass the real battle hooks. Live acceptance
+requires the disband to succeed on this exact build and the re-raised regiment
+to be captured by its durable slot in an identified battle.
+
+The retained wartime save proved an additional exact-build constraint: CK3
+correctly refuses `disband_army` while a hostile Army is nearby or the Army is
+outside friendly territory. Candidate **1.11.6.27** therefore keeps the same
+default-off Test-only control but first uses vanilla's exact-build
+`set_army_location` effect to relocate the player's current Armies to the
+player's capital Province, then invokes the real disband effect. This is test
+setup only: it does not alter regiment strength, population, support allocation,
+casualty windows, or production callers. The following ordinary Military-UI
+re-raise remains necessary so the real engine constructs Army membership around
+the already supported durable regiments.
+
+The installed **1.11.6.27** rerun supplied a further valid fail-closed negative.
+After reload, CK3's raised Armies did contain the exact durable fixture
+regiments and multiple identified combats retained their numeric battle tokens,
+but those records originated in the older 1.11.6.18 fixture and therefore had no
+lifecycle state or per-age allocation ledger. The estimator rejected all three
+candidate captures without changing military allocation, civilian population,
+or total population. That rejected checkpoint and its closed-session logs are
+retained under
+`evidence/stage6/AAWC_1.11.6.27_CASUALTY_LIVE_20261127/rejected_preexisting_state/`.
+
+Candidate **1.11.6.28** first added a default-off Test-rule adapter solely for this
+retained disposable campaign. It supplies lifecycle `1` and per-age fields only
+when the exact durable regiment, owner, station, support count, and station's
+entire military overlay reconcile. Its initial youngest-band assumption was
+correctly rejected in live CK3: the historical fixture's 30 young adults were
+distributed 11/12/7 across ages 20–34. Candidate **1.11.6.33** requires that
+exact nonzero distribution and the absence of every zero-valued band before it
+materializes only the three nonzero per-age ledgers. The young total must remain
+exactly 30 and the zero older allocation must remain absent.
+Any mismatch is logged and refused. The adapter changes no cohort, military
+overlay, civilian count, total population, regiment strength, or production
+caller; it only makes the already conserved historical fixture record explicit
+enough for the production estimator's unchanged preflight. This narrow adapter
+replaces the destructive fixture reset that was deliberately not executed in
+the retained campaign.
+
+The first **1.11.6.29** adapter run was also rejected without population change.
+CK3 can expose zero-valued age overlays as absent or present-empty variables, so the adapter's first
+direct read of the empty 15–19 band could not materialize its measured sum.
+Candidate **1.11.6.30** attempted to initialize both measured totals and copied
+ledgers to literal zero, but that candidate also rejected without population
+change because its measurement did not distinguish both engine representations.
+
+Candidate `.31` then refused both retained slots without mutation despite the
+save independently confirming the two durable regiment identities, stations,
+support values, and the 11/12/7 overlays. Candidate `.32` added default-off
+fixture-only rejection receipts; live CK3 identified explicit zero
+`older_alloc` and zero military-band records as the two mismatches. Candidate
+**1.11.6.33** accepts both engine representations of zero. Production preflight
+only requires a matching military overlay when the exact per-age ledger take is
+positive; a present zero ledger performs no population action. Every positive
+ledger still requires a present, sufficient overlay, so a nonzero inconsistency
+continues to reject the entire estimate before mutation.
+
+The obsolete `.26`/`.27` scripted disband control is removed from `.33`. Live
+CK3 proved `disband_army` is not an exposed effect on this build and reported it
+as an unknown effect; the ordinary loaded armies already contain the exact
+durable regiments, so retaining that failed control would add parser noise
+without contributing acceptance evidence.
+
+The installed **1.11.6.22** package contains 505 entries. Its archive SHA-256
+is `9B23383C4E2C735F43DDAACDD687F7607AA72835FD6A5EE4AC5FC76A8683311A`
+and manifest SHA-256 is
+`EC90BFEA711D4A4F332F63436894AD8B433801AE4651320F8DF5555F7A9B7D74`.
+Controlled-install evidence is retained at
+`evidence/stage6/AAWC_1.11.6.22_CASUALTY_LIVE_20261127/install_evidence.json/`.
+The 17/17 casualty checks, 19/19 local-source/lifecycle checks, 7/7 building
+runtime checks, 10/10 Stage 6 probe checks, 11/11 Stage 1 accounting checks,
+and 18/18 Stage 4 reservation checks pass before live execution.
+
+## 1.11.6.35 bounded battle-casualty live candidate (2026-11-27)
+
+Candidate **1.11.6.35** retains the production estimator and every rejection
+condition from 1.11.6.33. Live CK3 established an additional test-scale engine
+constraint: the exact retained Light Footmen regiment contained only three
+soldiers, and its individual current count remained `3` through multiple real
+battles even when its containing Army lost hundreds of troops. Those identified
+battles therefore produced a nonpositive exact-regiment delta and were correctly
+rejected without changing allocation, civilians, cohorts, or total population.
+The rejected scale evidence is retained under
+`evidence/stage6/AAWC_1.11.6.33_CASUALTY_REJECTED_SCALE_20261127/`.
+
+The default-off disposable Test fixture now supplies a tightly preflighted
+population-conserving scale adapter. It accepts only slot 01 with the previously
+proven exact durable regiment, exact station, lifecycle `1`, six-adult support
+cost, `5` supported troops, `30` young military adults, the exact `11/12/7`
+age allocation, no active casualty window, current count `3`, and unchanged
+maximum `100`. It classifies 60 additional age-20-to-24 adults at that exact
+station, raises the same persisted regiment by 12 soldiers, and changes the
+slot to `15` supported troops / `90` young military adults. Parent cohorts and
+total population do not change; civilian availability decreases by exactly 60.
+Any mismatch refuses the adapter. This control does not create or report a
+casualty: only genuine CK3 combat hooks may produce the before/after estimate.
+
+The first 1.11.6.34 scaled-loss attempt exposed and correctly rejected a
+population-allocation preflight failure: CK3's scripted-value `min = 0`
+operation selected zero for every positive per-band take. Candidate 1.11.6.35
+uses `max = 0` for the intended nonnegative clamp in both the preflight and
+commit paths, and adds a regression assertion for that exact engine semantic.
+The rejected run made no population or allocation change.
+
+The qualifying live run must still show an exact count loss in one identified
+battle, the documented 50% return against the exact station ledger, a durable
+single-use receipt under repeated processing and save/reload, and no receipt for
+the already proven comparable noncombat drop. The earlier identified Battle of
+the Rocky Pass remains valid late-join evidence: its exact Army was captured at
+the late-join boundary and its zero exact-regiment delta was rejected. Candidate
+1.11.6.35 is not accepted until the positive scaled battle and persistence checks
+are recorded below. Nothing is published or pushed.
+
+The paused 1.11.6.35 continuation is additionally **nonqualifying** pending a clean
+reinstall. A post-install audit found that source, archive, and manifest still match
+at 505/505 entries, and the estimator/on-action/Test-fixture files in the active
+profile remain byte-identical, but 135 other installed entries no longer match the
+pinned package. Representative mismatches are exact-length NUL-filled files,
+including the outer descriptor, `00_defines.txt`, an older building definition,
+and a building icon. CK3 remains paused and no game time advanced after discovery.
+The running session must exit normally after the elevated Windows On-Screen
+Keyboard is manually closed; its logs must be retained, 1.11.6.35 must be
+reinstalled with CK3 and the launcher closed, and 505/505 installed parity must
+remain stable before relaunch. No result from the corrupted install may satisfy
+the positive battle, persistence, or noncombat acceptance cases. Exact audit:
+`evidence/stage6/AAWC_1.11.6.35_CASUALTY_LIVE_20261127/install_parity_blocker.json`.
+
+The resumed 2026-11-27 pass re-ran the frozen focused boundary against the
+unchanged source: casualty checks pass **21/21**, holding-local accounting
+regressions pass **19/19**, and candidate 1.11.6.35 again passes **505/505**
+source/archive/manifest parity with clean CRC. Its archive SHA-256 remains
+`D8978133E5A116C9D19A3CB732B0D2D2B705471B7BC9669B00D426882ACDEB4D` and
+manifest SHA-256 remains
+`1F82A64356F34595FA7731FA0E4EE359F1533C2F67E2A598936C0EA92050769E`.
+Normal close input and a same-user process close were both refused by the
+elevated On-Screen Keyboard's Windows integrity boundary; CK3 is still paused
+and unchanged. This is an environment-control blocker, not a candidate failure,
+and no corrupted-install observation has been promoted to acceptance evidence.
+
+The latest current-worker recheck (2026-11-27T19:05:59-05:00) confirmed that **all 135
+mismatched installed files are entirely NUL-filled**, not only representative
+samples; no installed entries are missing. The active path is the
+OneDrive-redirected Documents CK3 mod directory recorded in the controlled
+installation receipt. CK3 PID 21188 and elevated keyboard PID 20376 remain
+running. The supported Computer Use helper explicitly reports the keyboard's
+higher Windows integrity. Fresh CK3 activation followed by one Escape input did
+not dismiss the open character panel or keyboard overlay; the visible date
+remained 1st of First Moon, 7 A.D., and no advance was requested. Manual keyboard
+closure was requested again. This is an unresolved desktop-input prerequisite,
+not a missing desktop transport or a newly observed gameplay failure.
+
+The preserved candidate again passes **21 casualty plus 19 holding-local static
+checks** and **505/505 source/archive/manifest parity**, with clean CRC and
+unchanged archive/manifest hashes. This recheck updates only this master and the
+existing `install_parity_blocker.json` evidence record. It creates no gameplay
+change or replacement package under the documented versioning policy. Clean
+reinstallation, a qualifying positive battle, repeated processing, save/reload,
+and the exact-candidate noncombat negative remain uncompleted. Earlier valid
+late-join evidence remains preserved; no new live acceptance is claimed.
+
+
+## 1.11.6.2 full building-icon redraw (2026-11-26)
+
+AAWC **1.11.6.2** replaces the entire active building-icon surface with
+transparent, detailed CK3-style painted illustrations. The redraw covers all
+**171/171** active `aawc_*.dds` references: 131 playable construction-chain
+icons and 40 paired regional-blocker icons. The prior black geometric renderer
+is not a permissible fallback: `compose_aawc_stage3_icon_sources.ps1` composes
+each active ID from its named, reviewable painted source and records the
+selection in `catalogue/stage3/icon_sources/ai_final/ART_DIRECTION_MANIFEST.json`.
+The renderer then emits native 150x130, uncompressed 32-bit BGRA DDS with alpha
+only. Definitions and localisation were deliberately not changed by this work.
+
+The mounted-training source is explicitly art-directed as a bridled horse
+clearing a striped practice fence, with a target and stable banner; it cannot
+read as the former cat-like silhouette. The source atlas review covers all 171
+native cells. Focused validation passed: composed source coverage 171/171,
+native DDS validation 171/171, and the three icon reference/format/uniqueness
+regressions. The local package contains 498 entries and passed exact
+source/archive/manifest parity with clean CRC; its archive SHA-256 is
+`8F08C166711C738B5A054F091830B40EF51A5214B93B41723CF13F55E796AB5E`
+and its manifest SHA-256 is
+`37BD1BEEF16882510907195B53654385A93E57D4CC185E55A47DA5373476E26A`.
+The package and manifest are under `release/stage3-icon-redraw/`, with the
+machine-readable parity receipt at
+`evidence/stage3/AAWC_1.11.6.2_FULL_ICON_REDRAW_PACKAGE_PARITY.json`.
+`1.11.6.2` is a local package candidate only. It is not published or tagged.
+
+## 1.11.6.2 live install and building-icon inspection (2026-11-26)
+
+The candidate archive was installed through
+`scripts/install_agot_alternate_world_compatch.py` into CK3's resolved active
+profile root, `OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod`.
+The installer pinned archive SHA-256
+`8F08C166711C738B5A054F091830B40EF51A5214B93B41723CF13F55E796AB5E`,
+installed 498 payload entries, and retained its prior active copy as a rollback
+receipt under `playtest/aawc-1.11.6.2-icon-live-2026-11-26/active-install/`.
+Post-install verification passed exact source/archive/manifest/active-install
+parity (498/498/498/498): descriptors report 1.11.6.2, there are no missing,
+extra, or changed files, and archive CRC is clean.
+
+The Paradox launcher Test playset showed exactly three enabled entries in this
+order: **A Game of Thrones 0.5.2.1**, **AGOT_Alternate_World_Compatch
+1.11.6.2**, and **AAWC Dependencies Modpack 1.1.2**. There was one—and only
+one—AAWC entry, so no earlier AAWC copy was present in the active launcher path.
+CK3 1.19.0.6 launched successfully with that playset and loaded the paused
+Fielderidge campaign (Chieftain Mervyn Lorassyon) without a package load crash.
+No construction was begun and no test save was retained.
+
+Direct UI inspection passed for the construction chains available at Fieldmont.
+The installed **Godswood** card rendered as a detailed painted grove/pavilion
+rather than geometric placeholder art, and its live card retained the improved
+description beginning “Within a sheltered grove, old trees and older silence”.
+The construction list rendered detailed **Archer Training Grounds** and
+**Breweries** cards alongside **Mounted Training Fields**. Its full preview
+showed a bridled horse clearing a striped practice fence with a stable banner;
+it reads unambiguously as a horse-training scene, not a cat-like silhouette.
+The live Mounted Training Fields text remained present: “Pens, paddocks, and
+skilled handlers keep valuable beasts healthy, trained, and ready for road or
+war.” The subsequent non-saving debug inspection also rendered the regional
+ruin UI (for example, the Hardhome-in-Ruins card) successfully.
+
+No package or asset-activation repair was required; the current archive and
+mod payload remain unchanged at 1.11.6.2, so the versioning policy correctly
+does not create a newer package for this documentation-only evidence update.
+
+Follow-up live test (2026-11-26): the isolated disposable save
+`aawc_1_11_6_2_icon_blocker_fixture.ck3` loaded successfully. Its temporary,
+external test helper attached a normal capital building card whose `type_icon`
+was the exact installed production texture `aawc_blocker_sorcery_a.dds`; the
+helper did not override or copy that texture. CK3 rendered it as a detailed
+layered icy-blue/white ward or ruin with a bright orange flame, rather than a
+geometric placeholder. This closes the direct native render check for the
+paired regional-blocker asset class. The card is intentionally only a fixture:
+normal unowned wilderness/ruin holdings do not expose their blocker card for
+selection, so it is evidence of texture loading and visual presentation, not a
+claim about a blocker-clearance gameplay route.
+
+The helper was kept outside the AAWC checkout and payload. Its first invocation
+revealed that `add_building` requires Province scope, so the disposable decision
+was corrected from `capital_county` to `capital_county.title_province`; the
+reloaded fixture then attached and displayed the card. Its temporary localisation
+keys did not resolve in the existing save, which does not affect the production
+asset, installed descriptions, or live construction-chain observations. CK3 was
+exited without saving the fixture state. The launcher Test playset was restored
+to exactly the three production entries, in the original order, and the external
+fixture's descriptor and files were removed during workspace cleanup.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify active 1.11.6.2 building and blocker icon rendering","preconditions":"Launcher Test playset contains AGOT, AAWC 1.11.6.2, and dependencies; a disposable external fixture is last only for the blocker card","steps":["Confirm launcher order and version","Launch CK3","Inspect construction cards and Mounted Training Fields","Load the disposable blocker fixture","Attach its card to the capital","Open Buildings in Pennon and inspect the production blocker texture","Exit without saving","Remove the fixture from Test"],"verification":"Building chains and the mounted horse-and-fence scene render as detailed painted cards with preserved production descriptions; a production aawc_blocker_sorcery_a.dds texture renders on a native CK3 building card; final Test playset returns to its three production mods"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.2","active_root":"OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod","launcher_order_before_and_after":["A Game of Thrones 0.5.2.1","AGOT_Alternate_World_Compatch 1.11.6.2","AAWC Dependencies Modpack 1.1.2"],"install_parity":"498/498/498/498 PASS","startup":"PASS","building_cards":"PASS","mounted_training":"PASS: bridled horse, striped practice fence, stable banner","descriptions":"PASS","regional_blocker_direct_card":"PASS: exact production aawc_blocker_sorcery_a.dds rendered","fixture":"external, disposable, removed from Test after inspection","end_state":"CK3 exited without saving; no fixture retained in active playset"}
+
+## Stage 6 accounting and lifecycle acceptance contract (2026-11-26)
+
+This section is the implementation contract for Reforged Stage 6. It was
+reconciled before production implementation from the current master, the Stage
+1 population authority graph, the active 131-chain / 771-level Stage 3
+catalogue, and the retained Stage 6 lifecycle, distinct-holding, reinforcement,
+ownership, and combat evidence under `evidence/stage6/`. The catalogue's
+deferred native-role proposals are audit inputs, not automatic military effects;
+every active chain and its installed tier still requires the separate Stage 6
+military-rate/capacity audit. Historical diagnostics and legacy owner-wide
+replenishment are evidence only and do not authorize a fallback implementation.
+
+The pre-decision source read covered this master plus these authoritative local
+artifacts: `evidence/stage1-authority/AAWC_Reforging_1.11_Milestone_0_Stage_1_Authority_Graph.md`,
+`catalogue/stage3/catalogue.json`, `catalogue/stage3/README.md`,
+`evidence/stage6/NATIVE_LIFECYCLE_STATUS.md`,
+`evidence/stage6/AAWC_1.11.6.1_LIVE_LIFECYCLE_20261123.json`,
+`evidence/stage6/AAWC_1.11.6.1_COMBAT_ATTRIBUTION.json`,
+`evidence/stage6/AAWC_1.11.6.1_DISTINCT_HOLDING_CONTINUATION.json`, and
+`evidence/stage6/AAWC_1.11.6.1_CONTINUATION_REVIEW.json`. All are from the
+MiniPC `AAWC-dev` checkout; the stale `AAWC` checkout supplied no input.
+
+The current Stage 6 instruction supersedes two older restrictions in this
+document. First, the 75%/25% unstationing rule and 50%/50% supported-loss rule
+are now approved accounting policy rather than experimental arithmetic. Second,
+an exact classified casualty event remains preferred, but its absence no longer
+blocks independently proven holding-local integration: a tightly bounded battle
+estimate meeting the qualification rules below is permitted. All other D9
+no-fallback protections remain in force.
+
+### Canonical persisted state and identity
+
+Each supported regiment must have one durable support record that survives a
+normal save/load and cold reload. Its key is the exact regiment scope/reference
+or another exact durable identity proven on CK3 1.19.0.6. The record persists:
+
+- the exact stationed holding identity/reference, never a ruler-wide pool;
+- the regiment type and its audited support cost at the time of the transaction;
+- supported troop count and the exact young-adult and older-adult military
+  allocations held by that regiment at that holding;
+- the last authoritative troop count and lifecycle state; and
+- one-use transaction/battle receipts sufficient to reject a repeated charge,
+  repeated return, or repeated casualty booking.
+
+Owner, regiment type, enumeration position, and "the only regiment of this
+type" are not identity. Same-type regiments must remain independently
+accounted. An ownership change does not itself change the source holding. When
+the same durable regiment survives personal succession or another ownership
+change, its record follows that exact identity without a demographic debit or
+return. A destroy/recreate route, including AGOT pirate succession, may migrate
+support only when an authoritative old-to-new identity and exact-station link is
+available; otherwise the old record must close through its classified lifecycle
+path and the new regiment starts unsupported. Type-only replacement is forbidden.
+
+The exact stationed holding is part of persisted accounting state, not something
+reconstructed from owner or type. A regiment with no exact station is
+unsupported for Stage 6 purposes and cannot recruit, train, or replenish from
+population. The retained live evidence proves durable same-type discrimination,
+serialized station changes `4715 -> 5436`, ownership persistence, and native
+reinforcement; it does not by itself choose the production hook. Hook selection
+must fail closed unless it exposes the exact regiment and exact current station.
+
+### Population ledger and eligible cohorts
+
+The thirteen age bands remain the people ledger. Young-adult and older-adult
+military values are overlays contained within their corresponding parent bands:
+
+`0 <= young_military <= young_adults`
+
+`0 <= older_military <= older_adults`
+
+Civilian availability is `young_adults - young_military` and
+`older_adults - older_military`. Classification into the military increases the
+relevant overlay and decreases civilian availability by the same amount; it
+does not remove anyone from the parent cohort or from total population. Military
+adults therefore remain active local infrastructure, not a reserve pool and not
+an additional population stock. Children and elderly adults are never eligible
+for recruitment, support classification, training, or replenishment.
+
+The unmodified eligibility caps are 5% of young adults and 2% of older adults.
+Audited military buildings may add enough capacity for specialized holdings to
+exceed 50% and 30% respectively, but every allocation remains parent-bounded.
+Training throughput and cohort capacity are independent inputs: rate can change
+how quickly unused capacity is filled but cannot raise the cap, and capacity can
+raise the permissible military overlay but cannot accelerate training.
+
+The support-cost unit is eligible military adults classified per supported MAA
+soldier. The intended Stage 6 curve starts from six and permits only audited
+regiment-type/building discounts toward approximately two. The old D10 `1..10`
+ladder, the legacy owner-wide type buckets, a flat two-person cost, and the
+disabled `20 x L` / `C / 12` packet are not Stage 6 policy. The exact per-type
+cost and every building discount must be materialized from the effective-load-
+order regiment taxonomy and the approved building audit before that branch is
+activated; there is no default or owner-wide fallback. A recorded cost remains
+attached to the exact regiment transaction so later type-table changes cannot
+retroactively double-debit or over-return a holding.
+
+### Holding-local transaction rules
+
+Initial recruitment and every actual reinforcement increment classify the
+required support adults from civilian availability in the regiment's exact
+current station. The transaction is capped by that holding's unused young/older
+military capacity and available eligible civilians. If the local holding cannot
+fund the full increment, only the locally funded amount may be added. The system
+must never borrow from another holding, another county, the owner's realm, or a
+character-wide pool. The exact debit and troop increment commit once or neither
+commits.
+
+An already supported soldier is not charged again on a later pulse. A newly
+observed troop increase is not chargeable until the implementation proves that
+it is an eligible recruitment/reinforcement increment rather than resize,
+transfer, recreation, fixture mutation, or another confounder. Background
+vanilla replenishment must be prevented or atomically intercepted and reconciled
+to the same local transaction before its troop increase becomes effective.
+`refill_maa_with_provisions_effect` is only a scripted positive control; it is
+not evidence that background refill has been blocked. No uncharged vanilla
+increase may remain in an accepted candidate.
+
+On unstationing, or on the old-station side of a classified reassignment, clear
+the regiment's entire military allocation from the old holding exactly once.
+Return 75% of each affected military cohort to civilian availability in that
+same parent cohort and classify the remaining 25% as explicit dispersal/loss.
+For an allocation `R`, the military overlay falls by `R`, civilian availability
+rises by `0.75R`, the parent cohort and total population fall by `0.25R`, and
+the old holding retains no military allocation for that regiment. Deterministic
+whole-person remainder handling must reconcile exactly and be recorded.
+
+Reassignment does not transfer an invisible owner-wide pool. After the old
+allocation is cleared, the persisted station becomes the new exact holding;
+the next recruitment or replenishment debit is sourced only there. No debit may
+continue at the former holding, occur at both holdings, or be inferred from the
+owner or regiment type. A resize, stand-down, disband, transfer, or recreation
+must be classified through its own lifecycle path and must not masquerade as a
+battle casualty.
+
+For an eligible loss of `L` supported soldiers, first calculate the released
+adult allocation `R = L x recorded_support_cost`, capped by the allocation
+actually attached to the exact regiment and station. Return 50% of `R` to
+civilian availability in the same parent cohorts and classify 50% as death.
+Thus the military overlays fall by `R`, civilian availability rises by `0.50R`,
+and the parent cohorts and total population fall by `0.50R`. Unsupported troops
+cannot create a return or death entry. The loss transaction is booked once and
+only once for its qualifying battle boundary.
+
+These operations preserve the central accounting identity at every boundary:
+parent adult cohorts include their military overlays, civilian availability
+excludes those overlays, and total population equals the sum of the thirteen
+parent age bands rather than parent bands plus military values. Every operation
+must leave nonnegative parent cohorts, parent-bounded overlays, and a reconciled
+before/after receipt.
+
+### Casualty qualification and one-charge safeguards
+
+Use a direct exact-regiment casualty source if the exact build exposes one. If
+none is usable, an estimate is permitted only for one identified battle with a
+tight pre-battle and post-battle boundary, including a snapshot when each late
+army joins. The before/after values must belong to the same durable regiment,
+not merely the same type. The estimate must be labelled as estimated rather than
+a direct death record.
+
+Reject the delta if the boundary includes unexplained attrition, replenishment,
+manual or scripted refill, regiment resizing, station or owner transfer,
+disbanding, recreation, identity loss, or any other ambiguous count change.
+Late arrivals without their own entry snapshot invalidate attribution. A
+comparable noncombat troop drop must produce no casualty transaction. Persist a
+unique processed-battle receipt so repeated monthly processing, save/reload, or
+both combat-side callbacks cannot book one battle twice. Completed-battle
+type-level statistics without an exact persistent regiment link remain
+insufficient by themselves.
+
+### Explicitly prohibited implementations
+
+Stage 6 may not recruit children or elderly adults; infer a source from the
+owner, regiment type, enumeration order, county, or realm; borrow population
+between holdings; replenish an unstationed regiment; leave a regiment allocated
+to an old station after unstationing/reassignment; accept uncharged vanilla
+refill; double-charge an already supported soldier; double-book a lifecycle or
+battle receipt; or treat military overlays as population outside their parent
+cohorts. The old character-wide replenishment path cannot be adapted as the
+production authority because its source selection violates exact holding-local
+accounting.
+
+This contract is a documentation-only change. It does not activate production
+Stage 6 behavior, change either descriptor, or create a replacement package;
+the current local mod candidate therefore remains **1.11.6.2** under the
+versioning policy. Implementation and fresh-campaign acceptance evidence must
+be recorded in later versioned payload sections before Stage 6 can be called
+complete.
+
+## 1.11.6.9 holding-local Light Footmen lifecycle — current candidate (2026-11-26)
+
+The first fresh `1.11.6.5` gameplay pulse rejected that build before any
+population charge. The fixture's `every_in_de_jure_hierarchy` limit was
+evaluated for the loop set before its character counter changed, so all eight
+empty baronies in the selected county became tribal holdings instead of one.
+The native Military UI then showed the intended zero-strength `light_footmen`
+regiment stationed at the exact county capital, but the fixture pulse left it
+at `0/100`; its log contained only the fixture snapshot and no production slot
+or commit marker. This is negative live evidence, not an accepted local debit.
+The campaign was exited without an exit save.
+
+The fresh `1.11.6.6` Test campaign passed the corrected two-holding fixture and
+the CK3 parser gate, then produced useful negative acceptance evidence. The
+first stationed native-initial Light Footmen regiment entered exact Kynhold:
+the pulse removed its 100 uncharged native troops, committed six exact local
+eligible adults, and left `1/100`. Repeating the same receipt window left it at
+`1/100` with no second commit, and the next authority pulse produced actual
+charged reinforcement to `2/100`. However, the second native-initial regiment
+was intentionally left unstationed and retained all 100 native troops through
+the next pulse. Its exact object was enumerated but could neither match nor
+register because it had no station, so the cleanup path never ran. That is a
+real production refusal defect: unstationed troops remained uncharged. The
+campaign was exited without an exit save and `1.11.6.6` is rejected.
+
+Candidate `1.11.6.7` retains the exact-build `random_in_de_jure_hierarchy`
+fixture and all exact-regiment diagnostics, then adds a narrow fail-closed gate
+after durable-slot matching: a Light Footmen object that is not already in a
+persisted slot and has no `regiment_station` has its exact current troop count
+removed and is marked handled for that enumeration. It is not assigned a
+holding, owner, or type-derived source and cannot recruit until CK3 supplies an
+exact station. The fixture text now describes CK3's native-initial strength
+instead of incorrectly calling the created regiment empty, and the Light
+Footmen tooltip now shows the active six-adult local support cost rather than
+the superseded legacy value of eight.
+
+The fresh `1.11.6.7` Test campaign then passed the functional acceptance
+sequence: exact Shieldrow recruitment advanced from native `100/100` to charged
+`1/100`, repeated processing stayed `1/100`, the next fresh authority window
+advanced it to `2/100`, an unstationed second regiment was reduced to `0/100`,
+stationing that regiment at exact Cloudstone produced independent counts, and
+depleting Cloudstone left that regiment unchanged while Shieldrow continued.
+The closed-session log audit nevertheless found one unset
+`aawc_s6_local_last_classified` read on the expected insufficient-population
+branch and repeated unset fixture-counter reads. These did not alter the
+observed troop outcomes, but `1.11.6.7` is rejected as the clean acceptance
+candidate. Its closed save and complete packaged logs remain at
+`evidence/stage6/AAWC_1.11.6.7_LOCAL_MAA_LIVE_20261126/` as negative
+provenance.
+
+Candidate `1.11.6.8` keeps the proven production transaction unchanged while
+guarding the optional classification receipt before reading it. Its disposable
+fixture replaces the temporary character counter and `every_held_title` scan
+with one `random_held_title` county selection, persists that exact county, and
+creates the second holding only inside its de-jure barony hierarchy. This is a
+log-cleanliness and fixture-determinism correction; it introduces no holding,
+owner, realm, or regiment-type sourcing fallback. Its exact package and active
+installation pass parity as recorded below. The exact installed candidate then
+passed the assigned fresh-game parser/runtime and gameplay acceptance sequence
+described below.
+
+The fresh `1.11.6.8` Test campaign used CK3 `1.19.0.6`, AGOT `0.5.2.1`,
+Verbose diagnostics, Disposable Test Campaign fixtures, and the visibly ordered
+AGOT -> AAWC `1.11.6.8` -> AAWC Dependencies playset. Chieftain Jaspin Reddune
+of Orangewood began paused on 14th of Eighth Moon, 1 A.D.; the fixture prepared
+exact Hullhold and Strawpatch holdings with 1,400 levies. The first native-
+initial Light Footmen regiment showed `100/100`; after stationing at Strawpatch,
+the first authority pulse removed that uncharged native strength and left
+`1/100`, so total soldiers moved `1500 -> 1401`. Repeating the same receipt
+window stayed `1/100` and `1401`; a fresh authority pulse reached `2/100` and
+`1402`.
+
+A second native-initial Light Footmen regiment then took total soldiers to
+`1502`. Leaving it unstationed through the next pulse produced exact cards
+`3/100` at Strawpatch and `0/100` unstationed, with total `1403`: its native
+100 were removed and no unstationed refill appeared. After stationing that
+same durable second regiment at Hullhold, the next pulse produced independent
+exact counts `4/100` at Strawpatch and `1/100` at Hullhold (`1405` total).
+The fixture then depleted exact holding B, Strawpatch. The following pulse left
+the Strawpatch regiment at `4/100` while Hullhold alone advanced to `2/100`
+(`1406` total). This is direct fresh-campaign evidence that two same-type
+regiments route by their persisted station, that a depleted station cannot
+borrow from the other local pool, and that the unstationed path cannot retain
+or add uncharged troops.
+
+The closed single-stream `game.log` contains six `COMMIT EXACT HOLDING DEBIT
+SIX ADD ONE` markers, one blocked uncharged increase, one unstationed removal/
+refusal, one insufficient-local-eligible-adults refusal, one repeated receipt
+window, and one registration for each durable slot. Both rejected `1.11.6.7`
+defect signatures are zero: no failed read of
+`aawc_s6_fixture_holding_count` and no failed read of
+`aawc_s6_local_last_classified`. There are also zero script errors rooted in
+either Stage 6 local source file, zero unexpected-token/orphaned-else/invalid-
+effect matches, and CK3 exited normally with `autosave_exit` retained. The
+complete AGOT logs still contain unrelated startup noise and tooltip-preview
+errors rooted in the inherited Stage 1 reconcile effect while the disposable
+prepare decision was previewed; those are not attributed to this production
+path and are retained as a residual limitation rather than suppressed.
+
+The post-exit install audit checked all 502 manifest entries. All 501 payload
+and inner-descriptor entries remained byte-identical, including the inner
+descriptor SHA-256
+`FB562183E9043A664188EA6065C1A008E4D95E25E3D3E4C96CEB730B27C88A9C`.
+The sole raw-byte difference was the launcher-managed outer `.mod` wrapper:
+the Paradox launcher changed its package-relative path to the active absolute
+install path and reordered the dependency/replace-path blocks, while preserving
+version `1.11.6.8`, supported version `1.19.0.6`, name, dependencies, and both
+replace paths. The candidate and runtime wrapper hashes are respectively
+`BCDC420A21664D7C4D25F4FBC0134C6D5932AA2A41161631302217F4E34CBC87`
+and `CD231F293C425AEAF47B164AA84CC5109FC8D37CA8338D6226F45F890DB7E74A`.
+This expected launcher normalization is excluded from post-live raw byte parity;
+it is not payload drift and was not overwritten after testing.
+
+Candidate `1.11.6.9` extends only the accepted Light Footmen path with the
+bounded stationing lifecycle required by this contract. The existing durable
+exact-regiment slot now retains its exact Province station plus per-age-band
+military allocations. An observed null `regiment_station` closes the persisted
+old station once, clears every attached military allocation, removes the now
+unsupported regiment strength, returns 75% to civilian availability and books
+the deterministic whole-person remainder as dispersal/loss. An observed exact
+station change performs the same old-station close, persists only the new
+Province identity, and deliberately defers the first new-station debit until
+the next receipt window. Repeated processing cannot return or debit twice.
+
+The focused fresh Test campaign accepts this lifecycle behavior. The same
+durable Light Footmen regiment moved from exact Lakehaven to exact Blondefield.
+The reassignment pulse changed total soldiers `1712 -> 1710`, closed the two
+old supported troops and their 12-adult Lakehaven allocation, and did not debit
+Blondefield in that receipt window. Repeating the window stayed `1710`; the
+next fresh pulse changed `1710 -> 1711` and logged exactly one new six-adult
+commit at the new exact station. The runtime log contains one registration and
+one `REASSIGNED SLOT01 OLD ALLOCATION CLOSED; NEW DEBIT DEFERRED` marker, with
+no duplicated close or same-window debit.
+
+Granting Blondefield to Headman Robb Krey then caused CK3 to show that same
+regiment as **Unstationed 1/100**. The next authority pulse changed total
+soldiers `1286 -> 1285`, changed the card to **Unstationed 0/100**, and logged
+exactly one `UNSTATIONED SLOT01 RETURNED 75 PERCENT AND CLEARED OLD ALLOCATION`
+marker. The exact six-adult allocation reconciles to four returned civilians
+and two explicit dispersal/loss adults; the slot allocation becomes zero. The
+immediate repeated receipt stayed `1285` and `0/100`. `autosave_exit` was then
+loaded from the main menu on the same date; the one-holding domain, `1285`
+total, and durable Unstationed `0/100` regiment persisted, and another repeated
+receipt after reload remained unchanged. This accepts reassignment,
+unstationing, repeated processing, and save/reload population conservation for
+the bounded Light Footmen slice only; it does not declare all of Stage 6
+complete.
+
+Residual cross-stage limitation: Stage 1's active aging authority moves the
+military overlays between adult age bands, while this bounded Stage 6 slice
+persists each regiment allocation in the band where it was originally charged.
+The immediate reassignment, unstationing, repetition, and save/reload sequence
+above is accepted, but a separately versioned follow-on must age the durable
+per-regiment allocation records in step with those overlays and live-test an
+unstation/reassignment after an actual military age-band transition. Until that
+test passes, long-delayed lifecycle closure across an age boundary is not
+claimed.
+
+The `1.11.6.4` source and exact package/install evidence remain retained as the
+parser-clean predecessor, but its first fresh Test campaign exposed an
+acceptance-fixture precondition rather than a production defect: the Test rules
+create one-county independent rulers, while the fixture required two directly
+held counties. Candidate `1.11.6.5` keeps the production local-sourcing path
+unchanged and instead prepares two distinct holding Provinces inside the first
+directly held county (the existing county capital plus one disposable tribal
+holding). This is a narrower and more faithful fixture: station identity is
+still two exact Province references, while no debug title transfer or
+owner/realm/type fallback is introduced. The fixture reaches the empty second
+barony through the existing county-title `every_in_de_jure_hierarchy` traversal
+rather than `every_county_province`, which earlier AAWC live evidence showed can
+collapse to the county capital in this context.
+
+The first bounded production slice uses `light_footmen` at the exact documented
+Stage 6 baseline of **six eligible adults per supported soldier**. This is a
+non-mounted regiment, so the Mounted Training Fields efficiency policy is not
+applicable and no undocumented building discount is invented. Every other MAA
+type remains outside this new authority until its exact type/building cost is
+approved and materialized; critically, no other type can fall into this slice.
+
+The implementation under review stores the exact regiment reference together
+with its exact `regiment_station` Province, supported troop count, recorded
+cost, and young/older allocations in fixed character-ledger slots. It classifies
+only bands 15–59, first against the 5% young-adult cap and then the 2%
+older-adult cap. Classification increases the military overlay without changing
+the parent cohort or total population. A full six-adult local classification
+and one troop increment commit together; missing/mismatched station, local
+shortage, raised state, ambiguous count loss, or an unsupported type fails
+closed. The migrated type is explicitly excluded from all three relevant loops
+in the legacy owner-wide replenishment effect.
+
+Native starting strength and native background monthly MAA refill are set to
+zero so an accepted troop cannot appear without an AAWC transaction. The exact
+processor also removes any observed count above its recorded supported count
+before evaluating a new local increment. Per-slot receipts prevent repeated
+same-window processing, while a character-local 27-day lease prevents a second
+scheduler call from clearing those receipts inside the same authority window.
+
+Default-off, player-only acceptance controls under the existing disposable-
+fixtures game rule seed two comparable exact holdings, create two native-
+initial same-type test regiments, advance explicit paused authority boundaries,
+repeat one receipt window, deplete the second holding, and write compact
+save/log snapshots. These controls have no production caller. This section
+records an implementation candidate, not Stage 6 completion.
+
+Both shipping descriptors now identify the corrected gameplay candidate as
+**1.11.6.8**. The focused source suite passes **16/16** local-sourcing checks;
+the updated retained Stage 6 probe
+suite passes **10/10** against the completed `1.11.6.2` icon-redraw preservation
+baseline; Stage 1 accounting passes **11/11**; and Stage 4 cohort-reservation
+regression passes **18/18**.
+
+The first installed `1.11.6.3` package was rejected during the required native
+parser-log gate. CK3 reached the main menu, but `error.log` reported an orphaned
+`else` in `aawc_s6_local_process_slot_effect` at line 217 for all sixteen slot
+expansions. No campaign was started and no gameplay result from that build is
+accepted. The structural cause was a missing close for the outer exact-regiment
+`if`; moving that close immediately before its `else` is a gameplay-source
+change and therefore advances the candidate to `1.11.6.4` rather than silently
+reusing the rejected version. The three new script files also now carry CK3's
+required UTF-8 BOM.
+
+The rejected `1.11.6.5` package had SHA-256
+`906B3FD60BBA9E35EAFAF9FF32898F71757339E018D1C675B077F64309B99BB8`.
+Its manifest SHA-256 is
+`163376A3BAFC299F6C57F80008C5EDD24704919491440DC9E9E1020D3C7F7926`.
+Exact source/archive/manifest parity passes **502/502/502**, both archive
+descriptors report `1.11.6.5`, and the ZIP CRC is clean; machine-readable
+receipt: `evidence/stage6/AAWC_1.11.6.5_LOCAL_MAA_PACKAGE_PARITY.json`.
+Its binary was replaced under the repository's single-current-release policy;
+the hashes and machine-readable receipt retain the failure provenance.
+
+The rejected `1.11.6.6` package had SHA-256
+`85E0E98174ACBED4A4527AACFD2DC1C95568988CBE2FB4E5EC24370C96DC169A`.
+Its manifest SHA-256 is
+`0FD3A44884DEE2E9FC4CCFB57DF36BBE3CF04CDC7101B2962E0C88628726D9BC`.
+Exact source/archive/manifest parity passes **502/502/502**, both archive
+descriptors report `1.11.6.6`, and the ZIP CRC is clean; machine-readable
+receipt: `evidence/stage6/AAWC_1.11.6.6_LOCAL_MAA_PACKAGE_PARITY.json`.
+Its binary was replaced under the single-current-release policy; the hashes,
+package-parity receipt, install receipt, and runtime-parity receipt retain its
+failure provenance.
+
+The rejected `1.11.6.7` package was
+`release/AGOT_Alternate_World_Compatch_1.11.6.7.zip` with SHA-256
+`3C59AC168CDE54F8B3ED112D874D2A8394EAF90FBDE0470017957AB2E3263907`.
+Its manifest SHA-256 is
+`D15A27779E345EB4270FC76F9D0A920F64451DDA1A20D9A1BFD25F1EF9C51124`.
+Exact source/archive/manifest parity passes **502/502/502**, both archive
+descriptors report `1.11.6.7`, and the ZIP CRC is clean; machine-readable
+receipt: `evidence/stage6/AAWC_1.11.6.7_LOCAL_MAA_PACKAGE_PARITY.json`.
+
+The accepted local-sourcing predecessor package is
+`release/AGOT_Alternate_World_Compatch_1.11.6.8.zip` with SHA-256
+`ABA056A5D367A73C2E25BF636FD58D4A2848028B419F6A5B1A302174DD450127`.
+Its manifest SHA-256 is
+`32204F681269D3B2FB1AD4DCCBCCF632519D0F24565CA32F071672793C630115`.
+Exact source/archive/manifest parity passes **502/502/502**, both archive
+descriptors report `1.11.6.8`, and the ZIP CRC is clean; machine-readable
+receipt: `evidence/stage6/AAWC_1.11.6.8_LOCAL_MAA_PACKAGE_PARITY.json`.
+
+The current lifecycle package is
+`release/AGOT_Alternate_World_Compatch_1.11.6.9.zip` with SHA-256
+`464F9E36B5FE29FAD2B37AD09E78DB77B7CDFEF9F98CEE6179A86D574933B984`.
+Its manifest SHA-256 is
+`AF40AD4D7E8F077B186E01E3571CB3E278DEE8DFBB960654DA780FC8B75A9743`.
+Exact source/archive/manifest parity passes **502/502/502**, both archive
+descriptors report `1.11.6.9`, and the ZIP CRC is clean. The controlled active
+install receipt is
+`evidence/stage6/AAWC_1.11.6.9_LIFECYCLE_ACTIVE_INSTALL_RECEIPT/selection.json`.
+
+The broad release validator independently found zero structural failures across
+292 parsed files and no encoding/header/tab failures. Its overall result remains
+false for inherited, separately documented icon-redraw localisation overrides
+and 20 retained building-reference closure rows; neither family was introduced
+by this slice. Its parser/main-menu gate passed, but the live fixture and
+zero-strength pulse failed as recorded above. It is not an acceptance
+candidate.
+
+The rejected `1.11.6.3` hashes and exact 502-entry package/install parity
+receipts remain as failure provenance under `evidence/stage6/`; they are not the
+acceptance candidate. The parser-corrected `1.11.6.4` package was installed and
+reached the main menu with zero Stage 6 parser errors, zero orphaned `else`
+errors, and zero BOM warnings for the three new files. The Test playset visibly
+contained AGOT, AAWC `1.11.6.4`, and AAWC Dependencies. A fresh Test-rule world
+then exposed only the two-direct-county fixture mismatch described above; no
+gameplay result from that fixture is accepted. Its binary was replaced under
+the repository's single-current-release policy, while its hashes, install
+receipt, runtime parity receipt, and parser result remain as provenance.
+
+CK3 and the Paradox Launcher were both closed before the `1.11.6.5` controlled
+install. The current package and active install contain the same **502**
+receipt-bound entries; all source, archive, and installed descriptors report
+`1.11.6.5`, and exact source/archive/install/manifest parity passes
+**502/502/502/502** with zero missing, changed, or extra paths. Receipts:
+`evidence/stage6/AAWC_1.11.6.5_LOCAL_MAA_ACTIVE_INSTALL_RECEIPT/` and
+`evidence/stage6/AAWC_1.11.6.5_LOCAL_MAA_RUNTIME_PARITY.json`.
+
+CK3 and the Paradox Launcher were again closed before the controlled
+`1.11.6.6` install. The current package and active install contain the same
+**502** receipt-bound entries; all source, archive, and installed descriptors
+report `1.11.6.6`, and exact source/archive/install/manifest parity passes
+**502/502/502/502** with zero missing, changed, or extra paths. Receipts:
+`evidence/stage6/AAWC_1.11.6.6_LOCAL_MAA_ACTIVE_INSTALL_RECEIPT/` and
+`evidence/stage6/AAWC_1.11.6.6_LOCAL_MAA_RUNTIME_PARITY.json`. Its Stage 6
+parser gate passed, but its fresh-campaign unstationed case failed exactly as
+recorded above. The `1.11.6.7` package exists with exact parity as recorded
+above. The installer's unqualified default first resolved to the non-active
+`C:/Users/sheac/Documents` profile; that attempt is retained separately at
+`evidence/stage6/AAWC_1.11.6.7_DEFAULT_PROFILE_ATTEMPT_RECEIPT/`, and the exact
+pre-install `1.11.6.2` copy was immediately restored there through the same
+hash-pinned installer. The restore receipt is
+`evidence/stage6/AAWC_1.11.6.7_DEFAULT_PROFILE_RESTORE_RECEIPT/`.
+
+CK3 and the launcher remained closed while the `1.11.6.7` candidate was installed
+explicitly into the live-log-attested redirected root,
+`C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod`.
+Source, archive, installed payload, and manifest pass exact
+**502/502/502/502** parity with zero missing, changed, or extra entries, and
+all six source/archive/install descriptors report `1.11.6.7`. Receipts:
+`evidence/stage6/AAWC_1.11.6.7_LOCAL_MAA_ACTIVE_INSTALL_RECEIPT/` and
+`evidence/stage6/AAWC_1.11.6.7_LOCAL_MAA_RUNTIME_PARITY.json`. Its functional
+live result and post-close log rejection are recorded above.
+
+CK3 and the launcher were closed again before the hash-pinned `1.11.6.8`
+install into the same live-log-attested redirected root. Source, archive,
+installed payload, and manifest pass exact **502/502/502/502** parity with zero
+missing, changed, or extra entries, and all six descriptors report `1.11.6.8`.
+Receipts:
+`evidence/stage6/AAWC_1.11.6.8_LOCAL_MAA_ACTIVE_INSTALL_RECEIPT/` and
+`evidence/stage6/AAWC_1.11.6.8_LOCAL_MAA_RUNTIME_PARITY.json`. The accepted
+fresh-campaign save and complete packaged logs are retained under
+`evidence/stage6/AAWC_1.11.6.8_LOCAL_MAA_LIVE_20261126/`: `autosave_exit.ck3`
+SHA-256 `C1ED45850182C0434FE667A6E77A162394438120D047E9D7B7FE4A93397CBF49`,
+`ck3_logs.zip` SHA-256
+`224AAD95F0FBEEDFBA7B842B79D3F4A1E55763A7A5FBEB8C34EBD0E12423066D`,
+and `ck3_log_summary.json` SHA-256
+`D16D1BFF5A3F30D57FFEB81643F237F8927099AFF94708F39437447EC683178A`.
+Machine-readable observations and the bounded acceptance statement are in that
+directory's `live_validation.json`.
+
+CK3 and the launcher were closed before the hash-pinned `1.11.6.9` install into
+the same redirected active profile. The launcher visibly showed AGOT -> AAWC
+`1.11.6.9` -> AAWC Dependencies. After the completed live session, all **502**
+workspace source entries and all **501** installed payload/inner-descriptor
+entries remained byte-identical to the manifest; the launcher-managed outer
+wrapper is excluded from post-live raw-byte parity. Focused evidence is under
+`evidence/stage6/AAWC_1.11.6.9_LIFECYCLE_LIVE_20261126/`: the retained
+`autosave_exit.ck3` SHA-256 is
+`C843AAAF2E75874951D305F9B98F377277D6001C02F34A02291D36E53F02356A`,
+the compressed error-log SHA-256 is
+`4AF566AC8AE99CF067A3A983F3090516CD1FC924F371306FE0D3D7DA429BD929`,
+and `live_validation.json` contains the exact observed transition and
+population-accounting reconciliation. CK3 exited normally after the reload
+check; no publication, tag, push, or remote state change occurred.
+
+## Building-icon redraw inventory and vanilla texture contract (2026-11-26)
+
+The active AAWC building icon surface is complete and must be treated as one
+redraw scope: **171/171** `type_icon = "aawc_*.dds"` references resolve to a
+corresponding file under `gfx/interface/icons/building_types/`, with no orphaned
+reference or orphaned AAWC DDS. The mapping is authoritative in the runtime
+definitions: the 131 playable Stage 3 chains are the exact `chainOrder` map in
+`scripts/generate_aawc_stage3_icons.ps1` and their 771 tier references are in
+`common/buildings/zz_aawc_stage3_catalogue.txt`; the other 40 active files are
+the paired A/B regional-blocker families referenced by
+`common/buildings/zz_aawc_regional_blockers.txt`. Thus the redraw must not
+silently omit either a Stage 3 chain or an active blocker family.
+
+The reported mounted-training image is
+`gfx/interface/icons/building_types/aawc_cavalry_courses.dds`. It is referenced
+only by `aawc_cavalry_courses_01` through `_07` in the Stage 3 catalogue and is
+localized as **Mounted Training Fields**. Its replacement must therefore show a
+legible mount/training subject, rather than an abstract silhouette.
+
+Local CK3 1.19.0.6 vanilla evidence establishes the native asset contract:
+generic `icon_building_stables.dds` is **150 x 130** pixels, while the local
+vanilla `icon_building_*.dds` set also contains **151 x 130** and **168 x 146**
+assets; all sampled assets have no mipmaps and use uncompressed 32-bit BGRA
+(`DDS_PIXELFORMAT` flags `0x41`; no FourCC; masks R `00FF0000`, G `0000FF00`,
+B `000000FF`, A `FF000000`). New AAWC chain artwork must use the common generic
+150 x 130 frame unless a documented vanilla reference calls for another native
+size. Alpha must carry the transparent background and the meaningful painted
+subject; building definitions reference only the basename in `type_icon` and CK3 resolves it from
+`gfx/interface/icons/building_types/`. The current AAWC 256 x 256 black-RGB
+silhouette layout is not the vanilla contract. Replace both its generator and
+its current project-layout test rather than preserving them. This is a
+documentation/evidence update only: per the versioning policy, no mod version
+or package is created until the shipping asset payload changes.
+
+## Stage 6 exact-build hook and casualty feasibility (2026-11-26)
+
+The target remains **CK3 1.19.0.6**. Its exact `ck3.exe` has SHA-256
+`2D00FF3101EF70B566F2FCBAE292F09263199C80E9DC8F139B82D7D96F83DB86`,
+Titus revision `6b540d23dbb0ae5f6a2ccc155338feabbaf64bbc`, and Jomini revision
+`dd929f86eb389a5a01102593e080f181b5c01986`. Exact-build binary script
+documentation corrects the earlier callable-origin uncertainty:
+`regiment_station` is registered with the description **“Get regiment's
+station province.”** It is a Regiment -> Province scope link, not the
+`stationed_holding` game-concept alias. Stage 6 must read it from the exact
+regiment scope; a null link means unstationed and forbids recruitment/refill.
+The ledger retains the last reconciled Province so a changed link routes the
+next debit to the new holding while the old stored holding receives the
+documented cleanup/return treatment. The prior live distinct-holding result
+(regiment16786629, origin4715 ->5436) corroborates the native station change;
+the implementation candidate must still log a scripted `regiment_station`
+read matching native UI/save before activation.
+
+The exact-build roles of the other named candidates are now frozen:
+
+- `every_maa_regiment` is the canonical owner inventory, but its order and a
+  regiment's type are never identity. Each ledger slot binds a saved exact
+  regiment reference. The 1.11.6.1 probe proved that reference survives
+  stationing, troop mutation, resize, stand-down, save/reload, and personal
+  succession; destruction invalidates it without substituting a same-type
+  duplicate. AGOT destroy/recreate ownership paths therefore close the old
+  ledger and register a new identity rather than carrying counts by type.
+- `every_army_maa_regiment` is usable only after an exact Army is in scope.
+  Vanilla uses it in `army_on_actions.txt` to inspect and change the troops of
+  regiments in that Army. Combat capture uses `include_hired = no`; it is not
+  a substitute for owner-wide durable enumeration.
+- `on_combat_unit_join_side` is an exact late-arrival hook: root is the Combat
+  side and `scope:army` is the joining Army after it has joined an already
+  active battle. `on_combat_start` captures starting armies on both exact sides;
+  the join hook adds each late Army's exact personal regiments at join-time
+  counts. A late regiment never inherits the battle-start baseline.
+- `maa_current_troops_count` and `maa_max_troops_count` are exact Regiment
+  values. The target binary describes them as current and maximum soldiers,
+  vanilla/AAWC use them, and retained live saves prove count, resize, refill,
+  persistence, and destruction observations. A maximum change or count increase
+  inside a battle window invalidates casualty estimation.
+- `refill_maa_with_provisions_effect` is **only a scripted positive control**.
+  Vanilla explicitly spends domicile provisions and calls
+  `change_maa_troops_count`; invoking it proves that the scripted request can
+  refill, not that background refill is blocked. `conditional_maa_refill = yes`
+  is the effective government control for conditional/manual refill. The prior
+  live tribal branch stayed0/10 across two month boundaries with the manual-only
+  UI, while the unflagged republic/city fixture naturally grew161/200 ->181/200.
+  Stage 6 must cover every supported effective government with the conditional
+  rule, then add troops only after an exact-station population debit succeeds.
+
+No direct reliable per-regiment casualty source is usable in the exposed
+1.19.0.6 script surface. The exact executable and `common/on_action` corpus
+contain no MAA/regiment casualty callback or per-regiment loss value.
+`on_combat_end_winner`/`loser` expose Combat-side roots and the wipe flag, not
+per-regiment losses. The retained completed battle has type/phase aggregates
+and separate durable-regiment current counts, but no persistent link between
+them. Ongoing-save `soft_casualties` and internal binary hard/soft-casualty
+strings do not provide a demonstrated callable per-regiment cause bridge. This
+is a bounded exposed-API finding, not a claim of engine-wide impossibility.
+
+The approved fallback is therefore explicitly an **estimate**. At
+`on_combat_start`, register the exact Combat and capture each starting Army by
+visiting both combat sides, their participants, and only an owned Army whose
+`involved_combat_side` equals that exact side. Enumerate its personal regiments
+with `every_army_maa_regiment`. The late-join hook performs the same capture for
+its supplied `scope:army`. Store exact regiment reference, combat reference or
+sequence, owner, station Province, type as a sanity value only, current count,
+maximum count, and invalidation flags in bounded owner-side ledger slots. Run
+commit from `on_combat_end_winner` only and traverse winner plus enemy side;
+the loser callback never commits, and a processed flag plus record clearing
+makes repeated processing idempotent.
+
+For the same exact durable regiment only, estimated battle loss is
+`pre-or-join count - end count` when positive. Reject rather than debit if the
+exact identity is missing/ambiguous; if owner, station, type sanity value, or
+maximum changed; if any refill, resize, transfer, unstation/reassignment,
+disband, destruction, or recreation occurred; if another/overlapping battle is
+ambiguous; or if the delta includes pre-start/post-end attrition. A noncombat
+drop has no matching active battle record and books nothing. Matching by type,
+owner-plus-type, or enumeration position is forbidden; completed-battle type
+aggregates are never rounded into regiment deaths; one battle is never booked
+twice. These boundaries include late arrivals but intentionally prefer a missed
+estimate to a false demographic debit.
+
+Machine-readable exact-build paths, hashes, hook verdicts, lifecycle evidence,
+and the complete reject list are retained in
+`evidence/stage6/AAWC_1.11.6.2_STAGE6_HOOK_FEASIBILITY.json`. This investigation
+changes no shipping payload, installation, or package, so the documentation-only
+update remains version **1.11.6.2** under the versioning policy. It establishes
+the implementation strategy; it does **not** complete Stage 6 or replace the
+required fresh-campaign implementation validation.
+
+## Stage 6 assigned lifecycle evidence complete (2026-11-23)
+
+**Unchanged candidate 1.11.6.1: eligible-government reinforcement PASS.**
+In the isolated CK3 Test campaign branch, AI ruler Malon (36234) remained a
+republic ruler with a city capital. Native bowmen regiment **16786607** increased
+from **161/200 at7900.4.25 to181/200 at7900.5.13**, preserving its ID, owner,
+type and maximum. CK3 loaded the exact endpoint and saved again while paused
+on the same date; the complete regiment record remained identical. Companion
+light footmen16786606 remained unchanged. Reload was within PID74468, not a
+cold restart. The previously recorded personal succession and reload result
+(4/4 assertions, IDs16786606/16786607 retained across34962->36234) is preserved.
+Together these satisfy the assigned reinforcement/ownership lifecycle criterion.
+
+The eligible test fixture was explicitly constructed in an isolated save:
+checkpoint14->15 changed only36234's government to republic; native load/resave
+produced17; fixture19 changed only capital b_cresthaven/province3371 from
+tribal_holding/tribe_01 to city_holding/city_01. No regiment record or count was
+edited. Native gameplay produced20, and save/reload produced21. Earlier
+government-only attempts reverted to tribal and were not accepted as stable
+eligibility proof. This changes the setup assumption: a compatible capital was
+needed for this successful republic fixture. An initial malformed fixture BOM
+caused a load crash; preserving native encoding/header fixed that setup error.
+No mod defect or new required repair is inferred from it.
+
+The current process executed `AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN` at22:47:37
+through TEST S6 02 after reload. That snapshot does not mutate regiment counts;
+no refill decision was invoked. Source and installed inner payloads each match
+all497 receipt hashes; archive SHA256 remains
+`FC33A0647DE7B8BB90D0ED39F5EF8DD0F8CE27E26078B9C7B7A55C47DDD59854`.
+**13/13 targeted native/fixture/provenance checks PASS.** Exact excerpts are recorded in
+`evidence/stage6/AAWC_1.11.6.1_LIVE_LIFECYCLE_20261123.json`, under
+`eligible_government_reinforcement_continuation`. Raw checkpoints15-21 and the
+runtime log are retained in ignored `playtest/stage6-native-20261123/1.11.6.1/`;
+original checkpoints01-14 are preserved. No production, install, package or
+version change; only existing master/evidence documentation updated.
+
+**D9 remains BLOCKED / NO FALLBACK; all Stage 6 gated behavior stays inactive.**
+This evidence does not establish exact casualty accounting, callable ownership
+continuity, every government, pirate recreation or administrative transfer.
+No casualty attribution was retested and nothing was published. Repeating
+reinforcement or personal succession solely to close this assigned criterion
+is now obsolete. No new required follow-on or ambiguous product decision arose.
+The historical incomplete statements below describe earlier checkpoints and
+are superseded for this assigned criterion. CK3 is paused at the system menu
+after checkpoint21.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify eligible regiment reinforcement and reload","preconditions":"Isolated CK3 Test .1 branch; republic AI ruler with city capital; exact native regiment161/200","steps":["Load isolated fixture","Run across monthly boundary","Pause and save endpoint","Load exact endpoint","Observe same paused date","Run snapshot for version marker","Save reload checkpoint"],"verification":"Same regiment16786607/owner36234 increased161->181 and persisted181 after reload; republic retained"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.1","pid":74468,"before":"7900.4.25","after_and_reload":"7900.5.13","checkpoints":[19,20,21],"reinforcement":"PASS","reload":"PASS same process","gate":"D9 BLOCKED / NO FALLBACK","end_state":"paused system menu"}
+
+## Stage 6 lifecycle continuation: personal succession (2026-11-23)
+
+Unchanged **1.11.6.1**, CK3 PID67908, isolated fresh-campaign branch.
+Native debug Slay Character / No Killer triggered Gwayne Hopeo (34962) to
+Malon (36234) succession at7900.4.25. Light footmen **16786606** (100) and
+bowmen **16786607** (161/200) retained their exact IDs, types and counts;
+only owner changed. Checkpoint13 was loaded through CK3 Load Game, the paused
+map rendered the successor crest, and checkpoint14 was saved. **4/4 targeted
+native assertions PASS**: both exact owner substitutions and both unchanged
+post-reload records. This proves personal serialized identity preservation,
+not pirate recreation, administrative transfer, or a callable owner reference.
+Reload was within the same process, not a cold restart.
+
+Raw saves12-14 are retained under ignored playtest/stage6-native-20261123/1.11.6.1;
+hashes/excerpts/checks are in AAWC_1.11.6.1_LIVE_LIFECYCLE_20261123.json,
+ownership_succession_continuation. Fresh source/install comparison passed all
+497 inner files; same-process executed .1 marker remains in the retained runtime
+record. No code, package, installation or version change; no publication.
+
+**Task not complete:** eligible-government reinforcement still requires runtime
+evidence. Source inspection confirms feudal, tribal and administrative (among
+other player governments) all set conditional_maa_refill=yes in this candidate;
+merely changing among them does not establish natural eligibility. Republic,
+theocracy and some other governments lack that flag, but lack of the flag alone
+is not runtime proof. No government or save was edited during this continuation.
+D9 remains **BLOCKED / NO FALLBACK**, with all Stage 6 gated behavior inactive.
+CK3 remains paused at the system menu after checkpoint14. No new product decision
+or separate required goal arose; continue this same reinforcement objective.
+
+COMPUTER_USE_PATTERN: {"goal":"Observe personal regiment succession and reload","preconditions":"Preserved isolated paused .1 campaign; target ruler with visible primary heir","steps":["Open ruler portrait interactions","Slay Character / No Killer","Observe successor notification","Save local checkpoint","Load exact checkpoint","Observe paused map","Save reload checkpoint"],"verification":"Two native regiment IDs preserved, owner changed, exact records survived reload"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.1","pid":67908,"date":"7900.4.25","before_owner":34962,"after_owner":36234,"regiments":[16786606,16786607],"native_checks":"4/4 PASS","reinforcement":"NOT RUN for eligible government","end_state":"paused system menu"}
+
+
+## Stage 6 bounded combat attribution verdict (2026-11-23)
+
+Candidate **1.11.6.1 unchanged**. The existing isolated fresh-campaign branch
+ran a real field battle at Sun's Descent (province3373), 7900.2.18 to 7900.4.12,
+against Cresthaven. Firsthand UI showed combat on7900.3.5 and defeat/retreat
+when paused on7900.4.25. Native saves11 (precombat7900.2.13) and12 (postcombat)
+retain the completed battle and individual regiment records. Sky capture
+recovered; one conversion failure required successful window reselection.
+CK3 PID67908 remains paused at the system menu with the postcombat save retained.
+
+**Exact classified regiment casualty attribution: FAIL acceptance.** Native
+regiments16786656,16786668,16786843 retain owner34693 and change respectively
+80 to 76, 194 to 154, 96 to 78. These are exact serialized counts, NOT a classified loss
+ledger. Completed combat16777216 has `main_losses`, `pursuit_losses_maa` and
+`pursuit_losses_self` by troop type, but no persistent regiment ID or origin
+link. Its fractional phase statistics are not assumed to equal permanent deaths.
+For example, longbowmen show main_losses23.9998 and pursuit_losses_self0.55944,
+with initial_count80/final_count76. No rounding, type-based join, count-delta
+classification or aggregate substitute is permitted. Original diagnostic ram
+16786629 remains0/10: it supplies no positive casualty observation.
+
+Other ongoing battles in the same save serialize combat regiment references
+and `soft_casualties`; these are an explicitly retained limitation on the
+negative finding, not proof of a callable persistent MAA-to-classified-cause
+bridge. Engine-wide impossibility is NOT claimed. The required exact datum
+remains absent from the demonstrated completed-battle attribution path.
+
+**9/9 native evidence checks PASS; 10/10 existing probe boundary tests PASS.**
+These pass evidence integrity, not D9. The same running process log contains
+executed `AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN` markers (including21:51:33),
+independent of launcher metadata. Fresh hash comparison matches all498 source
+and archive entries and497 installed inner entries to the install receipt;
+outer launcher path normalization is excluded from inner-payload equality.
+Archive SHA256 remains FC33A0647DE7B8BB90D0ED39F5EF8DD0F8CE27E26078B9C7B7A55C47DDD59854.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.1_COMBAT_ATTRIBUTION.json` contains native
+excerpts, hashes, observation/interpretation separation and checks. Reproduce
+native checks with `python -B evidence/stage6/verify_combat_probe.py`. Raw saves
+and runtime log remain ignored under `playtest/stage6-native-20261123/1.11.6.1/`;
+disposable extracted save text was removed. No payload/version/install change,
+production support/replenishment/casualty/stationing activation, push, tag or
+publication occurred. Existing legacy behavior is unchanged.
+
+**D9 remains BLOCKED / NO FALLBACK.** The task to produce a field battle is now
+satisfied; repeating war/siege-only setup is obsolete. This bounded casualty
+probe does not complete eligible-government reinforcement, ownership/recreation,
+callable origin or broader lifecycle closeout. Those existing tasks are unchanged;
+no new design decision or independently required repair was discovered.
+
+COMPUTER_USE_PATTERN: {"goal":"Capture native regiment combat evidence","preconditions":"Isolated .1 campaign paused with own and hostile armies visible","steps":["Save precombat locally","Select own army and right-click hostile army","Unpause and inspect battle","Pause after result","Save postcombat locally"],"verification":"Observed field battle and defeat; native completed battle plus persistent regiment counts"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.1","process":67908,"before":"7900.2.13","battle":"7900.2.18 to 7900.4.12","after":"7900.4.25","native_checks":"9/9 PASS","exact_classified_attribution":"FAIL acceptance","end_state":"paused system menu; save12 retained"}
+
+## Stage 6 distinct-holding continuation and capture blocker (2026-11-23)
+
+Candidate **1.11.6.1** remains unchanged. Restored preserved damage branch03;
+native debug Take Domain supplied Rustbarren as a second owned holding. Native
+station reassignment then changed original regiment **16786629** from Fieldmont
+**4715** to Rustbarren **5436**, with owner34693 and current0/max10 unchanged.
+UI rendered the new station; native checkpoint10 corroborates it. **6/6 targeted
+native-save assertions PASS**. This closes the distinct-holding observation,
+not callable exact-origin access or regiment ownership-transfer acceptance.
+
+A native debug war against Gwayne Hopeo of Cresthaven was declared; the army
+marched and besieged Cresthaven. Last observed 7900.2.13: 1457 besiegers,129
+garrison,10 siege weapons; UI explicitly reported 14 monthly siege-attrition
+casualties. This is army-level UI evidence, not classified exact regiment losses.
+No field battle was observed. No aggregate substitution was introduced.
+
+Desktop capture repeatedly failed with Direct3D conversion deadlines. Final
+Sky window-reselection retry failed; the alternative cua_repl entrypoint briefly
+recovered siege inspection, then also timed out waiting on the capture channel.
+Input stopped after that failure. CK3 remains running; final army-selection
+outcome is unknown. Pause was requested and subsequent observed dates stayed
+7900.2.13. Checkpoint10 preserves the safe prewar second-holding branch; original
+checkpoints01-09 remain intact. No further restart or force-close was performed.
+
+**D9 remains BLOCKED / UNVERIFIED / NO FALLBACK.** Real combat/classified losses,
+eligible-government natural reinforcement, personal/title/pirate regiment
+transfer/recreation, and final cleanup/closeout remain required. No new repair
+or design decision arose. A separate second-holding setup task is now obsolete;
+resume checkpoint10 after reliable screenshot capture returns. Evidence:
+`evidence/stage6/AAWC_1.11.6.1_DISTINCT_HOLDING_CONTINUATION.json`.
+No code/package/version change, activation, repair, push, tag or publication.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify distinct-holding regiment reassignment","preconditions":"Preserved damage checkpoint; debug mode; disposable campaign","steps":["Load damage branch","Stand down army","Neighbor interaction Take Realm -> Take Domain","Military retained regiment -> station picker -> Rustbarren","Save native checkpoint"],"verification":"UI Rustbarren; same native16786629 owner34693 origin4715->5436"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.1","checkpoint":"10-distinct-holding.ck3","native_assertions":"PASS 6/6","combat":"War and siege observed; battle not observed","capture":"Sky recovery failed; alternate capture timed out","gate":"BLOCKED / UNVERIFIED / NO FALLBACK"}
+
+
+## Stage 6 continuation: monthly negative test and cleanup (2026-11-23)
+
+Candidate remains **1.11.6.1**; no payload edits, repairs, version bump,
+reinstall, or publication. Preserved damage checkpoint 03 was copied into a
+separate local load slot and loaded in the existing CK3 process 67908. The
+original seven checkpoints remain intact. Native stand-down then simulation
+from 7899.8.19 through 7899.10.9 crossed two month boundaries with monthly
+reinforcement checked. The original 16786629 remained stationed at Fieldmont,
+origin 4715, current 0 / max 10. UI explicitly reports **Your Government can
+only Manually Reinforce troops**. This is a completed negative test for this
+government, not proof of natural replenishment or engine-wide impossibility.
+The 80-man longbow regiment is full-sized, not understrength.
+
+At 21:51:33, the native snapshot executed the 1.11.6.1 version marker, one
+owner-reference match, five unraised observations, and BELOW MAX CAUSE UNKNOWN.
+Thus reference continuity survived this branch's reload and monthly simulation;
+no classified loss cause or callable origin was established. Assignment picker
+inspection showed the current Fieldmont station and rejected an outside-domain
+target. This ruler owns one holding; a second owned holding is still required
+for the distinct-holding transition test.
+
+TEST S6 09 cleanup executed and removed the mutation decisions. Native save
+09 contains **zero** aawc_s6_probe mentions versus six in precleanup save 08;
+both exact regiment records are unchanged. **5/5 new native assertions pass**.
+Saves and log snapshots stay ignored under playtest/stage6-native-20261123/1.11.6.1;
+hashes/excerpts are in AAWC_1.11.6.1_LIVE_LIFECYCLE_20261123.json. Cleanup clears
+references/flags only; it does not undo fixture stimuli. The precleanup branch
+is preserved for further testing. CK3 is paused at the system menu on 7899.10.9.
+
+**D9 remains BLOCKED / UNVERIFIED / NO FALLBACK.** Real combat and classified
+losses, natural reinforcement under a permitting government, distinct-holding
+reassignment, personal/title/pirate ownership and recreation remain unfinished.
+Final session closeout follows those tests. No demonstrated defect was repaired,
+no new design choice was made, and no separate downstream repair task is justified
+by this negative reinforcement test. Existing gameplay activation tasks remain
+gated. Repeating the same government's monthly wait is now obsolete; remaining
+reinforcement work needs an eligible native route. This is an intermediate
+checkpoint, not completion of the frozen lifecycle acceptance contract.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify monthly negative result and diagnostic cleanup","preconditions":"Preserved .1 damage save, disposable campaign, existing CK3 process","steps":["Load separate copy of damage checkpoint","Disband All","Run across monthly boundaries","Inspect exact regiment and government restriction","Save local precleanup checkpoint","Run TEST S6 02 then TEST S6 09","Save cleaned checkpoint"],"verification":"Exact original ID/origin/current persisted; runtime version and reference match; cleanup removes all probe state without changing regiment records"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.1","process":67908,"ruler":34693,"start":"7899.8.19","end":"7899.10.9","reinforcement":"0/10 unchanged; government manual-only","cleanup":"PASS zero probe mentions","native_assertions":"PASS 5/5","remaining":"combat, permitted natural reinforcement, distinct holding, ownership/recreation"}
+
+
+## Stage 6 live probe: fresh 1.11.6.1 checkpoint (2026-11-23)
+
+The Account Linking blocker is resolved: No was clicked under the user's current
+explicit instruction. A fresh CK3 1.19.0.6 campaign now supplies firsthand
+runtime **1.11.6.1** markers, seven hashed native saves, and lifecycle evidence.
+Original regiment 16786629 remains the unique callable reference despite creation
+of same-type regiment 16786646, stationing at Fieldmont (serialized origin 4715), raising,
+controlled damage from 5 to 0, refill/grow to 20, native shrink to 10, and standing down.
+Native replacement at Fieldmont removes the original origin and assigns 4715 to
+the duplicate. These are exact individual regiment observations, not estimates.
+Cold restart into process 67908 preserved the original callable reference (one
+match, no recapture) and both native IDs/assignment states. Destruction then
+removed only original 16786629, left duplicate 16786646 stationed at 4715,
+and yielded zero reference matches among four regiments without substitution.
+The invalid reference remains serialized; no ownership/recreation guarantee
+is inferred from this bounded result.
+
+Focused tests pass 10/10, exact package/install parity passes 498 entries, and
+native checkpoint assertions pass 17/17. **D9 stays BLOCKED / UNVERIFIED /
+NO FALLBACK**: callable exact holding access and classified loss causes are not
+proven. Real combat, natural reinforcement, distinct-holding reassignment,
+personal/title/pirate ownership routes and final cleanup remain pending.
+No gated gameplay was activated, no defects repaired, and no payload/version or
+remote publication changed. Existing dirty work remains preserved.
+
+Current details: [Stage 6 status](../evidence/stage6/NATIVE_LIFECYCLE_STATUS.md),
+`evidence/stage6/AAWC_1.11.6.1_LIVE_LIFECYCLE_20261123.json`.
+The account-blocked continuation below is retained as superseded history.
+
+## Stage 6 .1 continuation: preserved candidate, live probe blocked (2026-11-23)
+
+The authoritative dirty `AAWC-dev` checkout on branch `1.11` still contains
+**1.11.6.1**, installed in the existing Test slot. Fresh continuation checks pass
+**10/10** focused tests and exact **498/498/498/498** source/archive/manifest/
+install parity, clean CRC, matching versions and zero differences. Baseline
+**1.11.5.17** and both dirty checkouts are preserved. No mod payload changed,
+so no further version, rebuild or reinstall was made.
+
+Real CK3 **1.19.0.6**, launched with `-debug_mode`, remains running as PID
+**41856** at the main menu. Direct inspection twice confirms the **Account
+Linking** dialog still asks to overwrite an existing Steam link. The user was
+asked to click **No**. Computer Use guidance says "Do not automate user
+authentication dialogs"; no input/account action was sent. Preserve the running
+session. Fresh .1 campaign, fixture enablement, runtime version marker, every
+lifecycle step, ownership/recreation and cold reload remain **NOT RUN**.
+
+Source inspection confirms AGOT pirate succession creates new same-type
+regiments and destroys originals, requiring a distinct recreation test.
+Combat-side/army hook declarations and station-related concept aliases do not
+establish exact callable holding origin or classified regiment losses. These
+are bounded source findings, not proof that CK3 cannot expose another route.
+D9 remains **BLOCKED / UNVERIFIED / NO FALLBACK**. All Stage 6 production
+accounting and ten training inputs remain inactive. Approved per-level
+allowances, building/type cost mappings and throughput are separate unresolved
+prerequisites. No later-stage work or remote publication occurred.
+
+The complete feature/prerequisite/acceptance allocation and pending lifecycle
+matrix are in [Stage 6 status](../evidence/stage6/NATIVE_LIFECYCLE_STATUS.md).
+Fresh verification and hashed source excerpts:
+`evidence/stage6/AAWC_1.11.6.1_CONTINUATION_REVIEW.json`. Original install/startup
+receipts remain retained. Resume this same session after user dismissal; do not
+duplicate CK3 or mistake source/install version parity for the unexecuted
+runtime marker.
+
+## Stage 6 native diagnostic 1.11.6.1 ? in progress (2026-11-23)
+
+Stage 6 remains the next unfinished stage. The preserved dirty `AAWC-dev`
+checkout now contains **1.11.6.1**, adding default-off disposable-fixture
+manual decisions for enabling/snapshotting/cleaning the regiment probe and
+controlled duplicate creation, troop damage/refill, resize, and destruction.
+All stimuli are player-only, fixture-rule-gated, and explicitly labelled test
+requests rather than native loss-cause evidence. No production/AI callers,
+training inputs, building mappings, or population accounting were enabled.
+
+A fresh 1.11.6.0 campaign was directly entered as Chieftain Lysarion of The Arm
+at 14th Eighth Moon, 1 A.D.; its military UI showed one unstationed 100-man
+regiment. The scripted lifecycle did NOT run: console shortcuts sent through
+both supported input interfaces failed to open the console. A mouse-driven
+local baseline save was verified (SHA-256
+`602566FFB233B4D7787748B71DEF1C51893D1CF3CBEE7A62FDF1346909F254F8`),
+then the campaign exited without an exit autosave. The .1 decision controls remove that console-entry dependency for
+the covered actions. These source changes are not native runtime proof.
+
+The reference now uses a separate capture latch, preventing implicit replacement
+selection if the engine drops a destroyed regiment reference. Probe text gains
+native UTF-8 BOM encoding. Focused checks pass **10/10**: caller boundary,
+read-only snapshots, reference latch, manual/default-off/AI-disabled controls,
+exact-reference stimulus guards, cleanup, ten inactive training inputs, and
+localization/encoding, fixture default, and byte-preservation of every baseline
+gameplay file. Package/install parity passes **498/498/498/498**, clean CRC,
+matching .1 descriptors and zero missing/extra/changed entries. Archive SHA-256:
+`FC33A0647DE7B8BB90D0ED39F5EF8DD0F8CE27E26078B9C7B7A55C47DDD59854`.
+The controlled installer ran only after CK3 closed. The .1 live checks are
+**NOT RUN**; CK3 remains closed at this checkpoint.
+
+D9 stays **BLOCKED / UNVERIFIED / NO FALLBACK**. Exact callable holding origin,
+assignment/reassignment, ownership/recreation continuity, classified losses,
+and save/reload remain unproven. Separate per-level building/type/throughput
+authority is still missing. No Stage 7 work or remote publication occurred.
+See [Stage 6 status](../evidence/stage6/NATIVE_LIFECYCLE_STATUS.md) for the bounded
+continuation and receipts; the baseline 1.11.5.17 archive remains preserved.
+
+## 1.11.5.17 live building-presentation acceptance (2026-11-23)
+
+AAWC **1.11.5.17** is the exact candidate installed and directly reviewed in
+CK3. The controlled install used
+`release/AGOT_Alternate_World_Compatch_1.11.5.17.zip` (SHA-256
+`CAB198937A67D8738D43B96E542F6857702A4E2B2A97661215527EC0A27E580C`)
+and the 495-entry manifest (SHA-256
+`EA695C529F5182CF34A4009F308DF22E089958D31CAA358351CAB61B871C0E2F`).
+Source/archive/manifest parity remains exact **495/495/495** with clean CRC.
+The active install receipt also records 495 entries. A fresh post-session check
+found 495 installed paths, zero missing and zero extra: all 494 inner/payload
+entries are byte-identical to the candidate, including the inner descriptor.
+The sole outer-descriptor byte difference is expected install metadata: the
+controlled installer writes the absolute active path and the launcher may
+normalize block ordering. Its version `1.11.5.17`, supported game version,
+name, dependencies, replace paths, and resolved candidate directory retain
+semantic parity.
+
+Profile discovery changed one prior assumption. CK3 actually uses
+`C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III`,
+not the similarly named local Documents profile. Before launch, the **Test**
+playset visibly listed and enabled AGOT `0.5.2.1`, AAWC `1.11.5.17`, and AAWC
+Dependencies `1.1.2`. The mistakenly touched inactive profile was restored
+exactly to its backed-up `1.11.2.10` installation (343 entries); its obsolete
+test-install receipt was then moved to the Windows Recycle Bin. The active
+candidate and its receipt were retained.
+
+Focused direct review ran in CK3 `1.19.0.6` at 100% UI scale:
+
+- In a fresh disposable tribal campaign, Runvane Hall's **Tribal Hold** showed
+  Habitation `+7`, Health `+1`, and Settlement Space `+10%`. The Population
+  contributor independently showed `Tribe 1` with the same three values. The
+  log-hall silhouette was readable at normal scale, the flavor ended after its
+  rough-log/stone description, and no effects-location boilerplate appeared.
+- In the retained Pennon fixture, **Horse Pastures 6** showed Habitation `-2`,
+  Opportunity `+4`, Security `+1`, and Settlement Space `-6%`; the Population
+  contributor matched all values and signs. Its horse silhouette was clear and
+  chain-appropriate at normal scale, and its visible flavor contained no
+  boilerplate.
+- In Still Flats, the native **Construct New Duchy Building** panel rendered
+  **High Court And Revenue Offices** with a readable colonnade/court silhouette
+  and **Regional University Hospital** with a distinct institutional-complex
+  silhouette. The High Court preview showed Opportunity `+4`, Health `-1`,
+  Amenities `+1`, Settlement Space `0%`, and compact flavor without the removed
+  effects-location sentence.
+
+No remaining display mismatch was observed in the sampled direct checks. The
+disposable tribal campaign was not saved; CK3 closed normally and the user's
+130% UI scale was restored. Closed-session logs contain zero missing/failed
+loads for an `aawc_*.dds` chain icon. Four diagnostics for the unrelated native
+`icon_building_type_military.dds` remain on `horse_04`, `horse_06`, `horse_08`,
+and `militia_04`; none targets the new chain-specific assets.
+
+Targeted validation passes: icon generator check (131 chain-specific icons),
+icon regression **3/3**, presentation regression **9/9**, building regression
+**16/16**, and deterministic building generation for **131 chains / 771
+definitions**. The live session is intentionally a focused representative
+sample rather than manual inspection of all chains and tiers. Temple Citadel
+remains covered by the automated all-chain display audit but was not reopened
+in this final session. Machine-readable evidence is
+`evidence/stage3/AAWC_1.11.5.17_LIVE_BUILDING_REVIEW_RUNTIME_PARITY.json`.
+
+This closes the prior source-only live-render gap for the repaired Tribe
+display, representative regular/duchy icons, and removed visible boilerplate.
+No commit, tag, push, or publication was performed merely to synchronize
+checkouts. Candidate `1.11.5.17` is handed to human review.
+
+## Stage 3 chain-icon readability refresh - 1.11.5.17 (2026-11-22)
+
+AAWC **1.11.5.17** refreshes the icon primitives for all **131 playable Stage
+3 construction chains** (99 regular and 32 duchy; their 771 tiers continue to
+share the icon belonging to their own chain). The previous generic repeated
+shield/gear/house glyphs were replaced where unsuitable with readable subject
+silhouettes: for example beehive, target, hammer/anvil, barrel, moat, tomb,
+camel, elephant, scroll, caravan court, ship, fish, lighthouse, quarry, tree,
+mill, bath, theatre mask, temple, chain, grain, and amber. Chain-specific
+architectural foundations preserve distinct payloads without using colour,
+micro-dots, or fine linework as an identity cue.
+
+The assets retain the established blocker-derived CK3 interface contract: a
+fully opaque black silhouette on transparent pixels, with no baked frame or
+colour wash, so CK3 continues to provide the enabled-blue and disabled-gray
+plate treatment. All source atlases and 131 runtime DDS files were regenerated
+from `aawc_stage3_icon_primitives.ps1`; generated building `type_icon` mappings
+remain one dedicated `aawc_<chain>.dds` per active chain. The focused icon suite
+confirms the exact 131-chain mapping, no stale generic market icon, 131 unique
+DDS payloads, correct blocker-compatible headers and alpha/RGB channels, and
+inclusion in the release tree. Presentation regression remains green. No
+gameplay, contribution, construction, or balance data changed by this icon
+refresh; it adds no localization change beyond the carried `.16` flavor cleanup.
+
+This is source and package validation, not a fresh CK3 render claim: the
+already-installed test profile remains an older `1.11.4.15` build. The new
+candidate has not been installed or opened in CK3 as part of this bounded icon
+task. Package parity and hashes are recorded in
+`evidence/stage3/AAWC_1.11.5.17_STAGE3_ICON_READABILITY_PACKAGE_PARITY.json`.
+Source/archive/manifest parity is exact **495/495/495** with clean archive
+CRC and matching inner/outer `1.11.5.17` descriptors. Archive SHA-256:
+`CAB198937A67D8738D43B96E542F6857702A4E2B2A97661215527EC0A27E580C`;
+manifest SHA-256:
+`EA695C529F5182CF34A4009F308DF22E089958D31CAA358351CAB61B871C0E2F`.
+
+## Stage 3 building-flavor cleanup - 1.11.5.16 (2026-11-22)
+
+AAWC **1.11.5.16** removes the redundant visible sentence, “Its current
+functional effects are the structural-condition and settlement-space values
+shown below,” from the generated flavor descriptions for every playable Stage
+3 building level and every corresponding first-tier building-type description.
+The compact CK3-style flavor copy now ends after its material/social
+description. Structural-condition and Settlement Space rows remain in the
+separate `effect_desc` tooltip surface; no gameplay contribution, population
+value, sign, prerequisite, or other effect text changed.
+
+The Stage 3 presentation regression now fails if an emitted custom description
+contains the removed sentence or another “shown below” effects-location
+instruction. Deterministic generator parity covers **131 playable chains / 771
+definitions**. A direct comparison to the prior `.15` package confirms exactly
+**902 visible description keys** changed (771 building descriptions plus 131
+building-type descriptions) and all **771 custom effect-localization keys**
+are byte-identical. Retained native/ruin description localization is unchanged.
+No supplemental explanation was added to visible flavor text; existing effect
+tooltips remain the supplemental presentation surface. Package parity and
+archive hashes are recorded in
+`evidence/stage3/AAWC_1.11.5.16_BUILDING_FLAVOR_PACKAGE_PARITY.json`.
+
+## Cross-chain population-effect display audit - 1.11.5.15 (2026-11-22)
+
+AAWC **1.11.5.15** completes the deterministic displayed-versus-applied
+population-effect audit for the current playable Stage 3 catalogue. Every one
+of the **130 non-Tribe playable chains / 769 levels** was checked across four
+shipping layers: the generated building's `effect_desc` key, its rendered
+six-dimension and Settlement Space localization, the validated catalogue row,
+and the production `aawc_stage2_building_contributions_effect` adapter. All
+769 agree exactly. The audited values include **1,418 positive, 1,040 negative,
+and 2,925 zero** dimension/capacity entries; every audited chain contains at
+least one positive and one negative applied value. No custom Stage 3 chain
+required a correction.
+
+The reported native-alias overlap was also traced rather than treated as
+authority to change balance. Exactly two retained native main-line families
+overlap the Stage 3 legacy-ID map: Tribe (`tribe_01`/`02`) and Temple Citadel
+(`temple_citadel_01` through `04`). In the gameplay adapter, each native ID and
+its `aawc_` counterpart intentionally share one `OR` branch, so either physical
+definition receives the same reviewed contribution and even simultaneous
+presence cannot double-count the chain. This is compatibility plumbing, not an
+annexed extra contribution or a demonstrated gameplay defect; the adapter,
+catalogue, construction data, and balance values remain unchanged.
+
+The Temple Citadel display lead did reveal a second presentation defect. Its
+four retained tooltips used the same independent tier arithmetic already found
+on Tribe, despite gameplay applying the `aawc_temple_citadel` rows. The
+generator now bridges both verified native-alias families to their exact
+catalogue authority. Temple Citadel now displays tier 1 Health `+1`, Amenities
+`+2`, Settlement Space `-0.5%`; tier 2 Health `+1`, Amenities `+4`, Settlement
+Space `-1%`; tier 3 Opportunity `-1`, Health `+2`, Amenities `+7`, Settlement
+Space `-1.5%`; and tier 4 Opportunity `-1`, Health `+3`, Amenities `+9`,
+Settlement Space `-2%`. Tribe retains its `.14` correction. The only
+non-descriptor shipping payload change from `.14` is retained-building
+localization, and a counterfactual compiler regression proves that all other
+generated artifacts are byte-identical when the presentation bridge is
+removed.
+
+Focused Stage 3 presentation and adapter validation passes **20/20**. The new
+cross-layer regression checks every non-Tribe playable chain, every positive
+and negative sign, exact production-adapter parity, all six retained native
+alias levels, simultaneous native/`aawc_` presence without double-counting,
+and the absence of any third retained-main-line overlap. The
+generator `--check` confirms deterministic parity for **131 chains / 771
+definitions**. Package and hash evidence are recorded in
+`evidence/stage3/AAWC_1.11.5.15_POPULATION_DISPLAY_AUDIT_PACKAGE_PARITY.json`.
+Source/archive/manifest parity is exact **495/495/495**, both source and
+archive descriptors report `1.11.5.15`, and the archive has no CRC failure.
+Archive SHA-256:
+`1A858CD7243A512AC4F6E8D814C05AD5884C54D2F893C1867CDBEEB38A664599`;
+manifest SHA-256:
+`743F2AF974B4E0B9699BE8CF14131453B2AC22B662AE22E2686572265487E12E`.
+This source audit does not claim a fresh rendered CK3 tooltip; installing and
+opening the `.15` candidate remains part of the broader live building-review
+workflow.
+
+## Versioning policy and 1.11.5.13 audit (2026-11-22)
+
+**Version numbers represent substantive installable-mod changes only.** An AAWC
+version may be incremented only when the shipping CK3 payload gains a
+game-facing code/content change: for example, a change under
+`mod/AGOT_Alternate_World_Compatch/` to scripted behavior, game data,
+localization, GUI, graphics, audio, map content, or load-affecting descriptor
+configuration. A version-line-only descriptor edit is metadata, not a
+substantive payload change, and cannot justify an increment.
+
+Documentation, README edits, catalogues and design notes, evidence receipts,
+generators, tests, release manifests/archives, Git publication checks,
+playtest fixtures, and workspace cleanup are supporting-repository work. They
+must retain the current AAWC mod version: they do not change either descriptor,
+create a replacement archive, tag, commit, or remote publication merely to
+record that work. Descriptor fields that only carry a version, packaging path,
+or formatting are likewise insufficient; a descriptor change qualifies only
+when it materially changes CK3 loading/configuration behavior.
+
+**Immediate-boundary audit: 1.11.5.12 to 1.11.5.13.** The prior completed
+payload is the retained, directly tested `.12` installation at
+`playtest/stage5-native-routing-1.11.5.12/installed/AGOT_Alternate_World_Compatch`.
+It contains `1.11.5.12` in its inner descriptor. A SHA-256 comparison of every
+non-descriptor inner payload file found **493/493 identical files** against the
+current `.13` source; the only inner payload difference is the descriptor
+version (`1.11.5.12` to `1.11.5.13`). The `.13` documentation also records that
+its work was cleanup plus matching descriptor metadata. Therefore **1.11.5.13
+is a documentation/housekeeping-only repack, not a valid new mod-content
+release under this policy**. This finding does not question the substantive
+Stage 3 and Stage 5 work that occurred before `.12`; it concerns the immediate
+`.12` to `.13` boundary.
+
+The affected published references are commit
+`1c30215f46cc28d9c895f9d18017816fd23a6978`, tag `v1.11.5.13`, and the `main`
+and `1.11` branch tips (including `origin/main` and `origin/1.11`) currently at
+that commit. They remain a historical publication record, but must not be cited
+as a feature/content release. No tag or remote history is rewritten by this
+audit: moving/deleting published refs is externally visible and requires
+explicit owner authorization. The safe remediation is to treat `1.11.5.12` as
+the last valid payload baseline, make no further package or tag for supporting
+work, and issue the next version only together with the next substantive
+payload change. If the owner elects to withdraw the erroneous `.13` ref before
+that change, perform the separately authorized remote/tag correction after
+preserving the audit record; do not replace it with another documentation-only
+version.
+
+**Historical control - 1.11.4.14.** The earlier building-system `.14` is a
+different case and remains a valid content release. Direct CK3 review of
+`1.11.4.13` exposed the visible but unsupported proposal-derived sentence
+`This tier provides ...` in custom-building descriptions. `1.11.4.14` removed
+that emitted localization path from the generator and its generated mod
+localization, leaving only implemented structural-condition and Settlement
+Space information; `test_aawc_stage3_presentation.py` now rejects the former
+sentence. Its recorded source/archive/install/manifest result is exact
+**486/486/486/486** parity at version `1.11.4.14`
+(`evidence/stage3/AAWC_1.11.4.14_LIVE_BUILDING_REPAIR_RUNTIME_PARITY.json`).
+That is substantive shipped player-facing content, not documentation-only
+maintenance. The historic `.14` archive is not retained under the
+single-current-archive policy, so this conclusion relies on its preserved
+parity receipt, the direct-review record, and the maintained regression.
+
+The accessible CK3 test-profile descriptor currently reports `1.11.4.15`, the
+later blocker-style icon repair; it does not contain a `.14` or a
+`1.11.5.14` descriptor. Thus a launcher/main-PC display of `.14` should be
+treated as a separate installed/stale-copy provenance question, not as evidence
+that `.13` was a valid payload increment.
+
+## Tribal population-effect display repair - 1.11.5.14 (2026-11-22)
+
+AAWC **1.11.5.14** repairs the retained native Tribe building's population-
+dimension display without changing any applied contribution or balance value.
+The currently loaded `1.11.4.15` installation deterministically reproduces the
+reported mismatch: `aawc_retained_tribe_01_effects` displays zero for every
+dimension and Settlement Space, while its production Stage 2 adapter applies
+Habitation `+7`, Health `+1`, and Settlement Space `+10%`. The same installed
+paths show tier 2 as Habitation `+3`, Opportunity `+1`, and otherwise zero,
+while the adapter applies Sustenance `-1`, Habitation `+15`, Health `+2`, and
+Settlement Space `+20%`. This is direct inspection of the exact installed
+payload CK3 loaded during the preceding census, not a claim that the holding
+tooltip was reopened in a new live campaign during this bounded repair.
+
+The presentation-path cause was a second, hard-coded tier formula in
+`retained_localization()`. It rendered `(tier - 1) * 3` Habitation and
+`tier - 1` Opportunity with zero values for every other dimension and capacity,
+independently of the reviewed catalogue rows consumed by
+`aawc_stage2_building_contributions_effect`. The generator now bridges only the
+retained native `tribe_01` and `tribe_02` definitions to their `aawc_tribe`
+catalogue contribution rows. The native building overlay still points to the
+same retained localization keys, but those keys now display the exact positive,
+zero, and negative values used by the gameplay adapter. Other retained main
+lines retain their existing presentation source; the reported Temple Citadel
+lead is intentionally outside this Tribe-only repair.
+
+Focused regression coverage parses the production Stage 2 scripted-effect rows
+for both native Tribe IDs, compares all six dimensions and Settlement Space to
+the rendered tooltip, explicitly checks tier 1's positive Habitation/Health/
+space and tier 2's negative Sustenance, and confirms the generated building
+script and runtime metadata are unchanged. The Stage 3 presentation/building
+suites pass **24/24**, and a generator `--check` confirms deterministic parity
+for all **131 chains / 771 definitions**. The only non-descriptor shipping
+payload change from the development baseline is
+`aawc_retained_building_presentation_l_english.yml`; no contribution table,
+scripted effect, catalogue balance row, construction rule, or AI value changed.
+
+The versioned package replaces the superseded `.13` transport under the
+single-current-release policy. Source/archive/manifest parity is exact
+**495/495/495** with matching inner and outer `1.11.5.14` descriptors and no
+archive CRC error. Archive SHA-256:
+`533D3CF118B437CECEE5F2970AEC659186BA688F922557581B197A0134791297`;
+manifest SHA-256:
+`CAA8D515A25FDF8B6935F7FC530CBC05151225C785D1389FEC972283091CBBE5`.
+Evidence is recorded in
+`evidence/stage3/AAWC_1.11.5.14_TRIBAL_DISPLAY_PACKAGE_PARITY.json`. The
+candidate was not installed, and this bounded task does not claim a fresh CK3
+render or certify other building chains' displayed effects.
 
 ## Git publication boundary - 1.11.5.13
 
@@ -10673,3 +12591,1671 @@ The release package identity is **AAWC 1.11.3.10**. `evidence/stage3/AAWC_1.11.3
 AAWC 1.11.3.9 repairs the Stage 3 Powder Magazine eligibility defect observed in the 1.11.3.7 closed-session log and documented during 1.11.3.8 reconciliation. AGOT's effective culture stack does not define the recovered vanilla `unlock_powder_magazines` parameter, so emitting that check produced missing-parameter diagnostics and invalid eligibility for all eight `aawc_powder_magazine_01` through `_08` targets. The generator now substitutes AGOT's supported `innovation_dragon_kiln` specialist-firecraft license, preserving restricted cultural access. Existing settled-holding restrictions, castle/city/church requirements, upgrade topology, and tier-era innovation gates remain unchanged.
 
 The repaired package identity is **AAWC 1.11.3.9**. Focused Stage 3 construction tests verify all eight levels omit the unavailable symbol, permit cultures with `innovation_dragon_kiln`, reject cultures without it, and retain supported holding and tier-era gates. The release package and manifest pass exact **345 source / 345 archive / 345 manifest parity**, matching inner and outer `1.11.3.9` descriptors with clean archive CRC. Evidence is recorded in `evidence/stage3/AAWC_1.11.3.9_PACKAGE_PARITY.json`. This package task does not claim a fresh rendered CK3 session.
+
+## Current playable Stage 3 building-chain census (2026-11-22)
+
+The MiniPC checkout at `C:/Users/sheac/OneDrive/Desktop/AAWC` was inspected before any edit. It is an older dirty working tree whose descriptor is `1.11.2.9`, at commit `c3fdd8a5b2bf4c0138ec695ab0d2cbbf32baab06`, with two local commits and uncommitted Stage 4 work beyond its remote branch. It was not synchronized, overwritten, or modified. The separate development checkout at `C:/Users/sheac/OneDrive/Desktop/AAWC-dev` identifies itself as `1.11.5.13`; it is not the payload currently loaded by CK3.
+
+The CK3 profile descriptor resolves `AGOT_Alternate_World_Compatch` to the normal Documents installation and identifies that installed payload as **AAWC 1.11.4.15**. Direct CK3 evidence reconciles this descriptor with the live process: CK3 `1.19.0.6` reached the AGOT `0.5.2.1` main menu, reported a modified checksum, and its same-session startup log read AAWC-owned localization from `localization/english/aawc_retained_building_presentation_l_english.yml`. CK3 was launched directly from its existing executable to avoid disconnecting a different active Steam session and exited from the main menu without loading or saving a campaign.
+
+The verified playable Stage 3 census is **131 distinct building chains: 99 regular and 32 duchy**. This counts each chain once, not its upgrade tiers. The installed `common/buildings/zz_aawc_stage3_catalogue.txt` contains 771 level definitions and is byte-identical to the development catalogue artifact (SHA-256 `8CD0A21EB8F48783A45A790F343221F507B6F697CF36CCCBFD8D7A73F42283B7`). The matching catalogue provenance divides the 131 chains into 105 inherited lineages and 26 new chains. The inclusion rule is every Stage 3 target chain emitted into that installed catalogue and authorized by the construction overlay. Native/base/AGOT building chains, blocker entries, compatibility aliases or legacy IDs, and individual upgrade tiers are excluded from this total.
+
+There are **zero separate draft-only or review-only chains in the installed playable Stage 3 set**. All 131 catalogue chains are construction-active. The source catalogue still carries historical `pending` semantic-review metadata on all 131 and historical proposed/missing authoring statuses, but `catalogue/stage3/README.md` explicitly records that the later construction overlay supersedes those inert statuses for runtime availability. Those metadata rows therefore do not form an additional non-playable chain set and are not added to or subtracted from the playable total.
+
+This census is provenance and runtime-load evidence only. It makes no claim that every chain was individually opened in the building UI, and it does not treat the reported Tribe-ID, Temple Citadel, icon, boilerplate, or population-display leads as proven gameplay defects. No gameplay file, package, installation, launcher profile, save, Git history, tag, branch, or remote was changed, and no release version was incremented for this documentation-only audit.
+
+## Stage 6 age-band allocation repair — investigation checkpoint (2026-11-27)
+
+The resumed age-band task inspected the current 1.11.6.35 source in AAWC-dev.
+The defect remains: `aawc_reforging_round_military_aging_effect` in
+`aawc_reforging_cohort_rounding_effects.txt` commits actual military movers as
+`aawc_reforging_apportion_allocation_NN_value` plus
+`aawc_reforging_round_military_forced_NN_value`, in descending age-band order.
+It does not migrate the durable character-slot `alloc_age_*` values consumed
+by `aawc_s6_local_release_slot_band_effect`. The repair must use those actual
+committed movers, retain exact persisted Province and regiment identity, update
+young/older allocation totals across 35–39 to 40–44, and prevent incoming
+movers from aging a second time in the same pulse. No gameplay repair or new
+candidate is claimed by this checkpoint.
+
+The supported Computer Use bridge now responds and its window inventory shows
+CK3 without an On-Screen Keyboard window. This does not establish that input
+or installation integrity has been restored: no input was sent, the captured
+game surface was occluded, and no game-time advance or acceptance observation
+was performed. The prior 135-file installed-parity failure remains unresolved
+until freshly audited. The required versioned build/install and live age-band,
+reassignment, unstationing and conservation tests are still outstanding. Prior
+valid lifecycle/building/icon evidence is preserved; no new downstream task or
+product decision is asserted at this investigation checkpoint.
+## 1.11.6.36 age-band allocation migration candidate (2026-11-27)
+
+The Stage 1 military-aging generator now invokes the Stage 6 allocation hook
+at each actual eligible-to-eligible commit, using the sum of the apportioned
+and forced movers. The eight transitions execute in descending source-band
+order; incoming allocations cannot age twice in the same pulse. At 35-39 to
+40-44, the durable slot's young/older totals move with its per-band allocation.
+No parent population, supported troop count, station, or regiment reference is
+changed by this bookkeeping hook. Existing 75/25 release semantics are retained.
+
+The hook searches living character registry records, then checks each exact
+persisted station and regiment slot. It does not infer the payer from the
+current holding owner or unit type. Actual movers form a shared budget consumed
+in registry/slot traversal order, with each transfer bounded by that slot's
+source allocation. Unallocated military movers remain outside regiment ledgers.
+This is bookkeeping attribution within a homogeneous age band, not a second
+aging clock. Age-60 retirement and prior corrupted/stale saves are not repaired
+by this eligible-band change. Global registry traversal cost has not been timed.
+
+Focused verification passes 25/25: five source-executing migration/order checks,
+19 existing local MaA checks, and the Stage 1 large-aging/parent-conservation
+check. The Stage 1 single-province test VM explicitly has no character registry;
+the new scoped migration VM supplies multiple owners, slots and stations.
+These are prototype/static results, not native CK3 acceptance.
+
+Candidate archive and manifest are retained in `release/stage6-age-allocation/`.
+`evidence/stage6/AAWC_1.11.6.36_AGE_PACKAGE_PARITY.json` records exact 506-entry
+source/archive/manifest parity and clean CRC. Archive SHA-256:
+`4B7D26F1ACFCE1F71791727253623CA9CC783A6C9778825C052A88956CDE6B4A`.
+Nothing was pushed or published; unrelated icons and prior evidence remain.
+
+Live acceptance is still outstanding: advance a supported regiment through an
+actual Stage 1 boundary, then reassign and unstation, retain native before/after
+allocations, repeat processing, and reconcile returned civilians plus dispersal
+against parent and total population. Mouse input in the existing CK3 session
+was observed working; Escape did not visibly open its menu. The window Close
+button opened the normal Exit Game dialog with exit autosave unchecked, and
+Exit to Desktop was selected. This observation does not validate the candidate.
+
+Installation checkpoint: CK3 closed normally after its window disappeared and
+process exit completed. The controlled installer backed up the corrupt prior
+AAWC tree and installed 1.11.6.36 into the active OneDrive Documents CK3 mod
+folder. `evidence/stage6/AAWC_1.11.6.36_AGE_INSTALL/selection.json` retains the
+selection and rollback copy; `AAWC_1.11.6.36_AGE_INSTALL_PARITY.json` verifies
+506/506/506/506 source/archive/manifest/install parity. The archive delta from
+1.11.6.35 is exactly the two descriptors, the generated aging effect, and the
+new allocation-aging effect; all icons and other gameplay payloads are identical.
+The old install-corruption prerequisite is resolved for this installed snapshot;
+keyboard input and the required fresh live age-boundary run remain unverified.
+No additional product decision or separate follow-on task was identified.
+
+COMPUTER_USE_PATTERN: {"goal":"Close a paused CK3 test session when Escape does not open the menu","preconditions":"Selected CK3 window; paused disposable test campaign","steps":["Click native window Close","Verify normal Exit Game dialog and unchecked autosave_exit","Click Exit to Desktop","Wait for process termination"],"verification":"CK3 process absent before controlled installation"}
+COMPUTER_USE_TRACE: {"prior_process":21188,"date":"1st of First Moon, 7 A.D.","mouse":"Character Finder closed and normal Exit Game dialog opened","keyboard":"Escape produced no visible menu","exit_autosave":false,"result":"Normal exit completed; no candidate gameplay acceptance claimed"}
+
+### 1.11.6.36 live continuation: dependency-wrapper recovery (2026-11-27)
+The first fresh launch (PID 26068) exited before a menu with native exception
+C0000005 at 22:34:53. Startup rejected `mod/AAWC_Dependencies_Modpack.mod`;
+that outer descriptor was entirely NUL bytes. Its installed inner descriptor
+remained readable (version 1.1.2, matching name and relative installation path).
+No NUL-only text files were found in the dependency payload. The corrupt wrapper
+was retained and restored from that inner descriptor, without changing payloads
+or the three-entry Test selection. This is environment recovery, not an age-band
+feature change; the crash cause itself is not proven by the descriptor finding.
+Crash exception, metadata, logs and both wrappers are retained under
+`evidence/stage6/AAWC_1.11.6.36_AGE_LIVE/`. Post-crash candidate parity passes
+506/506 source/archive/manifest/install in `AAWC_1.11.6.36_AGE_POST_CRASH_PARITY.json`.
+No campaign loaded or age-boundary result was observed in this failed launch.
+Retry PID 20516 now exposes a rendered CK3 loading screen. The retry log no
+longer rejects the dependency descriptor. No menu, campaign, age-boundary,
+reassignment, unstationing or conservation result has yet been observed.
+`continuation.json` retains this distinction. The retry is left loading for
+continuation of this same acceptance task; do not start another CK3 instance.
+The prior assumption that restoring AAWC alone repaired the entire test profile
+was incorrect: the dependency wrapper also required recovery. No gameplay
+payload changed in this continuation, no new candidate version was needed,
+and no separate product-design decision or downstream task is introduced.
+
+COMPUTER_USE_PATTERN: {"goal":"Dismiss an unsent CK3 crash report","preconditions":"Selected and activated Paradox Crash Reporter with Send and Cancel visible","steps":["Click Cancel","Refresh window inventory"],"verification":"Reporter absent from later inventory; no report sent"}
+COMPUTER_USE_TRACE: {"window":460282,"action":"Cancel","result":"Reporter absent at retry inventory; CK3 loading window 1050294 observed"}
+
+### 1.11.6.36 fresh live age-test prerequisite failure (2026-11-27)
+
+Resumed PID 20516 reached the CK3 1.19.0.6 / AGOT 0.5.2.1 / LoV
+1.5.2.13 main menu. A fresh Age of Reclamation campaign was generated with
+Disposable Test Campaign visibly enabled. Player Gaharo Agamio of Naqes
+Embar (native character 35066) remains paused at 7899.8.14. The local fixture
+prepared Hesterion (Province 7585) and Ahrios (7590); created Light Footmen A;
+and the native station UI placed that regiment at Hesterion. One fixture
+recruitment pulse removed native uncharged strength and recorded one supported
+soldier / six classified young adults. This was a recruitment fixture pulse,
+not a Stage 1 aging boundary.
+
+Native save `evidence/stage6/AAWC_1.11.6.36_AGE_LIVE/01-supported-baseline.ck3`
+retains durable regiment 16786668, station 7585, supported troops 1, young
+allocation 6, older allocation 0, and zero lifecycle closures/returns/losses.
+**There are zero slot-01 per-age allocation fields in the entire save.** At
+22:48:40 the retained `baseline-error.log` records six `change_variable`
+failures (empty rather than value type) in `aawc_s6_local_copy_commit_age_effect`
+lines 240-245. Source inspection confirms fresh registration initializes the
+aggregate young/older fields but not the per-age destinations before increment.
+`baseline-findings.json` retains the extracted native fields and save hash
+`4a40703222d00fc802dc633ec4cef115bfc687aee67f910ad701af09a860bdbc`.
+
+Changed assumption: a newly recruited supported regiment does NOT currently
+provide a usable per-age allocation ledger on this exact build. Static VM
+success did not establish this prerequisite. This pre-existing recruitment
+initialization defect must be repaired and live-validated before the age-boundary
+acceptance can be meaningful; it is a separately verifiable prerequisite, not
+permission to expand this task into general Stage 6 certification. The new aging
+hook also increments its destination band without initialization, so that same
+native empty-variable behavior must be addressed within the age-migration repair
+before acceptance. No boundary, reassignment, unstationing or 75/25 conservation
+pass is claimed. Do not reuse this incomplete ledger as an aging success fixture.
+
+No additional payload, version, install, push or publication changed during this
+continuation. Candidate .36 and prior build/install parity remain retained.
+The game is left paused for the same logical task, with a native baseline safely
+saved; no need to regenerate the world merely to investigate. No authoritative
+product-design choice is missing. Downstream acceptance must first require a
+fresh-slot per-age ledger reconciling to its six-adult aggregate, then test real
+Stage 1 aging and the requested lifecycle sequence.
+
+COMPUTER_USE_PATTERN: {"goal":"Establish a fresh native local-regiment baseline","preconditions":"Exact candidate installed; main menu; Disposable Test Campaign enabled","steps":["New Game and Play as Any Ruler","Choose landed ruler and Start","Run LOCAL 01 and LOCAL 02","Military: Light Footmen, station on exact green holding province","Run LOCAL 04 once","Bottom game-menu button, Save Game locally"],"verification":"Native save retains durable regiment, exact station and one six-adult recruitment; per-age ledger fails prerequisite"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.36","pid":20516,"ruler":35066,"regiment":16786668,"station":7585,"second_holding":7590,"date":"7899.8.14","observed_soldiers":"1520 to 1421","native_supported":1,"native_young_allocation":6,"native_per_age_fields":0,"keyboard":"Escape did not close Decisions; mouse game-menu button worked","result":"Fresh baseline retained; age/lifecycle acceptance pending prerequisite repair"}
+
+## 1.11.6.37 durable allocation initialization repair (2026-11-27)
+
+Fresh supported Light Footmen registration now explicitly initializes all nine
+eligible per-age slot fields before processing recruitment. The bounded commit
+copy materializes a nonpositive/empty destination with a literal positive set;
+existing positive allocations accumulate without reset. Stage 1's corresponding
+allocation migration uses positive sets for absent/empty destination bands and
+young/older buckets, retaining the actual mover budget and descending order.
+No recruitment eligibility, support cost, parent-cohort population, rate/cap,
+regiment identity or exact-station selection policy changes.
+
+This fixes source paths implicated by the six native .36 recruitment errors.
+It does not reconstruct missing allocations in an already damaged save: the .36
+baseline must not be reused as a valid ledger. Static regression evidence and
+package parity are retained under `evidence/stage6/AAWC_1.11.6.37_ALLOCATION_INIT/`.
+The versioned candidate is in `release/stage6-allocation-init/`.
+Fresh CK3 recruitment, actual age-boundary migration, reassignment/unstationing,
+repeated processing and save/reload conservation remain REQUIRED live acceptance.
+This bounded source repair neither installs nor advances the paused .36 game,
+and does not claim native runtime success or Stage 6 completion.
+
+Verification completed: **7/7** focused allocation tests and **19/19** local
+MaA regressions pass. The scoped VM now rejects undefined allocation writes
+and preserves if/else branch state. Its 160 seeded cases cover all 16 slots,
+two six-adult classifications each, and eligible-band migrations; copied
+allocations equal the actual source-executed Stage 1 holding overlays, with
+totals conserved through migration. Absent, zero and positive destination cases
+are tested separately. These modeled results cannot prove native zero storage.
+All **506/506** source/archive/manifest entries match and archive CRC is clean.
+Archive SHA-256: `c19caeeb12966f7301e3cecc7bd44e94523fbe5b400b8ac106bbf3414872b389`. The payload delta is limited to
+two descriptors and the recruitment/allocation-aging effects; all icons match
+the starting payload hashes. `verification.json` retains the checks and hashes.
+No new product decision or separately discovered follow-on is required. The
+existing age/lifecycle live task should use .37 and a fresh valid slot, and
+reject the incomplete .36 baseline; its live acceptance remains outstanding.
+
+## MiniPC CK3 Test environment repair and direct-input proof (2026-11-27)
+
+This environment-only task restored the active CK3 Test installation without
+changing AAWC gameplay source, a release package, or the in-progress 1.11.6.37
+candidate. The active installed snapshot intentionally remains the last pinned
+and previously installed candidate, **1.11.6.36**. The newer 1.11.6.37 source
+and its unrelated icon work were not installed or modified by this task, so no
+AAWC version increment is appropriate.
+
+The installed-copy failure is classified as a **OneDrive-redirected CK3 profile
+storage zero-fill incident**, not package corruption. The prior 1.11.6.35 audit
+found 135 changed installed files; each retained its expected length but was
+entirely NUL-filled, while source, archive, manifest and archive CRC remained
+intact. A later, unrelated failure reduced `AAWC_Dependencies_Modpack.mod` to
+NUL bytes while its inner descriptor and payload remained readable. That
+cross-package evidence rules out an AAWC script or archive-content cause. The
+exact provider-internal OneDrive mechanism was not observed and is not claimed.
+
+The repair is the already retained quiescent reinstall of hash-pinned 1.11.6.36
+with CK3 and the launcher closed, plus reconstruction of the dependency outer
+wrapper from its readable inner descriptor. A fresh post-session audit at
+2026-11-27T23:27:25-05:00 again matched **506 expected / 506 installed** entries
+with **zero missing, extra, changed or NUL-only files**. The archive SHA-256 is
+`4B7D26F1ACFCE1F71791727253623CA9CC783A6C9778825C052A88956CDE6B4A`.
+The dependency wrapper SHA-256 is
+`3D053ACCF8D868447D352EA2CDCCD65FFA7C9891116AABA80DDF2858BC5CD229`;
+all 1,541 dependency files including that wrapper were scanned and none were
+NUL-only. CK3 and OneDrive were absent during the final audit. Source and
+installed icon trees each contained 174 files and shared aggregate digest
+`8c9dad1fabc3a915225f12cecca6aceb9e2de6907c60d940c6cbe36dfe4ad699`.
+
+The keyboard failure had a separate cause. With CK3 visibly foreground and all
+of CK3, the worker helper, Node runtime and ChatGPT at medium integrity, the
+worker provider's Escape, Space and F1 keys were ignored. The same provider's
+`7` changed Calculator from 0 to 7, and a foreground Win32 `keybd_event` Space
+was also ignored by CK3. CK3 1.19.0.6 on this MiniPC therefore rejects the
+available SendInput-style route; this is not an elevation mismatch. The Windows
+OSK is unsuitable as a bridge because its higher-integrity UIAccess process
+denies medium-integrity worker clicks, focus attachment, window messages,
+hiding, moving and termination.
+
+The reliable worker route is direct `WM_KEYDOWN` / `WM_KEYUP` posting to CK3's
+selected main window. In a fresh Play-as-Any-Ruler observer campaign, PID 20156
+was paused at **14th of Eighth Moon, 1 A.D.** A posted Escape visibly opened the
+in-game menu. A posted Space then visibly advanced the campaign to **3rd of
+Ninth Moon, 1 A.D.**, proving a real fresh-campaign keyboard action rather than
+a launch-only observation. The disposable fastest-speed campaign was terminated
+without requesting an autosave, and CK3 was absent before final integrity
+verification. `scripts/aawc_ck3_window_key.ps1` packages this exact window-key
+route for subsequent workers; its dry-run mode exposes the virtual-key,
+scan-code and lParam values before use. This host's PowerShell execution policy
+requires explicit process invocation, for example:
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/aawc_ck3_window_key.ps1 -Key Escape`.
+
+The machine-readable record is
+`evidence/stage6/AAWC_1.11.6.36_ENVIRONMENT_REPAIR_20261127/environment_validation.json`.
+The remaining environment limitation is explicit: diagnostic OSK PID 30176 and
+TabTip PID 30016 are same-user UIAccess processes that deny medium-integrity
+termination. They are not required by the repaired key route, but the OSK remains
+visually obstructive until a physical close or the next user sign-out. This does
+not validate 1.11.6.37 or any Stage 6 age/lifecycle scenario; downstream live
+acceptance should now use a fresh 1.11.6.37 install and the window-key helper,
+while retaining the quiescent post-session hash/NUL audit as an environment gate.
+
+COMPUTER_USE_PATTERN: {"goal":"Prove worker keyboard input in a fresh CK3 campaign after environment repair","preconditions":"CK3 1.19.0.6; hash-pinned AAWC 1.11.6.36 active; fresh Play as Any Ruler observer campaign paused at 14th of Eighth Moon, 1 A.D.; selected CK3 main window","procedure":["Post WM_KEYDOWN and WM_KEYUP Escape to the CK3 main window","Observe the in-game menu open","Close the menu and post WM_KEYDOWN and WM_KEYUP Space","Observe the campaign date advance","Terminate the disposable campaign without requesting an autosave","Re-run receipt hashes and NUL scans with CK3 and OneDrive absent"],"success":"Escape opened the in-game menu; Space advanced the fresh campaign; the active AAWC and dependency installation retained zero NUL-only files"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.36","pid":20156,"initial_date":"14th of Eighth Moon, 1 A.D.","escape":"in-game menu visibly opened","space":"campaign visibly advanced to 3rd of Ninth Moon, 1 A.D.","shutdown":"disposable campaign terminated without autosave request; CK3 absent","final_integrity":"506/506 entries; zero missing, extra, changed or NUL-only; 1541 dependency files zero NUL-only","input_root_cause":"CK3 ignored SendInput-style worker keys but accepted main-window WM_KEYDOWN/WM_KEYUP"}
+
+
+## 1.11.6.38 bounded battle-casualty live candidate (2026-11-28)
+
+Task 17 builds on the repaired 1.11.6.37 per-age allocation ledger. This
+candidate retains the verified exact-build start/late-join/winner-hook topology
+and hardens the existing estimator; it is not a claim of native battle acceptance.
+Only supported Light Footmen with the documented six-adult cost qualify.
+
+The entry snapshot now stores its own durable Regiment reference independently
+of the mutable owner registry. End processing requires that same live object,
+owner, exact station, maximum, support and lifecycle. Each slot persists the
+processed battle token as well as its receipt sequence. A monotonic high-water
+check rejects repeated or older capture attempts, and repeated combat-start
+callbacks cannot assign a replacement token. Missing/destroyed/recreated
+regiments, transfers, unstationing, overlaps, resized maxima, changed supported
+counts and nonpositive deltas reject. Local recruitment, lifecycle closure and
+removal of uncharged troops explicitly invalidate any open estimate before their
+mutation, so a later matching endpoint cannot revive that window.
+
+Before committing, all nine repaired age allocations must exist, be nonnegative,
+fit within the exact station's military and parent cohort values, reconcile with
+the slot's young/older totals, and total six times supported troops. The full
+release preflight still precedes all demographic changes. Only attributable
+allocation is released. The cross-band parity carry returns exactly three
+civilians per six-adult supported loss; three adults die, the military overlay
+falls by six, and total population falls by three. Aging within eligible adult
+bands remains valid when the repaired age ledger reconciles; retirement or any
+support shortfall rejects rather than borrowing another regiment's allocation.
+
+Limitations from the prior exact-build evidence remain material: the winner
+callback can be delayed after the visual battle result, and the API exposes no
+transient external mutation history. Endpoint equality cannot prove absence of
+an unseen refill/resize/transfer round trip or attrition in that delayed gap.
+The candidate must not be represented as proving exclusion of those invisible
+confounders. Native task 18 must establish a tightly controlled battle boundary
+and reject contaminated runs; all observable ambiguities fail closed.
+
+Required task 18 scenarios remain: fresh campaign on this exact candidate and
+valid newly funded per-age ledger; positive real same-regiment battle loss with
+50/50 cohort reconciliation; late arrival captured at its own join count;
+repeated result processing and save/reload without duplicate booking; comparable
+noncombat troop drop with zero casualty booking; observable refill, resize,
+transfer, disband/recreation and ledger inconsistency rejection. Preserve the
+repaired input helper and audit installed hashes/NUL files after the session.
+Older .35/.36 corrupted-install or incomplete-ledger baselines remain obsolete.
+No all-unit expansion, icon work, push or publication is part of this change.
+
+Build/install checkpoint: `release/stage6-battle-ledger/AGOT_Alternate_World_Compatch_1.11.6.38.zip`
+SHA-256: `A6A14091A346EF134DEB56ABF0E5E91CFC5E560195AF73D105A53FCD2C22BB1F`.
+Controlled installation into the active OneDrive Documents CK3 mod profile
+completed with CK3 and launcher absent; the previous install is retained.
+Source/archive/manifest/install parity: 506/506, clean CRC, zero NUL-only files.
+Focused tests: casualty 24/24, allocation aging 7/7, local sourcing 19/19.
+All 33 affected effect definitions parse; CRLF-aware git diff checks pass.
+Full outputs, verification JSON, parity and install receipt are retained under
+`evidence/stage6/AAWC_1.11.6.38_BATTLE_LEDGER/`. No native test was performed.
+
+**Task 17 critical acceptance remains OPEN.** Retained native evidence shows
+the winner callback can occur four days after the visible battle result.
+Reading the live regiment count there can include an out-of-window troop drop.
+The identity/ledger/receipt guards do not establish absence of that drop.
+A tighter endpoint or fail-closed guard for the delayed gap must be resolved
+within this same estimator task before normal completion. Static passes and
+installation do not close that requirement. Task 18 native scenarios remain
+required after the repair; they do not excuse this known attribution gap.
+No product decision has been made to permit out-of-window casualty booking.
+
+
+## 1.11.6.39 bounded battle-casualty live candidate (2026-11-28)
+
+Task 17 delayed-end repair supersedes .38's open attribution gap. The result
+processor now requires the captured Army to remain owned and present, its live
+involved_combat_side to equal the captured side, that side's live Combat to equal
+the ending Combat, and exactly one occurrence of the captured durable Regiment
+in that Army. This guard runs before any endpoint troop-count read. Missing,
+destroyed, detached, moved, duplicate or ambiguous membership fails closed and
+the existing battle/regiment receipt closes once without demographic changes.
+Both starting and late-arrival captures retain their own exact Army reference.
+Older open windows lacking this reference reject; no migration guesses identity.
+
+The known four-day delayed winner callback has invalid side/army links and now
+rejects even when its token survives. A matching token alone is never sufficient.
+This is a conservative fail-closed guard, NOT a newly discovered synchronous
+endpoint. On the observed CK3 topology it may reject every real battle result;
+positive native casualty accounting remains unproven and must not be advertised.
+The earlier assumption that a controlled run could justify reading a detached
+regiment at delayed end is withdrawn. No timeout or manual fixture bypass exists.
+
+All .38 identity, lifecycle, support, maximum, invalidation and nine-band ledger
+checks remain; qualified attributable losses retain exactly 50% civilian return
+(three returned and three deaths per supported Light Footman). There is still no
+engine mutation-history API: invisible external round trips are not proven absent.
+
+Task 18 must use .39 and a fresh repaired ledger. Retain real battle and late-join
+capture, repeated/reloaded receipt, comparable noncombat drop, and refill/resize/
+transfer/disband/recreation rejection scenarios. Add the known delayed result
+followed by a noncombat drop: zero booking and one closed receipt are required.
+Do not force a positive result by disabling the boundary guard. If no native end
+retains valid membership, positive battle accounting needs a separately verified
+tighter engine endpoint. No Stage 6 completion or native success is claimed.
+Build/install and focused static evidence are recorded below after verification.
+
+Verification checkpoint: casualty **26/26**, allocation aging **7/7**, local
+sourcing **19/19** (52 focused tests). The new endpoint helper is executed from
+its parsed source across 13 explicit scope-graph cases, including the delayed
+army-detachment failure and a qualified control. These are static regressions,
+not native engine evidence. All 19 casualty effect definitions parse.
+Source/archive/manifest/installed parity is **506/506**, CRC clean, zero NUL-only
+installed files. Only both version descriptors and casualty effects differ from
+.38; all 171 building-type icon assets are byte-identical. Installation was quiescent
+with CK3/launcher absent and the previous installation retained.
+
+Candidate: `release/stage6-battle-endpoint/AGOT_Alternate_World_Compatch_1.11.6.39.zip`.
+SHA-256: `8B9E5C5FB6A574FF0558ECBE2C7A2FC6C0E0F2234EB41736AD9BC31DA2DBBB3B`.
+Evidence: `evidence/stage6/AAWC_1.11.6.39_BATTLE_ENDPOINT/` includes test outputs,
+verification JSON, complete parity report, install receipt and prior install.
+The .38 delayed-count route is superseded, not approved for task 18 reuse.
+Task 17's known delayed-end false-attribution gap is closed by rejection; native
+positive-accounting availability remains a required task 18 determination.
+No new authoritative product decision is needed for this conservative guard.
+No push, publication or unrelated payload change was performed.
+
+
+## Task 18 integrated .39 acceptance checkpoint (2026-11-27, MiniPC local time)
+
+**INCOMPLETE: no fresh campaign entered and no new Stage 6 native acceptance
+credit.** The exact task-17 candidate 1.11.6.39 remains installed. Before launch
+and after terminating this attempt, source/archive/manifest/install parity passed
+506/506 with clean CRC and no missing, extra or changed entries. Package:
+`release/stage6-battle-endpoint/AGOT_Alternate_World_Compatch_1.11.6.39.zip`,
+SHA-256 `8B9E5C5FB6A574FF0558ECBE2C7A2FC6C0E0F2234EB41736AD9BC31DA2DBBB3B`.
+Active install: `C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod`.
+Both storage scans covered 506 AAWC and 1,541 dependency files with zero NUL-only
+files. The load file retains AGOT, AAWC and Dependencies in that order.
+
+The Computer Use bridge worked and launched the existing CK3 executable as
+PID 4068 at 23:42:26 local. Direct observations showed loading artwork obscured
+across the upper screen by the prior diagnostic On-Screen Keyboard. Its window
+reported: "Accessibility is limited because the target window has higher Windows
+integrity than the Computer Use helper." One observed Close-button attempt did
+not remove it. Physical closure was requested; no privilege bypass or system
+security change was attempted. The process remained responsive and consumed CPU;
+a menu was not observed, and this is not a diagnosed startup crash or gameplay
+failure. Alt+F4 did not close CK3. Only this task's PID was then terminated after
+checking its identity and launch time; no campaign was loaded, edited or saved.
+
+The package delta from .36 to .39 is confined to the two descriptors and the
+local-MaA, allocation-aging and casualty effect files. Prior .13/.18 independent
+building-channel evidence remains reusable for unchanged channels, while .39
+allocation integration and exact-station lifecycle regressions remain required.
+The incomplete .36 age ledger remains excluded. No positive casualty result is
+accepted, and the .39 endpoint guard was neither changed nor bypassed.
+
+All frozen native requirements remain NOT RUN in this attempt: fresh valid
+allocation, real age-band migration and subsequent reassignment/unstationing
+75/25 accounting, positive qualified 50/50 battle losses with late arrival,
+repeat processing, comparable noncombat non-booking, reload conservation and
+affected local-sourcing/routing regressions. The next action is physical closure
+of the obstructing keyboard, followed by continuation of the same task on .39.
+No new product defect, separately scoped follow-on or missing authoritative
+product decision was established. This corrects the assumption that the prior
+OSK nuisance had ceased to obstruct the native work.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/` contains the pre/post
+parity and storage reports, bounded regression-scope comparison, startup logs
+and `acceptance_checkpoint.json`. This is a documentation/evidence-only update;
+no payload, icon, package, version or profile selection changed. No push or
+publication occurred. Stage 6 and task 18 are not complete.
+
+### Task 18 same-candidate resume: desktop prerequisite still open (2026-11-27)
+
+The resumed worker inspected only `AAWC-dev` and preserved its dirty work,
+including the icons. At 23:49:49 local, the installed **1.11.6.39** candidate
+again passed **506/506 source/archive/manifest/install parity**, clean CRC and
+zero missing, extra or changed entries. Archive SHA-256 remains
+`8B9E5C5FB6A574FF0558ECBE2C7A2FC6C0E0F2234EB41736AD9BC31DA2DBBB3B`.
+The active install remains the OneDrive Documents CK3 `mod` directory recorded
+above. The storage scan found zero NUL-only files across 506 AAWC and 1,541
+dependency files; AGOT, AAWC, Dependencies load order is unchanged. Reports are
+`resume_preflight_parity.json` and `resume_preflight_storage.json` in the same
+integrated-live evidence directory.
+
+Direct Computer Use inspection still shows On-Screen Keyboard window 134058
+(PID 30176), with the provider reporting higher Windows integrity than its
+helper. The prior physical-close prerequisite has not been satisfied. Physical
+closure was requested again; no privilege workaround or repeated failed close
+sequence was attempted. CK3, its launcher and OneDrive were absent at the
+process inspection. No CK3 session was launched in this continuation, so there
+is no new post-game result: the quiescent integrity pass above and the previous
+post-session reports are retained without representing them as live evidence.
+
+**Human-review disposition: NOT READY for Stage 6 acceptance.** All native
+NOT RUN requirements in the preceding checkpoint remain open. After physical
+keyboard closure, continue the same task on .39 in one fresh Test campaign,
+first requiring a complete nine-band funded ledger, then real aging and exact
+station lifecycle/75-25 reconciliation, battle/late-join/receipt/noncombat
+controls, and save/reload conservation. Preserve the .39 boundary guard;
+rejection of a delayed result must not be counted as positive 50/50 acceptance.
+Reuse the unchanged building-channel evidence only within the recorded
+`regression_scope.json` boundary. No new product defect or missing product
+decision was established. `acceptance_checkpoint.json` preserves the original
+attempt and adds this resume record. These documentation/evidence changes
+retain version .39 under the versioning policy; no payload, install, package,
+push or publication changed.
+
+### Task 18 continued .39 attempt: menu reached, input obstruction persists (2026-11-27)
+
+The same installed candidate was launched as PID 29440 at 23:52:47 local.
+The provider initially reported no targetable window; a refreshed inventory
+found CK3 window 3933876. Direct observation subsequently confirmed the main
+menu, CK3 1.19.0.6, AGOT 0.5.2.1 and LoV 1.5.2.13. Startup is therefore now
+confirmed, superseding only the earlier unobserved-menu result. No fresh
+campaign was entered and no Stage 6 gameplay acceptance credit was earned.
+
+The existing OSK window 134058 still covers the upper controls and reports
+higher integrity than the helper. Activating CK3 did not clear it; the native
+System menu click was rejected as landing on osk.exe. Alt+Space and the exposed
+window-control attempt did not expose usable repositioning controls. No smaller
+window setting, privilege workaround, or security change was applied. Physical
+closure of that keyboard remains the external prerequisite; it was requested.
+
+The visible main-menu Exit to Desktop control closed CK3 normally. The window
+disappeared first and the process was absent by 23:59:16 local; no forced exit
+or save was used. Both continued launch and post-session parity pass 506/506,
+with clean CRC and unchanged archive hash. The closed-session storage scan
+covers 506 AAWC and 1,541 dependency files, with zero NUL-only files.
+
+The integrated-live directory retains continued_launch_parity.json,
+continued_post_session_parity.json, continued_post_session_storage.json,
+continued_menu_session_logs.zip and the continued_menu_attempt checkpoint.
+All critical gameplay rows remain NOT RUN: real age migration and subsequent
+75/25 lifecycle accounting, qualified late-join battle/50-50 accounting,
+idempotence, noncombat rejection, reload conservation and affected local
+regressions. Existing regression_scope.json reuse boundaries remain unchanged.
+No new product defect, separately required follow-on, or missing product-design
+guidance was established. The .36 incomplete ledger remains obsolete; .39's
+boundary guard remains intact. Documentation/evidence only: version .39,
+settings, payload, icons and package unchanged; nothing pushed or published.
+
+COMPUTER_USE_PATTERN: {"goal": "Confirm installed CK3 reaches main menu and exits normally", "preconditions": "Exact AAWC 1.11.6.39 installed; higher-integrity OSK obscures upper desktop", "procedure": ["Launch existing CK3 executable", "Refresh window inventory after delayed window creation", "Wait for main-menu rendering", "Click visible Exit to Desktop", "Verify window and process disappear"], "success": "CK3 1.19.0.6 / AGOT 0.5.2.1 main menu observed; normal shutdown; no campaign acceptance claimed"}
+
+COMPUTER_USE_TRACE: {"candidate": "1.11.6.39", "pid": 29440, "launched_local": "2026-11-27T23:52:47-05:00", "window_id": 3933876, "main_menu": "Directly observed after loading; CK3 1.19.0.6, AGOT 0.5.2.1, LoV 1.5.2.13", "obstruction": "OSK window 134058 remains; System menu click rejected as over osk.exe; activation and window shortcuts did not clear overlay", "fresh_campaign_entered": false, "shutdown": "Exit to Desktop clicked; CK3 absent at 2026-11-27T23:59:16-05:00; no forced termination"}
+
+
+### Task 18 current-tree desktop recheck (2026-11-28)
+
+The current `AAWC-dev` tree and installed **1.11.6.39** again match all
+**506/506 source/archive/manifest/install entries**, with clean CRC and the
+unchanged archive SHA-256 recorded above (`desktop_recheck_parity.json`).
+Direct Computer Use capture still shows OSK window **134058**, PID **30176**,
+with the same higher-integrity limitation. One screenshot-derived Close-button
+attempt did not remove it; the refreshed capture still showed the keyboard.
+Physical closure was requested. CK3 was absent and was not relaunched.
+
+No campaign, age transition, lifecycle transaction, battle, late join, repeat
+processing, noncombat control or reload was observed in this recheck. All native
+NOT RUN rows remain open in `acceptance_checkpoint.json`, which now also records
+`desktop_recheck`. Existing `regression_scope.json` reuse limits are unchanged;
+no .36 damaged-ledger evidence or delayed detached battle result is promoted.
+The next prerequisite remains physical keyboard closure, followed by the same
+fresh-campaign .39 acceptance sequence. This is an environment blocker, not a
+new gameplay finding. Payload, icons, profile settings and package are unchanged;
+version .39 is retained under the documentation/evidence-only versioning rule.
+No push, publication, new product decision or separate follow-on task occurred.
+### Migrated-allocation lifecycle task prerequisite recheck (2026-11-28)
+
+Firsthand Computer Use inspection for the bounded migrated-allocation lifecycle
+assignment again found On-Screen Keyboard window 134058 visible. The provider
+reports higher Windows integrity than its helper; the desktop transport itself
+works. CK3 was absent from the running-app inventory and was not launched.
+Previously unsuccessful close/navigation attempts were not repeated. Physical
+closure of the keyboard remains the external prerequisite to reliable testing.
+
+No new native age transition, reassignment, unstationing, 75/25 accounting,
+reload, or population-conservation result is claimed. All frozen lifecycle
+acceptance conditions remain NOT RUN. Resume this same task on installed .39
+with a fresh valid ledger after closure; the damaged .36 baseline stays excluded.
+There is no new product decision, separate follow-on, or changed assumption.
+Evidence: `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/lifecycle_prerequisite_recheck.json`.
+Documentation/evidence only: payload, icons, installation and package untouched;
+version .39 retained. No push or publication. Prior parity evidence was read,
+not rerun or represented as a new verification in this prerequisite-only check.
+
+Continuation recheck (2026-11-28T00:07:00.937045-05:00): the selected escalation
+worker directly observed the same OSK window 134058 and higher-integrity
+limitation; CK3 remains absent. Physical closure was requested again. No
+repeated close attempt, game launch, fixture mutation or gameplay test occurred.
+Current source and the rejected .36/fixed .37 provenance were reviewed; this
+does not validate native migration or lifecycle behavior. The existing
+`lifecycle_prerequisite_recheck.json` now retains this subsequent observation.
+All frozen acceptance checks remain NOT RUN; prior parity was read, not rerun.
+The same documentation-only version .39 and unchanged payload/package remain.
+
+Continuation recovery check (2026-11-28T00:09:06.054338-05:00): firsthand inspection still shows
+OSK window 134058 with the higher-integrity restriction; CK3 is absent and the
+desktop transport works. An ordinary non-elevated termination attempt, after
+verifying PID 30176 is `osk`, returned **Access is denied**. The process remained
+present. No elevation, security change, repeated UI close attempt or game launch
+was performed. Physical keyboard closure was requested; the existing prerequisite
+evidence now retains this failed recovery attempt. All age-transition, exact-holding
+reassignment, one-time 75/25 unstationing, reload and conservation checks remain
+NOT RUN. No new parity or gameplay claim is made. Payload, icons, install and
+package remain unchanged; this documentation/evidence-only update retains .39.
+
+Current task recheck (2026-11-28): Computer Use again directly found OSK window
+134058 and no CK3 window. Task Manager was also already open but reported the
+same higher-integrity restriction, so it is not a supported interaction-recovery
+route. No repeated close or termination attempt, elevation, security change,
+game launch, fixture mutation, save, or gameplay test occurred. Consequently,
+the fresh age-band transition, exact-holding reassignment debit, one-time 75/25
+unstationing, reload persistence, and total-population conservation checks all
+remain **NOT RUN**. Physical keyboard closure remains the external prerequisite;
+the evidence record is `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/lifecycle_prerequisite_recheck.json`.
+This documentation/evidence-only recheck changes no payload, package, candidate
+version, install, icon, or publication state.
+
+Current assigned-lifecycle recheck (2026-11-28): direct Computer Use inventory
+again found the full-screen On-Screen Keyboard window **134058** and no running
+CK3 window. Its own state still reports that it has higher Windows integrity
+than the helper. This is not affirmative interaction recovery, so no CK3 launch,
+fresh Test campaign, fixture mutation, save, or gameplay observation was made.
+Prior failed close and higher-integrity Task Manager routes were not repeated.
+Accordingly, the fresh age-band crossing, exact-holding reassignment debit,
+single migrated-allocation clearing, 75% civilian return / 25% dispersal,
+reload persistence, and total-population conservation criteria remain **NOT
+RUN**. The candidate, installed payload, package, icons, and profile selection
+remain unchanged at **1.11.6.39**; this contemporaneous blocker record adds no
+native acceptance credit and no push or publication occurred.
+
+### Migrated-allocation lifecycle recovery attempt (2026-11-28)
+
+Firsthand desktop recovery again found the full-screen On-Screen Keyboard
+window **134058** (PID **30176**) and no running CK3 window. The Computer Use
+provider confirmed that the keyboard runs at higher Windows integrity; a
+visually targeted close click and `Alt+F4` left it open. The already-open Task
+Manager is also higher integrity, so it cannot be controlled through the same
+provider. A separately verified ordinary termination request for that exact
+`osk` PID returned **Access is denied** and did not change the process state.
+No elevation, security change, forced workaround, CK3 launch, fixture mutation,
+save, or gameplay observation was performed. Physical closure of the keyboard
+remains the external prerequisite. The fresh age-band crossing, migrated
+allocation reassignment/one-time unstationing, documented 75% civilian return
+and 25% dispersal, exact-holding debit, reload persistence, and total-population
+conservation acceptance conditions therefore remain **NOT RUN**. This is a
+documentation/evidence-only record: the 1.11.6.39 payload, package, installed
+copy, icons, and publication state remain unchanged.
+
+Continuation at 2026-11-28T00:25:45-05:00 re-read the current master and the
+installed-candidate lifecycle fixtures, then used firsthand Computer Use to
+inspect the desktop. On-Screen Keyboard window **134058** remains open and its
+window still reports higher Windows integrity than the helper. A fresh
+screenshot confirmed the full-screen keyboard; a targeted `Alt+F4` left it in
+the refreshed window inventory. The already-open Task Manager also remains
+higher integrity and is not a supported recovery route. CK3 was absent and was
+not launched because interaction recovery was not affirmatively established.
+No fresh campaign, age transition, reassignment, unstationing, save/reload, or
+population mutation occurred. The frozen age-band, exact-holding debit,
+one-time allocation clearing, 75% civilian return / 25% dispersal, persistence,
+and conservation criteria therefore remain **NOT RUN**. Physical closure of
+the keyboard remains the external prerequisite. This documentation/evidence
+update changes no payload, package, installed copy, icon, version, or
+publication state; candidate **1.11.6.39** remains exact.
+
+Lifecycle prerequisite recheck (2026-11-28T00:27:35.3391997-05:00): firsthand Computer Use inventory again found OSK window 134058 and no CK3 window. State capture explicitly reports higher Windows integrity than the helper. Interaction recovery is not established; prior failed closure attempts were not repeated. All assigned fresh-campaign age crossing, reassignment, one-time migrated clearing, 75/25 unstationing, save/reload and conservation cases remain NOT RUN. Physical OSK closure remains required. Documentation-only observation; installed candidate 1.11.6.39, payload, package and icons unchanged.
+
+Lifecycle interaction recheck (2026-11-28T00:28:25.0506300-05:00): firsthand Computer Use inventory and screenshot confirm On-Screen Keyboard window 134058 remains open; its accessibility state explicitly reports higher Windows integrity than the helper. No CK3 window is present. Prior failed recovery actions were not repeated. Interaction recovery remains unmet, so the assigned fresh-campaign age boundary, reassignment, one-time migrated-allocation clearing, 75/25 return/dispersal, save/reload and population-conservation checks remain NOT RUN. Physical keyboard closure is required. Documentation-only update; candidate 1.11.6.39, installed payload, package and icons were not modified.
+
+Lifecycle recovery gate recheck (2026-11-28T00:29:02.0922972-05:00): firsthand Computer Use inventory and screenshot again confirm full-screen OSK window 134058; accessibility reports higher Windows integrity than the helper. No CK3 window was present. Prior failed close/termination attempts were not repeated. Interaction recovery remains unmet. All assigned fresh-campaign age crossing, migrated-allocation reassignment/one-time clearing, exact-holding debit, 75/25 civilian return/dispersal, save/reload and conservation checks remain NOT RUN. Physical OSK closure is still required. Documentation-only update; no payload, installed copy, package, icon or candidate version change (.39), and no push/publication.
+
+
+Lifecycle assigned-task recheck (2026-11-28T00:29:53.5884732-05:00): firsthand Computer Use inventory and screenshot confirm OSK window 134058 remains open with higher Windows integrity than the helper; CK3 is not running. Interaction recovery has not occurred. No repeat close attempt or game launch was performed. All frozen age-band crossing, reassignment/exact-holding debit, one-time migrated-allocation clearing, 75/25 return/dispersal, reload and population-conservation tests remain NOT RUN. Physical keyboard closure remains required. Documentation only; candidate 1.11.6.39, payload, installed copy, package and icons untouched. No new parity claim, push or publication.
+
+Lifecycle prerequisite observation (2026-11-28T00:32:02.6288598-05:00): firsthand Computer Use inventory and screenshot confirm full-screen OSK window 134058 remains present, with the provider explicitly reporting higher Windows integrity than its helper. CK3 is absent. Documented failed recovery attempts were not repeated. Physical OSK closure remains required before reliable fresh-campaign testing. All frozen migrated-allocation age-boundary, reassignment, one-time clearing, 75/25 return/dispersal, save/reload and conservation criteria remain NOT RUN. No gameplay or parity result is claimed. Documentation-only update; .39 payload, installation, package and unrelated icons untouched; no push or publication.
+
+### Final-candidate local routing and building-channel prerequisite (2026-11-28T00:32:10.9440075-05:00)
+
+Firsthand Computer Use inventory and screenshot confirm On-Screen Keyboard window 134058 remains visible with higher Windows integrity than the helper; CK3 is not running. Prior documented failed closure/termination attempts were not repeated. Physical keyboard closure remains required before the fresh Test campaign. Initial recruitment and actual reinforcement at two exact same-type regiment stations, depleted/unstationed refusal, and independent rate-only/capacity-only comparisons remain **NOT RUN** on this attempt. Prior-candidate evidence is not credited as final-candidate acceptance. No changed assumption, new follow-on task, or blocked product decision was discovered. Evidence: `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/local_routing_prerequisite_recheck.json`. Documentation/evidence only: candidate 1.11.6.39, payload, installation, package and icons unchanged; no push or publication. Prior parity was read, not rerun.
+
+### Qualified battle/noncombat prerequisite recheck (2026-11-28)
+
+Firsthand Computer Use inventory and screenshot confirm full-screen On-Screen Keyboard window 134058 remains open with higher Windows integrity than the helper; CK3 is not running. Prior failed closure attempts were not repeated. Physical keyboard closure remains required. Qualified battle 50% civilian return, supported late arrival, repeated-processing idempotence and comparable noncombat zero-booking checks are all **NOT RUN**. No rejected-case gameplay observation or native acceptance credit is claimed. The .39 endpoint guard remains intact and positive native accounting remains unproven. Evidence: `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/battle_prerequisite_recheck.json`. Documentation/evidence only; candidate, payload, installation, package and icons unchanged. No push/publication, new product decision or separate follow-on. Resume this same objective after desktop recovery.
+
+Lifecycle current-tree recheck (2026-11-28T00:33:06.0446607-05:00): firsthand Computer Use inventory and screenshot still show full-screen On-Screen Keyboard window 134058; the provider explicitly reports higher Windows integrity than its helper. CK3 is not running. Desktop transport works, but interaction recovery remains unmet. Prior failed closure attempts were not repeated. All frozen fresh-campaign age crossing, migrated-allocation conservation, exact-holding reassignment debit, one-time clearing, 75% civilian return / 25% dispersal, save/reload and total-population reconciliation checks remain **NOT RUN**. Physical OSK closure remains required. The existing lifecycle_prerequisite_recheck.json retains this observation. Documentation/evidence only: candidate 1.11.6.39, payload, installation, package and unrelated icons unchanged; no new parity claim, push or publication.
+
+Local-routing assigned-task continuation (2026-11-28T00:35:09.155976-05:00): firsthand Computer Use inventory and screenshot again confirm OSK window 134058 remains visible; its accessibility state explicitly reports higher Windows integrity than the helper. CK3 is not running, while desktop transport works. Current AAWC-dev dirty work, master, regression scope, prior local/building evidence and current fixture decisions were reviewed. Prior failed recovery actions were not repeated; physical keyboard closure was requested and remains required. Initial recruitment and actual reinforcement at two exact same-type regiment stations, depleted/unstationed refusal, and rate-only/capacity-only independence remain **NOT RUN** on .39. No prior-candidate observation is promoted to final-candidate acceptance. The existing local_routing_prerequisite_recheck.json retains the dated observations. Documentation/evidence only: candidate 1.11.6.39, payload, installed copy, package and icons untouched; no new parity claim, push or publication.
+
+Battle-accounting assigned-task continuation (2026-11-28T00:33:52.9227228-05:00): firsthand Computer Use inventory and screenshot again confirm full-screen OSK window 134058 with higher Windows integrity than the helper; CK3 is absent. Desktop transport works, but physical keyboard closure is still required. Previously failed recovery routes were not repeated. Qualified battle 50% civilian return, supported late arrival, duplicate-processing prevention and comparable noncombat zero booking remain **NOT RUN**; no rejected-case gameplay behavior was observed. The .39 boundary guard was not bypassed, and native positive accounting remains unproven. The existing battle_prerequisite_recheck.json preserves this continuation. Documentation/evidence only: candidate .39, installed payload, package and icons unchanged; no new parity claim, push or publication.
+
+
+Lifecycle assigned-task desktop check (2026-11-28T00:34:52-05:00): firsthand Computer Use inventory
+and screenshot still show full-screen OSK window 134058, with the provider
+explicitly reporting higher Windows integrity than its helper; CK3 is absent
+from the running-app inventory. No repeat close attempt or game launch occurred.
+All frozen age-boundary, migrated-allocation lifecycle, exact-holding debit,
+one-time 75/25 release, reload and population-conservation checks remain **NOT
+RUN**. Physical OSK closure remains the external prerequisite. The existing
+`lifecycle_prerequisite_recheck.json` retains this observation. Documentation
+and evidence only: .39 payload, installed copy, package and unrelated work are
+untouched; prior parity is not a new verification. No push or publication.
+
+Battle-accounting desktop prerequisite recheck (2026-11-28T00:35:19.580016-05:00): firsthand Computer Use inventory and screenshot still show OSK window 134058 with the explicit higher-integrity restriction; process inspection confirms OSK PID 30176 and no CK3 process. Previously failed recovery attempts were not repeated. Physical keyboard closure remains the external prerequisite. Qualified supported battle losses with 50% civilian return, supported late arrival, repeated-processing idempotence, and comparable noncombat zero booking remain **NOT RUN**. No rejected-case gameplay result is claimed. The .39 endpoint guard remains intact; positive native accounting is still unproven. The existing `battle_prerequisite_recheck.json` retains this observation. Documentation/evidence only: no payload, installed copy, package, version or icon changes; no new parity claim, push or publication.
+
+### Final-candidate local-routing regression resumed (2026-11-28)
+
+The assigned local-routing/building-channel regression has resumed on installed
+**1.11.6.39**. Fresh Computer Use inventory confirms the On-Screen Keyboard is
+absent; CK3 PID 47392 launched with unobstructed loading artwork. The prior
+physical-keyboard prerequisite is cleared for this attempt. Preflight confirms
+505/505 installed payload/inner-descriptor files match source and archive,
+506/506 source/archive/manifest parity and clean CRC. The raw verifier reports
+only the launcher-normalized outer descriptor: absolute installation path and
+field ordering differ, while version, dependencies and replace paths agree.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/local_routing_live.json`
+and `local_routing_preflight_parity.json`. Native recruitment, reinforcement,
+two-station controls, depleted/unstationed refusal and independent rate/cap
+comparisons remain pending; loading alone grants no acceptance credit. No
+payload, package, installation or icon change; evidence-only version .39 retained.
+
+
+### Migrated-allocation lifecycle: OSK cleared, desktop contention (2026-11-28)
+
+Firsthand Computer Use inventory confirms the On-Screen Keyboard is now absent.
+The initial inventory also had no CK3 window. The launcher later rendered the
+Test playset unobstructed. However, three calls (launch, inventory, then launcher
+navigation) returned `Computer Use helper already has an active request`.
+One JavaScript reset restored read-only inventory/capture, but did not establish
+exclusive input ownership. Concurrent battle and local-routing preflight files
+were written at 00:59:35 and 00:59:28 local; CK3 PID 47392 started at 00:59:38.
+This worker left that session untouched and requested desktop-ownership clarity.
+These observations indicate concurrent work; they are not a CK3 feature failure
+or proof of a successful lifecycle test.
+
+The current check matches all 506 source/archive/manifest entries and all 505
+installed inner-payload entries, with clean CRC. The raw parity validator reports
+FAIL solely for the outer launcher-managed `.mod` wrapper: manual comparison
+confirms unchanged version/dependencies/replace paths/supported version, reordered
+fields and an absolute path to the same active OneDrive installation. No payload
+repair or reinstall was needed. Archive SHA-256 remains
+`8B9E5C5FB6A574FF0558ECBE2C7A2FC6C0E0F2234EB41736AD9BC31DA2DBBB3B`.
+
+All assigned fresh-campaign age-migration, allocation-total preservation,
+reassignment/unstationing one-time 75/25 release, new-holding debit, reload and
+population-conservation cases remain **NOT RUN**. Prior requests to close OSK
+are obsolete. The existing desktop tasks need serialized access; do not create
+a new gameplay repair task or terminate another worker's campaign. No missing
+product guidance or newly discovered product defect is asserted. Evidence:
+`evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/lifecycle_desktop_contention.json`.
+Documentation/evidence only: candidate .39, payload, installed copy, package,
+icons and unrelated work were not changed by this worker; nothing pushed or
+published. Resume this same lifecycle objective when exclusive desktop access
+is established.
+
+### Battle task: OSK recovery and exclusive-desktop prerequisite (2026-11-28)
+
+Firsthand Computer Use inventory now confirms the On-Screen Keyboard is absent;
+the earlier physical-closure prerequisite is satisfied. This task opened the
+existing CK3 Steam entry and observed the Paradox Launcher with **Test** selected.
+An attempted Playsets click returned `unknown screenshotId screenshot-0`, and
+the subsequent refresh reported `Computer Use helper already has an active
+request`. A new CK3 window (198568, PID 47392) then appeared without a Play or
+direct-executable launch action from this task. Its parent was the Computer Use
+helper; a separate `local_routing_preflight_parity.json` was also written at
+00:59:28 during this task. CK3 loading artwork was directly observed behind the
+launcher, but exclusive ownership of this session is not established.
+
+Further input was withheld and the running applications were left untouched to
+avoid disrupting another live task. The user was asked to clarify desktop
+ownership. Serialize the local-routing, lifecycle and battle live tasks before
+continuing this same battle objective; this is an execution prerequisite, not a
+new gameplay task or product-design decision. No fresh campaign, qualified
+battle, supported late arrival, 50% civilian return, duplicate-processing check,
+noncombat control or rejected-case gameplay result is claimed here. Those
+acceptance conditions remain **NOT RUN** in this pass.
+
+The fresh preflight verifies **506/506 source/archive/manifest entries**, clean
+CRC, and **505/505 installed inner payload files**. Strict installed parity is
+false only for the outer descriptor: the launcher normalized encoding, ordering
+and its path to the correct active absolute mod directory. Version .39,
+dependencies, supported version and both replace paths are unchanged. This is
+not a 506/506 byte-identical installation claim. Evidence:
+`evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/battle_recovered_preflight.json`
+and `battle_desktop_recovery.json` in the same directory.
+
+Preparation also confirms that the local fixture's Repeat decision reruns the
+local recruitment/lifecycle processor, not casualty processing. It alone cannot
+prove casualty idempotence. Fresh-ledger setup must not use the old 11/12/7-only
+casualty scaling adapter, and the .39 endpoint guard must remain intact. The
+prior delayed-detached-end limitation remains untested on this pass; no code
+failure is newly inferred. Documentation/evidence only: .39 source payload,
+package, installed inner payload and icons unchanged; no push or publication.
+
+The first launch (PID 47392) is rejected: the launcher rewrote the active list
+to AGOT only because Test referenced obsolete unsubscribed AAWC/dependency
+records. No campaign entered; normal Exit to Desktop completed. With CK3 and
+launcher closed, the launcher database was backed up and only those two Test
+references were relinked to the existing ready-to-play .39/1.1.2 records,
+preserving enabled flags and load order. No payload changed. Exact repair and
+rejected startup logs are retained in `local_routing_playset_repair.json` and
+`local_routing_rejected_agot_only_logs.zip`; backup is in ignored
+`playtest/stage6-local-routing-39/launcher-repair/`. Relaunch verification pending.
+
+Interrupted local-routing work resumed on 2026-11-28 in the existing fresh
+Chieftain Mace of Estaring campaign (PID 48192, CK3 1.19.0.6, AGOT 0.5.2.1).
+The active list now includes AGOT, AAWC and Dependencies in that order. Retained
+native checkpoints 01–03 preserve initial recruitment and reinforcement;
+checkpoint 04 and firsthand UI show Estaring Light Footmen at 3/100 and a
+second, unstationed Light Footmen at 0/100. After stationing the latter at
+Tenny and running one Test authority pulse, the UI shows 4/100 and 1/100.
+`extract_local_routing.py` in the integrated evidence directory reads native
+save blocks and retains exact IDs, per-age allocations, local cohorts and
+channel values in `local_routing_checkpoints.json`; it never edits saves.
+Reconciliation and depleted/rate-only/cap-only controls were subsequently
+completed in the bounded final-candidate record below. No gameplay payload
+change; evidence-only candidate .39 remains installed.
+
+### Final-candidate local routing and building regression: accepted (2026-11-28)
+
+**The assigned local-routing/building regression passes on installed
+1.11.6.39. This is not Stage 6 completion or migrated-lifecycle/battle acceptance.**
+The fresh Test campaign used Chieftain Mace Hammersmyth of Estaring, character
+35069, CK3 1.19.0.6 and AGOT 0.5.2.1. Verbose diagnostics and the default-off
+disposable fixture rule are retained in the native saves. The successful process
+was PID 48192; the earlier AGOT-only launch remains rejected. The On-Screen
+Keyboard was absent and mouse interaction remained usable. The repaired Test
+playset loaded AGOT, AAWC and Dependencies in that order.
+
+These were native in-game regiments, station selections, troop changes and
+holding ledgers. The Test decisions invoked the production local authority
+through explicit paused receipt boundaries; all checkpoints remained at
+7899.8.14 (14th Eighth Moon, 1 A.D.). This bounds the result to recruitment,
+reinforcement, routing and channel integration. It does not establish natural
+monthly scheduling, time-based background-refill suppression, age migration or
+save/reload behavior. No scripted refill positive control is used as proof of
+background suppression. The test-only resets between three comparisons are
+not production lifecycle transitions.
+
+| Native checkpoint | Exact regiment/station result | Local military overlay |
+| --- | --- | --- |
+| 01 -> 02 | Regiment 16786647 at Estaring (3988): native 100 -> funded 1 | Estaring 0 -> 6; Tenny (3992) stays 0 |
+| 02 -> 03 | Same durable regiment reinforces 1 -> 2 | Estaring 6 -> 12; Tenny stays 0 |
+| 03 -> 04 | Second same-type regiment 16786656 is unstationed: native 100 -> 0; Estaring regiment 2 -> 3 | Estaring 12 -> 18; Tenny stays 0 |
+| 04 -> 05 | Native station selection assigns 16786656 to Tenny; Estaring/Tenny become 4/1 troops | Separate exact allocations 24/6 |
+| 05 -> 06 | Deplete Tenny's eligible civilians, then process: Estaring 4 -> 5; Tenny remains 1 | Estaring 24 -> 30; Tenny retains 6, with zero eligible civilians |
+
+All funded soldiers reconcile at six adults each, with military adults still
+inside their parent cohorts. Recruitment and reinforcement leave both seeded
+totals at 5,880. The explicit depletion stimulus alone lowers Tenny to 486:
+480 children/elderly plus its six existing military adults. No adult is borrowed
+from Estaring for the depleted regiment. All nine per-age allocation fields are
+present, nonnegative and equal the exact station's military overlays; this run
+classifies age 20-24 only. Children and elderly remain 120 in each of their four
+ineligible bands. Repeats at log times 01:30:47 and 01:43:08 produce zero new
+commits, consistent with unchanged UI strengths and the retained checkpoints.
+
+| Five-pulse comparison | Baseline Estaring | Exact comparator holding | Native result |
+| --- | --- | --- | --- |
+| Rate only, saves 07 -> 08 | Rates 1.00x/1.00x; caps 5%/2% | Milvert (3990), actual Regimental Grounds VIII: rates 1.40x/1.24x; caps 5%/2% | Durable regiments 16786657/16786658: 5/7 troops; 30/42 military adults |
+| Capacity only, saves 09 -> 10 | Rates 1.00x/1.00x; caps 5%/2% | Benfield (3993), actual Pirate Military VI: rates 1.00x/1.00x; caps 23%/14% | Durable regiments 16786661/16786665: 5/5 troops; 30/30 military adults |
+
+The native Military panel directly showed both final comparisons. Increased
+training changed throughput without changing caps; increased capacity changed
+caps without speeding throughput. Each comparison began with fresh fixture
+ledgers and newly created, exactly stationed Light Footmen. Default-off fixture
+building placement bypassed ordinary construction eligibility, but used real
+building IDs and production channel calculation. The building decision text
+distinguished young/older rates and caps and excluded children/elderly.
+
+The retained native evidence is in
+`evidence/stage6/AAWC_1.11.6.39_INTEGRATED_LIVE/`:
+
+- `local_routing_live.json`: final bounded acceptance and observed procedure.
+- `local_routing_native_evidence.zip` and its manifest: ten native saves, four
+  closed-session logs and the active load list, with verified hashes and CRC.
+- `extract_local_routing.py`, `local_routing_checkpoints.json`,
+  `verify_local_routing.py`, `local_routing_reconciliation.json`: reproducible
+  read-only extraction and **76/76** reconciliation checks. They use actual
+  native counts and authoritative cohort/allocation fields. Pre-pulse fixture
+  observation caches can be stale after a fixture reset and are not evidence.
+- `local_routing_runtime_markers.log` and `local_routing_log_review.json`:
+  six routing commits, twelve rate-comparison commits and ten capacity-comparison
+  commits; one unstationed and one depleted refusal; two repeats with no commits.
+- `local_routing_post_session_parity.json` and
+  `local_routing_post_session_storage.json`: source/archive/manifest **506/506**,
+  installed inner payload **505/505**, clean archive CRC and no NUL-only files.
+  The raw strict parity check remains false only because the launcher normalizes
+  the outer descriptor's path, encoding and field order; its version, supported
+  version, dependencies, replace paths and resolved target are equivalent.
+
+The candidate ZIP remains SHA-256
+`8B9E5C5FB6A574FF0558ECBE2C7A2FC6C0E0F2234EB41736AD9BC31DA2DBBB3B`.
+No gameplay source, descriptor, release package or icon was changed. This
+evidence/documentation-only pass retains version .39. CK3 exited normally to
+Desktop with exit autosave unchecked; the process and window were absent.
+Redundant extracted checkpoints are removed only after the retained archive is
+hash/CRC verified; the launcher-repair backup and final native profile save are
+retained. No push or publication occurred.
+
+**Precise evidence reuse:** no earlier candidate substitutes for any critical
+local/rate/cap result above. The .8 and .13 observations remain historical
+precedents. Only the .18 Academy channel arithmetic and description evidence is
+reused: SHA-256 equality is recorded for `aawc_stage6_building_effects.txt`,
+`zz_aawc_stage3_catalogue.txt` and both building presentation localization files
+against the retained .18 installation manifest. That does not claim a new .39
+Academy run or transfer acceptance for changed allocation/lifecycle code.
+The obsolete OSK prerequisite and local-regression pending status are closed.
+
+**Required separate repair discovered in this native log:** at 01:15:23 CK3
+reported two compilation failures for `aawc_s6_local_age_allocations_effect`
+(`unknown arguments: value, add`, allocation-aging file line 6), and eighteen
+for `aawc_reforging_round_release_band_effect` (`unknown arguments: BAND`,
+cohort-rounding file line 873). Exact entries are retained in
+`local_routing_required_lifecycle_compile_errors.log` and the full native log
+archive. These helpers were not exercised by the paused local comparisons;
+their failures do not negate the saved local-routing results, but the planned
+migrated-allocation/lifecycle task must repair native compilation before claiming
+age-boundary and release conservation. No repair was attempted outside this
+assigned objective, and no population-loss consequence is inferred without
+that live test. The local MaA file also produced a tolerated UTF-8 BOM warning;
+inherited Stage 1 tooltip-preview and unrelated mod log noise remain, so this is
+not a clean whole-log claim. No authoritative product decision is blocked.
+
+COMPUTER_USE_PATTERN: {"goal":"Regress exact local recruitment and independent building channels","preconditions":"Fresh Test campaign, installed parity-pinned 1.11.6.39, OSK absent, disposable fixtures enabled","procedure":["Create and station Light Footmen A","Process initial and fresh reinforcement receipts","Create unstationed B and process refusal","Station B at a distinct exact holding","Deplete B and repeat the receipt","Reset fixture for rate-only then capacity-only building comparisons","Process five native authority pulses per comparison","Save each boundary and exit without autosave"],"success":"Exact-station six-adult charges; no cross-holding funding or duplicate charge; rate-only 5/7 and capacity-only 5/5"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.39","pid":48192,"ruler":"Mace Hammersmyth of Estaring","date":"7899.8.14","stations":{"baseline":3988,"routing":3992,"rate_only":3990,"capacity_only":3993},"local_counts":["100 -> 1","1 -> 2","3 / unstationed 0","4 / 1","5 / depleted 1"],"rate_only":"5/7; military 30/42","capacity_only":"5/5; military 30/30","native_checkpoints":10,"shutdown":"Exit to Desktop, exit autosave unchecked, process absent"}
+
+
+### 1.11.6.40 native allocation-aging / cohort-release repair (2026-11-28)
+
+Task 31 native errors are traced to two macro interfaces. The eight Stage 1
+aging commit calls passed an inline `value/add` block as AMOUNT; CK3 requires
+a scalar macro token. The generator now snapshots the identical actual-mover
+expression in province scope, passes `var:aawc_s6_age_commit_amount`, and
+removes that scratch variable immediately after each call. Descending order,
+shared mover budget, persisted exact station and regiment identity are unchanged.
+
+The public release wrapper passes BAND, MILITARY and AMOUNT, but the generated
+release helper previously contained no BAND placeholder. Its capacity now
+explicitly takes the minimum of the military overlay and its named parent
+band. This is identical for valid parent-bounded ledgers and declares the
+existing public argument without removing it from callers. Release still only
+clears the overlay; the existing lifecycle handler owns 75/25 return/dispersal.
+No support cost, troop-routing, demographic-rate, building or icon change.
+
+Candidate **1.11.6.40** is the next substantive installable repair. Focused
+allocation tests pass 8/8, including all eight scalar macro calls, scratch
+cleanup, parent-preserving release and 160 seeded ledger-conservation cases.
+Static results are not native acceptance. Package/install and fresh Test
+campaign aging, reassignment, unstationing, repeated release, exact new-station
+debit and save/reload checks are pending. Evidence is retained under
+`evidence/stage6/AAWC_1.11.6.40_NATIVE_HELPERS/`. The damaged .36 ledger and
+.39 paused local-routing run cannot substitute for these lifecycle checks.
+No missing product guidance; no push or publication.
+
+Repair checkpoint: candidate .40 archive SHA-256
+`F7EB1B5B1D6020A354B5C19E3FFBA18DDEEADECC7C0906CEF6E7249F2404101F`;
+506/506 source/archive/manifest parity and clean CRC. Delta from .39 is exactly
+the generated cohort-rounding effects and two version descriptors; all icon
+bytes match .39. Focused tests pass allocation 8/8, local MaA 19/19 and bounded
+cohort arithmetic 10/10; generator drift and CRLF-aware diff checks pass.
+
+Installation was refused before mutation because CK3 PID 21512 started at
+03:07:36 local after this task's initial inventory showed only ChatGPT and VS
+Code. This task did not launch it. Firsthand read-only Computer Use capture
+shows CK3 loading artwork (window 33228672); no input or exit was sent. Active
+installation remains .39. Exclusive session ownership was requested before
+closing another task's game. This is an execution prerequisite, not a native
+helper failure; no .40 native compilation or gameplay success is claimed.
+`verification.json` and `rejected_install_preflight.json` retain the exact state.
+All frozen live criteria remain NOT RUN. Resume this same repair task once
+desktop ownership is established, install the pinned .40 package, and perform
+the fresh-campaign lifecycle sequence. No new gameplay follow-on or product
+design decision is introduced; .39 local/rate/cap evidence remains bounded
+and cannot establish .40 migrated-lifecycle acceptance.
+
+
+### 1.11.6.40 allocation lifecycle activation and native acceptance (2026-11-28)
+
+**PASS for this assigned lifecycle slice.** The pinned .40 package is active in
+MiniPC's redirected CK3 Test profile. CK3 and launcher were absent before the
+installer replaced .39. Pre-live and post-live source/archive/manifest/install
+parity pass **506/506**, clean CRC, zero missing/changed/extra entries and zero
+NUL-only payload files. All 174 icons match source. Package SHA-256:
+`F7EB1B5B1D6020A354B5C19E3FFBA18DDEEADECC7C0906CEF6E7249F2404101F`.
+No gameplay repair or new package was needed; this phase changes evidence and
+documentation only. The previous .40 installation blocker is resolved.
+
+The firsthand fresh campaign used CK3 1.19.0.6 / AGOT 0.5.2.1, Test order AGOT,
+AAWC .40, AAWC Dependencies, Play as Any Ruler, Verbose diagnostics and the
+default-off Disposable Test Campaign rule. Chieftain Pallio Heron (34835) owned
+Vilibosh A (7382) and Villain's Gate B (7383). The single durable Light Footmen
+regiment is 16786647 throughout; it is never matched by type alone. The initial
+fixture seeded two holdings once. Subsequent age migration used normal elapsed
+campaign time; paused authority fixtures isolated lifecycle transactions.
+
+| Retained checkpoint | Exact station / troops | Allocated age 20-24 / 25-29 | A / B population | Cumulative closures / civilian return / dispersal |
+| --- | --- | --- | --- | --- |
+| 01 funded, 7899.8.14 | B / 1 | 6 / 0 | 5880 / 5880 | 0 / 0 / 0 |
+| 02 native aging, 7899.10.27 | B / 3 | 18 / 0 | 5916 / 5853 | 0 / 0 / 0 |
+| 03 migrated, 7900.3.2 | B / 7 | 40 / 2 | 5957 / 5817 | 0 / 0 / 0 |
+| 04 reassigned and closed | A / 0 | 0 / 0 | 5957 / 5806 | 1 / 31 / 11 |
+| 05 cold reload and next debit | A / 1 | 6 / 0 | 5957 / 5806 | 1 / 31 / 11 |
+| 06 restationed unstation baseline | B / 2 | 12 / 0 | 5955 / 5806 | 2 / 35 / 13 |
+| 07 native unstation release | none / 0 | 0 / 0 | 5955 / 5803 | 3 / 44 / 16 |
+| 08 repeated receipt and later pulse | none / 0 | 0 / 0 | 5955 / 5803 | 3 / 44 / 16 |
+
+At checkpoint 03, the holding's military overlays exactly match the migrated
+40/2 slot allocation and conserve all 42 supported adults. Native reassignment
+B -> A followed by one authority pass clears both old bands and all nine slot
+allocations once, then defers new charging. Whole-person handling is
+`floor(0.75 * band allocation)` returned, with the remainder dispersed:
+40 -> 30/10 and 2 -> 1/1, hence 31 returned and 11 lost. No population or
+military allocation changed at A during that closure.
+
+After saving 04, an in-game reload succeeded, but a later Save-dialog attempt
+encountered DX11 device-removal/suspended-GPU errors and C0000005 at 03:43:41.
+That unsaved debit is not acceptance evidence. CK3 was restarted and the exact
+04 checkpoint cold-loaded. Repeating the receipt did not clear or charge twice;
+the next authority pulse produced saved checkpoint 05: one soldier and six
+military adults at A only, B still cleared, population unchanged, and persisted
+closure/return/dispersal counters still 1/31/11. The successful recovery needs
+no payload or graphics-settings workaround. Raw crash metadata is retained;
+the observed graphics error does not establish a broader crash root cause.
+
+For authentic unstationing, native reassignment A -> B closed the separate new
+six-adult A allocation (four civilian returns, two whole-person dispersal),
+then two authority pulses funded twelve adults at B. Native **Grant To -> a
+noble of the Vilibosh culture** transferred the noncapital Tribe of Villain's
+Gate to Headman Errio; the military UI visibly showed **Unstationed 2/100**.
+The next authority pulse released all twelve adults, returned **nine (75%)**
+and dispersed **three (25%)**, with B total 5806 -> 5803 and A unchanged.
+Checkpoint 08 follows both a repeated receipt and a fresh later pulse: owner
+ledger, holding authority and native regiment fields equal checkpoint 07
+exactly. The original migrated allocation was closed only in the first closure;
+the second and third closures concern newly funded allocations.
+
+Every saved parent-cohort sum equals its current/total/cohort mirrors, every
+military overlay is contained in its parent, and every supported allocation
+matches the exact stationed holding. Across the paused lifecycle interval,
+**11774 = 11758 remaining residents + 16 recorded dispersal**. All classified
+adults reconcile as **60 = 44 civilian returns + 16 dispersal + 0 remaining
+military**. Natural births and deaths before that paused interval remain real
+demographic changes, not a promise of constant population through aging.
+
+The closed-session logs contain **zero allocation-aging or cohort-release
+argument failures** (including the former `value, add` and `BAND` failures).
+An inherited local-MaA UTF8-BOM warning remains in each session; CK3 explicitly
+uses the file anyway, and the native path results above demonstrate execution.
+Do not classify intentional verbose `debug_log` lines as native script failures.
+The focused allocation suite passed 8/8. The retained native-save audit passes
+490/490 assertions, including exact population/loss journals and repeat-state
+identity. CK3 exited normally after recovery with exit-autosave unchecked;
+window inventory and process inspection confirmed it absent.
+
+Canonical firsthand record:
+`evidence/stage6/AAWC_1.11.6.40_NATIVE_HELPERS/lifecycle_live_validation.json`.
+Reproduce the save/log audit with `reconcile_lifecycle.py` in that directory.
+`lifecycle_native_artifacts.zip` holds eight native checkpoints, both sessions'
+logs, crash metadata and the installation selection receipt (18 entries, clean
+CRC, SHA-256 `90946B6FAB358510211CD31E56EAE620F127DC41D3A524AEB139A09723E5B5F8`).
+The durable reports are `lifecycle_checkpoints.json`,
+`lifecycle_reconciliation.json`, `lifecycle_install_parity.json`,
+`lifecycle_post_live_parity.json` and `lifecycle_post_live_integrity.json`.
+The archive was checked byte-for-byte against all loose source artifacts.
+Automatic approval review rejected the subsequent duplicate checkpoint/log
+cleanup with "blocked by policy"; those loose copies and the superseded partial
+report remain retained. The install rollback backup remains under
+`playtest/stage6-lifecycle-40/install/previous-install`.
+
+This accepts one actual eligible 20-24 -> 25-29 boundary, the bounded Light
+Footmen release path, cold-reload persistence and exact new-station debit.
+Other age/retirement boundaries, all-unit support, casualties and whole Stage 6
+acceptance are not claimed. Prior .39 local/rate/cap evidence remains distinct;
+it was not relabeled as fresh .40 evidence. Repeating the old .40 activation
+blocker or using the invalid .36 age baseline is obsolete. No new required
+follow-on or missing authoritative design decision was discovered. Existing
+separate original Stage 6 requirements remain with their assigned tasks.
+Icons and unrelated work were preserved; no push or publication occurred.
+
+### 1.11.6.40 battle-task launch checkpoint (2026-11-28)
+
+This is preparation only, **not battle acceptance**. Current source/archive/
+manifest/installed parity passes 506/506 with clean CRC and pinned .40 archive
+F7EB1B5B1D6020A354B5C19E3FFBA18DDEEADECC7C0906CEF6E7249F2404101F.
+Firsthand desktop inventory showed CK3 closed and no obstructing keyboard.
+The launcher visibly confirmed Test order AGOT 0.5.2.1, AAWC 1.11.6.40,
+Dependencies 1.1.2. This task clicked Play and owns CK3 PID 18404; window
+461152 currently displays loading artwork. No campaign or battle has yet been
+observed. The old keyboard prerequisite is obsolete for this run.
+
+The focused casualty suite passes 25 behavioral/source checks; its sole failing
+assertion still hardcodes descriptor version .39 instead of installed .40. This
+is not a gameplay failure and the suite is not reported as fully passing.
+Qualified battle, supported late arrival, exactly-once 50% return, repeated
+casualty processing and comparable noncombat exclusion all remain NOT RUN.
+Prior .40 lifecycle results are reused only as context, not battle evidence.
+The detached-end rejection guard remains intact. The local Repeat decision
+cannot establish casualty idempotence, and the obsolete 11/12/7-only scale
+adapter must not seed this fresh ledger. No new product-guidance blocker or
+separate required follow-on is identified. Continue this same battle task.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.40_BATTLE_LIVE/preflight_parity.json`
+and `progress.json`. Documentation/evidence only; payload, package, version
+and icons unchanged. Nothing pushed or published.
+
+COMPUTER_USE_PATTERN: {"goal":"Launch parity-pinned CK3 Test candidate","preconditions":"CK3 absent, verified installed .40","procedure":["Launch registered CK3 app","Refresh windows to select Paradox Launcher","Inspect Test playset order","Return Home and click Play","Select returned CK3 window and inspect loading screen"],"success":"Test stack verified and CK3 loading observed; gameplay not yet tested"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.40","launcher_window":2296954,"game_window":461152,"pid":18404,"last_screen":"Sailing the Sorrows loading artwork","campaign_entered":false}
+
+### 1.11.6.40 fresh battle campaign and immediate noncombat control (2026-11-28)
+
+Same owned CK3 PID 18404/window 461152 resumed successfully. Fresh Play as Any
+Ruler campaign entered as Chieftain Wyl Ottwell of Rushinground (35118), paused
+7899.8.14. Firsthand rules show Lost Faith & Culture enabled, Verbose diagnostics,
+and Disposable Test Campaign. Prior preflight 506/506 parity is reused, not a
+new post-session integrity claim. No payload/package/icon change or version bump.
+
+Prepared the two holdings once using the installed fixture, created two native
+Light Footmen, and natively stationed them separately. One paused authority pulse
+removed uncharged initial troops and funded one soldier per exact holding.
+Native checkpoint 01_funded.ck3 confirms regiment 16786659 at Toldwell Castle
+(2027) and 16786666 at Rumor's Ruin (2029), each at 1/100, with all nine allocation
+bands present, six adults allocated in age 20-24, and total population 5880 per
+holding. No obsolete scaling adapter was used.
+
+Executed the installed Noncombat Regiment Drop decision once while paused and
+saved 02_noncombat.ck3. Same durable regiment 16786659 fell 1 -> 0; 16786666
+remained 1. Both holdings' entire extracted cohort/military/reservation states
+and local allocation ledger remain identical. No casualty variables/receipt or
+civilian return were created; fixture drop count is exactly one. Native-save
+comparison passes 8/8 checks. This is immediate noncombat exclusion only, not
+proof of subsequent delayed processing or a comparable completed battle.
+
+Evidence under evidence/stage6/AAWC_1.11.6.40_BATTLE_LIVE: both native saves,
+checkpoints.json, noncombat_immediate_reconciliation.json, progress.json and
+noncombat_checkpoint_error.log. The log includes tooltip-evaluation unset-var
+warnings while previewing the preparation fixture; do not report a clean log.
+Actual saved parent and military ledgers reconcile. No casualty execution error
+or battle result has been observed. Existing .40 lifecycle evidence remains
+separate from these firsthand observations.
+
+Qualified battle, supported late arrival, positive exactly-once 50% civilian
+return and repeated casualty processing remain NOT RUN. Continue this same task
+from the paused system menu and retained current Wyl save, funding sufficient
+troops through current authority pulses. Preserve the detached-end guard.
+No new design decision or separately required downstream task is established;
+the obsolete launch-only checkpoint is superseded by fresh campaign entry.
+No push/publication, unrelated change, or stale-checkout access occurred.
+
+COMPUTER_USE_PATTERN: {"goal":"Create fresh local-regiment noncombat checkpoint","preconditions":"Pinned .40 Test session, fresh Play as Any Ruler, Verbose and Disposable Test Campaign","procedure":["Prepare two holdings once","Create two native Light Footmen","Station separately through Military UI","Run one authority pulse","Save funded baseline","Run Noncombat Regiment Drop once while paused","Save and compare durable regiment and cohort ledgers"],"success":"One troop removed outside combat with unchanged population/allocation and no casualty receipt"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.40","pid":18404,"window":461152,"ruler":35118,"date":"7899.8.14","regiments":[16786659,16786666],"holdings":[2027,2029],"saved_checkpoints":["01_funded.ck3","02_noncombat.ck3"],"last_screen":"Paused system menu","battle_tested":false}
+
+
+### 1.11.6.40 firsthand battle, late arrival and rejected endpoint (2026-11-28)
+
+Owned PID 18404 was resumed. Restored 01_funded and ran three further paused
+production-authority fixture pulses: both exact Light Footmen reached 4/100,
+with 24 locally classified military adults and all nine allocation bands.
+Declared native Conquer County war against Crossing Ponds, raised the armies,
+and split the exact regiments into armies 0 and 3. Native 03_prebattle retains
+7899.10.5 staging. Fresh-world culture/faith startup choices occurred before
+this checkpoint; they are disposable campaign setup, not feature validation.
+
+Firsthand 7899.10.23 screen showed the first army fighting while the second
+504-man army was still approaching. By 7899.10.26 the second had joined the
+same Battle of Crossing Ponds. 04_late_join confirms exact starting regiment
+16786659 and late regiment 16786666, respective stations 2027 and 2029,
+entry counts 4, entry maximum 100, support 4, lifecycle 1, battle token 1,
+separate Army identities 0 and 3; only slot 02 has late=1. Log traces corroborate
+start capture and supplied exact late Army capture. This proves capture and
+late-arrival identity, not a direct death source or positive casualty return.
+
+The army lost the battle (native defeat notice dated 7899.11.15). The winner
+callback matched both token receipts and rejected both. 05_battle_rejected,
+saved 7899.11.21, records captures=2, rejections=2, commits/losses/returns/deaths=0,
+closed last receipts 1 and 2 for battle 1, with no active windows. Crucially,
+both supported regiments remained at 4/100: losses elsewhere in the army cannot
+stand in for their losses. Four-soldier packets are therefore an insufficient
+positive-loss test setup. No missing 50% return on an actually observed supported
+loss is claimed. The detached-end guard was not disabled or bypassed.
+
+Executed Noncombat Regiment Drop once after those receipts closed. Native
+06_postbattle_noncombat (same paused date) shows exact 16786659 4 -> 3, other
+regiment unchanged, complete casualty state and cohort/military/reservation
+state unchanged, and exactly one fixture drop in this restored branch. The
+paired audit passes 9/9. This extends immediate noncombat exclusion to a closed
+battle receipt; delayed/repeated processing and positive-loss comparison remain
+unproven. Parent population decreased during ordinary elapsed demographic time
+between checkpoints; it is not relabeled as casualty mortality. Military remains
+24 per holding through 05/06. CK3 exited normally with exit-autosave unchecked;
+fresh desktop inventory confirmed its window absent.
+
+Evidence: evidence/stage6/AAWC_1.11.6.40_BATTLE_LIVE/03_prebattle.ck3 through
+06_postbattle_noncombat.ck3, checkpoints.json, closed_error.log,
+postbattle_noncombat_reconciliation.json and progress.json. Existing .40
+lifecycle and earlier .39 evidence remains separate. Post-session raw parity
+reports false only for the launcher-normalized outer descriptor (absolute active
+profile path and reordered fields); all 505 installed inner files and all 506
+source/archive/manifest entries match the pinned .40 package, clean CRC. Do not
+report 506/506 raw install parity after launcher normalization.
+
+Required next work stays within this task: obtain measurable supported losses,
+verify a tight endpoint, positive exactly-once 50% return, repeated processing
+and delayed noncombat exclusion. Native knight_on_actions.txt documents a
+separate on_army_combat_finished hook (root owning character; scope:combat_side)
+which is a candidate for observation, not a verified fix. No product decision,
+new separate downstream task, push, publication, icon or payload change occurred.
+
+COMPUTER_USE_PATTERN: {"goal":"Exercise native battle with supported late arrival","preconditions":"Pinned .40 fresh disposable campaign, separately stationed locally funded durable regiments","procedure":["Raise and split armies retaining one supported regiment each","Declare native war and stage separate approach paths","Observe first army fighting while second approaches","Pause after second joins and save","Complete battle and save rejected receipts","Run noncombat drop after closure and save exact comparison","Exit without autosave"],"success":"Exact start and late captures plus zero-booking negative control proved; positive losses and 50% return NOT proved"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.40","pid":18404,"window":461152,"battle":"Crossing Ponds","entry_regiments":[16786659,16786666],"entry_counts":[4,4],"late_slot":"02","battle_token":1,"endpoint_counts":[4,4],"rejections":2,"returns":0,"noncombat_after":[3,4],"last_state":"CK3 closed"}
+
+
+### 1.11.6.41 bounded battle-boundary observation candidate (2026-11-28)
+
+Installable Test behavior changes only, prompted by the .40 native setup and
+endpoint limitation: the obsolete partial-ledger scaling adapter is replaced
+by thirty existing production local-authority windows for two unraised exact
+regiments. Every credited troop therefore passes normal local availability,
+capacity and nine-band debit checks. It neither writes synthetic population
+allocations nor directly changes troop counts. The one-use control refuses
+raised armies or either active fixture-slot battle window. No rate/cap or
+production accounting formula changed.
+
+Added a disposable-rule, player-only observation of native
+on_army_combat_finished (documented in vanilla knight_on_actions.txt). It records
+whether the existing unchanged production endpoint guard sees the captured
+Army/side/Combat/regiment still attached; it reads current strength only if that
+guard succeeds. This observer does not mark ends, close receipts, commit losses,
+or authorize a delayed count. It is an unverified timing experiment, not a fix
+or accepted casualty source. Winner-hook processing remains unchanged.
+
+A separate Test decision runs the real casualty owner processor twice without
+synthesizing a receipt/end signal, enabling the required repeated-processing
+proof. Existing local-authority Repeat remains a different test. The stale
+casualty-suite descriptor assertion is updated from .39 to .41; no behavioral
+guard test is removed. Build/install and direct live checks are pending below.
+No positive casualty accounting, Stage 6 completion, unrelated feature change,
+icon change, push or publication is claimed. These are bounded test-path repairs
+and observations within the same casualty acceptance task.
+
+The obsolete scale-source assertion (which required the superseded synthetic
++60 allocation/+12 troop adapter) is replaced by a focused guard that requires
+production-authority training, no direct troop/allocation writes, no raised Army
+or active fixture slots, and a bounded thirty-window loop. The same test also
+checks that endpoint observation cannot process/commit receipts and repeat
+cannot fabricate an end signal. All existing production estimator guards remain.
+
+.41 build/install checkpoint: archive
+release/stage6-battle-boundary-41/AGOT_Alternate_World_Compatch_1.11.6.41.zip,
+SHA-256 87B8FAEAD7B80405D62F1D6235227A5B70E0F26294E12A9992B6EE8671572B7D.
+507/507 exact source/archive/manifest/install parity and clean CRC before launch.
+Focused casualty tests pass 26/26. Payload delta verifies all graphics and the
+production casualty effects file byte-identical to .40. The controlled installer
+preserves the prior active install in playtest/stage6-battle-boundary-41/install.
+Evidence is under evidence/stage6/AAWC_1.11.6.41_BOUNDARY_OBSERVATION. No native
+acceptance of the new fixture/hook is yet claimed; launch is now in progress.
+
+Firsthand .41 launcher Test order confirmed AGOT 0.5.2.1, AAWC 1.11.6.41,
+Dependencies 1.1.2. Clicked Play; new owned CK3 PID 49848/window 657340 displays
+loading artwork. Steam launch initially reported no targetable window, but a
+fresh inventory found the ordinary launcher; no relaunch or transport bypass
+was needed. New .41 gameplay checks remain pending.
+COMPUTER_USE_PATTERN: {"goal":"Launch installed boundary observation candidate","preconditions":"CK3 closed; pinned .41 installed with 507/507 parity","procedure":["Launch registered CK3 app","Refresh inventory for Paradox Launcher","Verify Test order and version","Click Play","Select new CK3 window"],"success":"Exact .41 Test load selected and loading observed"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.41","launcher_window":525676,"game_window":657340,"pid":49848,"last_screen":"Sailing the Sorrows","gameplay_verified":false}
+
+
+.41 native boundary/repeat observation (same owned PID 49848): loaded retained
+.40-origin S6_boundary_prebattle; this is a replay feasibility test, not a fresh
+.41 acceptance campaign. Ordered both staged armies toward Crossing Ponds.
+Direct 7899.10.23 screen again showed 629 vs 701 fighting while the 504 army
+was three days out. Runtime trace captures the exact start regiment and exact
+late-joining regiment. Native defeat notice was dated 7899.11.15; paused and
+saved 01_replay_endpoint at 7899.11.26. Both supported regiments remain 4,
+parents 5682/5665, military 24 each, two rejected closed receipts and zero
+commits/losses/returns/deaths. No on_army_combat_finished runtime marker or
+persisted boundary variable occurred. Thus the proposed earlier hook has NOT
+provided a usable endpoint; absence in this run does not prove it can never fire.
+Startup log includes unused-observation-variable notices and a UTF8-BOM warning
+for the new observation file, so a clean runtime log is not claimed.
+
+Executed the new actual-casualty-processor repeat decision once, the exact
+noncombat drop once, then the repeat decision again, all paused on 7899.11.26.
+02_repeat_noncombat and its paired reconciliation pass 11/11: same exact
+regiments; first 4 -> 3, second remains 4; all cohort, military and reserved
+values unchanged; complete casualty state unchanged; two repeat controls
+(four processor calls), one noncombat drop, no active receipt, two closed
+rejections and zero returns. This proves rejected-receipt idempotence and
+noncombat exclusion under explicit repeated processing. It does NOT prove
+positive-return idempotence or a 50% return on actual supported battle losses.
+Evidence: .41_BOUNDARY_OBSERVATION/01_replay_endpoint.ck3,
+02_repeat_noncombat.ck3, checkpoints.json, repeat_noncombat_reconciliation.json,
+replay_endpoint_error.log and repeat_noncombat_error.log.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify rejected receipts remain closed across noncombat drop and repeat","preconditions":"Pinned .41, retained .40 staged battle checkpoint, disposable rules","procedure":["Replay native battle with staggered arrivals","Pause and save endpoint","Run actual casualty processor twice","Drop one exact soldier outside combat","Run actual casualty processor twice again","Save and compare exact ledgers"],"success":"11/11 native-save checks; no casualty or population change; positive-return proof remains pending"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.41","pid":49848,"window":657340,"origin":".40 replay","date":"7899.11.26","exact_regiments":[16786659,16786666],"before":[4,4],"after_noncombat":[3,4],"rejections":2,"returns":0,"processor_calls":4,"boundary_hook_observed":false}
+
+
+### 1.11.6.42 bounded allocation-preflight observation candidate
+
+Direct .41 continuation: the thirty-window local-funding control ran paused on
+7899.8.14, producing 32/31 soldiers in exact regiments 16786659/16786666,
+192/186 allocated adults and unchanged 5880 parents in each holding. The retained
+03_locally_funded checkpoint and funding_reconciliation.json pass 10/10 checks.
+This is setup through real local debit authority, not natural-time training proof.
+
+The subsequent native war had Wyl commanding the first army. Time continued
+while culture/faith panels were open; the attempted keyboard pause did not stop
+it. A verified click on the bottom pause control stopped at 7899.10.10, after a
+native defeat dated 10.9. The second army remained home and did NOT join. This
+run therefore does not meet late-arrival acceptance. Retained 04_solo_battle
+and solo_battle_error.log show exact regiment 16786666 now 28 (previously 31),
+16786659 still 32, one capture, one closed rejection, zero casualty commits,
+returns or deaths. Military remains 192/186. Parent changes over the interval
+are not attributed to casualties.
+
+Changed working assumption: this run logs REJECTED ESTIMATE ALLOCATION
+PREFLIGHT, reachable only after the unchanged endpoint and positive-loss checks.
+Thus endpoint attachment did pass in this case; earlier blanket suspicion that
+all winner endpoints are unusable is unsupported. The earlier extra army-finished
+observer still has no runtime marker. Follow-up is now the specific allocation
+preflight rejection, not speculative replacement of the endpoint guard.
+
+.42 adds disposable-rule-only snapshots of ledger, bucket, packet and release
+preflight values before temporary cleanup. No guard, troop count, population
+formula or receipt qualification is changed. Also normalizes the observation
+file to UTF8 BOM. This diagnostic candidate must be built/installed/live-tested;
+no repair or positive 50% return is yet claimed. Icons and unrelated work retained.
+
+COMPUTER_USE_PATTERN: {"goal":"Retain a native supported-regiment loss for preflight investigation","preconditions":"Pinned .41; locally funded 32/31 test regiments","procedure":["Declare native county war","Raise and split armies","Assign Wyl to first army","Move first army to enemy","Complete startup events","Click pause control and verify Paused","Save native endpoint"],"success":"Exact second regiment reduced 31 to 28; preflight rejected; late arrival not exercised"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.41","pid":49848,"date":"7899.10.10","save":"04_solo_battle.ck3","battle_result":"defeat 7899.10.9","counts_before":[32,31],"counts_after":[32,28],"captures":1,"rejections":1,"returns":0,"late_arrival":false}
+
+
+.42 build/install: 507/507 source/archive/manifest parity, clean CRC, focused
+casualty tests 26/26. Package release/stage6-preflight-42/
+AGOT_Alternate_World_Compatch_1.11.6.42.zip, SHA256
+B7765FC6CE3BBDA0AB2ABE4F84F64DDB2D3E7877C178CB88428D949DF8790D6D.
+Four changed payload entries: two descriptors, preflight snapshots, observation
+file BOM. Graphics byte-identical. CK3 .41 exited normally after a shutdown delay;
+installer refused while it remained alive. A first install used the utility's
+inactive nonredirected default; exact prior files were restored and hash-checked
+before launch, with receipt in playtest/stage6-preflight-42/install. The actual
+active OneDrive profile then received .42 with explicit --mod-dir and 507/507
+parity; authoritative receipt is active-install/selection.json. Launcher Test
+visually confirmed AGOT 0.5.2.1 -> AAWC 1.11.6.42 -> Dependencies 1.1.2;
+clicked Play. .42 gameplay remains unverified at this checkpoint.
+
+
+### 1.11.6.43 bounded casualty release-clamp repair
+
+Firsthand .42 replay of the .40-origin campaign: loaded the retained .41 solo
+endpoint, staged both armies at 7899.11.11 (01_staged), and ordered staggered
+approaches to Crossing Ponds. On 11.25 the leading army was fighting while the
+second remained outside; on 11.29 the second still approached. On 12.3 both
+were fighting together. Native 02_late_join records exact regiments 16786659
+and 16786666, entry counts 32/28, same battle token 2, sequences 2/3, exact
+stations 2027/2029 and slot 02 late=1. This is replay evidence, not a fresh .42
+campaign. Native defeat notice is dated 12.20; paused at 12.25 and saved
+03_endpoint. Exact counts are now 30/26. Two additional allocation-preflight
+rejections closed both receipts, with zero commits/returns/deaths. Parents and
+military are unchanged between the 12.3 and 12.25 saves (5615/5594 parents,
+192/186 military). Evidence and endpoint_error.log are retained under
+AAWC_1.11.6.42_PREFLIGHT_OBSERVATION.
+
+The observation snapshots isolate the defect: both holdings pass all band,
+bucket and packet checks (192=32*6; 186=31*6). Both require 12 adults, but the
+release plan leaves all 12 remaining and rejects. Both preflight and commit
+helpers incorrectly clamp positive takes with max=0 (CK3 upper bound).
+Candidate .43 changes exactly those two bounds to min=0 (lower bound), without
+weakening any identity, battle, lifecycle, ledger, population or duplicate guard.
+A source-arithmetic regression reproduces eight failed boundary cases before
+repair; its positive-packet cases cover 1, 12 and 192 in both helpers. Package,
+installation and native repaired-path proof are pending. No positive return or
+Stage 6 completion is claimed. Existing closed rejected receipts remain closed;
+retest must start before the battle. Icons and unrelated work are preserved.
+
+COMPUTER_USE_PATTERN: {"goal":"Isolate native casualty preflight rejection with late arrival","preconditions":"Pinned .42, retained .40-origin campaign, real local allocations","procedure":["Stage separate armies","Observe first army in battle and second approaching","Save late join","Finish battle","Click pause and save endpoint","Exit normally without autosave"],"success":"Two exact positive deltas; all ledger checks passed but release clamp zeroed plan; no casualty return claimed"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.42","pid":48044,"battle":"Crossing Ponds","token":2,"late_slot":"02","entry_counts":[32,28],"endpoint_counts":[30,26],"required_adults_each":12,"remaining_each":12,"ledger_valid_each":1,"packet_valid_each":1,"new_rejections":2,"returns":0}
+
+The existing text assertion had required the erroneous max=0 expression. It is
+corrected to min=0 alongside the independent source-arithmetic regression; no
+qualification or fail-closed guard test is removed.
+
+.43 build/install: focused casualty suite 27/27; 507/507 source/archive/manifest
+and active-profile install parity, clean CRC. Archive release/stage6-release-clamp-43/
+AGOT_Alternate_World_Compatch_1.11.6.43.zip SHA256
+73C112558A0F5F316BCB4B348C42CA43E10BB6762C0667AC430154BF0DA89E08.
+Only casualty effects and two descriptors differ from .42; graphics unchanged.
+CK3 .42 closed normally; previous install retained by controlled installer at
+playtest/stage6-release-clamp-43/active-install. Native .43 proof remains pending.
+
+.43 launcher directly confirmed Test order AGOT 0.5.2.1 -> AAWC 1.11.6.43 ->
+Dependencies 1.1.2. Owned CK3 PID 31532/window 788394 is loading. Post-launch
+parity retains all 506 inner files exactly; only outer descriptor ordering and
+absolute path were normalized by the launcher (version remains .43).
+
+### 1.11.6.43 native repaired replay and closed-receipt controls
+
+Firsthand owned PID 31532, checksum acd1: replayed the .42 staged checkpoint
+from the original .40 fresh campaign. This is NOT a fresh .43 campaign.
+Two native armies fought at Crossing Ponds; saved entry evidence retains same
+battle token 2 with late slot 02. Defeat notice dated 7899.12.22; paused and saved
+7900.1.1. Exact durable regiments 16786659/16786666 fell 32->30 and 28->27.
+Two accepted estimated-loss commits release 18 allocated adults: 9 return to
+civilian availability and 9 are recorded parent deaths. Military overlays are
+180/180 (previously 192/186); local supports are 30/30. The old three unbooked
+losses on slot 02 are not retroactively charged. Prior rejection remains 1.
+The save records both successful preflights with required 12/6 and remaining 0.
+This is a bounded before/after estimate, not direct engine death classification.
+
+At the same paused date, ran the closed-receipt processor twice, then the exact
+noncombat control (slot 01 30->29), then the processor twice again. Retained
+01_replay_endpoint and 02_repeat_noncombat prove all casualty state, local ledger,
+and both holdings' authoritative cohort/military/reservation bands unchanged.
+Nine reconciliation checks pass. Only fixture observation mirrors refreshed.
+No duplicate commit or noncombat return occurred; totals remain 2 commits,
+3 estimated soldiers, 9 civilian return, 9 deaths. Saved logs retained.
+
+Residual acceptance: the final-candidate fresh campaign and paired native
+population-band reconciliation across its qualifying battle remain pending.
+The replay's entry-to-end period crosses cohort months, so its parent total
+change alone is not claimed as an isolated casualty measurement. Load reset
+speed to 5; final fresh battle must explicitly use slower speed. No additional
+payload edits, version bump, icon changes, push or publication in this proof.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify accepted receipt idempotence and noncombat exclusion","preconditions":"Pinned .43, paused native accepted endpoint, retained before save","procedure":["Run closed-receipt control (two real passes)","Run exact noncombat drop","Run closed-receipt control again","Save same-date endpoint","Compare authoritative bands and complete casualty state"],"success":"Four passes and one soldier noncombat drop caused zero extra accounting"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","pid":31532,"window":788394,"origin":".40 replay","date":"7900.1.1","durables":[16786659,16786666],"battle_entry":[32,28],"battle_endpoint":[30,27],"post_noncombat":[29,27],"commits":2,"civilian_return":9,"deaths":9,"additional_processor_passes":4,"extra_returns":0,"reconciliation":"9/9"}
+
+### 1.11.6.43 fresh campaign: late arrival and zero-loss rejection
+
+Created a genuinely new Test campaign in owned PID 31532 after returning to the
+main menu; visually verified Age of Reclamation, Lost Faith & Culture Enabled,
+Verbose diagnostics and Disposable Test Campaign fixtures. Entered Play as Any
+Ruler as Wilbert Bluepyke of Gaines (34722), paused 7899.8.14. Native stationing
+and the existing production-authority funding control produced two Light Footmen
+regiments: 16786661 at Oldfork Forest (2215), and 16786666 at Strong Keep (2212),
+31 soldiers / 186 allocated adults each. Native 03_fresh_funded retains this.
+
+Declared native Conquer County war against Harsley Ravenfall of Spiderwood.
+Completed startup culture/faith events; split the raised army into 151 and 991,
+each with one supported regiment. At slowest speed, ordered the 151 advance
+force on 8.29 and the 991 reinforcement on 9.3 along the same route. Firsthand
+10.16 screen showed 151 fighting 701 while 991 still approached. Paused 10.20:
+both were fighting together, 1104 versus 679, Battle of Bloody Meadow. Native
+04_fresh_late_join proves battle token 1, slot 02 sequence 1 and slot 01 sequence
+2/late=1, exact durable IDs/stations, entry counts 31/31, and zero commits.
+
+Retained 05_fresh_precommit on 11.6 during the battle. Native victory report dated
+11.20 shows 1142 initial, 98 dead, 1044 surviving overall. Paused/saved 11.23 as
+06_fresh_endpoint. Both supported regiments returned to 31: NO permanent supported
+MaA loss. Two zero-loss receipts correctly rejected, zero commits/returns/deaths,
+military remains 186/186. Parent changes 5860->5850 and 5848->5832 cross ordinary
+cohort processing and are not casualty claims. This is a rejected-case proof,
+NOT positive casualty acceptance. Reloading the fresh campaign's precommit save
+to exercise native retreat and a positive permanent supported loss. No payload
+or version change in this evidence-only continuation.
+
+COMPUTER_USE_PATTERN: {"goal":"Capture a fresh supported late join and reject zero permanent MaA loss","preconditions":"Pinned .43 Test, new Wilbert campaign, two exact locally funded regiments","procedure":["Split native armies","Order staggered marches","Observe first contact with second army outside","Save late join and precommit","Finish native battle","Save and reconcile endpoint"],"success":"Late flag and durable identities proven; both 31->31 receipts rejected without civilian return"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","fresh_player":34722,"battle":"Bloody Meadow","entry_observed":"7899.10.16","late_join_save":"7899.10.20","victory":"7899.11.20","durables":[16786661,16786666],"stations":[2215,2212],"entry_counts":[31,31],"endpoint_counts":[31,31],"late_slot":"01","rejections":2,"commits":0,"civilian_return":0}
+
+### 1.11.6.43 interruption recovery and fresh retreat checkpoint
+
+Resumed 2026-11-28 in the existing owned CK3 PID 31532/window 788394;
+no relaunch or installation change. Firsthand screen was paused on 7899.11.10
+with Wilbert of Gaines and armies 151/896. The prior retreat action was not
+reperformed or claimed as firsthand in this resumed segment. Opened the native
+menu and saved the current state as 07_fresh_retreat.ck3. The window-key helper
+opened the menu after ordinary provider Escape had no visible effect; capture
+needed a subsequent refresh to show the transition.
+
+Native-save extraction confirms durable IDs 16786661/16786666 still have 31
+soldiers each, two closed rejections, zero commits/estimated losses/civilian
+returns/deaths. Both military allocations remain 186. This attempt therefore
+still does NOT prove a positive supported loss. No change to the guards is
+justified by this zero-loss observation. Earlier .43 accepted replay and its
+repeat/noncombat checks remain distinct from fresh-campaign acceptance.
+
+Retained fresh_retreat_observation.json, fresh_retreat_error.log, updated
+checkpoints.json and resumed_install_integrity.json. Archive CRC is clean;
+all 506 inner payload files match the pinned archive, zero NUL-only files.
+Only the launcher-normalized outer descriptor differs, retaining .43 and the
+correct active OneDrive path. No gameplay, icons, package or installation
+changed; documentation/evidence-only version remains .43.
+
+Remaining same-task work: obtain a permanent supported MaA loss in the fresh
+Wilbert campaign with its proven late join, reconcile exact local bands and
+50% return, then run same-date repeat/noncombat controls. Fresh funded,
+late-join and precommit checkpoints are retained for bounded replay. Current
+session is safely paused in the system menu after saving. No product guidance
+is blocked and no separate follow-on goal is introduced.
+
+COMPUTER_USE_PATTERN: {"goal":"Recover interrupted casualty test without losing evidence","preconditions":"Existing owned CK3 session paused","procedure":["Select and activate returned CK3 window","Verify paused date and ruler","Open native menu with established window key","Save distinct dated checkpoint","Read exact durable and population records"],"success":"Checkpoint preserved; zero-loss outcome correctly remains unaccepted"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","pid":31532,"window":788394,"date":"7899.11.10","save":"07_fresh_retreat.ck3","counts":[31,31],"rejections":2,"commits":0,"returns":0,"shutdown":"not requested; paused system menu"}
+
+### 1.11.6.43 fresh retreat replay and reduced-escort staging
+
+Firsthand continuation in the same owned PID 31532/window 788394. Loaded the
+fresh .43 campaign's 7899.10.20 late-join checkpoint. Advanced to 11.8, selected
+the 2nd Army and issued a native withdrawal. Contrary to the working assumption
+that this would withdraw only that army, the entire battle entered retreat.
+Observed pursuit complete and the defeat notice dated 11.12. Neither supported
+regiment lost permanent soldiers. This is another rejected zero-loss replay,
+not positive casualty acceptance; no guard repair is indicated.
+
+After retreat ended, used native Split in half on the 880-soldier 2nd Army.
+This separated its 849 levies into the 3rd Army and retained its 31 MaA in the
+2nd Army. The 1st Army contains 151 MaA (not 120 levies plus 31, as initially
+assumed during planning). Ordered the 1st toward Spiderwood on 12.2 and the
+31-soldier 2nd toward the same destination on 12.5. The 849 levies remain behind.
+Native 08_fresh_reduced_escort.ck3 is retained at 7899.12.5, before new contact;
+updated checkpoints.json verifies exact IDs 16786661/16786666 both 31, two
+captures, two rejections, zero commits/estimated losses/returns/deaths. Holding
+2212/2215 military overlays remain 186/186, parent totals 5850/5832. No positive
+loss or new late join is yet claimed for this staged engagement.
+
+Candidate remains .43 with no payload/install/icon change. Reuse the retained
+resumed_install_integrity.json (506 exact inner files; launcher-normalized outer
+descriptor), not a newly performed integrity test. No push/publication. Current
+CK3 is paused in the system menu after saving. Resume this staged engagement,
+observe actual contact and late arrival, retain entry/precommit/endpoint saves,
+then reconcile any qualifying loss and run same-date repeat/noncombat controls.
+Earlier accepted .43 replay evidence remains separate. No new product decision,
+external blocker, or separate follow-on objective was discovered.
+
+COMPUTER_USE_PATTERN: {"goal":"Separate levy escort before a supported-regiment battle","preconditions":"Paused native army after completed retreat","procedure":["Select 880-soldier army in outliner","Use native Split in half","Verify 31 MaA retained and 849 levies separated","Order staggered approaches","Open bottom system-menu button and save"],"success":"Native reduced-escort checkpoint retained without changing regiment counts or allocations"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","pid":31532,"window":788394,"date":"7899.12.5","save":"08_fresh_reduced_escort.ck3","armies":[151,31,849],"durables":[16786661,16786666],"counts":[31,31],"commits":0,"returns":0,"rejections":2,"next_battle":"not yet entered","state":"paused system menu"}
+
+### 1.11.6.43 reduced-escort battle resolved; fresh noncombat control passed
+
+Firsthand continuation on 2026-11-28 in owned CK3 PID 31532/window 788394,
+CK3 1.19.0.6 checksum acd1. Resumed the staged fresh .43 Wilbert campaign.
+Observed 151 fighting 574 on 7899.12.23 while the 31-soldier second army still
+approached. Paused on 12.28 with both in combat; retained
+09_fresh_reduced_late.ck3. Exact receipt token 2 captures durable regiments
+16786666 (sequence 3, station 2212) and 16786661 (sequence 4, late=1,
+station 2215), both entry count 31. No synthetic troop loss was used in battle.
+
+Resolved the engagement normally: observed combat end/retreat by 7900.1.12;
+paused and saved 1.18 as 10_fresh_reduced_endpoint.ck3. Both exact supported
+regiments remain 31. Captures=4, rejections=4, commits/estimated losses/returns/
+deaths=0. Military overlays remain 186 each. This disproves the planning
+assumption that removing the levy escort would ensure a permanent supported
+loss. It does not justify weakening the zero-loss rejection. Mid-battle save
+contains fractional combat damage and soft casualties, but those are not
+permanent durable-regiment losses and are not used for accounting. Parent totals
+changed across normal cohort months; those changes are not attributed to battle.
+
+At the same paused 7900.1.18 endpoint, directly executed the existing native
+'REPEAT closed receipt processing' decision (two production passes), then
+'Noncombat Regiment Drop', then the repeat decision again (two further passes).
+Retained 11_fresh_noncombat_repeat.ck3. Exact regiment 16786661 drops 31->30;
+16786666 stays 31. All casualty state, local ledger and authoritative parent,
+military and reservation bands are identical before/after. Parent totals remain
+5829 at 2212 and 5800 at 2215; military remains 186/186. Nine targeted
+reconciliation checks pass in fresh_noncombat_repeat_reconciliation.json.
+This proves fresh-campaign noncombat exclusion and rejected-receipt idempotence;
+it does NOT replace positive accepted-receipt idempotence in a fresh campaign.
+Earlier accepted .43 replay remains reused evidence, explicitly separate.
+
+Rechecked installed candidate: 506 inner payload files exactly match .43 zip,
+clean CRC; only known launcher-normalized outer descriptor differs. Archive hash
+73c112558a0f5f316bcb4b348c42ca43e10bb6762c0667ac430154bf0da89e08.
+Retained reduced_control_install_integrity.json, fresh_reduced_control_error.log,
+and updated checkpoints.json. No gameplay/payload/icon/install changes, no new
+version for evidence-only work, no push/publication. Existing endpoint evidence
+was copied before its disposable runtime save was overwritten by the same-date
+control result. CK3 remains paused in the system menu.
+
+Remaining same-task critical work: obtain positive permanent supported-regiment
+loss in a native battle with late arrival in the fresh .43 campaign, reconcile
+the 50% return locally, and repeat processing after that accepted receipt. The
+reduced-escort plan is exhausted as a guaranteed-positive scenario. Next bounded
+scenario should change combat conditions (e.g. native army composition/opponent),
+not manufacture casualties or relax qualification. No new product/design decision
+is blocked; no separate downstream issue is established. Fresh noncombat exclusion
+no longer needs independent repetition unless the payload changes.
+
+COMPUTER_USE_PATTERN: {"goal":"Validate fresh noncombat exclusion and rejected receipt idempotence","preconditions":"Paused native battle endpoint, exact candidate and before-save retained","procedure":["Run closed receipt decision","Run one-soldier noncombat drop","Run closed receipt decision again","Save same-date endpoint","Compare exact regiments, all casualty state and authoritative population bands"],"success":"Four real processing passes and exact 31-to-30 drop produce no casualty or population mutation"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","pid":31532,"window":788394,"date":"7900.1.18","battle_token":2,"late_slot":"01","battle_counts_before":[31,31],"battle_counts_after":[31,31],"control_counts_after":[30,31],"processor_passes":4,"rejections":4,"commits":0,"returns":0,"checks":"9/9","positive_fresh_acceptance":false,"state":"paused system menu"}
+
+### 1.11.6.43 Spiderwood late-join replay — qualified loss not obtained
+
+Firsthand continuation on 2026-11-28 used the installed candidate archive
+`release/stage6-release-clamp-43/AGOT_Alternate_World_Compatch_1.11.6.43.zip`.
+Its SHA-256 was re-read before the replay as
+`73c112558a0f5f316bcb4b348c42ca43e10bb6762c0667ac430154bf0da89e08`, matching
+the documented .43 package. No payload, install, icon, or implementation file
+was changed.
+
+Loaded the retained 7899.12.5 native staging save and fought a new Battle of
+Spiderwood. The lead force contacted the 574-hostile force on 7899.12.21 while
+the 31-soldier second force was still outside the battle. On 7899.12.25, the
+battle view showed the second force join after combat began (friendly total
+151 -> 182). The engine trace independently records the exact starting capture
+at 07:24:16, the late-join hook and exact late-regiment capture at 07:24:35,
+and the identified combat end at 07:27:08. This is direct native late-join
+evidence, rather than an inferred same-type association.
+
+The battle ended in ordinary defeat/retreat. Read-only extraction of the
+post-battle 7900.1.12 save and the later 7900.1.19 repeated-observation save
+found the same durable supported regiments at their exact stations: `16786661`
+at holding `2215`, current `31`, and `16786666` at holding `2212`, current
+`31`. Their retained military allocations remain the documented 150 young plus
+36 older adults (186 total) per holding. Consequently this engagement contains
+no qualifying positive permanent supported-regiment loss from which the
+master's 50% civilian return could be calculated. At combat end, the engine
+matched both exact slots then rejected both as `AMBIGUOUS OR NONPOSITIVE BATTLE
+DELTA`; it created no accepted receipt and no civilian return. This is the
+correct rejection for the observed zero durable losses, not evidence of a
+50%-return defect.
+
+After advancing through 7900.1.19, the two durable counts and allocations
+remained unchanged and no casualty-attributable civilian mutation was observed.
+That only demonstrates stability of these rejected, closed receipts; it is not
+the required idempotence proof for a *positive accepted* receipt. Broad parent
+cohort totals are deliberately not used as a causal comparison across this
+month boundary because normal cohort processing may change them. The earlier
+fresh noncombat control remains separately passed and continues to establish
+that an unrelated troop drop is not booked as battle casualties.
+
+Retained runtime checkpoints are
+`Chieftain_Wilbert_of_Gaines_7900_01_12.ck3` and
+`Chieftain_Wilbert_of_Gaines_7900_01_19.ck3` under the CK3 save directory. CK3
+was exited normally without an exit autosave after capture. The residual
+critical requirement is unchanged: stage a different native engagement that
+causes a positive permanent loss to a supported durable Light Footmen regiment
+after the late join, reconcile its exact holding allocation and one 50% civilian
+return, then explicitly run the closed-receipt processor again to prove no
+second return. Do not treat this rejected replay as positive Stage 6 acceptance.
+
+COMPUTER_USE_PATTERN: {"goal":"Attempt a native late-join supported-MaA casualty receipt","preconditions":"Installed .43 candidate and retained 7899.12.5 fresh staging save","procedure":["Load the staging save","Order the 151-soldier lead force to Spiderwood","Confirm native contact before the 31-soldier second force arrives","Observe the second force join the identified battle","Resolve normally","Save endpoint and a later repeated-observation endpoint"],"success":"A late exact regiment is captured; a positive durable loss is required before 50% return can be accepted"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","battle":"Spiderwood","contact":"7899.12.21","late_join":"7899.12.25","combat_end":"7900.1.8","durables":{"16786661":{"station":2215,"before":31,"after":31},"16786666":{"station":2212,"before":31,"after":31}},"allocation_per_holding":{"young":150,"older":36,"total":186},"engine_outcome":"two exact matched slots rejected as nonpositive","civilian_return":0,"repeat_observation":"7900.1.19","positive_fresh_acceptance":false,"shutdown":"normal; no exit autosave"}
+
+#### Test-session handling note
+
+After this rejected replay, a later attempt to resume bounded testing launched
+two indistinguishable CK3 windows. The available desktop bridge could list both
+but could not provide a usable state or a reliable identity for either. No
+orders, saves, or accounting actions were issued in that ambiguous state, and
+neither window was terminated to avoid discarding the retained fresh campaign.
+Resume only after the operator resolves the duplicate-session state and can
+identify the intended fresh .43 campaign window.
+
+### 1.11.6.43 fresh Spiderwood positive loss, local return, and receipt closure
+
+Firsthand continuation on 2026-11-28 used the already-installed Test candidate
+`release/stage6-release-clamp-43/AGOT_Alternate_World_Compatch_1.11.6.43.zip`.
+Its SHA-256 was re-read as
+`73C112558A0F5F316BCB4B348C42CA43E10BB6762C0667AC430154BF0DA89E08`, matching
+the documented package. No payload, implementation, icon, install, or release
+artifact was changed; under the documentation/evidence-only versioning rule the
+candidate remains 1.11.6.43.
+
+This used a different native Spiderwood setup from the preceding zero-loss
+replay: the supported 31-soldier force contacted first on 26th Twelfth Moon,
+1 A.D.; the separate supported 151-soldier force joined the same battle on 1st
+First Moon, 2 A.D.; and the battle ended in ordinary defeat on 14th First Moon.
+The runtime log directly records the combat-start token and exact starting
+regiment capture at 08:36:41, the late-join hook and its exact-regiment capture
+at 08:38:39, and two exact token matches at end at 08:39:12. This is a native
+identified-battle observation, not a same-type match. The durable starting slot
+was the retained Light Footmen `16786666` at exact holding `2212` (Strong Keep),
+and the late slot was `16786661` at exact holding `2215` (Oldfork Forest).
+
+The starting regiment was visibly 31 and ended 23, giving the live bounded
+estimate of 8 permanent soldiers. The end processor emitted exactly one
+`COMMITTED ESTIMATED EXACT-REGIMENT BATTLE LOSS FIFTY PERCENT RETURN` marker for
+that starting slot; it emitted `REJECTED AMBIGUOUS OR NONPOSITIVE BATTLE DELTA`
+for the late slot. Thus the late arrival was included in the tight battle
+boundary but was not used to manufacture a second loss/receipt. No direct
+per-regiment death event exists on CK3 1.19.0.6, so this remains the documented
+identified-before/after estimate rather than a classified-death record.
+
+The local reconciliation is deterministic from the directly committed 8-soldier
+receipt and the retained exact 6-adult Light Footmen support packet. It removes
+48 military adults only at holding 2212: the held allocation was 150 young plus
+36 older (186), so the ordered young-first release plan leaves 102 young plus
+36 older (138). The commit returns 24 young adults to that same holding's
+civilian availability and records 24 parent-cohort deaths. Therefore its exact
+holding identities reconcile as `military -48`, `civilian +24`, and `total
+population -24` (`T_after = T_before - 24`), with no effect on holding 2215.
+This is the master-defined 50% civilian return; it deliberately reports the
+causal deltas rather than a broad absolute population comparison, because
+ordinary cohort processing crossed a calendar month during the native battle.
+
+Later, while paused in the same retained save, `Snapshot exact ledgers` logged
+its marker at 08:50:16. Then `TEST S6 CASUALTY: Repeat closed receipt processing` executed
+the real casualty processor twice and took another snapshot at 08:52:01. The
+post-repeat log contains the repeat marker but no further committed or rejected
+casualty marker: the already closed accepted receipt cannot run again, so no
+second civilian return is booked. The retained live artifacts are
+`evidence/stage6/AAWC_1.11.6.43_RELEASE_CLAMP/12_positive_late_join_repeat.ck3`
+(SHA-256 `74BCBC3D4D4093A2138C6D7BCBA8D1623A368D0A47B19648DB675D042E31E96C`)
+and the corresponding `12_positive_late_join_repeat_error.log`.
+
+The preceding fresh noncombat 31->30 control remains separately passed and is
+unchanged: it did not create a battle receipt or civilian return. The earlier
+Spiderwood zero-loss run remains a valid rejected case, now superseded only for
+the positive-loss acceptance gap. Residual limitation: the exact-build engine
+still exposes no direct classified MaA casualty callback; acceptance rests on
+the bounded durable-regiment battle estimate with exact token, army, side,
+station, lifecycle, support, and allocation guards.
+
+COMPUTER_USE_PATTERN: {"goal":"Prove a fresh accepted local battle-loss receipt is single-use","preconditions":"Installed .43 Test candidate; retained fresh Wilbert campaign; two exact supported Light Footmen at holdings 2212 and 2215","procedure":["Use a different native Spiderwood approach so the 31-soldier force enters first","Confirm the 151-soldier force joins the identified battle later","Let native combat resolve","Pause, snapshot exact ledgers, run Repeat closed receipt processing twice, and save/exit"],"success":"One durable 31-to-23 loss produces one 50% local return; late slot is independently bounded; two later processor passes book nothing"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","battle":"Spiderwood","contact":"7899.12.26","late_join":"7900.1.1","combat_end":"7900.1.14","durables":{"16786666":{"station":2212,"before":31,"after":23,"accepted":true},"16786661":{"station":2215,"late":true,"accepted":false}},"loss":8,"support_cost":6,"allocation":{"before":{"young":150,"older":36,"total":186},"after":{"young":102,"older":36,"total":138}},"exact_holding_delta":{"military":-48,"civilian":24,"population":-24},"commits":1,"late_slot_outcome":"rejected nonpositive/ambiguous","repeat_processor_passes":2,"extra_returns":0,"save":"12_positive_late_join_repeat.ck3","shutdown":"normal exit autosave"}

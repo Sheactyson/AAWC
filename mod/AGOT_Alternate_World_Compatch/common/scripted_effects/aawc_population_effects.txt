@@ -1224,6 +1224,7 @@ aawc_population_apply_monthly_maa_reinforcement_character_effect = {
 		if = {
 			limit = {
 				any_maa_regiment = {
+					NOT = { is_maa_type = light_footmen }
 					maa_current_troops_count < maa_max_troops_count
 					is_raised = no
 				}
@@ -1231,6 +1232,7 @@ aawc_population_apply_monthly_maa_reinforcement_character_effect = {
 			if = { limit = { aawc_diagnostics_verbose_enabled = yes } error_log = "AAWC POP 1.9.78 MAA damaged unraised regiment gate passed" }
 			every_maa_regiment = {
 				limit = {
+					NOT = { is_maa_type = light_footmen }
 					maa_current_troops_count < maa_max_troops_count
 					is_raised = no
 				}
@@ -1252,6 +1254,7 @@ aawc_population_apply_monthly_maa_reinforcement_character_effect = {
 				set_variable = { name = aawc_population_maa_damaged_regiments_remaining value = var:aawc_population_maa_damaged_regiments }
 				every_maa_regiment = {
 					limit = {
+						NOT = { is_maa_type = light_footmen }
 						maa_current_troops_count < maa_max_troops_count
 						is_raised = no
 						scope:aawc_population_maa_owner.var:aawc_population_maa_remaining_population_pool >= 1
@@ -1450,6 +1453,9 @@ aawc_population_apply_monthly_growth_character_effect = {
 		aawc_population_apply_county_holder_barony_monthly_growth_effect = yes
 		# Growth has already refreshed every relevant holding. Rebuild only county/ruler aggregates.
 		aawc_population_reaggregate_character_cached_effect = yes
+		# Stage 6 exact-holding authority runs first. The legacy owner-wide path
+		# below explicitly excludes its migrated light_footmen slice.
+		aawc_s6_local_monthly_character_effect = yes
 		aawc_population_apply_monthly_maa_reinforcement_character_effect = yes
 		aawc_population_update_county_holder_barony_maa_contribution_history_effect = yes
 		if = { limit = { aawc_diagnostics_verbose_enabled = yes } error_log = "AAWC POP 1.9 monthly population pulse complete" }

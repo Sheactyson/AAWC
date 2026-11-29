@@ -1,0 +1,887 @@
+{
+  "date": "2026-11-23",
+  "candidate": "1.11.6.1",
+  "status": "ASSIGNED REINFORCEMENT/OWNERSHIP LIFECYCLE CRITERION COMPLETE; D9 BLOCKED / NO FALLBACK; gated behavior inactive",
+  "runtime": {
+    "game": "1.19.0.6",
+    "pid_first_session": 41856,
+    "ruler": "Chieftain Mervyn Lorassyon of Fielderidge",
+    "character_id": 34693,
+    "fresh_start": "7899.8.14",
+    "checkpoint_date": "7899.8.19",
+    "account_dialog": "No clicked under explicit current user instruction; no linking",
+    "loaded_version_evidence": "executed native log marker, independent of launcher metadata"
+  },
+  "automated": {
+    "focused_tests": "PASS 10/10",
+    "package_parity": "PASS 498 source/archive/manifest/install; clean CRC; no differences"
+  },
+  "native_checkpoint_checks": [
+    {
+      "name": "all_checkpoint_retained_reference_exact",
+      "result": "PASS"
+    },
+    {
+      "name": "all_checkpoint_callable_matches_one",
+      "result": "PASS"
+    },
+    {
+      "name": "initial_four_then_five_regiments",
+      "result": "PASS"
+    },
+    {
+      "name": "station_serializes_origin_4715",
+      "result": "PASS"
+    },
+    {
+      "name": "controlled_damage_clamps_to_zero",
+      "result": "PASS"
+    },
+    {
+      "name": "refill_and_grow_exact_retained_size20",
+      "result": "PASS"
+    },
+    {
+      "name": "native_shrink_exact_retained_size10",
+      "result": "PASS"
+    },
+    {
+      "name": "replacement_removes_original_origin",
+      "result": "PASS"
+    },
+    {
+      "name": "replacement_assigns_distinct_duplicate",
+      "result": "PASS"
+    },
+    {
+      "name": "runtime_version_marker",
+      "result": "PASS"
+    },
+    {
+      "name": "raised_snapshot_five",
+      "result": "PASS"
+    },
+    {
+      "name": "cold_reload_reference_identity",
+      "result": "PASS"
+    },
+    {
+      "name": "cold_reload_callable_match_one",
+      "result": "PASS"
+    },
+    {
+      "name": "cold_reload_assignment_continuity",
+      "result": "PASS"
+    },
+    {
+      "name": "destruction_removes_original",
+      "result": "PASS"
+    },
+    {
+      "name": "destruction_preserves_duplicate_assignment",
+      "result": "PASS"
+    },
+    {
+      "name": "destruction_no_reference_substitution",
+      "result": "PASS"
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/01-baseline.ck3",
+      "sha256": "84d67d2992ae5ba827952525ee02a75426459f5a17007333e21c482d5dbff87f",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=5\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "16786646": null
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 400000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/02-station-duplicate.ck3",
+      "sha256": "9389019e6dbf6bccc3517c636631278b83af1053d4e15ad21fa90f591b1a41c5",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=5\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 500000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/03-raised-damage.ck3",
+      "sha256": "ae42dc5d1222c400f94c5fcedfec7452000b4d25cc8a67bc53fb302e7991497b",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 500000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/04-refill-grow.ck3",
+      "sha256": "30a5184c4258ef3b7d9cd2835d145f1d7755668d6637bc7700349627d83183ac",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tsize=20\n\t\t\towner=34693\n\t\t}",
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 500000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/05-shrink-replace.ck3",
+      "sha256": "c937bc4313cc97bfdde4ec68ec760ad034c1658cb146709db81180833eddf86d",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}",
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 500000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/06-cold-reload.ck3",
+      "sha256": "78107753ce89e39f4585eb35c384bff9baa5c2c26702cf8d1b3ab41b6d86a13b",
+      "regiments": {
+        "16786629": "16786629={\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}",
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 500000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 100000
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    },
+    {
+      "path": "playtest/stage6-native-20261123/1.11.6.1/07-destroy.ck3",
+      "sha256": "ca989d51433e1a225eeb9f47b2e81babf1c4af95077c78f37cfdb6251e261c43",
+      "regiments": {
+        "16786629": null,
+        "16786646": "16786646={\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+      },
+      "probe_variables": {
+        "count": {
+          "type": "value",
+          "identity": 400000
+        },
+        "matches": {
+          "type": "value",
+          "identity": 0
+        },
+        "reference": {
+          "type": "regiment",
+          "identity": 16786629
+        }
+      }
+    }
+  ],
+  "runtime_log_lines": [
+    {
+      "line": 56953,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 56954,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 21 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REFERENCE CAPTURED"
+    },
+    {
+      "line": 56955,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 56956,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56957,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN"
+    },
+    {
+      "line": 56958,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56959,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56960,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56961,
+      "text": "[21:08:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 56965,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 56966,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 56967,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56968,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN"
+    },
+    {
+      "line": 56969,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56970,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56971,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56972,
+      "text": "[21:11:36][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 56973,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 124 (aawc_s6_probe_duplicate_effect): AAWC S6 PROBE DUPLICATE CREATE REQUEST NOT IDENTITY"
+    },
+    {
+      "line": 56974,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 56975,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 56976,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56977,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN"
+    },
+    {
+      "line": 56978,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56979,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56980,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56981,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 56982,
+      "text": "[21:11:55][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 57000,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 57001,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 57002,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57003,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN"
+    },
+    {
+      "line": 57004,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57005,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57006,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57007,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57008,
+      "text": "[21:16:03][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 57009,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 53 (aawc_s6_probe_damage_effect): AAWC S6 PROBE SCRIPTED DAMAGE REQUEST NOT COMBAT"
+    },
+    {
+      "line": 57010,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 57011,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 57012,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57013,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN"
+    },
+    {
+      "line": 57014,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57015,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57016,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57017,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57018,
+      "text": "[21:16:28][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 57019,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 66 (aawc_s6_probe_refill_effect): AAWC S6 PROBE SCRIPTED REFILL REQUEST NOT NATURAL REINFORCEMENT"
+    },
+    {
+      "line": 57020,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 57021,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 57022,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57023,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57024,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57025,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57026,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57027,
+      "text": "[21:17:52][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 57028,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 79 (aawc_s6_probe_grow_effect): AAWC S6 PROBE RESIZE UP REQUEST NOT CASUALTIES"
+    },
+    {
+      "line": 57029,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 57030,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 57031,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57032,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57033,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57034,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57035,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 31 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT RAISED"
+    },
+    {
+      "line": 57036,
+      "text": "[21:18:13][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 57037,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 57038,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 57039,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 57040,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 57041,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 57042,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 57043,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 57044,
+      "text": "[21:24:35][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    }
+  ],
+  "gate_data": {
+    "exact_holding_origin": "PARTIAL: UI Fieldmont and serialized origin4715; callable holding accessor NOT PROVEN",
+    "stable_identity": "PASS across controlled lifecycle, same-type discrimination and cold reload; destruction removes original with zero matches and no substitution. Ownership/recreation remains unverified.",
+    "assignment_lifecycle": "PASS native UI/save distinct-holding reassignment: retained16786629 origin4715 ->5436; callable origin accessor remains unproven.",
+    "classified_loss_attribution": "FAIL acceptance / UNVERIFIED: controlled scripted loss observed, no native classified combat cause demonstrated"
+  },
+  "remaining": [
+    "real combat and classified regiment casualty cause",
+    "natural reinforcement under eligible government",
+    "personal/title/pirate regiment ownership transfer and recreation",
+    "final snapshot, cleanup and session closeout",
+    "restore reliable CK3 screenshot capture before further desktop input"
+  ],
+  "production_changes": false,
+  "repairs": [],
+  "publication": false,
+  "holding_mapping": {
+    "source": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1158310\\2962333032\\common\\landed_titles\\01_agot_landed_titles.txt",
+    "sha256": "5b5cb1bece3a0e483a810d86095dca38350e7550a5b48f305c36d41bbfea30d9",
+    "line": 19915,
+    "excerpt": "b_fieldmont = { province = 4715 }",
+    "status": "PASS source mapping corroborates native save and UI; not callable script origin proof"
+  },
+  "cold_reload": {
+    "first_process_exited": true,
+    "exit_autosave": false,
+    "new_process": 67908,
+    "status": "PASS: exact checkpoint loaded in new process; snapshot at 21:36:34 produced one owner-reference match among five unraised regiments, no recapture; native save preserved both identities and assignment"
+  },
+  "COMPUTER_USE_PATTERN": {
+    "goal": "Run fixture-gated native regiment probes without console",
+    "preconditions": "Exact 1.11.6.1; fresh paused human landed campaign; Disposable Test Campaign rule",
+    "steps": [
+      "Decisions -> TEST S6 01 -> Run diagnostic",
+      "Save baseline before mutations",
+      "Run each observed fixture decision and snapshot at boundary",
+      "Use Military native station/raise/shrink/replacement controls",
+      "Save locally; hash/copy native checkpoint before overwrite"
+    ],
+    "verification": "Versioned runtime marker and one exact callable-reference match; per-regiment native save IDs/fields"
+  },
+  "COMPUTER_USE_TRACE": {
+    "application": "CK3 1.19.0.6",
+    "candidate": "1.11.6.1",
+    "ruler": 34693,
+    "result": "Fresh campaign plus five native checkpoints; orderly desktop exit without autosave; cold restart loading",
+    "limitations": "Does not establish native classified casualty cause or full lifecycle closure"
+  },
+  "session2_runtime_log_lines": [
+    {
+      "line": 2195,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 2196,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH"
+    },
+    {
+      "line": 2197,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2198,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2199,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2200,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2201,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2202,
+      "text": "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    },
+    {
+      "line": 2203,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 105 (aawc_s6_probe_destroy_effect): AAWC S6 PROBE DESTROY REQUEST NOT CASUALTIES"
+    },
+    {
+      "line": 2204,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+    },
+    {
+      "line": 2205,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2206,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2207,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2208,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED"
+    },
+    {
+      "line": 2209,
+      "text": "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    }
+  ],
+  "current_resume_state": "CK3 PID74468 paused at system menu after checkpoint21; reinforced republic regiment and same-process reload PASS. Original01-14 preserved. No remaining work for the assigned reinforcement/ownership criterion.",
+  "continuation_monthly_cleanup": {
+    "checkpoints": [
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/08-monthly-no-reinforcement.ck3",
+        "sha256": "82c09c61779fee25ebadbe92dbe122da69cdef5e1bc32d04edff01a132dc69ce",
+        "date": "7899.10.9",
+        "regiments": {
+          "16786629": "{\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+          "16786646": "{\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+        },
+        "probe_mentions": 6
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/09-cleanup.ck3",
+        "sha256": "a94f85d16b94a4b5a40200207c5d4eb68a753785b391ecfa0cd3ad3563c0abf6",
+        "date": "7899.10.9",
+        "regiments": {
+          "16786629": "{\n\t\t\ttype=battering_ram\n\t\t\torigin=4715\n\t\t\tmax=10\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=10\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+          "16786646": "{\n\t\t\ttype=battering_ram\n\t\t\tsize=10\n\t\t\towner=34693\n\t\t}"
+        },
+        "probe_mentions": 0
+      }
+    ],
+    "native_assertions": "PASS 5/5: precleanup state present, cleanup zero mentions, regiments unchanged by cleanup, original remains current0, original origin4715",
+    "monthly_result": "FAIL acceptance for natural reinforcement: ran 7899.8.19 to 7899.10.9, original remained 0/10; native UI explicitly government can only manually reinforce troops. Not an engine-wide impossibility finding.",
+    "assignment_picker": "Inspected; Fieldmont current station; outside-domain target rejected; ruler has one holding. Distinct owned-holding reassignment remains pending.",
+    "cleanup": "PASS: TEST S6 09 removed all probe state and mutation decisions; saved state has zero aawc_s6_probe mentions; does not undo test stimuli.",
+    "setup_events": "Resolved disposable culture prompts: Fielderidge, Bellicose, Andal, Agrarian; Seven seed faith. No production file edits.",
+    "runtime_lines": [
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 26 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE OWNER REFERENCE MATCH",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 33 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 32 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE REGIMENT UNRAISED",
+      "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 35 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    ]
+  },
+  "distinct_holding_continuation": "AAWC_1.11.6.1_DISTINCT_HOLDING_CONTINUATION.json",
+  "ownership_succession_continuation": {
+    "candidate": "1.11.6.1 unchanged",
+    "pid": 67908,
+    "date": "7900.4.25",
+    "stimulus": "Native debug Slay Character / No Killer on Gwayne Hopeo 34962; UI confirmed Malon replaced him. No regiment or save editing.",
+    "result": "PASS personal ownership transfer preserves both serialized identities and exact records through same-process save/reload",
+    "checks": [
+      {
+        "name": "16786606_owner_transfer_same_identity",
+        "result": "PASS"
+      },
+      {
+        "name": "16786606_reload_exact_record",
+        "result": "PASS"
+      },
+      {
+        "name": "16786607_owner_transfer_same_identity",
+        "result": "PASS"
+      },
+      {
+        "name": "16786607_reload_exact_record",
+        "result": "PASS"
+      }
+    ],
+    "records": {
+      "16786606": {
+        "12-postcombat.ck3": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=34962\n\t\t}",
+        "13-succession.ck3": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "14-succession-reload.ck3": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}"
+      },
+      "16786607": {
+        "12-postcombat.ck3": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=34962\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "13-succession.ck3": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "14-succession-reload.ck3": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}"
+      }
+    },
+    "saves": {
+      "12-postcombat.ck3": "be1a27bbbf79d78fab17152cf411f5c3d4e9988c42565d0ca0633379671a8d0d",
+      "13-succession.ck3": "e1e63d95e39ce9e99e03da34a68299cb172c929fbf49fc3bc133b9e5a1a85ca8",
+      "14-succession-reload.ck3": "14daf5c90f100fd51413d6f64f4e018206032d240a6ebc192314ae0248cab59d"
+    },
+    "reload": "Loaded exact local 7900_04_25 slot matching checkpoint13; observed paused map at7900.4.25 with successor crest; saved checkpoint14. Not a cold process restart.",
+    "parity": "497 source/installed inner files byte-identical; existing same-process executed .1 marker recorded in combat evidence",
+    "limits": "Not pirate recreation or administrative title transfer; not callable reference ownership continuity. Eligible-government reinforcement remains NOT RUN.",
+    "gate": "D9 BLOCKED / NO FALLBACK; all gated behavior inactive"
+  },
+  "eligible_government_reinforcement_continuation": {
+    "candidate": "1.11.6.1 unchanged",
+    "pid": 74468,
+    "game": "1.19.0.6",
+    "result": "PASS eligible republic reinforcement and same-process save/reload; personal succession criterion already PASS in ownership_succession_continuation",
+    "scope": "Isolated branch of retained fresh CK3 Test campaign. No casualty attribution retest, production changes or activation.",
+    "fixture": "Native checkpoint14 copied to15 with only AI ruler Malon36234 government changed to republic_government. CK3 loaded/resaved as17. Fixture19 changes only capital b_cresthaven/province3371 tribal_holding to city_holding and tribe_01 to city_01. No regiment record, ID, owner, count or capacity edited. Native gameplay produced20; exact endpoint reloaded and saved as21.",
+    "observations": "Paused date7900.4.25 loaded; ran at speed2 to7900.5.13; paused and saved20. Loaded exact 7900_05_13 slot, saw paused map at13 Fifth Moon2AD, ran TEST S6 02 snapshot only for executed version marker, saved21 without advancing. No refill or regiment mutation decision invoked.",
+    "reinforcement": {
+      "regiment_id": 16786607,
+      "owner": 36234,
+      "type": "bowmen",
+      "max": 200,
+      "before": 161,
+      "after": 181,
+      "after_reload": 181,
+      "government": "republic_government"
+    },
+    "checks": [
+      {
+        "name": "fixture15_only_government_change",
+        "result": "PASS"
+      },
+      {
+        "name": "fixture19_only_capital_holding_and_main_building_change",
+        "result": "PASS"
+      },
+      {
+        "name": "fixture_regiment_unchanged_from_native_checkpoint14",
+        "result": "PASS"
+      },
+      {
+        "name": "eligible_republic_retained_before_after_reload",
+        "result": "PASS"
+      },
+      {
+        "name": "city_capital_retained_before_after_reload",
+        "result": "PASS"
+      },
+      {
+        "name": "same_identity_owner_type_max_with_20_reinforcements",
+        "result": "PASS"
+      },
+      {
+        "name": "reinforced_regiment_exact_record_survives_reload",
+        "result": "PASS"
+      },
+      {
+        "name": "companion_regiment_unchanged",
+        "result": "PASS"
+      },
+      {
+        "name": "time_advanced_then_reload_paused_same_date",
+        "result": "PASS"
+      },
+      {
+        "name": "same_process_executed_candidate_version_marker",
+        "result": "PASS"
+      },
+      {
+        "name": "497_installed_inner_files_match_receipt",
+        "result": "PASS"
+      },
+      {
+        "name": "497_source_inner_files_match_receipt",
+        "result": "PASS"
+      },
+      {
+        "name": "candidate_archive_unchanged",
+        "result": "PASS"
+      }
+    ],
+    "checkpoints": [
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/14-succession-reload.ck3",
+        "sha256": "14daf5c90f100fd51413d6f64f4e018206032d240a6ebc192314ae0248cab59d",
+        "date": "7900.4.25",
+        "government": "tribal_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=tribal_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=tribe_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=1.43125\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=2\n\t\tnext_winter_target_date=7900.4.27\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_"
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/15-republic-stimulus.ck3",
+        "sha256": "8d256caf141595059410b24a8040d50e3e0fb946d2142464279d02a1e3352994",
+        "date": "7900.4.25",
+        "government": "republic_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=tribal_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=tribe_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=1.43125\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=2\n\t\tnext_winter_target_date=7900.4.27\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_"
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/17-republic-loaded.ck3",
+        "sha256": "2254b1bdcc650a4e4907d45caeaa7f6f78d98e616dafe0185892f7056a08a726",
+        "date": "7900.4.25",
+        "government": "republic_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=tribal_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=tribe_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=0\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=1\n\t\tnext_winter_target_date=7900.4.27\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_cost_r"
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/19-republic-city-stimulus.ck3",
+        "sha256": "ffee7c50e427524cdc6555205a759b6915b4c4588f4d31ab1a5dedfa68cc44f6",
+        "date": "7900.4.25",
+        "government": "republic_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=161\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=city_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=city_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=0\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=1\n\t\tnext_winter_target_date=7900.4.27\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_cost_rh\n\t"
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/20-republic-city-monthly.ck3",
+        "sha256": "509b565eacca5c77ebf75775db75b258c853bb2f01eaf3310fee1001c47ffb2d",
+        "date": "7900.5.13",
+        "government": "republic_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=181\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=city_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=city_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=2.061\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=1\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_cost_rh\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t"
+      },
+      {
+        "path": "playtest/stage6-native-20261123/1.11.6.1/21-republic-city-reload.ck3",
+        "sha256": "e35e53e7df97c0112dbe5ce1d425a460bf757a9dd1599901dae25ca5a24e076c",
+        "date": "7900.5.13",
+        "government": "republic_government",
+        "regiment_16786607": "{\n\t\t\ttype=bowmen\n\t\t\tmax=200\n\t\t\towner=36234\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=181\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+        "regiment_16786606": "{\n\t\t\ttype=light_footmen\n\t\t\tsize=100\n\t\t\towner=36234\n\t\t}",
+        "capital_holding_excerpt": "{\n\t\tholding={\n\t\t\ttype=city_holding\n\t\t\tbuildings={ {\n\t\t\t\t\ttype=city_01\n\t\t\t\t}\n {\n\t\t\t\t\ttype=aawc_stables_01\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n {\n\t\t\t\t}\n }\n\t\t\tlevy=3690\n\t\t\tgarrison=3691\n\t\t\tincome=1.98\n\t\t\tbarter_goods=0\n\t\t}\n\n\t\tfort_level=1\n\t\tvariables={\n\t\t\tdata={ {\n\t\t\t\t\tflag=aawc_population_last_military_contribution\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_faith_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_target_culture_tension\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=kCAFG_tmp_distance_factor\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t\tidentity=10933\n\t\t\t\t\t}\n\n\t\t\t\t}\n {\n\t\t\t\t\tflag=aawc_population_reclaim_cost_rh\n\t\t\t\t\tdata={\n\t\t\t\t\t\ttype=value\n\t\t\t\t\t"
+      }
+    ],
+    "loaded_version": {
+      "runtime_marker": "[22:47:37][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN",
+      "log_path": "playtest/stage6-native-20261123/1.11.6.1/reinforcement-runtime-debug.log",
+      "log_sha256": "edfb2b6c1cd2c5a3c82961a12b80108de68217861445cdfc9cd7da3675b0b2e2",
+      "inner_payload_parity": "497/497 installed and source to retained receipt",
+      "archive_sha256": "fc33a0647de7b8bb90d0ed39f5ef8dd0f8ce27e26078b9c7b7a55c47ddd59854",
+      "enabled_mods": [
+        "mod/ugc_2962333032.mod",
+        "mod/AGOT_Alternate_World_Compatch.mod",
+        "mod/AAWC_Dependencies_Modpack.mod"
+      ]
+    },
+    "failed_setup_attempts": [
+      "Initial generated test save used a UTF-8 BOM in gamestate, yielding Unexpected token caused by UTF-8 BOM before meta_data near line1 and crash of PID67908. Corrected by preserving original gamestate encoding and native header; successful corrected load in PID74468. Fixture construction error, not a payload defect; no crash report sent.",
+      "Government-only branch15->16 and17->18 increased count but reverted ruler to tribal by native endpoints; not accepted as stable eligible-government proof. Capital compatibility was the working hypothesis; city-capital branch19->20->21 retained republic and passed."
+    ],
+    "limits": "Demonstrates positive reinforcement for this eligible AI republic fixture and persistent serialized identity. Same-process reload, not cold restart. Does not prove all governments, rates, callable ownership continuity, pirate recreation, administrative transfer, or loss-cause accounting.",
+    "gate": "D9 BLOCKED / NO FALLBACK; all Stage6 gated behavior remains inactive. Existing legacy behavior unchanged.",
+    "handoff": {
+      "assigned_criterion": "COMPLETE",
+      "changed_assumption": "Government-only conversion is insufficient to keep this ruler eligible; compatible city capital required for the successful fixture.",
+      "new_required_follow_on": "None discovered within the frozen objective.",
+      "obsolete_task": "Repeat eligible-government reinforcement or personal succession solely to satisfy this lifecycle evidence criterion.",
+      "blocked_product_decision": "None for this bounded task; D9 remains the preexisting Stage6 activation blocker."
+    }
+  }
+}

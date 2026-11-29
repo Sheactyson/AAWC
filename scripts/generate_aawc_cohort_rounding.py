@@ -170,6 +170,18 @@ def military_aging():
     sub = settle_carries(MILITARY_AGING_FRACTIONS, P + 'military_aging_pending')
     for j in reversed(range(9)):
         moved = '{ value = ' + av(f'allocation_{j:02}') + ' add = ' + rv(f'military_forced_{j:02}') + ' }'
+        if j < 8:
+            # Migrate the durable regiment ledger at the actual commit, before
+            # changing the military overlay. Descending order excludes arrivals.
+            # CK3 macro parameters cannot carry inline script-value blocks.
+            sub += [setv('aawc_s6_age_commit_amount', moved),
+                    'aawc_s6_local_age_allocations_effect = { FROM = ' +
+                    MILITARY[j].removeprefix('aawc_reforging_military_') +
+                    ' TO = ' + MILITARY[j + 1].removeprefix('aawc_reforging_military_') +
+                    ' FROM_BUCKET = ' + ('young' if j < 5 else 'older') +
+                    ' TO_BUCKET = ' + ('young' if j + 1 < 5 else 'older') +
+                    ' AMOUNT = var:aawc_s6_age_commit_amount }',
+                    'remove_variable = aawc_s6_age_commit_amount']
         sub += [change(MILITARY[j], neg(moved))]
         if j == 8:
             sub += [change(C + 'last_military_retired', moved)]
@@ -204,6 +216,10 @@ def band_transaction(kind):
         capacity = '{ value = $AMOUNT$ min = 0 add = ' + read(carry) + ' floor = yes }'
     elif kind == 'classify':
         capacity = '{ value = ' + read('$BAND$') + ' subtract = ' + read('$MILITARY$') + ' min = 0 }'
+    elif kind == 'release':
+        # Retain the public BAND parameter and explicitly bound its subset.
+        # For valid ledgers military <= parent, so this preserves capacity.
+        capacity = '{ value = ' + read('$MILITARY$') + ' max = ' + read('$BAND$') + ' }'
     else:
         capacity = read(subject)
     # CK3 macro arguments must be scalar tokens. Snapshot the identical inline

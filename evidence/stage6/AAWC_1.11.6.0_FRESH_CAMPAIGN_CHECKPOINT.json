@@ -1,0 +1,53 @@
+{
+  "candidate": "1.11.6.0",
+  "fresh_campaign": "DIRECTLY OBSERVED",
+  "ruler": "Chieftain Lysarion Sonaryen of The Arm",
+  "game_date": "7899.8.14",
+  "native_probe_execution": "NOT RUN",
+  "reason": "Supported keyboard shortcuts did not open console; manual fixture decisions added in 1.11.6.1",
+  "military_ui": {
+    "regiments": 1,
+    "maa_troops": 100,
+    "station": "Unstationed",
+    "levies": 575
+  },
+  "save_exists": true,
+  "save": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\save games\\Chieftain_Lysarion_of_The_Arm_7899_08_14.ck3",
+    "sha256": "602566FFB233B4D7787748B71DEF1C51893D1CF3CBEE7A62FDF1346909F254F8",
+    "bytes": 5680624,
+    "zip": true,
+    "entries": [
+      "gamestate"
+    ]
+  },
+  "error.log": {
+    "sha256": "90946024BB5A142578ACBFF149AD45884E50421CAC74C08BA076A9CC6BD6DD4D",
+    "bytes": 8154685
+  },
+  "debug.log": {
+    "sha256": "BA88DE5337D792930AE0066EC7B15E8D033C63AB6317164DCD2B64EDB70DD9F7",
+    "bytes": 24918143
+  },
+  "computer_use_pattern": {
+    "goal": "Enter and preserve a fresh CK3 Test campaign",
+    "application": "CK3 1.19.0.6",
+    "steps": [
+      "New Game",
+      "Play as Any Ruler",
+      "Random Character",
+      "Start",
+      "Military",
+      "System menu",
+      "Save Game (local, default distinct name)",
+      "Exit Game",
+      "Exit to Desktop (autosave unchecked)"
+    ],
+    "result": "Fresh paused campaign and native save; no lifecycle credit"
+  },
+  "computer_use_trace": {
+    "observed": "Main menu -> Century of Blood -> new ruler map -> Lysarion -> paused campaign -> military panel -> local save -> desktop",
+    "input_limit": "Keyboard shortcuts ineffective; mouse route worked",
+    "exit": "No CK3 window in final inventory"
+  }
+}

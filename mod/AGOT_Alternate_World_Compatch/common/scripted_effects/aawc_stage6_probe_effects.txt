@@ -1,0 +1,128 @@
+﻿# Opt-in native diagnostic. Default-off fixture decisions; no production caller.
+# In a disposable paused player campaign only: enable the character flag
+# aawc_s6_probe_enabled from the console, then call the effects explicitly.
+# Enumeration is NOT identity. The first snapshot retains one reference;
+# subsequent snapshots compare that reference without selecting a replacement.
+aawc_s6_probe_snapshot_effect = {
+    if = {
+        limit = { is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        error_log = "AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+        save_scope_as = aawc_s6_probe_owner
+        set_variable = { name = aawc_s6_probe_count value = 0 }
+        set_variable = { name = aawc_s6_probe_matches value = 0 }
+        every_maa_regiment = {
+            save_scope_as = aawc_s6_probe_current
+            scope:aawc_s6_probe_owner = {
+                change_variable = { name = aawc_s6_probe_count add = 1 }
+                if = {
+                    limit = { NOT = { has_character_flag = aawc_s6_probe_captured } }
+                    set_variable = { name = aawc_s6_probe_reference value = scope:aawc_s6_probe_current }
+                    add_character_flag = aawc_s6_probe_captured
+                    error_log = "AAWC S6 PROBE REFERENCE CAPTURED"
+                }
+            }
+            if = {
+                limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+                error_log = "AAWC S6 PROBE OWNER REFERENCE MATCH"
+                scope:aawc_s6_probe_owner = {
+                    change_variable = { name = aawc_s6_probe_matches add = 1 }
+                }
+            }
+            if = { limit = { is_raised = yes } error_log = "AAWC S6 PROBE REGIMENT RAISED" }
+            if = { limit = { is_raised = no } error_log = "AAWC S6 PROBE REGIMENT UNRAISED" }
+            if = { limit = { maa_current_troops_count < maa_max_troops_count } error_log = "AAWC S6 PROBE REGIMENT BELOW MAX CAUSE UNKNOWN" }
+        }
+        error_log = "AAWC S6 PROBE SNAPSHOT END ORIGIN AND LOSS CAUSE UNPROVEN"
+    }
+}
+aawc_s6_probe_cleanup_effect = {
+    remove_variable = aawc_s6_probe_reference
+    remove_variable = aawc_s6_probe_count
+    remove_variable = aawc_s6_probe_matches
+    remove_character_flag = aawc_s6_probe_enabled
+    remove_character_flag = aawc_s6_probe_captured
+    remove_character_flag = aawc_s6_probe_duplicated
+}
+
+aawc_s6_probe_damage_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            error_log = "AAWC S6 PROBE SCRIPTED DAMAGE REQUEST NOT COMBAT"
+            change_maa_troops_count = -25
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}
+
+aawc_s6_probe_refill_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            error_log = "AAWC S6 PROBE SCRIPTED REFILL REQUEST NOT NATURAL REINFORCEMENT"
+            change_maa_troops_count = 25
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}
+
+aawc_s6_probe_grow_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            error_log = "AAWC S6 PROBE RESIZE UP REQUEST NOT CASUALTIES"
+            change_maa_regiment_size = 1
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}
+
+aawc_s6_probe_shrink_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            error_log = "AAWC S6 PROBE RESIZE DOWN REQUEST NOT CASUALTIES"
+            change_maa_regiment_size = -1
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}
+
+aawc_s6_probe_destroy_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            error_log = "AAWC S6 PROBE DESTROY REQUEST NOT CASUALTIES"
+            destroy_maa_regiment = yes
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}
+
+aawc_s6_probe_duplicate_effect = {
+    if = {
+        limit = { has_game_rule = aawc_reforging_disposable_fixtures is_ai = no has_character_flag = aawc_s6_probe_enabled NOT = { has_character_flag = aawc_s6_probe_duplicated } }
+        save_scope_as = aawc_s6_probe_owner
+        every_maa_regiment = {
+            limit = { this = scope:aawc_s6_probe_owner.var:aawc_s6_probe_reference }
+            save_scope_as = aawc_s6_probe_original
+        }
+        if = {
+            limit = { exists = scope:aawc_s6_probe_original }
+            create_maa_regiment = { type_of = scope:aawc_s6_probe_original check_can_recruit = no size = 1 }
+            add_character_flag = aawc_s6_probe_duplicated
+            error_log = "AAWC S6 PROBE DUPLICATE CREATE REQUEST NOT IDENTITY"
+        }
+        aawc_s6_probe_snapshot_effect = yes
+    }
+}

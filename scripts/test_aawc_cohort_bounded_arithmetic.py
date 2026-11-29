@@ -58,6 +58,12 @@ class SourceVM:
                 text = path.read_text(encoding='utf-8-sig')
                 for name in top_level_definitions(text):
                     target[name] = parse(definition_body(text, name))
+        # Default Stage 1 fixtures have no registered characters. Scoped Stage 6
+        # regression supplies real fixture owner records and executes this hook.
+        path = mod_root / 'common/scripted_effects/aawc_stage6_allocation_aging_effects.txt'
+        text = path.read_text(encoding='utf-8-sig')
+        for name in top_level_definitions(text):
+            self.effects[name] = parse(definition_body(text, name))
         self.vars, self.logs = {}, []
         # Stage 2 extends production initialization with derived conditions only.
         # Native environmental predicates are explicit fixture inputs, not inferred
@@ -202,6 +208,12 @@ class SourceVM:
                     branch = True
             elif key == 'else':
                 if not branch: self.run(arg)
+            elif key == 'save_scope_as':
+                if not hasattr(self, 'scopes'): self.scopes = {}
+                self.scopes[arg] = self.vars
+            elif key == 'every_living_character':
+                # No character registry exists in the single-province Stage 1 VM.
+                assert not getattr(self, 'characters', [])
             elif key == 'hidden_effect': self.run(arg)
             elif key in ('set_variable', 'change_variable'):
                 name = next(v for k, _, v in arg if k == 'name')

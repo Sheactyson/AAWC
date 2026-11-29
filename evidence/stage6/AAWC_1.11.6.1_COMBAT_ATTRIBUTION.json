@@ -1,0 +1,91 @@
+{
+  "candidate": "1.11.6.1",
+  "checks": [
+    {
+      "name": "native_dates",
+      "result": "PASS"
+    },
+    {
+      "name": "completed_player_battle",
+      "result": "PASS"
+    },
+    {
+      "name": "regiment_16786656_native_counts",
+      "result": "PASS"
+    },
+    {
+      "name": "regiment_16786668_native_counts",
+      "result": "PASS"
+    },
+    {
+      "name": "regiment_16786843_native_counts",
+      "result": "PASS"
+    },
+    {
+      "name": "phase_statistics_present",
+      "result": "PASS"
+    },
+    {
+      "name": "completed_statistics_have_no_regiment_link",
+      "result": "PASS"
+    },
+    {
+      "name": "retained_probe_regiment_unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "executed_runtime_version_marker",
+      "result": "PASS"
+    }
+  ],
+  "native_regiments": {
+    "16786656": {
+      "before": "{\n\t\t\ttype=marcher_longbowmen\n\t\t\tsize=80\n\t\t\towner=34693\n\t\t}",
+      "after": "{\n\t\t\ttype=marcher_longbowmen\n\t\t\tmax=80\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=80\n\t\t\t\t\tcurrent=76\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "classified_loss_attribution": null
+    },
+    "16786668": {
+      "before": "{\n\t\t\ttype=light_footmen\n\t\t\tmax=200\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=194\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "after": "{\n\t\t\ttype=light_footmen\n\t\t\tmax=200\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=200\n\t\t\t\t\tcurrent=154\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "classified_loss_attribution": null
+    },
+    "16786843": {
+      "before": "{\n\t\t\ttype=bowmen\n\t\t\tmax=100\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=96\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "after": "{\n\t\t\ttype=bowmen\n\t\t\tmax=100\n\t\t\towner=34693\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=78\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "classified_loss_attribution": null
+    }
+  },
+  "combat_result_excerpt": "{\n\t\t\tlocation=3373\n\t\t\tattacker={\n\t\t\t\tmain_participant=34693\n\t\t\t\tinital_soldiers=1457\n\t\t\t\tsurviving_soldiers=1113\n\t\t\t\tparticipants={ 34693 }\n\t\t\t\tregiment_stats={ {\n\t\t\t\t\t\ttype=battering_ram\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0\n\t\t\t\t\t\tmain_kills=0\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=10\n\t\t\t\t\t\tfinal_count=10\n\t\t\t\t\t}\n {\n\t\t\t\t\t\ttype=marcher_longbowmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=6.15602\n\t\t\t\t\t\tmain_kills=80.06373\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=23.9998\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0.55944\n\t\t\t\t\t\tinitial_count=80\n\t\t\t\t\t\tfinal_count=76\n\t\t\t\t\t}\n {\n\t\t\t\t\t\ttype=light_footmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0\n\t\t\t\t\t\tmain_kills=5.57862\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=58.19979\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=1.35663\n\t\t\t\t\t\tinitial_count=194\n\t\t\t\t\t\tfinal_count=154\n\t\t\t\t\t}\n {\n\t\t\t\t\t\ttype=bowmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0\n\t\t\t\t\t\tmain_kills=10.26407\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=28.79984\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0.67131\n\t\t\t\t\t\tinitial_count=96\n\t\t\t\t\t\tfinal_count=78\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0\n\t\t\t\t\t\tmain_kills=122.59202\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=323.09957\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=7.53141\n\t\t\t\t\t\tinitial_count=1077\n\t\t\t\t\t\tfinal_count=795\n\t\t\t\t\t}\n }\n\t\t\t}\n\t\t\tdefender={\n\t\t\t\tmain_participant=34962\n\t\t\t\tcommander=36236\n\t\t\t\tinital_soldiers=901\n\t\t\t\tsurviving_soldiers=744\n\t\t\t\tparticipants={ 34962 }\n\t\t\t\tregiment_stats={ {\n\t\t\t\t\t\ttype=light_footmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=16.53998\n\t\t\t\t\t\tmain_kills=7.07251\n\t\t\t\t\t\tpursuit_kills=1.57406\n\t\t\t\t\t\tmain_losses=23.07619\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=100\n\t\t\t\t\t\tfinal_count=100\n\t\t\t\t\t}\n {\n\t\t\t\t\t\ttype=bowmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=5.15103\n\t\t\t\t\t\tmain_kills=117.32587\n\t\t\t\t\t\tpursuit_kills=0.4927\n\t\t\t\t\t\tmain_losses=56.97613\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=200\n\t\t\t\t\t\tfinal_count=161\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=68.01897\n\t\t\t\t\t\tmain_kills=278.07909\n\t\t\t\t\t\tpursuit_kills=6.48721\n\t\t\t\t\t\tmain_losses=138.44881\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=600\n\t\t\t\t\t\tfinal_count=482\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=36235\n\t\t\t\t\t\tdamage_last_tick=16.4049\n\t\t\t\t\t\tmain_kills=31.61721\n\t\t\t\t\t\tpursuit_kills=1.56454\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=1\n\t\t\t\t\t}\n }\n\t\t\t}\n\t\t\twinning_side=1\n\t\t\tstart_date=7900.2.18\n\t\t\tend_date=7900.4.12\n\t\t\twar_score=37.946\n\t\t\tresult={\n\t\t\t\tprestige=100.91524\n\t\t\t\tpiety=57.1853\n\t\t\t}\n\n\t\t\tparticipants={ {\n\t\t\t\t\tcharacter=34962\n\t\t\t\t\tcontribution=752125\n\t\t\t\t\tcasualties=218\n\t\t\t\t}\n }\n\t\t\twin=34962\n\t\t\tleader=34962\n\t\t\tinterested_characters={ 34693 }\n\t\t\tcontribution={ 0 }\n\t\t\tevent={\n\t\t\t\tleft_portrait=36236\n\t\t\t\tright_portrait=4294967295\n\t\t\t\tkey=\"commander_wounded_no_enemy\"\n\t\t\t\ttype=wound\n\t\t\t}\n\t\t}",
+  "runtime_version_lines": [
+    "[21:36:34][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN",
+    "[21:40:11][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN",
+    "[21:51:33][E][jomini_effect_impl.cpp:450]: file: common/scripted_effects/aawc_stage6_probe_effects.txt line: 9 (aawc_s6_probe_snapshot_effect): AAWC S6 PROBE 1.11.6.1 SNAPSHOT BEGIN"
+  ],
+  "saves": {
+    "11-precombat.ck3": "ad5e782efc926998f325048c328fe7ff90bf692fb10b1a9d429b0799ed5917c3",
+    "12-postcombat.ck3": "be1a27bbbf79d78fab17152cf411f5c3d4e9988c42565d0ca0633379671a8d0d"
+  },
+  "exact_classified_regiment_attribution": "FAIL acceptance: absent persistent regiment-to-classified-loss link in observed completed-battle records; no callable route demonstrated",
+  "limits": [
+    "Count differences are observations, not classified casualty transactions.",
+    "Other ongoing battles serialize combat regiment references and soft_casualties. This does not establish a persistent MAA-to-cause callable bridge for this completed battle or prove engine impossibility.",
+    "Combat phase loss floats are not assumed to equal permanent deaths or rounded into an accounting input."
+  ],
+  "gate": "BLOCKED / NO FALLBACK",
+  "parity": {
+    "entries": 498,
+    "installed_inner_entries": 497,
+    "failures": [],
+    "archive_sha256": "fc33a0647de7b8bb90d0ed39f5ef8dd0f8ce27e26078b9c7b7a55c47ddd59854",
+    "outer_descriptor": "launcher-normalized; not used as runtime evidence"
+  },
+  "live_observations": [
+    "Same CK3 PID67908; paused 7900.2.13 before probe; precombat native save retained.",
+    "Selected own1457 army and right-clicked enemy901 at Suns Descent. Unpaused; saw Battle of Suns Descent at7900.3.5 with847 vs626 fighting.",
+    "Paused at7900.4.25 after defeat dated7900.4.12; own1113 army retreating to Covenenes Hollow. Saved postcombat native checkpoint.",
+    "No damage/refill/resize stimuli, payload changes, or gated production activation during this probe."
+  ],
+  "focused_tests": "PASS 10/10 scripts/test_aawc_stage6_probe.py",
+  "changed_assumption": "Capture recovered through Sky; real field battle now observed. Completed native combat statistics contain phase loss fields, but no persistent regiment link.",
+  "remaining": "D9 remains blocked; broader lifecycle tasks are unchanged and outside this casualty-only assignment. No new product decision."
+}

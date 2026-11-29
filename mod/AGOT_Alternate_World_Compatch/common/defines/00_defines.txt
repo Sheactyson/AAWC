@@ -710,7 +710,11 @@ NArmy = {
 	#AGOT Modified
 	#REGIMENT_MONTHLY_REINFORCE_SPEED = 0.03		
 	REGIMENT_MONTHLY_REINFORCE_SPEED = 0.0085		# Monthly reinforcement percentage of unraised chunks [0-1]
-	REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.1		# Monthly reinforcement percentage of unraised MAA chunks [0-1]
+	# Reforged Stage 6: native/background MAA reinforcement is disabled. Exact
+	# holding-local authorities add supported soldiers only after a successful
+	# adult-classification transaction; legacy AAWC handling remains isolated to
+	# regiment types not yet migrated.
+	REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0		# AAWC is the sole MAA refill authority
 	#AGOT Modified, increased levies to resemble canon numbers without increased income
 	#GOLD_COST_PER_SOLDIER = 0.003					# Gold maintenance cost per soldier
 	GOLD_COST_PER_SOLDIER = 0.002					# Gold maintenance cost per soldier
@@ -726,7 +730,9 @@ NArmy = {
 	REGIMENT_MAA_CAP_BY_TIER = { 0 1 2 3 4 5 6 }
 	REGIMENT_MAA_EXTRA_BY_CAP = 0.2					# Percentage [0-1] applied to each MAA regiment by each regiment above the cap
 	REGIMENT_MAA_SHOW_INFO_PERCENTAGE = 0.3
-	REGIMENT_MAA_STARTING_COUNT = 5
+	# Newly recruited regiments begin empty. Their first soldier is an explicit
+	# Stage 6 recruitment transaction, never an uncharged native grant.
+	REGIMENT_MAA_STARTING_COUNT = 0
 
 	FULL_SUPPLY = 100								# Fully supplied units' supply value
 	SUPPLY_LOSS_AT_SEA = 8							# This is the supply loss at sea after the ATTRITION_AFTER_DAYS grace period
