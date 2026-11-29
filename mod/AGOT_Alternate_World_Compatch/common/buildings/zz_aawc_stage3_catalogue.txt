@@ -21386,7 +21386,6 @@ aawc_war_camps_02 = {
   culture = { has_innovation = innovation_barracks }
   }
   }
-  culture = { has_innovation = innovation_manorialism }
  }
  is_enabled = {
   building_requirement_tribal = yes

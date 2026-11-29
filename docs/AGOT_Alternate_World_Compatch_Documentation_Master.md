@@ -1,10 +1,159 @@
 # AGOT Alternate World Compatch
 
-Current disposition (2026-11-28): **1.11.6.43** is installed for the bounded
-casualty release-clamp repair; its live acceptance is pending. The migrated
-allocation/release/save-reload slice retains firsthand **1.11.6.40** acceptance. See [the current lifecycle record](#111640-allocation-lifecycle-activation-and-native-acceptance-2026-11-28).
+Current disposition (2026-11-29): **1.11.6.46** is the local, unpublished
+Stage 6 follow-up candidate. It retains the 1.11.6.44 normal-recruitment
+correction and 1.11.6.45 selected-holding Military/Civilian Population rows,
+and removes only the unreachable generated Manorialism prerequisite from Tribal
+War Camps II while preserving its native Barracks gate, icons and detailed
+text. Source/archive/manifest parity is exact at 507/507/507; the archive
+SHA-256 is `4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E`.
+
+Fresh normal-play recruitment and replenishment evidence remains scoped to the
+hash-pinned **1.11.6.45** payload. At Greygates, durable Light Footmen regiment
+16786633 first gained 0 -> 1 troop for one exact six-adult local transfer, then
+went 1 -> 0 in native combat and 0 -> 1 through ordinary replenishment for a
+second exact six-adult local transfer. The .46 building-only successor preserves
+that replenishment implementation and passes the focused continuity checks
+recorded below; the .45 live observations are not relabeled as .46 observations.
+This proves one initial and one replacement packet, not sustained refill beyond
+local caps. The migrated allocation/release/save-reload slice retains firsthand
+**1.11.6.40** acceptance. See [the current lifecycle record](#111640-allocation-lifecycle-activation-and-native-acceptance-2026-11-28).
 Dated candidate and pending-status statements below are historical; this does
 not mark all of Stage 6 complete.
+
+## 1.11.6.45 Population military/civilian display candidate (2026-11-29)
+
+The selected holding's existing authoritative read-only values are now rendered
+directly in the Population tab:
+
+- `@soldier_icon! Military Adults`, showing young and older military overlays;
+- `@population_icon! Civilian Adults`, showing the corresponding young and
+  older civilian availability after the overlay.
+
+The rows are scoped to `HoldingView.GetProvince`, not a character, realm, or
+county aggregate. Their tooltips state that military adults remain in their
+parent cohorts/total population, that Light Footmen consume six locally
+eligible adults per supported native soldier, that children and elderly people
+are excluded, and that no other holding can supply a shortfall. Thus the two
+rows provide the direct visible accounting comparator for the 1.11.6.44
+fresh-save observation: before the first packet the relevant holding must show
+`0` military and `66` civilian adults; after one Light Footmen recruit packet,
+`6` military and `60` civilian adults, with the same young-first allocation.
+
+Candidate `1.11.6.45` advances both descriptors. Focused local-MAA tests pass
+**22/22**, including new assertions that all four exact holding values, both
+tooltips, the soldier icon, and local-only shortage wording are present. The
+seven focused building-runtime tests also pass. The standard single-current
+builder produced `release/AGOT_Alternate_World_Compatch_1.11.6.45.zip` with
+**507/507/507** source/archive/manifest parity and a clean CRC. Archive
+SHA-256 is `5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303`;
+manifest SHA-256 is
+`FB427F48CA84166A3AEC081333CBD3E572D0350C10CD45E8E6E797987C660783`.
+
+The first controlled install used the historical default Documents path, but
+the actual CK3 playset resolves its AAWC descriptor at
+`C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod/AGOT_Alternate_World_Compatch`.
+That loaded descriptor remains 1.11.6.44 until the launcher processes close and
+the explicit OneDrive target can be installed. This is an installation-path
+observation, not a gameplay failure or an accepted 1.11.6.45 live result. The
+scoped candidate receipt is
+`evidence/stage6/AAWC_1.11.6.45_POPULATION_ROW_CANDIDATE.json`.
+
+Fresh normal-play follow-up observation: a second fixture-free 1 A.D. Test
+campaign as Chieftain Roderick Lormer of Pikemouth created Light Footmen at
+**0/100**, stationed them at the exact Tribe of Pikemouth, and advanced through
+an ordinary authority pulse to **1/100** by 13th Ninth Moon. The regiment
+tooltip identified the local support cost as six eligible adults per supported
+soldier; Pikemouth was the sole directly held holding. The scoped receipt is
+`evidence/stage6/AAWC_1.11.6.44_RECRUITMENT_FRESH_SAVE_OBSERVATION_20261129.json`.
+That receipt deliberately remains non-accepting for the accounting half: the
+1.11.6.44 Population tab preserves the parent-cohort total but does not expose
+the military-overlay/civilian-availability row needed to directly observe the
+six-adult transfer. Do not represent this as final accounting acceptance.
+
+## 1.11.6.44 normal-play first-recruit correction (2026-11-29)
+
+The Stage 6 playtest follow-up was reproduced through ordinary CK3 controls in
+a fresh Test campaign with the production three-mod stack and disposable
+fixtures reset to their disabled default. Chieftain Alard Wallbridge purchased
+the normally available Light Footmen regiment for 90 prestige and stationed it
+at his sole directly held Tribal holding, Pikemouth. The native regiment began
+at **0/100** and remained **0/100** from 14th Eighth Moon through 14th Eleventh
+Moon, 1 A.D., despite three ordinary monthly authority windows.
+
+The retained local save
+`Chieftain_Alard_of_Pikemouth_7899_11_14.ck3` has SHA-256
+`9E1D02EE66206E28B1F0E22EED9A9F933EE107BC5E2A3B1C85B9A86220FA9DFB`.
+Its native state proves exact station and identity rather than a routing
+failure: character 40046 owns durable Light Footmen regiment 33563891; the
+regiment has `origin=4346`, `max=100`, `current=0`; slot 01 persists station
+Province 4346 and the six-adult support cost. The same station has total
+population 101, 41 young adults, 25 older adults, zero military overlays,
+baseline 5%/2% caps, and 66 eligible civilian adults. Its durable training
+credit is 0.999.
+
+Two recruitment-path defects produced the blocker. CK3 1.19.0.6 stores the
+audited `100 x 0.01` baseline rate conversion as **0.999**, below one whole
+credit. On the next pulse the attempt does run, but whole-person cap rounding
+reduces the otherwise positive 5%/2% capacity to only **2 + 0 adults**, below
+the indivisible six-adult support cost. This makes ordinary newly initialized
+holdings unable to establish their first supported soldier even though their
+exact local adult ledger can fund it.
+
+Candidate **1.11.6.44** makes only the bounded Light Footmen recruitment-path
+correction. It restores the fixed-point thousandth lost by the rate conversion,
+so the 1.00x baseline produces exactly one credit without changing any audited
+rate tier. It also introduces a discrete first-support-packet floor: only while
+the exact station has no military overlay at all, fewer than six adults of
+whole-number percentage room, and at least six locally eligible civilians, one
+six-adult packet may commit. The debit remains exact-holding, young-first,
+full-six-or-nothing, parent-cohort preserving, and atomic with one native troop
+increment. After that first packet, the documented 5% young / 2% older caps and
+all building additions are authoritative again. No realm, owner-wide, type, or
+unstationed fallback is introduced, and the replenishment, Population-tab, and
+building-access follow-up surfaces are intentionally unchanged in this
+candidate.
+
+Focused validation passes **21/21** local-MAA assertions, **7/7** building-
+runtime assertions, and **7/7** building-audit assertions. The broad release
+validator parses **297** structural files with zero structural or encoding
+failures and confirms both descriptor contracts. It still reports the inherited
+nine deliberate ruined-holding localization overrides and the same twenty known
+building-reference closures; neither set is touched by this recruitment fix.
+
+The standard single-current builder produced
+`release/AGOT_Alternate_World_Compatch_1.11.6.44.zip` with exact
+**507/507/507** source/archive/manifest parity and clean CRC. Archive SHA-256 is
+`55CC86DD83F90726044DDA6CA696CFC38DC40E99DAA226751628D3AF15CFCBF2`;
+manifest SHA-256 is
+`A5027C506F1083B9903C266A713443A0B487FD2BDFAB0B879817FADEAA6D45F3`.
+The machine-readable receipt is
+`evidence/stage6/AAWC_1.11.6.44_RECRUITMENT_CANDIDATE_PARITY.json`. This exact
+archive has not yet replaced the live install; installation and positive
+fresh-save proof are the next bounded acceptance task.
+
+COMPUTER_USE_PATTERN: {"goal":"Reproduce normal-play stationed Light Footmen recruitment failure","preconditions":"Exact installed 1.11.6.43, launcher Test playset ordered AGOT -> AAWC -> Dependencies, fresh campaign, normal difficulty, all game rules reset to defaults so disposable fixtures are disabled","procedure":["Enter Play as Any Ruler in 1 A.D. as Chieftain Alard Wallbridge of Pikemouth","Purchase Light Footmen through the ordinary Military panel for 90 prestige","Confirm native starting strength 0/100 and station the regiment at the sole domain holding, Pikemouth","Advance from 7899.8.14 through 7899.11.14 at normal production cadence","Pause, inspect the Military panel, save, exit normally, and audit the native save"],"success":"Failure reproduced: the exact stationed, unraised regiment remained 0/100 after three monthly authority windows; native save retained the exact regiment, station, credit, caps, cohorts, and zero military overlays"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","game":"CK3 1.19.0.6","playset":"Test: AGOT 0.5.2.1 -> AAWC 1.11.6.43 -> AAWC Dependencies 1.1.2","ruler":"Chieftain Alard Wallbridge of Pikemouth","character":40046,"date_start":"7899.8.14","date_end":"7899.11.14","regiment":33563891,"station":4346,"count":"0/100 -> 0/100","local_population":{"total":101,"young":41,"older":25,"military":0,"eligible_civilian_adults":66,"caps":"5%/2%","whole_cap_room":"2+0","training_credit":0.999},"save":"Chieftain_Alard_of_Pikemouth_7899_11_14.ck3","save_sha256":"9E1D02EE66206E28B1F0E22EED9A9F933EE107BC5E2A3B1C85B9A86220FA9DFB","shutdown":"Save completed; Exit to Desktop; CK3 process absent"}
+
+This section records the reproduced defect and prepared local candidate, not a
+positive live acceptance claim. No commit, push, tag, or publication was made.
+
+### Bounded fresh-save observation still non-accepting (2026-11-29)
+
+The hash-pinned candidate was controlled-installed locally for a fresh,
+fixture-free normal-play observation. A randomly selected Tribal ruler bought
+and stationed size-one Light Footmen at Ny Rhon Valley, but the UI retained
+`0/100` from 14th Eighth Moon through 12th Tenth Moon and stated that this
+government could only manually reinforce troops. The disposable campaign was
+discarded without an autosave. This does **not** establish a candidate defect:
+the attempt did not preserve a native ledger proving that the chosen holding
+had six locally eligible civilians or satisfied the exact recruitment
+eligibility predicate. It is therefore retained solely as a negative,
+non-accepting receipt at
+`evidence/stage6/AAWC_1.11.6.44_RECRUITMENT_LIVE_ATTEMPT_20261129.json`.
+Positive fresh-save proof remains mandatory, using Pikemouth or another
+holding whose saved local cohorts establish eligibility.
 
 ## 1.11.6.43 Git test-package publication (2026-11-28)
 
@@ -14259,3 +14408,469 @@ station, lifecycle, support, and allocation guards.
 
 COMPUTER_USE_PATTERN: {"goal":"Prove a fresh accepted local battle-loss receipt is single-use","preconditions":"Installed .43 Test candidate; retained fresh Wilbert campaign; two exact supported Light Footmen at holdings 2212 and 2215","procedure":["Use a different native Spiderwood approach so the 31-soldier force enters first","Confirm the 151-soldier force joins the identified battle later","Let native combat resolve","Pause, snapshot exact ledgers, run Repeat closed receipt processing twice, and save/exit"],"success":"One durable 31-to-23 loss produces one 50% local return; late slot is independently bounded; two later processor passes book nothing"}
 COMPUTER_USE_TRACE: {"candidate":"1.11.6.43","battle":"Spiderwood","contact":"7899.12.26","late_join":"7900.1.1","combat_end":"7900.1.14","durables":{"16786666":{"station":2212,"before":31,"after":23,"accepted":true},"16786661":{"station":2215,"late":true,"accepted":false}},"loss":8,"support_cost":6,"allocation":{"before":{"young":150,"older":36,"total":186},"after":{"young":102,"older":36,"total":138}},"exact_holding_delta":{"military":-48,"civilian":24,"population":-24},"commits":1,"late_slot_outcome":"rejected nonpositive/ambiguous","repeat_processor_passes":2,"extra_returns":0,"save":"12_positive_late_join_repeat.ck3","shutdown":"normal exit autosave"}
+
+
+### 1.11.6.45 active-playset installation proof (2026-11-29)
+
+The previous launcher-process blocker was resolved by its ordinary Close
+control; no process termination, elevation, or installer bypass was used.
+The controlled installer verified and installed all 507 entries at
+`C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod`.
+Receipt: `playtest/stage6-recruitment-proof-45/active-install/selection.json`.
+Archive SHA-256 remains
+`5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303`.
+
+After launcher reopening, the Test playset visibly showed AGOT 0.5.2.1,
+AAWC 1.11.6.45, then Dependencies 1.1.2, all enabled. The raw parity report
+`evidence/stage6/AAWC_1.11.6.45_RECRUITMENT_ACTIVE_INSTALL.json` reports false
+only because the launcher reordered the outer descriptor and normalized its
+path to the correct absolute OneDrive installation. All 506 inner files match;
+both installed descriptors identify .45, and source/archive/manifest retain
+507-entry exact parity and clean CRC. No payload/version changes were made.
+
+CK3 launched through Play with PID 73648 and window 1770406. At this checkpoint
+it is still on the Sailing the Sorrows loading screen. No fresh-save troop or
+population values have yet been observed in this run. The old .44 accounting
+limitation is not evidence of a .45 failure. Recruitment proof remains required.
+
+COMPUTER_USE_PATTERN: {"goal":"Install and select exact .45 in active Test playset","preconditions":"CK3 closed; launcher exposed ordinary Close control; pinned archive exists","procedure":["Close launcher normally","Run hash-pinned controlled installer against explicit OneDrive mod directory","Launch registered CK3 app","Inspect Test playset versions","Return Home and click Play"],"success":"507 installed entries; launcher visibly selects .45; CK3 loading"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.45","launcher_window":5113690,"game_window":1770406,"pid":73648,"playset":"Test","inner_files_matching":506,"outer_difference":"launcher normalization only","fresh_gameplay_verified":false,"last_screen":"Sailing the Sorrows"}
+
+### 1.11.6.45 fresh-campaign rule preflight correction (2026-11-29)
+
+Continued PID 73648/window 1770406 to the main menu and entered a fresh
+Century of Blood campaign using normal controls. Wantington's selected ruler
+became unlanded during world setup; normal Switch Character selected Alan of
+Whitegrove at the same starting date. His exact capital is Tribe of Whitegrove.
+The county panel lacked the Population tab. A local checkpoint at 7899.8.31
+proves this run used `aawc_ruined_world` and `aawc_lost_faith_culture_disabled`,
+with fixtures disabled. This is not the documented Reforging test setup and is
+non-accepting evidence, not a .45 recruitment failure. No regiment was created
+and no troop gain or population debit is claimed. The campaign was exited to
+main menu without exit autosave to correct the rules in a fresh campaign.
+Receipt: `evidence/stage6/AAWC_1.11.6.45_RECRUITMENT_RULE_PREFLIGHT.json`.
+
+Changed assumption: retained launcher defaults do not establish the required
+Age of Reclamation / Lost Faith & Culture Enabled startup. Installation parity
+remains valid; gameplay acceptance remains open. No payload or version change,
+push or publication. Next run must explicitly confirm those rules, Summary
+logging and fixtures disabled before normal recruitment/accounting observation.
+
+COMPUTER_USE_PATTERN: {"goal":"Retain a native rule-preflight checkpoint","preconditions":"Fresh CK3 campaign paused; normal menus available","procedure":["Open game menu","Save Game locally using unique default ruler/date name","Read saved settings without editing save","Exit to Main Menu without exit autosave"],"success":"Native settings identify setup mismatch before acceptance testing"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.45","window":1770406,"ruler":"Alan of Whitegrove","holding":"Tribe of Whitegrove","date":"7899.8.31","fixtures_used":false,"console_used":false,"troop_gain_verified":false,"local_debit_verified":false,"wrong_rules":["aawc_ruined_world","aawc_lost_faith_culture_disabled"]}
+
+The subsequent game-rules panel visibly confirmed Age of Reclamation, Lost
+Faith & Culture Enabled, Summary diagnostics and Disposable Test Fixtures
+Disabled. Applied these rules and entered Play as Any Ruler again; corrected
+fresh world generation is in progress in the same CK3 process/window.
+
+
+### 1.11.6.45 fresh normal-play recruitment/accounting acceptance (2026-11-29)
+
+The frozen installation-and-initial-recruitment objective is **passed**. The
+existing hash-pinned .45 payload was unchanged; this is an evidence/documentation
+update, not a new payload version. The active OneDrive Test playset identified
+AGOT 0.5.2.1 -> AAWC 1.11.6.45 -> Dependencies 1.1.2. The previous installation
+receipt's sole outer-descriptor difference is launcher path/order normalization;
+all 506 inner payload files matched. Archive SHA-256 remains
+`5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303`.
+
+A fresh Play as Any Ruler campaign selected Chieftain Lyman Roseheart of Appleton
+(character 34648). Native saves confirm Age of Reclamation, Lost Faith & Culture
+Enabled, Summary diagnostics, and fixtures Disabled. No console, fixture,
+scripted positive control or save editing was used. Ordinary startup normalized
+his inherited Light Footmen to zero; normal station controls assigned durable
+regiment **16786633** to **Tribe of Greygates, b_greygates, province 3280**, his
+sole directly held holding. The baseline was paused on 7899.10.2. Normal time
+advance produced a visibly observed 1/700 by 11th Eleventh Moon; the saved and
+visually rechecked endpoint is 7899.11.27.
+
+| Exact Greygates/regiment value | 7899.10.2 | 7899.11.27 |
+| --- | ---: | ---: |
+| Native Light Footmen troops / maximum | 0 / 700 | 1 / 700 |
+| Military adults: young / older | 0 / 0 | 6 / 0 |
+| Civilian adults: young / older | 40 / 25 | 35 / 25 |
+| Parent adults: young / older | 40 / 25 | 41 / 25 |
+| Age 20-24 parent cohort | 8 | 8 |
+| Age 20-24 military overlay | 0 | 6 |
+| Total population | 100 | 101 |
+| Owner cumulative charged soldiers | 0 | 1 |
+| Owner cumulative classified adults | 0 | 6 |
+
+Reconciliation: **60 civilian adults = 65 baseline + 1 ordinary demographic
+adult change - 6 local military classification**. The exact charged age 20-24
+parent cohort stays eight; its civilian availability changes eight to two.
+Military adults remain in their parent cohort and total population. This is a
+six-adult availability debit, not destruction of six residents. Both the endpoint
+regiment tooltip (six eligible adults per supported soldier) and Population rows
+were inspected together. Native slot 01 binds regiment 16786633 to station 3280,
+with supported troops one and young allocation six; lifecycle returns, losses,
+closures, unstationings and reassignments remain zero. No second charge appears.
+
+The all-province military-overlay comparison found only three +6 changes:
+3280 (player), 1349 and 3709. The latter each match a different AI ruler and
+regiment: owner 34935 / regiment 16786626 / origin and station 1349; owner 34951 /
+regiment 16786819 / origin and station 3709. Each separately changed 0->1 native
+troop, 0->1 cumulative charged soldier and 0->6 classified adults. They are
+independent local recruitment, not borrowing or duplicate charging for Lyman.
+No cross-holding charge was observed in the bounded interval.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.45_RECRUITMENT_ACCOUNTING_PROOF.json`
+retains raw values, candidate hash, identities, both save hashes, normalized
+reconciliation and the independent AI comparison. Native checkpoints and the
+endpoint screenshot are retained locally under
+`playtest/stage6-recruitment-proof-45/`; these remain outside release payloads.
+
+Simple retest: use the Test playset with .45; load
+`Chieftain_Lyman_of_Appleton_7899_10_02.ck3`, inspect Light Footmen stationed at
+Greygates at 0/700, and open Greygates > Population (scroll to holding rows).
+Advance normal time through the next authority pulse, then pause and inspect
+1/700 and six military adults. Account separately for normal demographic
+changes when comparing civilian totals. The retained 7899_11_27 save and
+`endpoint-greygates.png` provide the observed endpoint for comparison.
+
+Changed assumptions: launcher defaults required explicit rule correction; the
+accepting .45 run used an inherited, ordinarily normalized eligible regiment,
+not a newly purchased regiment. The earlier fixed 66->60 example is specific to
+Pikemouth and must not be imposed on every holding/date. This Greygates interval
+contains +1 demographic growth. Limitations: one initial recruitment packet is
+proven; sustained replenishment beyond local caps, other regiment types and the
+Tribal/Barracks audit are not certified by this task. No new required defect or
+ambiguous design decision was discovered. The pending .45 installation/accounting
+task is closed; existing downstream work remains separately scoped. No push,
+publication or payload edits occurred.
+
+COMPUTER_USE_PATTERN: {"goal":"Prove normal stationed initial recruitment and exact local accounting","preconditions":"Active Test playset selects .45; fresh Age of Reclamation campaign; Lost Faith & Culture Enabled; fixtures Disabled","procedure":["Select Lyman of Appleton and complete ordinary startup","Station zero-strength Light Footmen at Greygates with normal controls","Inspect Population rows and save baseline","Advance ordinary time, observe 1/700, pause and save endpoint","Inspect station and military/civilian rows together; compare native save ledgers","Exit to Desktop without exit autosave"],"success":"One native troop reconciles to six young adults classified once at exact province 3280"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.45","window":1770406,"ruler":34648,"regiment":16786633,"station":3280,"dates":["7899.10.2","7899.11.27"],"troops":[0,1],"young_military":[0,6],"older_military":[0,0],"young_civilian":[40,35],"older_civilian":[25,25],"demographic_adult_delta":1,"charged_soldiers_delta":1,"classified_adults_delta":6,"duplicate_charge_observed":false,"cross_holding_charge_observed":false,"fixtures_used":false,"console_used":false}
+
+CK3 window 1770406 disappeared after normal Exit to Desktop with exit autosave
+unchecked. The two deliberate local checkpoints remain available for retest.
+
+### 1.11.6.45 damaged-stationed replenishment proof (2026-11-29, passed)
+
+The bounded follow-up uses the recruitment-proven .45 payload and retained
+fresh fixture-free Lyman/Greygates campaign. Normal replenishment passed without
+a production correction. No shipping files changed in this task; the versioning
+policy above therefore retains .45 rather than creating a metadata-only .46.
+Rechecked 507 source/archive/
+manifest entries and all 506 installed inner files; the sole outer descriptor
+difference is the already documented launcher path/order normalization.
+Receipt: `evidence/stage6/AAWC_1.11.6.45_REPLENISHMENT_BASELINE_PARITY.json`.
+The raw verifier therefore reports `passed: false` for exact outer-byte parity;
+this is not an inner-payload mismatch or evidence of a gameplay failure.
+
+Focused baseline checks: local-MAA 22/22; casualty 26/27, with only the stale
+version assertion requiring .43 failing against the intended .45 descriptor.
+No behavioral assertion failed. Static tracing shows that a native current
+count below supported_troops blocks recruitment; an accepted exact battle-loss
+receipt lowers supported_troops and clears the corresponding local allocation.
+An unexplained noncombat deficit is deliberately fail-closed and is not enough
+to authorize a casualty return or a free refill. These static findings are
+separate from the live result below.
+
+**Observed normal play:** loaded the retained fresh .45 recruitment endpoint
+`Chieftain_Lyman_of_Appleton_7899_11_27.ck3` as Lyman (34648). The exact
+Light Footmen regiment remained 16786633, stationed at Greygates (3280),
+maximum 700. No console, fixture, save edit, forced refill or station reassignment
+was used. Declared an ordinary Conquer County war against Westbrook and raised
+personal Men-at-Arms. The first Rhoadwater battle (7900.1.19-3.2) left the Light
+Footman alive; native result 1 confirms 1 -> 1 and is not positive loss evidence.
+
+Used ordinary army reorganization to split that exact one-soldier regiment into
+the 2nd Army of Appleton and marched it back to Rhoadwater. Native combat result
+2 records 7900.5.14-5.19, attacker 34648, sole Light Footmen initial_count 1 /
+final_count 0, and `wiped=yes`. The UI independently displayed 0/700 on 5.29.
+Ordinary time restored it to 1/700 by the paused 6.11 checkpoint. The same durable
+regiment, owner, maximum and station persisted. The engine result is retained
+inside the endpoint save; there is no separate native zero-strength save.
+
+**Exact accounting:** compared the native 7900.2.8 baseline and 7900.6.11
+endpoint. Cumulative charged soldiers increased 1 -> 2 and classified adults
+6 -> 12. There is one player slot, still bound to regiment 16786633 / province
+3280. Its support is one soldier with six young adults, all in age 20-24, zero
+older adults. The per-age slot allocation equals the station's military bands
+and remains bounded by the parent cohorts. Casualty processing accepted exactly
+one loss: three civilian returns and three deaths. Battle receipt 2 is closed.
+There were zero lifecycle releases, unstationings or reassignments. Thus the
+additional soldier is funded by exactly six additional local adults, not free
+vanilla refill or a second initial-regiment identity.
+
+| Native measure | 7900.2.8 | 7900.6.11 |
+| --- | ---: | ---: |
+| Cumulative charged soldiers | 1 | 2 |
+| Cumulative classified adults | 6 | 12 |
+| Current military adults | 6 | 6 |
+| Accepted combat losses | 0 | 1 |
+| Casualty civilian returns / deaths | 0 / 0 | 3 / 3 |
+| Parent adult population | 67 | 65 |
+| Civilian adults | 61 | 59 |
+| Total station population | 102 | 101 |
+
+The complete allocation conservation check is **12 classified = 6 current
+military + 3 returned + 3 dead**. Civilian reconciliation across this elapsed
+interval is **61 + 1 non-casualty adult drift + 3 returns - 6 replacement
+allocation = 59**. Total reconciliation is **102 + 2 non-casualty population
+drift - 3 casualty deaths = 101**. The drift is derived from the before/after
+native cohorts and casualty counters, not independently sampled monthly growth.
+The endpoint UI agrees: 101 total, 6 young / 0 older military, 34 young / 25 older
+civilians, Light Footmen 1/700 stationed at Greygates.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.45_REPLENISHMENT_ACCOUNTING_PROOF.json`
+contains both hashed native snapshots, raw owner/holding ledgers, the native
+combat result and **14/14 focused reconciliation checks**. Native saves and
+`endpoint-greygates.png` are retained in `playtest/stage6-replenishment-45/`,
+outside the shipping payload. Candidate:
+`release/AGOT_Alternate_World_Compatch_1.11.6.45.zip`, SHA-256
+`5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303`.
+
+Targeted closed-session log review retained three baseline diagnostics: the
+local-MaA script lacks a BOM (CK3 explicitly says it will try to use the file)
+and two unused fixture-seed-variable notices. No local-MaA/casualty execution
+error was found by the targeted script/variable search. The positive live
+result is the behavior evidence; this is not a claim of a clean global log.
+Repository-wide `git diff --check` reports pre-existing CRLF/trailing-whitespace
+lines in the .44 recruitment patch. This task did not rewrite that pinned
+payload. The documentation-only diff passes its scoped whitespace check.
+
+**Simple retest:** use the .45 Test playset and load the retained 7900.2.8 save.
+Let the first battle finish and the army return home. Split the one Light
+Footman into a separate army, keep its Greygates station, and send it into the
+Westbrook army at Rhoadwater. After the native battle leaves it at zero, advance
+ordinary time through the next monthly funding pulse. Expect 0 -> 1 troop and
+one six-adult local replacement charge. For an immediate endpoint inspection,
+load the 7900.6.11 save and compare Greygates' Population tab with the regiment
+panel. Battle outcome/timing can vary; a battle with no permanent troop loss
+does not test replacement.
+
+**Scope and changed assumptions:** one normal-play replacement packet is now
+proven, including the zero-strength case after combat. The hypothesis that .45
+necessarily needs another replenishment repair is not supported. This test does
+not certify other regiment types, unlimited replenishment beyond local caps or
+unclassified noncombat deficits. No new required follow-on or blocked design
+decision emerged. The bounded replenishment prerequisite is closed; the existing
+Tribal/Barracks audit remains separately scoped. No downstream work is claimed
+completed. CK3 exited normally without an exit autosave; its process was confirmed
+absent. Pre-existing dirty payload work was preserved. No push or publication.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify normal-play loss and locally charged stationed replenishment","preconditions":"Recruitment-proven .45 Test playset; fresh fixture-disabled Lyman campaign; exact Greygates station","procedure":["Load retained recruitment endpoint and declare ordinary county war","Raise personal MaA and let first battle resolve","Split exact one-soldier Light Footmen regiment into a separate army","March into the enemy army and observe native battle loss","Observe zero strength then ordinary monthly restoration","Pause, save and compare exact station ledger with regiment and Population panels","Exit normally without exit autosave"],"success":"Native battle 1->0; normal refill 0->1; six additional local young adults charged exactly once"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.45","window":2230432,"pid":84348,"ruler":34648,"regiment":16786633,"station":3280,"combat_result":2,"combat_dates":["7900.5.14","7900.5.19"],"troops":[1,0,1],"charged_soldiers":[1,2],"classified_adults":[6,12],"casualty_commits":1,"casualty_returns":3,"casualty_deaths":3,"endpoint":"7900.6.11","fixtures_used":false,"console_used":false,"native_checks":"14/14"}
+
+
+### 1.11.6.46 replenishment continuity recheck (2026-11-29)
+
+The requeued replenishment investigation found no remaining normal-play failure
+to correct. The retained .45 baseline and endpoint saves still match their
+recorded SHA-256 hashes, and the accepted live sequence remains exact regiment
+16786633 at station 3280: 1 -> 0 in native combat, then 0 -> 1 through the
+ordinary monthly funding path with exactly six additional local young adults
+classified. This is the live evidence; CK3 was not relaunched for this continuity
+recheck.
+
+The current .46 source and exact archive contain the same Stage 6 local-MAA
+implementation, whose manifest-bound SHA-256 is
+`52267A604D27D653F86B8802033DBC4D1C3F889B64E9B71EDC99AC1AE7B15CE1`.
+Focused local-MAA validation passes 22/22. Focused casualty/accounting validation
+now passes 27/27 after replacing its stale hard-coded `.43` descriptor assertion
+with a durable requirement that the inner and outer candidate versions match;
+the historical `.43` casualty record remains required in this master. The ZIP
+CRC is clean and the existing .46 source/archive/manifest receipt remains exact
+507/507/507. Machine-readable receipt:
+`evidence/stage6/AAWC_1.11.6.46_REPLENISHMENT_CONTINUITY.json`.
+
+No shipping CK3 file changed in this recheck. Under the versioning policy,
+validation and documentation work cannot create a metadata-only `.47`; the
+current local handoff candidate remains **1.11.6.46**. No commit, push, tag or
+publication occurred.
+
+
+### Tribal/Barracks focused audit checkpoint (2026-11-29, IN PROGRESS)
+
+Audited the follow-up contract against .45, SHA-256
+`5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303`.
+Launcher visibly selected Test: AGOT 0.5.2.1, AAWC .45, Dependencies 1.1.2.
+All 507 source/archive/manifest paths and 506 installed inner files match;
+the outer descriptor retains the known launcher normalization. No payload
+change or new version has been made.
+
+Barracks I preserves the inherited settled main-holding and non-Tribal-holder
+checks. The generic Tribal whitelist does not override these conjunctive gates.
+War Camps I is the separate Tribal military entry: native tribe_01, non-Wanua
+holder, Tribal-family enabled check, no innovation or Barracks prerequisite.
+Its established Stage 6 ladder supplies both training and capacity. Thus basic
+recruitment is not dependent on inaccessible Barracks.
+
+War Camps II needs closer review: the inherited Barracks innovation/permafrost
+alternative is supplemented by generated Manorialism. Manorialism belongs to
+the early-medieval era, which the active era file marks invalid for Tribal
+government. Independent Tribal advancement therefore cannot supply that gate;
+shared-culture acquisition and the appropriate bounded correction remain under
+review. No speculative balance change has been applied.
+
+Source-level six-dimension entry coverage: Tribal Housing supplies habitation
+and health; Market Villages opportunity and amenities; War Camps security;
+fisheries and terraces provide geographically restricted sustenance. This is
+not a claim of every-region reachability or runtime verification of all chains.
+
+Firsthand paused .45 observation in the retained 7900.6.11 Lyman/Greygates save:
+War Camps I appears in the ordinary construction list; its construct tooltip
+reports only Missing 40 gold (cost 153 gold, 34 prestige, eight months; treasury
+113, prestige 42). Barracks is absent between Archer Training Grounds and
+Breweries. Tribal Housing (displayed as Tribe) has an enabled 94-gold construct
+button. War Camps II preview preserves its icon, detailed text, +20/+12 percent
+training and +12/+6 percentage-point capacity. This preview is NOT an observed
+upgrade rejection or completed purchase. No time advancement or save mutation
+has occurred. CK3 remains paused for continuation of this same bounded audit.
+
+Checks: generated 131-chain/771-tier parity passes; military-building audit
+7/7 passes. Progression/effects suite is 7/9, with two pre-existing expectations
+that custom military effects remain deferred, conflicting with implemented
+Stage 6 metadata. No unrelated test repair was made.
+
+Evidence and exact source hashes:
+`evidence/stage6/AAWC_TRIBAL_BARRACKS_AUDIT_20261129.json`.
+Remaining acceptance: affordable eligible military entry; observed innovation
+rejection; any supported gate correction versioned and retested; final retest
+steps and normal game close. This checkpoint does not close the assigned task.
+No push or publication.
+
+
+### Tribal/Barracks correction checkpoint — 1.11.6.46 (live pending)
+
+The focused audit supports removing only the generated Manorialism requirement
+from War Camps II. The catalogue now selects starting_or_culture_gated for this
+one tier, retaining the inherited Barracks innovation/permafrost alternative.
+Tribal governments cannot independently enter the active early-medieval era;
+shared-culture acquisition does not make that a dependable Tribal upgrade path.
+This follows the follow-up instruction to avoid unreachable technology gates.
+Barracks remains the settled chain; War Camps I remains the innovation-free Tribal
+entry. Barracks II still requires Manorialism. Costs, effects, icons, detailed
+text and other chains are unchanged. Descriptors advance to 1.11.6.46.
+
+Targeted checks: construction 17/17; military audit 7/7; generated construction
+parity 131 chains / 771 tiers. The new regression checks preserve both the native
+upgrade gate and the separate Barracks restriction. This is static evidence only.
+The paused .45 screen was reobserved at Greygates, 7900.6.11; no affordable
+purchase or innovation rejection has yet been observed. .46 must be packaged,
+installed with CK3 closed, and compared live before acceptance. Existing .45
+recruitment and UI evidence remains evidence for .45, not a .46 live claim.
+No push or publication. See AAWC_TRIBAL_BARRACKS_AUDIT_20261129.json.
+
+
+.46 packaging/install checkpoint: archive SHA-256
+`4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E`.
+507/507/507/507 source/archive/manifest/installed entries match exactly, including
+both descriptors. Receipts: `AAWC_1.11.6.46_TRIBAL_PACKAGE_PARITY.json` and
+`AAWC_1.11.6.46_TRIBAL_INSTALLED_PARITY.json` under evidence/stage6.
+CK3 exited normally without exit autosave. Installation waited for process exit;
+the guard refused while shutdown was still underway, then succeeded when closed.
+The retained .45 campaign save was not changed. .46 has NOT yet launched.
+
+Remaining bounded verification: load the retained campaign under .46 Test;
+use an affordable Tribal War Camps I construction case, then inspect War Camps II
+upgrade refusal for its retained innovation requirement. Record actual tooltip
+and finish retest instructions. No new separate task or blocked design decision;
+this is the same incomplete audit. Unrelated changes remain preserved.
+
+COMPUTER_USE_PATTERN: {"goal":"Close paused audit campaign without modifying save","preconditions":"Paused CK3 with system-menu button visible","procedure":["Open bottom system menu","Select Exit Game","Verify exit autosave unchecked","Select Exit to Desktop","Wait for process to disappear before installation"],"success":"Normal shutdown and installer closed-process gate passed"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.45","window":2294690,"holding":3280,"date":"7900.6.11","time_advanced":false,"save_changed":false,"exit_autosave":false,"next_candidate":"1.11.6.46","next_candidate_live":"pending"}
+
+
+### Tribal/Barracks .46 live construction checkpoint
+
+Test visibly loaded AGOT 0.5.2.1, AAWC 1.11.6.46, Dependencies 1.1.2.
+In ordinary play as Tribal Lyman of Appleton at Greygates (3280), War Camps I
+construction was accepted on 7902.5.11: displayed treasury/prestige 157/49
+became 4/15, matching the quoted 153 gold/34 prestige cost. The eight-month
+queue subsequently completed; Current Building: War Camps 1 was observed on
+7904.5.5. Native save Chieftain_Lyman_of_Appleton_7904_05_05.ck3 preserves it.
+Affordability preparation used ordinary time, event income, disbanding the army
+and reducing both regiment sizes to one. An annual autosave was restored after
+an adverse event. No console or save edit supplied this positive result.
+Icons and detailed effects remained visible (tier I training +10/+6 percent,
+capacity +6/+3 percentage points). Barracks remained absent from the Tribal list.
+
+The proposed negative case assumption changed: Appleton already knows Barracks.
+Its War Camps II button therefore reports only Missing 225 gold and Missing 11
+prestige (261 gold/33 prestige, ten months), not an innovation failure. A separate
+native-save copy AAWC_146_Tribal_No_Barracks_Control.ck3 changes only culture 185
+Barracks progress from 100 to 0; the original checkpoint is unchanged. This is an
+explicit diagnostic negative control, not ordinary-play progression evidence.
+Its live prerequisite inspection is still pending. Receipt:
+evidence/stage6/AAWC_1.11.6.46_TRIBAL_NEGATIVE_CONTROL.json.
+No payload change or version bump for these evidence-only additions.
+
+
+### Tribal/Barracks focused audit accepted — local candidate 1.11.6.46
+
+This final record supersedes the pending checkpoints above. The assigned access
+and innovation-gate audit is complete. The only payload correction remains the
+removal of generated Manorialism from War Camps II; its native Barracks
+innovation/permafrost alternative remains. Barracks I stays settled-only and
+War Camps I stays the Tribal equivalent. No costs, military effects, icons or
+detailed descriptions were changed by this audit. Source review records sensible
+entry routes across all six population dimensions; it does not certify every
+chain or region live. Construction tests 17/17 and military audit 7/7 passed,
+with generated parity for 131 chains and 771 tiers, as recorded before the run.
+
+Observed on .46, Test order AGOT 0.5.2.1 / AAWC 1.11.6.46 / Dependencies 1.1.2:
+War Camps I accepted ordinary construction at Greygates on 7902.5.11 for
+153 gold and 34 prestige, and completed before the paused 7904.5.5 checkpoint.
+The native save independently contains aawc_war_camps_01 in Tribal province3280.
+Appleton already knows Barracks; the unmodified completed checkpoint's tier-II
+refusal contains only resource shortages (225 gold,11 prestige).
+
+The isolated negative-control copy changes only culture185 Barracks progress
+100 to0. CK3 visibly loaded it with Bronze Age5/30 and Barracks undiscovered
+(242 years left). At the same date, holding and resources, the disabled War Camps
+II Upgrade tooltip adds: "The Appleton Culture does not have the Barracks
+Innovation". No Manorialism requirement appears. No time advanced or upgrade
+occurred in the control. Resource shortages also remain: this proves the
+innovation refusal and its explanation, not a funded tier-II construction.
+The concern that the inherited permafrost helper might bypass the gate in this
+holding was not reproduced; no speculative helper rewrite was made.
+
+Final archive: release/AGOT_Alternate_World_Compatch_1.11.6.46.zip
+SHA-256: 4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E.
+Source/archive/manifest remain507/507/507 exact. Before launch, all507 installed
+entries matched. Post-run, all506 inner payload files match; the launcher has
+only normalized the outer descriptor (same version and declarations, reordered
+replace_path, expanded path to the same absolute install, final newline removed).
+The byte-exact runtime validator correctly reports false for that descriptor
+alone; this difference is disclosed, not treated as a payload mismatch.
+Evidence: AAWC_TRIBAL_BARRACKS_AUDIT_20261129.json,
+AAWC_1.11.6.46_TRIBAL_NEGATIVE_CONTROL.json and
+AAWC_1.11.6.46_TRIBAL_RUNTIME_PARITY.json under evidence/stage6.
+CK3 exited through Exit to Desktop with exit autosave unchecked; process absence
+was confirmed. Original June baseline and ordinary completed checkpoint remain
+intact; the separately named control remains available for reproducible retesting
+outside the release payload. No push, tag or publication occurred.
+
+Simple retest:
+1. Select Test and the three-mod order above with .46.
+2. In a fresh Tribal, non-Wanua holding with tribe_01 and a free slot, open
+   Buildings and select War Camps I. Meet its displayed gold/prestige costs,
+   construct and let it finish. Barracks is the separate settled chain.
+3. If the holder culture lacks Barracks, inspect War Camps II Upgrade: expect
+   the explicit missing Barracks Innovation line, with any resource shortfalls.
+   Discovery of Barracks removes that innovation line; no Manorialism is needed.
+4. Quick exact comparison: load Chieftain_Lyman_of_Appleton_7904_05_05.ck3,
+   inspect Greygates War Camps I and the tier-II tooltip; then load
+   AAWC_146_Tribal_No_Barracks_Control.ck3, remain paused, confirm Barracks is
+   undiscovered in Culture/Innovations, and repeat the tooltip inspection.
+
+Changed assumption: the ordinary Appleton checkpoint could not supply the
+missing-innovation case because Barracks was already known. The isolated save
+control makes that distinction explicit. No new required follow-on or blocked
+authoritative design decision was discovered. The pending .46 live-audit step
+is now obsolete; downstream handoff should use .46. Prior .45 troop/accounting
+and Population-row proofs retain their original scope and are not relabeled as
+new .46 observations. Permafrost exceptions, completed tier-II purchase, other
+regions and wider MAA lifecycle tests remain outside this bounded acceptance.
+Evidence-only completion did not change payload or require .47.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify Tribal entry construction and innovation refusal","preconditions":"Test playset with pinned candidate; paused Tribal Greygates checkpoint","procedure":["Acquire ordinary resources and construct War Camps I","Advance and verify completed Current Building","Save native checkpoint","Load isolated copy with only Barracks progress removed","Verify culture knowledge and disabled Upgrade tooltip","Exit without exit autosave"],"success":"Ordinary War Camps I completion and explicit missing Barracks Innovation refusal"}
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.46","window":2623396,"holding":3280,"positive_purchase":"7902.5.11","completed_checkpoint":"7904.5.5","negative_time_advanced":false,"negative_changed_save_only":"culture185 Barracks100->0","exit":"Exit to Desktop; process absent","payload_changed_this_continuation":false}
+
+Final verification: native positive-save hash unchanged and province3280 building
+confirmed. Git diff whitespace check passes with cr-at-eol enabled for Windows
+line endings; no unrelated payload newline rewrites were made.

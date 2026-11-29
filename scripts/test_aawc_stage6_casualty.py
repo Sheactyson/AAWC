@@ -381,8 +381,13 @@ class Stage6CasualtyTests(unittest.TestCase):
         self.assertEqual(self.effects.count("name = aawc_s6_casualty_slot_$SLOT$_last_battle"), 1)
 
     def test_version_and_master_record_candidate(self) -> None:
-        self.assertIn('version="1.11.6.43"', read(MOD / "descriptor.mod"))
-        self.assertIn('version="1.11.6.43"', read(ROOT / "mod" / "AGOT_Alternate_World_Compatch.mod"))
+        inner = read(MOD / "descriptor.mod")
+        outer = read(ROOT / "mod" / "AGOT_Alternate_World_Compatch.mod")
+        inner_version = re.search(r'(?m)^version="([^"]+)"$', inner)
+        outer_version = re.search(r'(?m)^version="([^"]+)"$', outer)
+        self.assertIsNotNone(inner_version)
+        self.assertIsNotNone(outer_version)
+        self.assertEqual(inner_version.group(1), outer_version.group(1))
         self.assertIn("1.11.6.43 bounded casualty release-clamp repair", self.master)
 
 

@@ -1,0 +1,529 @@
+{
+  "status": "accepted_focused_tribal_barracks_audit",
+  "playset": "Test",
+  "remaining": [],
+  "correction": {
+    "candidate": "1.11.6.46",
+    "status": "targeted_static_and_live_acceptance_passed",
+    "scope": "Only aawc_war_camps_02 generated era gate removed; native innovation_barracks/permafrost alternative preserved. Barracks and all costs/effects/icons unchanged.",
+    "rationale": "Follow-up forbids technology gates the intended Tribal player cannot independently reach. Active early-medieval era excludes Tribal governments. Retaining native Tribal-era innovation gate is supported by construction provenance; shared-culture acquisition is not a practical independent route.",
+    "checks": {
+      "construction_tests": "17/17",
+      "generator_parity": "131 chains / 771 definitions",
+      "military_audit": "7/7"
+    },
+    "archive_sha256": "4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E",
+    "installed_parity": "507/507/507/507 exact, including both descriptors",
+    "ck3": "Closed normally through Exit to Desktop with exit autosave unchecked; process absent after shutdown.",
+    "install_receipt": "C:/Users/sheac/AppData/Local/Temp/AAWC_1.11.6.46_tribal_install_20261129/selection.json"
+  },
+  "baseline_1_11_6_45": {
+    "candidate": "1.11.6.45",
+    "archive_sha256": "5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303",
+    "load_order": [
+      "AGOT 0.5.2.1",
+      "AAWC 1.11.6.45",
+      "Dependencies 1.1.2"
+    ],
+    "parity": {
+      "source_archive_manifest": 507,
+      "installed_inner_matches": 506,
+      "outer_descriptor": "known launcher normalization difference"
+    },
+    "source_sha256": {
+      "docs/AAWC_Stage_6_Playtest_Followup_2026-11-29.md": "1da6c1c624e003083ae0cc3695fb7c6597df9728ce1b7dcebe7cdad25887af55",
+      "catalogue/stage3/construction.json": "961229104341e2d0db633f43ac34d9ea71741bc0163e6dffef2f9c84867397d8",
+      "catalogue/stage3/runtime_metadata.json": "8ed6d15ccfcd33d0b5652f1eba51d15de88d450ac2f76976b394ad67d7f22320",
+      "catalogue/stage6/military_building_audit_policy.json": "26d9caf03551fcce47e917cea8f2b8aa47ee2759e02f1e39cb99e24dc6f69ea2",
+      "mod/AGOT_Alternate_World_Compatch/common/buildings/zz_aawc_stage3_catalogue.txt": "8cd0a21eb8f48783a45a790f343221f507b6f697cf36cccbfd8d7a73f42283b7",
+      "mod/AGOT_Alternate_World_Compatch/common/culture/eras/00_culture_eras.txt": "0f3559a97c09ec69eddab0950b7e59272c568c99ebf52acbabd6f8e399bf8adc"
+    },
+    "audited_definitions": [
+      {
+        "ai_value": 10,
+        "chain": "aawc_barracks",
+        "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nbuilding_barracks_requirement_terrain = yes\nbuilding_requirement_castle_city_church = { LEVEL = 01 }",
+          "can_construct_showing_failures_only": "building_requirement_tribal = no",
+          "is_enabled": ""
+        },
+        "icon": "aawc_barracks.dds",
+        "id": "aawc_barracks_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "infantry stationed bonuses; military capacity and recruitment",
+            "construction_rationale": "housing and disciplined training areas",
+            "distinct_identity": "soldier support and training",
+            "economic_potential_pct_cumulative": "0",
+            "native_effect_contract": "infantry stationed bonuses; military capacity and recruitment",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "barracks_01",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 11,
+        "chain": "aawc_barracks",
+        "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
+        "era_innovation": "innovation_manorialism",
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nbuilding_barracks_requirement_terrain = yes\nbuilding_requirement_castle_city_church = { LEVEL = 01 }",
+          "can_construct_showing_failures_only": "building_requirement_tribal = no\ntrigger_if = {\nlimit = {\nNOT = {\nculture = {\nhas_cultural_parameter = next_level_barracks\n}\n}\n}\nscope:holder.culture = {\nhas_innovation = innovation_barracks\n}\n}\ntrigger_else = {\nculture = {\nhas_cultural_parameter = next_level_barracks\n}\n}\nbuilding_requirement_tribal = no\nculture = { has_innovation = innovation_manorialism }",
+          "is_enabled": ""
+        },
+        "icon": "aawc_barracks.dds",
+        "id": "aawc_barracks_02",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "infantry stationed bonuses; military capacity and recruitment",
+            "construction_rationale": "housing and disciplined training areas",
+            "distinct_identity": "soldier support and training",
+            "economic_potential_pct_cumulative": "1",
+            "native_effect_contract": "infantry stationed bonuses; military capacity and recruitment",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "barracks_02",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 2
+      },
+      {
+        "ai_value": 13,
+        "chain": "aawc_coastal_fisheries",
+        "derivation": "Sea coast is the fishing-access proxy.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nis_coastal = yes",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": ""
+        },
+        "icon": "aawc_coastal_fisheries.dds",
+        "id": "aawc_coastal_fisheries_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "supply limit; coastal trade support",
+            "construction_rationale": "boats, docks, drying and cold storage",
+            "distinct_identity": "coastal fishing versus river fishing",
+            "economic_potential_pct_cumulative": "3",
+            "native_effect_contract": "supply limit; coastal trade support",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "20"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "aawc_coastal_fisheries_01",
+          "path": "catalogue/stage3/catalogue.json",
+          "sha256": "915c38f032430172598fd3c181e6f8a8043756e7365153ca87b396df79743eb6"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 17,
+        "chain": "aawc_market_villages",
+        "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nOR = {\nhas_building_or_higher = tribe_01\nhas_building_or_higher = pirate_den_01\n}\nscope:holder = { NOT = { government_has_flag = government_is_wanua } }",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": "OR = {\nbuilding_requirement_tribal = yes\nscope:holder = {\ngovernment_has_flag = government_is_pirate_trigger_check\n}\n}"
+        },
+        "icon": "aawc_market_villages.dds",
+        "id": "aawc_market_villages_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "development growth and tax potential",
+            "construction_rationale": "merchant stalls and exchange regulation",
+            "distinct_identity": "local commercial exchange",
+            "economic_potential_pct_cumulative": "9",
+            "native_effect_contract": "development growth and tax potential",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "90"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "market_villages_01",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 11,
+        "chain": "aawc_river_fisheries",
+        "derivation": "Riverside access is the supported freshwater proxy; no invented lake/navigability predicate.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nis_riverside_province = yes",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": ""
+        },
+        "icon": "aawc_river_fisheries.dds",
+        "id": "aawc_river_fisheries_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "supply limit; coastal trade support",
+            "construction_rationale": "boats, docks, drying and cold storage",
+            "distinct_identity": "freshwater food ecology",
+            "economic_potential_pct_cumulative": "1",
+            "native_effect_contract": "supply limit; coastal trade support",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "aawc_river_fisheries_01",
+          "path": "catalogue/stage3/catalogue.json",
+          "sha256": "915c38f032430172598fd3c181e6f8a8043756e7365153ca87b396df79743eb6"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 12,
+        "chain": "aawc_terraced_farms",
+        "derivation": "Temperate hill/mountain terraces; excludes desert mountains and frozen terrain.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nOR = { agot_is_hills_terrain = yes agot_is_mountains_terrain = yes }",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": ""
+        },
+        "icon": "aawc_terraced_farms.dds",
+        "id": "aawc_terraced_farms_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "supply limit; development growth",
+            "construction_rationale": "land improvement and equipment",
+            "distinct_identity": "mountain subsistence investment, high labor requirement",
+            "economic_potential_pct_cumulative": "2",
+            "native_effect_contract": "supply limit; development growth",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "aawc_terraced_farms_01",
+          "path": "catalogue/stage3/catalogue.json",
+          "sha256": "915c38f032430172598fd3c181e6f8a8043756e7365153ca87b396df79743eb6"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 18,
+        "chain": "aawc_tribe",
+        "derivation": "Tribal housing annex: preserve tribal identity; replace source main-holding always=no and main-holding upgrade requirements. Do not replace tribe_01 or create a holding.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nhas_holding_type = tribal_holding",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": ""
+        },
+        "icon": "aawc_tribe.dds",
+        "id": "aawc_tribe_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "development growth or reduced construction cost",
+            "construction_rationale": "housing and public layout",
+            "distinct_identity": "civilian residences",
+            "economic_potential_pct_cumulative": "3",
+            "native_effect_contract": "development growth or reduced construction cost",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "45"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "tribe_01",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 11,
+        "chain": "aawc_village_cottages",
+        "derivation": "Rural castle, temple or tribal settlement provides cottage habitation.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nOR = { has_holding_type = castle_holding has_holding_type = church_holding has_holding_type = tribal_holding }",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": ""
+        },
+        "icon": "aawc_village_cottages.dds",
+        "id": "aawc_village_cottages_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "development growth or reduced construction cost",
+            "construction_rationale": "housing and public layout",
+            "distinct_identity": "small low-cost housing prior to advanced districts",
+            "economic_potential_pct_cumulative": "1",
+            "native_effect_contract": "development growth or reduced construction cost",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "aawc_village_cottages_01",
+          "path": "catalogue/stage3/catalogue.json",
+          "sha256": "915c38f032430172598fd3c181e6f8a8043756e7365153ca87b396df79743eb6"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 11,
+        "chain": "aawc_war_camps",
+        "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
+        "era_innovation": null,
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nhas_building_or_higher = tribe_01\nscope:holder = { NOT = { government_has_flag = government_is_wanua } }",
+          "can_construct_showing_failures_only": "",
+          "is_enabled": "building_requirement_tribal = yes"
+        },
+        "icon": "aawc_war_camps.dds",
+        "id": "aawc_war_camps_01",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "infantry stationed bonuses; military capacity and recruitment",
+            "construction_rationale": "housing and disciplined training areas",
+            "distinct_identity": "soldier support and training",
+            "economic_potential_pct_cumulative": "2",
+            "native_effect_contract": "infantry stationed bonuses; military capacity and recruitment",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "0"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "war_camps_01",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 1
+      },
+      {
+        "ai_value": 13,
+        "chain": "aawc_war_camps",
+        "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
+        "era_innovation": "innovation_manorialism",
+        "gates": {
+          "can_construct": "",
+          "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nhas_building_or_higher = tribe_01\nscope:holder = { NOT = { government_has_flag = government_is_wanua } }",
+          "can_construct_showing_failures_only": "OR = {\nmpo_permafrost_building_trigger = yes\nscope:holder = {\nculture = { has_innovation = innovation_barracks }\n}\n}\nculture = { has_innovation = innovation_manorialism }",
+          "is_enabled": "building_requirement_tribal = yes"
+        },
+        "icon": "aawc_war_camps.dds",
+        "id": "aawc_war_camps_02",
+        "model": "none: optional regular/duchy building asset; existing holding visualization retained",
+        "native_role": {
+          "proposal": {
+            "chain_role": "infantry stationed bonuses; military capacity and recruitment",
+            "construction_rationale": "housing and disciplined training areas",
+            "distinct_identity": "soldier support and training",
+            "economic_potential_pct_cumulative": "4",
+            "native_effect_contract": "infantry stationed bonuses; military capacity and recruitment",
+            "review_status": "PROPOSED_ONLY_NEEDS_TUNING_AND_ENGINE_TEST",
+            "workforce_requirement_candidate": "110"
+          },
+          "status": "deferred"
+        },
+        "prerequisite_progression": [],
+        "provenance": {
+          "building": "war_camps_02",
+          "path": "mod/AGOT_Alternate_World_Compatch/common/buildings/zzzz_aawc_population_building_effects.txt",
+          "sha256": "1dca6d4ae3406f3267da900a16cdcae33b30d01f2f2f398d143542949e9e7a26"
+        },
+        "tier": 2
+      }
+    ],
+    "static_findings": [
+      "Barracks I retains settled main-holding prerequisite and non-Tribal holder requirement; broad holding whitelist alone is not eligibility.",
+      "War Camps I requires tribe_01 and a non-Wanua holder; enabled for Tribal-family government; no innovation or Barracks building prerequisite.",
+      "War Camps II retains native Barracks innovation/permafrost alternative plus generated Manorialism gate. Active early-medieval era is invalid for Tribal government; independent Tribal advancement cannot provide this gate. Shared-culture acquisition is not yet audited.",
+      "War Camps is explicitly assigned dual_war_camps_2 training and capacity ladder. Basic recruitment does not require Barracks or War Camps.",
+      "Six-dimension entry routes include Tribal Housing (habitation/health), Market Villages (opportunity/amenities), War Camps (security) and geography-limited fisheries/terraces (sustenance). This is source coverage, not all-region or all-chain runtime certification."
+    ],
+    "live_observations": {
+      "save": "Chieftain_Lyman_of_Appleton_7900_06_11.ck3",
+      "date": "7900.6.11 paused",
+      "holding": "Greygates 3280",
+      "government": "Tribal",
+      "war_camps_1": "Visible in normal construction menu; construct tooltip reports only Missing 40 gold (153 gold, 34 prestige, 8 months); ruler has 113 gold and 42 prestige. No innovation/government failure shown.",
+      "war_camps_2": "Tier preview renders icon, detailed description, training +20/+12 percent and capacity +12/+6 percentage points. Upgrade prerequisite rejection not yet exercised because tier I is not built.",
+      "barracks": "Not listed between Archer Training Grounds and Breweries in this Tribal holding.",
+      "tribal_housing": "Tribe entry shows enabled construct button at 94 gold; not purchased.",
+      "changes": "No construction, console, save edits or time advancement."
+    },
+    "checks": {
+      "generator_parity": "131 chains/771 definitions pass",
+      "military_building_audit": "7/7 pass",
+      "progression_effects": "7/9 pass; two inherited deferred-military-status expectation failures"
+    }
+  },
+  "candidate": "1.11.6.46",
+  "archive_sha256": "4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E",
+  "load_order": [
+    "AGOT 0.5.2.1",
+    "AAWC 1.11.6.46",
+    "Dependencies 1.1.2"
+  ],
+  "final_findings": [
+    "Barracks I is intentionally settled-only by inherited main-holding and non-Tribal prerequisites; retained.",
+    "War Camps I is the practical Tribal counterpart: native tribe_01, non-Wanua holder, Tribal-family enabled, no innovation or Barracks-building prerequisite. Ordinary construction and completion observed.",
+    "War Camps II no longer requires generated Manorialism; native Barracks innovation/permafrost alternative remains. Live missing-innovation tooltip verifies the retained gate at Greygates.",
+    "Six population dimensions have source-supported entry routes recorded in baseline audit; no blanket removal of distinctive government/geography gates."
+  ],
+  "live_observations": {
+    "candidate": "1.11.6.46",
+    "playset": "Test",
+    "order": [
+      "AGOT 0.5.2.1",
+      "AAWC 1.11.6.46",
+      "Dependencies 1.1.2"
+    ],
+    "positive": {
+      "holding": "Greygates 3280",
+      "holder": "Lyman 34648",
+      "government": "Tribal",
+      "date_purchased": "7902.5.11",
+      "cost": "153 gold, 34 prestige",
+      "before": "157 gold,49 prestige (rounded UI)",
+      "after": "4 gold,15 prestige (rounded UI)",
+      "completed_observed": "7904.5.5 Current Building: War Camps 1",
+      "ordinary_play": true,
+      "preparation": "Disbanded army; reduced Light Footmen and Bowmen sizes to one; ordinary time and event income; restored annual autosave once after adverse event; no console or save edits.",
+      "checkpoint": "Chieftain_Lyman_of_Appleton_7904_05_05.ck3"
+    },
+    "upgrade_known_innovation": {
+      "culture": "Appleton 185",
+      "barracks": "Known",
+      "date": "7904.5.5",
+      "tooltip": "Construct War Camps 2: Missing 225 gold; Missing 11 prestige",
+      "cost": "261 gold,33 prestige,10 months",
+      "meaning": "Resource refusal only; NOT missing-innovation proof."
+    },
+    "icons_text": "War Camps I and II icon/detail preserved. I training +10/+6 percent; caps +6/+3 percentage points.",
+    "barracks": "Not offered in Tribal construction list between Archer Training Grounds and Breweries.",
+    "negative_control": {
+      "save": "AAWC_146_Tribal_No_Barracks_Control.ck3",
+      "date": "7904.5.5 paused throughout",
+      "fixture_change": "Only Appleton culture 185 innovation_barracks progress 100 -> 0; native checkpoint retained unchanged.",
+      "culture_panel": "Bronze Age 5/30 instead of 6/30; Barracks not Known, 242 years left.",
+      "tooltip": "Construct War Camps 2: Missing 225 gold; Missing 11 prestige; The Appleton Culture does not have the Barracks Innovation",
+      "outcome": "Upgrade disabled; no construction or resource mutation. Added innovation refusal is the only observed prerequisite difference against known-innovation checkpoint.",
+      "limitation": "Resource shortages also remain; this is isolated missing-innovation tooltip verification, not an affordable tier-II purchase test or natural research progression."
+    }
+  },
+  "runtime_parity": {
+    "receipt": "AAWC_1.11.6.46_TRIBAL_RUNTIME_PARITY.json",
+    "source_archive_manifest": "507/507/507 exact",
+    "installed_payload": "506/506 inner files exact",
+    "outer_descriptor": "Launcher reordered replace_path declarations, expanded path to same absolute installation and removed final newline; version and all declarations unchanged. Byte-exact runtime validator correctly reports false solely for this descriptor.",
+    "prelaunch_exact_install": "507/507 verified by AAWC_1.11.6.46_TRIBAL_INSTALLED_PARITY.json"
+  },
+  "current_source_sha256": {
+    "catalogue/stage3/catalogue.json": "51fd0171132e923b71aa663940af2a74ce3727c843f96ec04d66c35584179d87",
+    "catalogue/stage3/construction.json": "961229104341e2d0db633f43ac34d9ea71741bc0163e6dffef2f9c84867397d8",
+    "catalogue/stage3/runtime_metadata.json": "32865aaad995a94ad8c705cd1fcf81b2bee9d8dc2fc8f2de4568c556d9972294",
+    "mod/AGOT_Alternate_World_Compatch/common/buildings/zz_aawc_stage3_catalogue.txt": "c2645aa381cda9f3c49bdefd6956900991708e7477bb7a0b2ebd05c581fdf2db",
+    "scripts/test_aawc_stage3_buildings.py": "9bdfd9f9e0b2da3cb957657bb2cd6aaec4c7b0e49dd20c077ee2e9b1153802a3"
+  },
+  "retest_steps": [
+    "Select Test with AGOT 0.5.2.1, AAWC 1.11.6.46, Dependencies 1.1.2 in that order.",
+    "Fresh Tribal campaign: choose a non-Wanua ruler with tribe_01 and an empty slot. Open holdings Buildings, choose War Camps I; meet displayed gold/prestige costs, construct and let it finish. Barracks is the separate settled chain.",
+    "For a quick exact positive checkpoint, load Chieftain_Lyman_of_Appleton_7904_05_05.ck3 and open Greygates War Camps I; Current Building is tier I. Appleton knows Barracks; tier-II tooltip reports only resource shortages.",
+    "For the exact negative comparison, load AAWC_146_Tribal_No_Barracks_Control.ck3 and remain paused. Confirm Barracks is not Known in culture Innovations; inspect War Camps Upgrade. It adds the explicit missing Barracks Innovation refusal.",
+    "In a natural fresh culture lacking Barracks, the same tier-II refusal is expected until Barracks is discovered (or applicable inherited permafrost exception); no Manorialism requirement should appear."
+  ],
+  "handoff": {
+    "changed_assumptions": [
+      "Appleton already knows Barracks, so a separate save control was required.",
+      "Concern that the inherited permafrost helper might bypass the innovation off-permafrost was not reproduced; live gate correctly rejects. No speculative correction."
+    ],
+    "new_required_follow_on_work": [],
+    "downstream_changes": [
+      "Close pending Tribal .46 live-audit task.",
+      "Use .46 as current local handoff candidate; .45 remains provenance for previously proven troop/UI behavior. No repeat whole-project certification required by this bounded task."
+    ],
+    "blocked_authoritative_decisions": [],
+    "limitations": [
+      "Only one Tribal holding live-tested; six-dimension breadth is source audit.",
+      "No tier-II completed construction or permafrost-exception runtime test claimed.",
+      "No broader MAA lifecycle retesting performed in this gate audit."
+    ],
+    "no_push_or_publication": true
+  },
+  "COMPUTER_USE_PATTERN": {
+    "goal": "Verify Tribal entry construction and innovation refusal",
+    "preconditions": "Test playset with pinned candidate; paused Tribal Greygates checkpoint",
+    "procedure": [
+      "Acquire ordinary resources and construct War Camps I",
+      "Advance and verify completed Current Building",
+      "Save native checkpoint",
+      "Load isolated copy with only Barracks progress removed",
+      "Verify culture knowledge and disabled Upgrade tooltip",
+      "Exit without exit autosave"
+    ],
+    "success": "Ordinary War Camps I completion and explicit missing Barracks Innovation refusal"
+  },
+  "COMPUTER_USE_TRACE": {
+    "candidate": "1.11.6.46",
+    "window": 2623396,
+    "holding": 3280,
+    "positive_purchase": "7902.5.11",
+    "completed_checkpoint": "7904.5.5",
+    "negative_time_advanced": false,
+    "negative_changed_save_only": "culture185 Barracks100->0",
+    "exit": "Exit to Desktop; process absent",
+    "payload_changed_this_continuation": false
+  },
+  "final_checks": {
+    "native_positive_save": "Province3280 tribal_holding contains aawc_war_camps_01; positive checkpoint SHA256 matches negative-control receipt source hash.",
+    "whitespace": "git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check passes; default check flags Windows CRLF as trailing whitespace. No unrelated payload line-ending rewrite.",
+    "closed": "Get-Process ck3 returns no process after normal shutdown."
+  }
+}

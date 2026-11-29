@@ -26129,11 +26129,11 @@
       "ai_value": 13,
       "chain": "aawc_war_camps",
       "derivation": "Preserve effective lineage geography, culture, faith, law and prerequisites at every tier; add the catalogue era schedule. Retain construction restrictions without copying native outputs.",
-      "era_innovation": "innovation_manorialism",
+      "era_innovation": null,
       "gates": {
         "can_construct": "",
         "can_construct_potential": "OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }\nhas_building_or_higher = tribe_01\nscope:holder = { NOT = { government_has_flag = government_is_wanua } }",
-        "can_construct_showing_failures_only": "OR = {\nmpo_permafrost_building_trigger = yes\nscope:holder = {\nculture = { has_innovation = innovation_barracks }\n}\n}\nculture = { has_innovation = innovation_manorialism }",
+        "can_construct_showing_failures_only": "OR = {\nmpo_permafrost_building_trigger = yes\nscope:holder = {\nculture = { has_innovation = innovation_barracks }\n}\n}",
         "is_enabled": "building_requirement_tribal = yes"
       },
       "icon": "aawc_war_camps.dds",

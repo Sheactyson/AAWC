@@ -1,0 +1,328 @@
+{
+  "candidate": "1.11.6.45",
+  "status": "bounded_normal_play_replenishment_passed_no_payload_correction_required",
+  "campaign": "Continuation of the fresh .45 fixture-disabled recruitment-proof campaign; no save editing, console, fixture or forced-refill action",
+  "player": 34648,
+  "station": 3280,
+  "station_name": "Greygates",
+  "regiment": 16786633,
+  "troop_observations": [
+    {
+      "date": "7900.2.8",
+      "count": 1,
+      "source": "native baseline save"
+    },
+    {
+      "date": "7900.5.19",
+      "count": 0,
+      "source": "native battle result 2, independently observed in UI at 7900.5.29"
+    },
+    {
+      "date": "7900.6.11",
+      "count": 1,
+      "source": "native endpoint and UI"
+    }
+  ],
+  "native_battle_result": "{\n\t\t\tlocation=3710\n\t\t\tattacker={\n\t\t\t\tmain_participant=34648\n\t\t\t\tinital_soldiers=1\n\t\t\t\tparticipants={ 34648 }\n\t\t\t\tregiment_stats={ {\n\t\t\t\t\t\ttype=light_footmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0.555\n\t\t\t\t\t\tmain_kills=0.01339\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0.3\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=0\n\t\t\t\t\t}\n }\n\t\t\t}\n\t\t\tdefender={\n\t\t\t\tmain_participant=34951\n\t\t\t\tcommander=36119\n\t\t\t\tinital_soldiers=617\n\t\t\t\tsurviving_soldiers=617\n\t\t\t\tparticipants={ 34951 }\n\t\t\t\tregiment_stats={ {\n\t\t\t\t\t\ttype=light_horsemen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=57.11133\n\t\t\t\t\t\tmain_kills=0.09941\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0.0011\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=100\n\t\t\t\t\t\tfinal_count=100\n\t\t\t\t\t}\n {\n\t\t\t\t\t\ttype=light_footmen\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=0.35538\n\t\t\t\t\t\tmain_kills=0.00061\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=1\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=4294967295\n\t\t\t\t\t\tdamage_last_tick=98.5473\n\t\t\t\t\t\tmain_kills=0.17154\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0.01231\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=513\n\t\t\t\t\t\tfinal_count=513\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=36121\n\t\t\t\t\t\tdamage_last_tick=8.6445\n\t\t\t\t\t\tmain_kills=0.01504\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=1\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=36120\n\t\t\t\t\t\tdamage_last_tick=6.7235\n\t\t\t\t\t\tmain_kills=0.0117\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=1\n\t\t\t\t\t}\n {\n\t\t\t\t\t\tknight=36122\n\t\t\t\t\t\tdamage_last_tick=0.9605\n\t\t\t\t\t\tmain_kills=0.00167\n\t\t\t\t\t\tpursuit_kills=0\n\t\t\t\t\t\tmain_losses=0\n\t\t\t\t\t\tpursuit_losses_maa=0\n\t\t\t\t\t\tpursuit_losses_self=0\n\t\t\t\t\t\tinitial_count=1\n\t\t\t\t\t\tfinal_count=1\n\t\t\t\t\t}\n }\n\t\t\t}\n\t\t\twinning_side=1\n\t\t\tstart_date=7900.5.14\n\t\t\tend_date=7900.5.19\n\t\t\twar_score=0.075\n\t\t\tresult={\n\t\t\t\tprestige=0.15201\n\t\t\t\tpiety=0.08614\n\t\t\t}\n\n\t\t\tparticipants={ {\n\t\t\t\t\tcharacter=34951\n\t\t\t\t\tcontribution=16763\n\t\t\t\t\tcasualties=0.01343\n\t\t\t\t}\n }\n\t\t\twin=34951\n\t\t\tleader=34951\n\t\t\tinterested_characters={ 34648 }\n\t\t\tcontribution={ 0 }\n\t\t\twiped=yes\n\t\t}",
+  "snapshots": [
+    {
+      "save": "playtest/stage6-replenishment-45/Chieftain_Lyman_of_Appleton_7900_02_08.ck3",
+      "sha256": "9CBF08C5BB0BE7997A5F17B3741F5B8441AB44F7EF453C143D57B8022C78CD18",
+      "date": "7900.2.8",
+      "native_regiment": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=3280\n\t\t\tmax=700\n\t\t\towner=34648\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=700\n\t\t\t\t\tcurrent=1\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "character_s6_raw": {
+        "aawc_s6_local_total_charged_soldiers": 100000,
+        "aawc_s6_local_total_classified_adults": 600000,
+        "aawc_s6_local_lifecycle_returned_total": 0,
+        "aawc_s6_local_lifecycle_lost_total": 0,
+        "aawc_s6_local_lifecycle_closures": 0,
+        "aawc_s6_local_unstationings": 0,
+        "aawc_s6_local_reassignments": 0,
+        "aawc_s6_local_slot_01_regiment": 16786633,
+        "aawc_s6_local_slot_01_station": 3280,
+        "aawc_s6_local_slot_01_support_cost": 600000,
+        "aawc_s6_local_slot_01_supported_troops": 100000,
+        "aawc_s6_local_slot_01_young_alloc": 600000,
+        "aawc_s6_local_slot_01_older_alloc": 0,
+        "aawc_s6_local_slot_01_alloc_age_15_19": 0,
+        "aawc_s6_local_slot_01_alloc_age_20_24": 600000,
+        "aawc_s6_local_slot_01_alloc_age_25_29": 0,
+        "aawc_s6_local_slot_01_alloc_age_30_34": 0,
+        "aawc_s6_local_slot_01_alloc_age_35_39": 0,
+        "aawc_s6_local_slot_01_alloc_age_40_44": 0,
+        "aawc_s6_local_slot_01_alloc_age_45_49": 0,
+        "aawc_s6_local_slot_01_alloc_age_50_54": 0,
+        "aawc_s6_local_slot_01_alloc_age_55_59": 0,
+        "aawc_s6_local_slot_01_lifecycle_state": 100000,
+        "aawc_s6_local_slot_01_training_credit": 100,
+        "aawc_s6_casualty_next_sequence": 100000,
+        "aawc_s6_casualty_capture_total": 100000,
+        "aawc_s6_casualty_commits_total": 0,
+        "aawc_s6_casualty_estimated_losses_total": 0,
+        "aawc_s6_casualty_returned_total": 0,
+        "aawc_s6_casualty_dead_total": 0,
+        "aawc_s6_casualty_rejections_total": 0,
+        "aawc_s6_casualty_rejected_overlap_total": 0,
+        "aawc_s6_casualty_slot_01_active": 100000,
+        "aawc_s6_casualty_slot_01_regiment": 16786633,
+        "aawc_s6_casualty_slot_01_army": 1,
+        "aawc_s6_casualty_slot_01_side": 1,
+        "aawc_s6_casualty_slot_01_battle_token": 100000,
+        "aawc_s6_casualty_slot_01_sequence": 100000,
+        "aawc_s6_casualty_slot_01_entry_count": 100000,
+        "aawc_s6_casualty_slot_01_entry_max": 70000000,
+        "aawc_s6_casualty_slot_01_entry_supported": 100000,
+        "aawc_s6_casualty_slot_01_entry_lifecycle": 100000,
+        "aawc_s6_casualty_slot_01_station": 3280
+      },
+      "station_cohorts": {
+        "aawc_reforging_cohort_age_60_plus": 10.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 7.0,
+        "aawc_reforging_cohort_age_40_44": 7.0,
+        "aawc_reforging_cohort_age_35_39": 8.0,
+        "aawc_reforging_cohort_age_30_34": 8.0,
+        "aawc_reforging_cohort_age_25_29": 9.0,
+        "aawc_reforging_cohort_age_20_24": 8.0,
+        "aawc_reforging_cohort_age_15_19": 9.0,
+        "aawc_reforging_cohort_age_10_14": 8.0,
+        "aawc_reforging_cohort_age_05_09": 9.0,
+        "aawc_reforging_cohort_age_00_04": 8.0
+      },
+      "station_military": {
+        "15_19": 0.0,
+        "20_24": 6.0,
+        "25_29": 0.0,
+        "30_34": 0.0,
+        "35_39": 0.0,
+        "40_44": 0.0,
+        "45_49": 0.0,
+        "50_54": 0.0,
+        "55_59": 0.0
+      },
+      "station_mirrors": {
+        "aawc_reforging_civilian_adults_mirror": 61.0,
+        "aawc_reforging_military_total_mirror": 6.0,
+        "aawc_reforging_cohort_total_mirror": 102.0,
+        "aawc_reforging_cohort_elderly_mirror": 10.0,
+        "aawc_reforging_cohort_older_adults_mirror": 25.0,
+        "aawc_reforging_cohort_young_adults_mirror": 42.0,
+        "aawc_reforging_cohort_children_mirror": 25.0
+      },
+      "owner_slots": {
+        "aawc_s6_local_slot_01_regiment": 16786633,
+        "aawc_s6_local_slot_01_station": 3280
+      }
+    },
+    {
+      "save": "playtest/stage6-replenishment-45/Chieftain_Lyman_of_Appleton_7900_06_11.ck3",
+      "sha256": "1D07DFC558DE3D023F0B1430B370284EF2F5C0543393FE0619FB5626A203ABDF",
+      "date": "7900.6.11",
+      "native_regiment": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=3280\n\t\t\tmax=700\n\t\t\towner=34648\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=700\n\t\t\t\t\tcurrent=1\n\t\t\t\t\tarrival_date=7900.6.29\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "character_s6_raw": {
+        "aawc_s6_casualty_slot_01_last_receipt": 200000,
+        "aawc_s6_casualty_slot_01_last_battle": 200000,
+        "aawc_s6_local_total_charged_soldiers": 200000,
+        "aawc_s6_local_total_classified_adults": 1200000,
+        "aawc_s6_local_lifecycle_returned_total": 0,
+        "aawc_s6_local_lifecycle_lost_total": 0,
+        "aawc_s6_local_lifecycle_closures": 0,
+        "aawc_s6_local_unstationings": 0,
+        "aawc_s6_local_reassignments": 0,
+        "aawc_s6_local_slot_01_regiment": 16786633,
+        "aawc_s6_local_slot_01_station": 3280,
+        "aawc_s6_local_slot_01_support_cost": 600000,
+        "aawc_s6_local_slot_01_supported_troops": 100000,
+        "aawc_s6_local_slot_01_young_alloc": 600000,
+        "aawc_s6_local_slot_01_older_alloc": 0,
+        "aawc_s6_local_slot_01_alloc_age_15_19": 0,
+        "aawc_s6_local_slot_01_alloc_age_20_24": 600000,
+        "aawc_s6_local_slot_01_alloc_age_25_29": 0,
+        "aawc_s6_local_slot_01_alloc_age_30_34": 0,
+        "aawc_s6_local_slot_01_alloc_age_35_39": 0,
+        "aawc_s6_local_slot_01_alloc_age_40_44": 0,
+        "aawc_s6_local_slot_01_alloc_age_45_49": 0,
+        "aawc_s6_local_slot_01_alloc_age_50_54": 0,
+        "aawc_s6_local_slot_01_alloc_age_55_59": 0,
+        "aawc_s6_local_slot_01_lifecycle_state": 100000,
+        "aawc_s6_local_slot_01_training_credit": 200,
+        "aawc_s6_casualty_next_sequence": 200000,
+        "aawc_s6_casualty_capture_total": 200000,
+        "aawc_s6_casualty_commits_total": 100000,
+        "aawc_s6_casualty_estimated_losses_total": 100000,
+        "aawc_s6_casualty_returned_total": 300000,
+        "aawc_s6_casualty_dead_total": 300000,
+        "aawc_s6_casualty_rejections_total": 100000,
+        "aawc_s6_casualty_rejected_overlap_total": 0
+      },
+      "station_cohorts": {
+        "aawc_reforging_cohort_age_60_plus": 10.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 7.0,
+        "aawc_reforging_cohort_age_40_44": 7.0,
+        "aawc_reforging_cohort_age_35_39": 9.0,
+        "aawc_reforging_cohort_age_30_34": 8.0,
+        "aawc_reforging_cohort_age_25_29": 8.0,
+        "aawc_reforging_cohort_age_20_24": 6.0,
+        "aawc_reforging_cohort_age_15_19": 9.0,
+        "aawc_reforging_cohort_age_10_14": 8.0,
+        "aawc_reforging_cohort_age_05_09": 9.0,
+        "aawc_reforging_cohort_age_00_04": 9.0
+      },
+      "station_military": {
+        "15_19": 0.0,
+        "20_24": 6.0,
+        "25_29": 0.0,
+        "30_34": 0.0,
+        "35_39": 0.0,
+        "40_44": 0.0,
+        "45_49": 0.0,
+        "50_54": 0.0,
+        "55_59": 0.0
+      },
+      "station_mirrors": {
+        "aawc_reforging_civilian_adults_mirror": 59.0,
+        "aawc_reforging_military_total_mirror": 6.0,
+        "aawc_reforging_cohort_total_mirror": 101.0,
+        "aawc_reforging_cohort_elderly_mirror": 10.0,
+        "aawc_reforging_cohort_older_adults_mirror": 25.0,
+        "aawc_reforging_cohort_young_adults_mirror": 40.0,
+        "aawc_reforging_cohort_children_mirror": 26.0
+      },
+      "owner_slots": {
+        "aawc_s6_local_slot_01_regiment": 16786633,
+        "aawc_s6_local_slot_01_station": 3280
+      }
+    }
+  ],
+  "checks": {
+    "exact_regiment_and_station_unchanged": true,
+    "native_battle_one_light_footman_lost": true,
+    "native_endpoint_one_restored_troop": true,
+    "exactly_one_replacement_charged": true,
+    "exactly_six_local_adults_classified": true,
+    "one_accepted_loss": true,
+    "half_return_half_death": true,
+    "no_lifecycle_or_station_change": true,
+    "local_ledger_matches_six_adult_packet": true,
+    "all_military_within_parent_cohorts": true,
+    "classification_conserved": true,
+    "closed_battle_receipt": true,
+    "civilian_mirror_matches_parent_less_military": true,
+    "population_conserved_with_casualties_and_net_drift": true
+  },
+  "checks_passed": 14,
+  "accounting": {
+    "replacement_soldiers": 1,
+    "additional_classification": 6,
+    "young_adults_charged": 6,
+    "older_adults_charged": 0,
+    "returned_civilians": 3,
+    "casualty_deaths": 3,
+    "cumulative_charged_soldiers": 2,
+    "cumulative_classified_adults": 12,
+    "endpoint_military": 6,
+    "endpoint_civilians": 59,
+    "civilian_equation": "61 baseline + 1 net non-casualty adult drift + 3 casualty return - 6 replacement allocation = 59",
+    "population_equation": "102 baseline + 2 net non-casualty population drift - 3 casualty deaths = 101",
+    "drift_qualification": "Net non-casualty drift is derived from before/after authoritative cohorts and casualty counters, not an independently sampled monthly-growth log."
+  },
+  "limitations": [
+    "No separate native save was taken during the zero-strength interval; the persistent native battle result confirms initial_count=1/final_count=0 and the UI independently displayed 0/700.",
+    "One authorized six-adult Light Footmen replacement packet at one station; no claim of unlimited replenishment beyond caps or other regiment types.",
+    "First combined-army battle produced no permanent Light Footmen loss and is excluded from positive replenishment proof.",
+    "Baseline exact install verifier flags only known launcher normalization of outer descriptor; inner 506-file payload is exact.",
+    "Casualty suite has one stale .43 version assertion; behavioral assertions passed."
+  ],
+  "files_touched_by_task": [
+    "docs/AGOT_Alternate_World_Compatch_Documentation_Master.md",
+    "evidence/stage6/AAWC_1.11.6.45_REPLENISHMENT_BASELINE_PARITY.json",
+    "evidence/stage6/AAWC_1.11.6.45_REPLENISHMENT_ACCOUNTING_PROOF.json",
+    "playtest/stage6-replenishment-45/ (retained local evidence, not package payload)"
+  ],
+  "payload_changed": false,
+  "new_candidate_required": false,
+  "version_policy": "Evidence/documentation-only work does not increment a shipping version. Existing .45 remains exact candidate.",
+  "new_required_follow_on": null,
+  "blocked_design_decision": null,
+  "downstream_impact": "Close bounded replenishment proof. Existing Tribal/Barracks/access task remains separately scoped; no new implementation task required.",
+  "computer_use_pattern": {
+    "goal": "Verify normal-play loss and locally charged stationed replenishment",
+    "preconditions": "Recruitment-proven .45 Test playset, fresh fixture-disabled Lyman campaign, exact Greygates station",
+    "procedure": [
+      "Load the retained .45 recruitment endpoint",
+      "Declare native county war and raise personal MaA",
+      "After the first battle leaves Light Footmen intact, split that exact one-soldier regiment into a separate army",
+      "March it into enemy army; native Rhoadwater battle resolves with one Light Footman lost",
+      "Observe zero strength, advance ordinary time, observe one restored soldier",
+      "Pause, save, compare exact station and allocation ledger, inspect Population and regiment panels",
+      "Exit normally without exit autosave"
+    ],
+    "success": "Native battle 1->0, endpoint 0->1 replacement; exactly six additional local young adults allocated"
+  },
+  "computer_use_trace": {
+    "candidate": "1.11.6.45",
+    "window": 2230432,
+    "pid": 84348,
+    "ruler": 34648,
+    "regiment": 16786633,
+    "station": 3280,
+    "combat_result": 2,
+    "combat_dates": [
+      "7900.5.14",
+      "7900.5.19"
+    ],
+    "troops": [
+      1,
+      0,
+      1
+    ],
+    "charged_soldiers": [
+      1,
+      2
+    ],
+    "classified_adults": [
+      6,
+      12
+    ],
+    "casualty_commits": 1,
+    "casualty_returns": 3,
+    "casualty_deaths": 3,
+    "endpoint": "7900.6.11",
+    "fixtures_used": false,
+    "console_used": false
+  },
+  "no_push_or_publication": true,
+  "shutdown": {
+    "method": "Normal Exit to Desktop, exit autosave unchecked",
+    "window_closed": true,
+    "process_absent_confirmed": true
+  },
+  "log_review": {
+    "path": "playtest/stage6-replenishment-45/closed-session-error.log",
+    "sha256": "7953981CBDC858794CFD3047176E5034B2129A12E7EBFB80F7DBE216B041ECD1",
+    "targeted_stage6_lines": 3,
+    "scope": "Targeted local-MaA/casualty script-name and variable references only; not a claim of an empty global error log.",
+    "matches": [
+      "[06:05:25][E][lexer.cpp:306]: File 'common/scripted_effects/aawc_stage6_local_maa_effects.txt' should be in utf8-bom encoding (will try to use it anyways)",
+      "[06:05:58][E][jomini_effect.cpp:1145]: Variable 'aawc_s6_local_fixture_seeded' is set but is never used. Note that use in localization doesn't count due to technical limitations. Use in unused scripted triggers and effects also does not count",
+      "[06:06:04][E][jomini_effect.cpp:1145]: Variable 'aawc_s6_local_fixture_seeded' is set but is never used. Note that use in localization doesn't count due to technical limitations. Use in unused scripted triggers and effects also does not count"
+    ]
+  },
+  "static_validation": {
+    "local_maa": "22/22 passed",
+    "casualty": "26/27 passed; sole failure is stale expected descriptor version .43",
+    "documentation_diff_check": "passed",
+    "repository_diff_check": "pre-existing CRLF/trailing-whitespace warnings in pinned recruitment patch; no task payload edits"
+  },
+  "critical_acceptance": {
+    "active_recruitment_proven_candidate": true,
+    "normal_play_damaged_eligible_stationed_regiment": true,
+    "correction_if_needed": "No correction needed for the observed case; do not create metadata-only version per master policy",
+    "fresh_campaign_troop_restoration_and_local_accounting": true,
+    "master_updated": true,
+    "no_push_or_publication": true
+  }
+}

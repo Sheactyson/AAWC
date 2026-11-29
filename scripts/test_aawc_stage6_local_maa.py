@@ -14,6 +14,8 @@ POPULATION = MOD / "common" / "scripted_effects" / "aawc_population_effects.txt"
 DEFINES = MOD / "common" / "defines" / "00_defines.txt"
 RULES = MOD / "common" / "game_rules" / "aawc_reforging_fixture_rules.txt"
 TOOLTIPS = MOD / "localization" / "replace" / "english" / "zzzz_aawc_population_maa_replenishment_l_english.yml"
+POPULATION_GUI = MOD / "gui" / "window_county_view.gui"
+POPULATION_LOCALIZATION = MOD / "localization" / "english" / "aawc_population_l_english.yml"
 MASTER = ROOT / "docs" / "AGOT_Alternate_World_Compatch_Documentation_Master.md"
 
 
@@ -49,6 +51,8 @@ class Stage6LocalMaaTests(unittest.TestCase):
         cls.defines = read(DEFINES)
         cls.rules = read(RULES)
         cls.tooltips = read(TOOLTIPS)
+        cls.population_gui = read(POPULATION_GUI)
+        cls.population_localization = read(POPULATION_LOCALIZATION)
         cls.master = read(MASTER)
 
     def test_files_have_balanced_braces(self) -> None:
@@ -109,6 +113,28 @@ class Stage6LocalMaaTests(unittest.TestCase):
         self.assertIn("aawc_reforging_ui_young_adults_military", fund)
         self.assertIn("aawc_reforging_ui_older_adults_military", fund)
 
+    def test_first_packet_floor_is_local_bounded_and_only_for_an_empty_overlay(self) -> None:
+        fund = block(self.local, "aawc_s6_local_fund_one_light_footman_effect")
+        self.assertIn("var:aawc_s6_local_total_room < 6", fund)
+        self.assertIn("var:aawc_s6_local_military_in_use = 0", fund)
+        self.assertIn("var:aawc_s6_local_total_available >= 6", fund)
+        self.assertIn("aawc_s6_local_young_available", fund)
+        self.assertIn("aawc_s6_local_older_available", fund)
+        self.assertIn("aawc_s6_local_total_room value = 6", fund)
+        self.assertNotIn("scope:aawc_s6_local_owner.var:aawc_population", fund)
+
+        # Exact production values from the retained normal-play failure save:
+        # 41 young, 25 older, 5%/2% => 2 + 0 whole cap room. The discrete
+        # first packet is permitted once, but not after any military overlay
+        # already exists.
+        young_room = int(41 * 0.05)
+        older_room = int(25 * 0.02)
+        available = 41 + 25
+        first_packet_room = 6 if young_room + older_room < 6 and available >= 6 else young_room + older_room
+        later_room = young_room + older_room
+        self.assertEqual(6, first_packet_room)
+        self.assertEqual(2, later_room)
+
     def test_one_full_local_charge_precedes_one_troop_add(self) -> None:
         process = block(self.local, "aawc_s6_local_attempt_training_credit_effect")
         self.assertIn("has_variable = aawc_s6_local_last_classified", process)
@@ -125,6 +151,16 @@ class Stage6LocalMaaTests(unittest.TestCase):
         self.assertIn("aawc_s6_local_slot_$SLOT$_training_credit", process)
         self.assertNotIn("capacity_pct multiply = 0.01", process)
         self.assertEqual(3, process.count("aawc_s6_local_attempt_training_credit_effect"))
+
+    def test_normal_rate_scale_restores_lost_fixed_point_thousandth(self) -> None:
+        process = block(self.local, "aawc_s6_local_fund_matched_station_effect")
+        scale = process.index("aawc_s6_local_training_rate_copy_x100 multiply = 0.01")
+        restore = process.index("aawc_s6_local_training_rate_copy_x100 add = 0.001")
+        credit = process.index(
+            "aawc_s6_local_slot_$SLOT$_training_credit add = var:aawc_s6_local_training_rate_copy_x100"
+        )
+        self.assertLess(scale, restore)
+        self.assertLess(restore, credit)
 
     def test_uncharged_increase_is_removed_and_ambiguous_loss_fails_closed(self) -> None:
         process = block(self.local, "aawc_s6_local_fund_matched_station_effect")
@@ -183,6 +219,20 @@ class Stage6LocalMaaTests(unittest.TestCase):
     def test_native_starting_strength_and_background_refill_are_zero(self) -> None:
         self.assertRegex(self.defines, r"(?m)^\s*REGIMENT_MONTHLY_MAA_REINFORCE_SPEED\s*=\s*0\.0\b")
         self.assertRegex(self.defines, r"(?m)^\s*REGIMENT_MAA_STARTING_COUNT\s*=\s*0\b")
+
+    def test_population_tab_exposes_exact_station_military_and_civilian_adults(self) -> None:
+        for value in (
+            "aawc_reforging_ui_young_adults_military",
+            "aawc_reforging_ui_older_adults_military",
+            "aawc_reforging_ui_young_adults_civilian",
+            "aawc_reforging_ui_older_adults_civilian",
+        ):
+            self.assertIn(value, self.population_gui)
+        self.assertIn("@soldier_icon!", self.population_gui)
+        self.assertIn("AAWC_COHORT_MILITARY_TT", self.population_gui)
+        self.assertIn("AAWC_COHORT_CIVILIAN_ADULTS_TT", self.population_gui)
+        self.assertIn("six eligible adults", self.population_localization.lower())
+        self.assertIn("another holding cannot supply", self.population_localization.lower())
 
     def test_legacy_owner_wide_path_excludes_migrated_type(self) -> None:
         legacy = block(self.population, "aawc_population_apply_monthly_maa_reinforcement_character_effect")

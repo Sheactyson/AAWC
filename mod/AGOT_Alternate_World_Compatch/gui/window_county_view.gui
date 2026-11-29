@@ -3055,6 +3055,37 @@ window = {
 																}
 															}
 
+															hbox = {
+																layoutpolicy_horizontal = expanding
+																spacing = 8
+
+																vbox = {
+																	layoutpolicy_horizontal = expanding
+																	background = { using = Background_Area }
+																	margin = { 4 4 }
+																	tooltip = "AAWC_COHORT_MILITARY_TT"
+																	text_single = { raw_text = "@soldier_icon! [Localize('AAWC_COHORT_MILITARY')]" align = center using = Font_Size_Small }
+																	text_single = {
+																		raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_reforging_ui_young_adults_military'))]#! [Localize('AAWC_COHORT_YOUNG_SHORT')] / #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_reforging_ui_older_adults_military'))]#! [Localize('AAWC_COHORT_OLDER_SHORT')]"
+																		align = center
+																		using = Font_Size_Small
+																	}
+																}
+
+																vbox = {
+																	layoutpolicy_horizontal = expanding
+																	background = { using = Background_Area }
+																	margin = { 4 4 }
+																	tooltip = "AAWC_COHORT_CIVILIAN_ADULTS_TT"
+																	text_single = { raw_text = "@population_icon! [Localize('AAWC_COHORT_CIVILIAN_ADULTS')]" align = center using = Font_Size_Small }
+																	text_single = {
+																		raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_reforging_ui_young_adults_civilian'))]#! [Localize('AAWC_COHORT_YOUNG_SHORT')] / #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_reforging_ui_older_adults_civilian'))]#! [Localize('AAWC_COHORT_OLDER_SHORT')]"
+																		align = center
+																		using = Font_Size_Small
+																	}
+																}
+															}
+
 															vbox = {
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area }

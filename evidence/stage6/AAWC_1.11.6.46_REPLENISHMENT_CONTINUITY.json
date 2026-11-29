@@ -1,0 +1,36 @@
+{
+  "current_candidate": "1.11.6.46",
+  "live_replenishment_candidate": "1.11.6.45",
+  "status": "normal_play_replenishment_already_passed_no_payload_correction_required",
+  "live_evidence": {
+    "regiment": 16786633,
+    "station": 3280,
+    "station_name": "Greygates",
+    "troops": [1, 0, 1],
+    "additional_local_adults_classified": 6,
+    "baseline_save_sha256": "9CBF08C5BB0BE7997A5F17B3741F5B8441AB44F7EF453C143D57B8022C78CD18",
+    "endpoint_save_sha256": "1D07DFC558DE3D023F0B1430B370284EF2F5C0543393FE0619FB5626A203ABDF",
+    "accounting_receipt": "evidence/stage6/AAWC_1.11.6.45_REPLENISHMENT_ACCOUNTING_PROOF.json",
+    "checks_passed": 14,
+    "fixtures_used": false,
+    "console_used": false
+  },
+  "continuity_validation": {
+    "stage6_local_maa_sha256": "52267A604D27D653F86B8802033DBC4D1C3F889B64E9B71EDC99AC1AE7B15CE1",
+    "local_maa_tests": "22/22 passed",
+    "casualty_accounting_tests": "27/27 passed",
+    "archive_crc": "passed",
+    "source_archive_manifest": "507/507/507 exact",
+    "package_parity_receipt": "evidence/stage6/AAWC_1.11.6.46_TRIBAL_PACKAGE_PARITY.json"
+  },
+  "current_archive": {
+    "path": "release/AGOT_Alternate_World_Compatch_1.11.6.46.zip",
+    "sha256": "4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E"
+  },
+  "payload_changed": false,
+  "version_policy": "Supporting validation and documentation do not justify a metadata-only version increment; 1.11.6.46 remains current.",
+  "live_scope": "The normal-play troop and accounting observation remains a 1.11.6.45 result and is not relabeled as a 1.11.6.46 live run.",
+  "new_required_follow_on": null,
+  "blocked_design_decision": null,
+  "no_push_or_publication": true
+}

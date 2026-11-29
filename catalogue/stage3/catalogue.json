@@ -47197,7 +47197,7 @@
             "prestige": 33
           },
           "gates": {
-            "era_innovation_proposal": "early_medieval_candidate",
+            "era_innovation_proposal": "starting_or_culture_gated",
             "geography_proposal": "castle/tribal or city where legal barracks permitted"
           },
           "id": "aawc_war_camps_02",

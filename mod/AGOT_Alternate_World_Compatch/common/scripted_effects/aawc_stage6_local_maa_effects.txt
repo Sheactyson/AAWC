@@ -116,6 +116,31 @@ aawc_s6_local_fund_one_light_footman_effect = {
 
 	set_variable = { name = aawc_s6_local_total_room value = var:aawc_s6_local_young_room }
 	change_variable = { name = aawc_s6_local_total_room add = var:aawc_s6_local_older_room }
+	# A normal newly initialized holding can have positive 5%/2% capacity in
+	# exact arithmetic while whole-person flooring leaves fewer than the six
+	# adults required for even one indivisible Light Footman. Permit exactly one
+	# first local support packet only while this holding has no military overlay
+	# at all and still has six eligible civilians. Once that packet exists, the
+	# ordinary percentage caps are authoritative again.
+	set_variable = { name = aawc_s6_local_military_in_use value = aawc_reforging_ui_young_adults_military }
+	change_variable = { name = aawc_s6_local_military_in_use add = aawc_reforging_ui_older_adults_military }
+	set_variable = { name = aawc_s6_local_total_available value = var:aawc_s6_local_young_available }
+	change_variable = { name = aawc_s6_local_total_available add = var:aawc_s6_local_older_available }
+	if = {
+		limit = {
+			var:aawc_s6_local_total_room < 6
+			var:aawc_s6_local_military_in_use = 0
+			var:aawc_s6_local_total_available >= 6
+		}
+		set_variable = { name = aawc_s6_local_young_room value = var:aawc_s6_local_young_available }
+		if = {
+			limit = { var:aawc_s6_local_young_room > 6 }
+			set_variable = { name = aawc_s6_local_young_room value = 6 }
+		}
+		set_variable = { name = aawc_s6_local_older_room value = 6 }
+		change_variable = { name = aawc_s6_local_older_room add = { value = var:aawc_s6_local_young_room multiply = -1 } }
+		set_variable = { name = aawc_s6_local_total_room value = 6 }
+	}
 	if = {
 		limit = { var:aawc_s6_local_total_room >= 6 }
 		set_variable = { name = aawc_s6_local_young_work value = 6 }
@@ -156,6 +181,8 @@ aawc_s6_local_fund_one_light_footman_effect = {
 	remove_variable = aawc_s6_local_older_work
 	remove_variable = aawc_s6_local_commit_total
 	remove_variable = aawc_s6_local_capacity_fraction
+	remove_variable = aawc_s6_local_military_in_use
+	remove_variable = aawc_s6_local_total_available
 }
 
 # Province scope. Clear one exact slot allocation from this persisted old
@@ -375,6 +402,10 @@ aawc_s6_local_fund_matched_station_effect = {
 			# one-credit baseline for dual-channel military centres.
 			set_variable = { name = aawc_s6_local_training_rate_copy_x100 value = scope:aawc_s6_local_current_station.var:aawc_s6_local_selected_training_rate_x100 }
 			change_variable = { name = aawc_s6_local_training_rate_copy_x100 multiply = 0.01 }
+			# CK3 1.19.0.6 stores the exact 100 x 0.01 baseline as 0.999.
+			# Restore the lost fixed-point thousandth so an ordinary 1.00x pulse
+			# reaches one whole credit without changing the audited rate ladder.
+			change_variable = { name = aawc_s6_local_training_rate_copy_x100 add = 0.001 }
 			change_variable = { name = aawc_s6_local_slot_$SLOT$_training_credit add = var:aawc_s6_local_training_rate_copy_x100 }
 			if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures var:aawc_s6_local_training_rate_copy_x100 >= 1.59 } error_log = "AAWC S6 LOCAL 1.11.6.18 SELECTED TRAINING CREDIT AT LEAST 1.60" }
 			else_if = { limit = { has_game_rule = aawc_reforging_disposable_fixtures var:aawc_s6_local_training_rate_copy_x100 >= 1.39 } error_log = "AAWC S6 LOCAL 1.11.6.18 SELECTED TRAINING CREDIT AT LEAST 1.40" }

@@ -1,0 +1,46 @@
+{
+  "candidate": "1.11.6.45",
+  "date": "2026-11-29",
+  "scope": "Population-tab military/civilian display needed to directly observe the fresh normal-play Light Footmen support debit",
+  "payload": {
+    "archive": "release/AGOT_Alternate_World_Compatch_1.11.6.45.zip",
+    "archive_sha256": "5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303",
+    "manifest": "release/AGOT_Alternate_World_Compatch_1.11.6.45.manifest.sha256",
+    "manifest_sha256": "FB427F48CA84166A3AEC081333CBD3E572D0350C10CD45E8E6E797987C660783",
+    "source_archive_manifest_entries": 507,
+    "crc": "clean"
+  },
+  "changed_surface": {
+    "file": "mod/AGOT_Alternate_World_Compatch/gui/window_county_view.gui",
+    "selected_holding_values": [
+      "aawc_reforging_ui_young_adults_military",
+      "aawc_reforging_ui_older_adults_military",
+      "aawc_reforging_ui_young_adults_civilian",
+      "aawc_reforging_ui_older_adults_civilian"
+    ],
+    "display": [
+      "@soldier_icon! Military Adults: young / older",
+      "@population_icon! Civilian Adults: young / older"
+    ]
+  },
+  "focused_validation": {
+    "stage6_local_maa": "22/22 passed",
+    "stage6_building_runtime": "7/7 passed"
+  },
+  "actual_playset_observation": {
+    "enabled_order": [
+      "mod/ugc_2962333032.mod",
+      "mod/AGOT_Alternate_World_Compatch.mod",
+      "mod/AAWC_Dependencies_Modpack.mod"
+    ],
+    "loaded_descriptor_path": "C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/mod/AGOT_Alternate_World_Compatch",
+    "loaded_version_before_actual_install": "1.11.6.44",
+    "first_wrong_target": "C:/Users/sheac/Documents/Paradox Interactive/Crusader Kings III/mod",
+    "blocker": "Paradox Launcher background processes remained after CK3 exited; fail-closed installer did not overwrite the actual loaded OneDrive target"
+  },
+  "acceptance": {
+    "fresh_live_population_row_observation": "pending",
+    "required_retest": "In a fresh normal-play save, station newly created Light Footmen at one eligible holding and record native 0/100 -> 1/100 together with that same holding's Military Adults 0 -> 6 and Civilian Adults 66 -> 60."
+  },
+  "published": false
+}

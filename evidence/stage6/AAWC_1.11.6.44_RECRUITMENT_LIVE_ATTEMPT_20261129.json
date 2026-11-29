@@ -1,0 +1,28 @@
+{
+  "schema": "aawc.stage6.recruitment-live-attempt.v1",
+  "status": "non_accepting_observation",
+  "candidate": {
+    "version": "1.11.6.44",
+    "archive": "release/AGOT_Alternate_World_Compatch_1.11.6.44.zip",
+    "sha256": "55CC86DD83F90726044DDA6CA696CFC38DC40E99DAA226751628D3AF15CFCBF2",
+    "install_receipt": "evidence/stage6/AAWC_1.11.6.44_RECRUITMENT_LIVE_INSTALL_20261129/selection.json"
+  },
+  "method": {
+    "game": "CK3 1.19.0.6",
+    "playset": "Test",
+    "fresh_campaign": true,
+    "fixtures": "not used",
+    "console": "not used",
+    "ruler": "fresh randomly selected Tribal ruler",
+    "station": "Ny Rhon Valley",
+    "regiment": "Light Footmen, size 1"
+  },
+  "observed": {
+    "date_start": "14th Eighth Moon, 1 A.D.",
+    "date_end": "12th Tenth Moon, 1 A.D.",
+    "strength": "0/100 -> 0/100",
+    "stationed": true,
+    "ui_note": "Your Government can only Manually Reinforce troops"
+  },
+  "interpretation": "This disposable setup did not provide a positive recruitment/accounting proof and was exited to the main menu without an autosave. It must not be treated as a candidate failure because the exact local civilian cohort and applicable eligibility condition were not retained in a native save. A positive fresh-save run remains required, preferably with the previously reproduced Pikemouth scenario or another holding whose save proves at least six locally eligible civilians."
+}

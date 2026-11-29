@@ -1,0 +1,303 @@
+{
+  "candidate": "1.11.6.45",
+  "archive_sha256": "5ed7653d0464228c7885a737f63abc704c801db72771f2da4357567811c86303",
+  "playset": "Test: AGOT 0.5.2.1 -> AAWC 1.11.6.45 -> Dependencies 1.1.2",
+  "ruler": 34648,
+  "holding": {
+    "province": 3280,
+    "barony": "b_greygates",
+    "title": "Tribe of Greygates",
+    "county": "Appleton"
+  },
+  "regiment": 16786633,
+  "observations": [
+    {
+      "save": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\save games\\Chieftain_Lyman_of_Appleton_7899_10_02.ck3",
+      "sha256": "8d3bcfa076334ad9016d5742a0df7ee1ce9b66429664d0f6cc813f2d5a50c863",
+      "date": "7899.10.02",
+      "regiment_block": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=3280\n\t\t\tmax=700\n\t\t\towner=34648\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=700\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "holding_values": {
+        "aawc_population_total": 100.0,
+        "aawc_reforging_civilian_adults_mirror": 65.0,
+        "aawc_reforging_military_total_mirror": 0.0,
+        "aawc_reforging_cohort_older_adults_mirror": 25.0,
+        "aawc_reforging_cohort_young_adults_mirror": 40.0,
+        "aawc_reforging_military_age_55_59": 0.0,
+        "aawc_reforging_military_age_50_54": 0.0,
+        "aawc_reforging_military_age_45_49": 0.0,
+        "aawc_reforging_military_age_40_44": 0.0,
+        "aawc_reforging_military_age_35_39": 0.0,
+        "aawc_reforging_military_age_30_34": 0.0,
+        "aawc_reforging_military_age_25_29": 0.0,
+        "aawc_reforging_military_age_20_24": 0.0,
+        "aawc_reforging_military_age_15_19": 0.0,
+        "aawc_reforging_cohort_age_60_plus": 10.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 7.0,
+        "aawc_reforging_cohort_age_40_44": 7.0,
+        "aawc_reforging_cohort_age_35_39": 8.0,
+        "aawc_reforging_cohort_age_30_34": 8.0,
+        "aawc_reforging_cohort_age_25_29": 8.0,
+        "aawc_reforging_cohort_age_20_24": 8.0,
+        "aawc_reforging_cohort_age_15_19": 8.0,
+        "aawc_reforging_cohort_age_10_14": 9.0,
+        "aawc_reforging_cohort_age_05_09": 8.0,
+        "aawc_reforging_cohort_age_00_04": 8.0
+      },
+      "owner_accounting": {
+        "aawc_s6_local_total_charged_soldiers": 0,
+        "aawc_s6_local_total_classified_adults": 0,
+        "aawc_s6_local_lifecycle_returned_total": 0,
+        "aawc_s6_local_lifecycle_lost_total": 0,
+        "aawc_s6_local_lifecycle_closures": 0,
+        "aawc_s6_local_unstationings": 0,
+        "aawc_s6_local_reassignments": 0
+      },
+      "rules": [
+        "aawc_age_of_reclamation",
+        "aawc_lost_faith_culture_enabled",
+        "aawc_diagnostics_summary",
+        "aawc_reforging_fixtures_disabled"
+      ]
+    },
+    {
+      "save": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\save games\\Chieftain_Lyman_of_Appleton_7899_11_27.ck3",
+      "sha256": "eebae1b1a92843f9b7b0eb0e6cce5bf88fd83a0f80cfb3adcdc7ddf1a3652d26",
+      "date": "7899.11.27",
+      "regiment_block": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=3280\n\t\t\tmax=700\n\t\t\towner=34648\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=700\n\t\t\t\t\tcurrent=1\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "holding_values": {
+        "aawc_population_total": 101.0,
+        "aawc_reforging_civilian_adults_mirror": 60.0,
+        "aawc_reforging_military_total_mirror": 6.0,
+        "aawc_reforging_cohort_older_adults_mirror": 25.0,
+        "aawc_reforging_cohort_young_adults_mirror": 41.0,
+        "aawc_reforging_military_age_55_59": 0.0,
+        "aawc_reforging_military_age_50_54": 0.0,
+        "aawc_reforging_military_age_45_49": 0.0,
+        "aawc_reforging_military_age_40_44": 0.0,
+        "aawc_reforging_military_age_35_39": 0.0,
+        "aawc_reforging_military_age_30_34": 0.0,
+        "aawc_reforging_military_age_25_29": 0.0,
+        "aawc_reforging_military_age_20_24": 6.0,
+        "aawc_reforging_military_age_15_19": 0.0,
+        "aawc_reforging_cohort_age_60_plus": 10.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 7.0,
+        "aawc_reforging_cohort_age_40_44": 7.0,
+        "aawc_reforging_cohort_age_35_39": 8.0,
+        "aawc_reforging_cohort_age_30_34": 8.0,
+        "aawc_reforging_cohort_age_25_29": 8.0,
+        "aawc_reforging_cohort_age_20_24": 8.0,
+        "aawc_reforging_cohort_age_15_19": 9.0,
+        "aawc_reforging_cohort_age_10_14": 8.0,
+        "aawc_reforging_cohort_age_05_09": 9.0,
+        "aawc_reforging_cohort_age_00_04": 8.0,
+        "aawc_reforging_military_age_20_24_classify_pending": 0.0
+      },
+      "owner_accounting": {
+        "aawc_s6_local_total_charged_soldiers": 100000,
+        "aawc_s6_local_total_classified_adults": 600000,
+        "aawc_s6_local_lifecycle_returned_total": 0,
+        "aawc_s6_local_lifecycle_lost_total": 0,
+        "aawc_s6_local_lifecycle_closures": 0,
+        "aawc_s6_local_unstationings": 0,
+        "aawc_s6_local_reassignments": 0,
+        "aawc_s6_local_slot_01_regiment": 16786633,
+        "aawc_s6_local_slot_01_station": 3280,
+        "aawc_s6_local_slot_01_support_cost": 600000,
+        "aawc_s6_local_slot_01_supported_troops": 100000,
+        "aawc_s6_local_slot_01_young_alloc": 600000,
+        "aawc_s6_local_slot_01_older_alloc": 0,
+        "aawc_s6_local_slot_01_alloc_age_15_19": 0,
+        "aawc_s6_local_slot_01_alloc_age_20_24": 600000,
+        "aawc_s6_local_slot_01_alloc_age_25_29": 0,
+        "aawc_s6_local_slot_01_alloc_age_30_34": 0,
+        "aawc_s6_local_slot_01_alloc_age_35_39": 0,
+        "aawc_s6_local_slot_01_alloc_age_40_44": 0,
+        "aawc_s6_local_slot_01_alloc_age_45_49": 0,
+        "aawc_s6_local_slot_01_alloc_age_50_54": 0,
+        "aawc_s6_local_slot_01_alloc_age_55_59": 0,
+        "aawc_s6_local_slot_01_lifecycle_state": 100000,
+        "aawc_s6_local_slot_01_training_credit": 100
+      },
+      "rules": [
+        "aawc_age_of_reclamation",
+        "aawc_lost_faith_culture_enabled",
+        "aawc_diagnostics_summary",
+        "aawc_reforging_fixtures_disabled"
+      ]
+    }
+  ],
+  "all_province_military_overlay_changes": {
+    "3709": 6.0,
+    "1349": 6.0,
+    "3280": 6.0
+  },
+  "observed_troops": [
+    0,
+    1
+  ],
+  "support_cost": 6,
+  "limitations": [
+    "One normal initial recruitment packet; no claim of sustained refill beyond local caps.",
+    "Normal demographic growth adds one young adult across the checkpoint interval: total 100->101, young 40->41. Civilian young 40->35 equals +1 demographic change minus six classified adults.",
+    "Inherited Light Footmen were normalized to zero during ordinary startup, then stationed through normal controls; no fixture or console used."
+  ],
+  "cross_holding_audit": [
+    {
+      "owner": 34935,
+      "station": 1349,
+      "regiment": 16786626,
+      "before": {
+        "charged_soldiers": 0.0,
+        "classified_adults": 0.0,
+        "station": null,
+        "regiment": null,
+        "troops": 0,
+        "native_origin": 1349,
+        "native_owner": 34935
+      },
+      "after": {
+        "charged_soldiers": 1.0,
+        "classified_adults": 6.0,
+        "station": 1349,
+        "regiment": 16786626,
+        "troops": 1,
+        "native_origin": 1349,
+        "native_owner": 34935
+      }
+    },
+    {
+      "owner": 34951,
+      "station": 3709,
+      "regiment": 16786819,
+      "before": {
+        "charged_soldiers": 0.0,
+        "classified_adults": 0.0,
+        "station": null,
+        "regiment": null,
+        "troops": 0,
+        "native_origin": null,
+        "native_owner": 34951
+      },
+      "after": {
+        "charged_soldiers": 1.0,
+        "classified_adults": 6.0,
+        "station": 3709,
+        "regiment": 16786819,
+        "troops": 1,
+        "native_origin": 3709,
+        "native_owner": 34951
+      }
+    },
+    {
+      "owner": 34648,
+      "station": 3280,
+      "regiment": 16786633,
+      "before": {
+        "charged_soldiers": 0.0,
+        "classified_adults": 0.0,
+        "station": null,
+        "regiment": null,
+        "troops": 0,
+        "native_origin": 3280,
+        "native_owner": 34648
+      },
+      "after": {
+        "charged_soldiers": 1.0,
+        "classified_adults": 6.0,
+        "station": 3280,
+        "regiment": 16786633,
+        "troops": 1,
+        "native_origin": 3280,
+        "native_owner": 34648
+      }
+    }
+  ],
+  "cross_holding_conclusion": "All three changed military overlays each reconcile to a distinct owner, durable regiment, exact native origin/station, one troop and six adults. Player owner 34648 records only its Greygates slot; no duplicate or cross-holding charge observed in this interval.",
+  "owner_accounting_encoding": "Raw type=value identities use scale 100000; regiment/province references are unscaled IDs.",
+  "reconciliation": {
+    "troops_delta": 1,
+    "adult_support_per_troop": 6,
+    "classified_adults_delta": 6,
+    "age_20_24_parent_before_after": [
+      8,
+      8
+    ],
+    "age_20_24_military_before_after": [
+      0,
+      6
+    ],
+    "age_20_24_civilian_before_after": [
+      8,
+      2
+    ],
+    "total_adult_parent_before_after": [
+      65,
+      66
+    ],
+    "total_civilian_before_after": [
+      65,
+      60
+    ],
+    "equation": "60 = 65 + 1 demographic young-adult change - 6 military classification",
+    "duplicate_charge_observed": false,
+    "cross_holding_charge_observed": false
+  },
+  "local_checkpoint_directory": "playtest/stage6-recruitment-proof-45/",
+  "accepted_scope": "Exact active .45 installation and one initial normal-play stationed Light Footmen packet with exact local accounting",
+  "critical_acceptance_passed": true,
+  "ui_endpoint": {
+    "date": "7899.11.27",
+    "troops": "1/700",
+    "station": "Greygates",
+    "military_young": 6,
+    "military_older": 0,
+    "civilian_young": 35,
+    "civilian_older": 25,
+    "screenshot": "playtest/stage6-recruitment-proof-45/endpoint-greygates.png",
+    "screenshot_sha256": "327dc65fa2f17743494100d17356a52ac15dba36e4557b1384c55a4e3340f71b"
+  },
+  "installation_evidence": "evidence/stage6/AAWC_1.11.6.45_RECRUITMENT_ACTIVE_INSTALL.json",
+  "installation_note": "507 installed entries; all 506 inner files match. Raw parity reports only launcher-normalized outer descriptor ordering/absolute path. Both installed descriptors and observed Test playset identify .45.",
+  "payload_changed": false,
+  "published": false,
+  "shutdown": "Normal Exit to Desktop without exit autosave; window 1770406 absent from refreshed window inventory.",
+  "computer_use_pattern": {
+    "goal": "Prove normal stationed recruitment/accounting",
+    "preconditions": "Active .45; fresh corrected rules; fixtures disabled",
+    "procedure": [
+      "Station eligible zero-strength Light Footmen at Greygates",
+      "Save baseline",
+      "Advance ordinary time and observe 1/700",
+      "Save endpoint and inspect Population rows",
+      "Compare native ledgers and exit normally"
+    ],
+    "success": "One troop / six exact local adults"
+  },
+  "computer_use_trace": {
+    "candidate": "1.11.6.45",
+    "window": 1770406,
+    "ruler": 34648,
+    "regiment": 16786633,
+    "station": 3280,
+    "troops": [
+      0,
+      1
+    ],
+    "military": [
+      0,
+      6
+    ],
+    "civilian": [
+      65,
+      60
+    ],
+    "demographic_adult_delta": 1,
+    "fixtures_used": false,
+    "console_used": false,
+    "closed": true
+  }
+}

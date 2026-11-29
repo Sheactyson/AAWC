@@ -1,0 +1,18 @@
+{
+  "candidate": "1.11.6.45",
+  "archive_sha256": "5ED7653D0464228C7885A737F63ABC704C801DB72771F2DA4357567811C86303",
+  "status": "non-accepting-wrong-rules",
+  "save": "C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/save games/Chieftain_Alan_of_Whitegrove_7899_08_31.ck3",
+  "save_sha256": "81D4560D5C4155975F30173813DB4511D41C4CBFDAA4E3C93FBC698DB59E946E",
+  "observed_date": "7899.8.31",
+  "ruler": "Alan Goldflowers of Whitegrove",
+  "holding": "Tribe of Whitegrove",
+  "rules": [
+    "aawc_ruined_world",
+    "aawc_lost_faith_culture_disabled",
+    "aawc_reforging_fixtures_disabled"
+  ],
+  "observation": "Population tab absent; no regiment created, no troop gain or debit claimed",
+  "required_next": "Fresh Age of Reclamation with Lost Faith & Culture enabled, Summary diagnostics and fixtures disabled; verify stationed Light Footmen and exact local six-adult accounting",
+  "published": false
+}

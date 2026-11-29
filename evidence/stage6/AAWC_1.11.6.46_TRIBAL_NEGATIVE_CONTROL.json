@@ -1,0 +1,12 @@
+{
+  "source": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\save games\\Chieftain_Lyman_of_Appleton_7904_05_05.ck3",
+  "source_sha256": "9088ba4c9e7e34518509ad8325b92fd0e45f2b0567884122b7ea3b4cb7e9bda3",
+  "fixture": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\save games\\AAWC_146_Tribal_No_Barracks_Control.ck3",
+  "fixture_sha256": "face92fea2be005c413b3419deb30c07c6dc5dac29d6474dcdc983275f08c5e3",
+  "candidate": "1.11.6.46",
+  "change": "Culture 185 innovation_barracks progress 100 -> 0 only; no resources, buildings, characters or mod payload edited.",
+  "live": "passed: culture Barracks undiscovered; Upgrade tooltip explicitly says The Appleton Culture does not have the Barracks Innovation",
+  "time_advanced": false,
+  "resources_unchanged": true,
+  "limitations": "Other tooltip failures: Missing225gold and Missing11prestige; no funded tier-II purchase claimed."
+}

@@ -254,6 +254,20 @@ class Buildings(unittest.TestCase):
                 if row['era_innovation'] is not None:
                     self.assertIn('has_innovation = '+row['era_innovation'], gates)
 
+    def test_tribal_war_camps_preserve_reachable_native_upgrade_gate(self):
+        rows = {row['id']: row for row in self.metadata}
+        entry = rows['aawc_war_camps_01']['gates']
+        upgrade = rows['aawc_war_camps_02']['gates']
+        self.assertNotIn('has_innovation', '\n'.join(entry.values()))
+        self.assertIn('has_building_or_higher = tribe_01', entry['can_construct_potential'])
+        self.assertEqual(entry['is_enabled'], 'building_requirement_tribal = yes')
+        self.assertIsNone(rows['aawc_war_camps_02']['era_innovation'])
+        self.assertNotIn('innovation_manorialism', '\n'.join(upgrade.values()))
+        self.assertIn('innovation_barracks', upgrade['can_construct_showing_failures_only'])
+        self.assertIn('mpo_permafrost_building_trigger', upgrade['can_construct_showing_failures_only'])
+        self.assertIn('building_requirement_tribal = no', rows['aawc_barracks_01']['gates']['can_construct_showing_failures_only'])
+        self.assertEqual(rows['aawc_barracks_02']['era_innovation'], 'innovation_manorialism')
+
     def test_deterministic_pure_generation_and_committed_artifact_parity(self):
         before=copy.deepcopy(self.contract)
         self.assertEqual(self.artifacts,g.compile_buildings(self.data,self.contract))

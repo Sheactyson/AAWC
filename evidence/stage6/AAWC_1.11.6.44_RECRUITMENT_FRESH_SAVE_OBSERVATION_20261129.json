@@ -1,0 +1,46 @@
+{
+  "schema": "aawc.stage6.recruitment-fresh-save-observation.v1",
+  "status": "positive-troop-observation-accounting-overlay-not-yet-directly-readable",
+  "candidate": {
+    "version": "1.11.6.44",
+    "archive": "release/AGOT_Alternate_World_Compatch_1.11.6.44.zip",
+    "sha256": "55CC86DD83F90726044DDA6CA696CFC38DC40E99DAA226751628D3AF15CFCBF2"
+  },
+  "method": {
+    "game": "Crusader Kings III 1.19.0.6",
+    "playset": "Test production stack",
+    "fresh_campaign": true,
+    "bookmark": "The Century of Blood, 14th Eighth Moon, 1 A.D.",
+    "fixtures": "not used",
+    "console": "not used",
+    "ruler": "Chieftain Roderick Lormer of Pikemouth",
+    "station": "Tribe of Pikemouth",
+    "regiment": "Light Footmen, size 1"
+  },
+  "observed": {
+    "date_start": "14th Eighth Moon, 1 A.D.",
+    "date_end": "13th Ninth Moon, 1 A.D.",
+    "strength_before": "0/100",
+    "strength_after": "1/100",
+    "troop_delta": 1,
+    "station_before_and_after": "Pikemouth",
+    "in_game_support_tooltip": "Local Support Cost: 6 eligible adults per supported soldier",
+    "directly_held_holdings": 1,
+    "population_tab_after": {
+      "total_population": 100,
+      "expected_population": 5296,
+      "population_conservation_note": "The visible total did not decrease, consistent with the documented parent-cohort-preserving military overlay model."
+    }
+  },
+  "evidence": {
+    "native_state": "C:/Users/sheac/OneDrive/Documents/Paradox Interactive/Crusader Kings III/last_save.ck3",
+    "native_state_timestamp": "2026-11-29T04:10:43",
+    "native_state_sha256": "CCB8A0ECD21CD69141D215780A19C178392F6F7F35BE4358E83275495C0F2D03",
+    "visual_observations": [
+      "The regiment detail named the exact station Pikemouth before and after the pulse.",
+      "The Military panel visibly changed the eligible Light Footmen card from 0/100 to 1/100.",
+      "The Population tab identified Pikemouth as the only directly held holding and retained Total Population 100."
+    ]
+  },
+  "limitation": "The active 1.11.6.44 Population tab does not expose the military overlay/civilian-availability row. The six-adult overlay transfer is therefore not directly readable in this UI candidate, so this receipt proves the fresh normal-play troop gain and exact station but does not by itself close the required direct local-overlay debit observation."
+}
