@@ -1,7 +1,7 @@
 # AGOT Alternate World Compatch
 
-Current disposition (2026-11-29): **1.11.6.46** is the local, unpublished
-Stage 6 follow-up candidate. It retains the 1.11.6.44 normal-recruitment
+Current disposition (2026-11-29): **1.11.6.46** is the published
+Stage 6 follow-up candidate on `origin/1.11`. It retains the 1.11.6.44 normal-recruitment
 correction and 1.11.6.45 selected-holding Military/Civilian Population rows,
 and removes only the unreachable generated Manorialism prerequisite from Tribal
 War Camps II while preserving its native Barracks gate, icons and detailed
@@ -14874,3 +14874,14 @@ COMPUTER_USE_TRACE: {"candidate":"1.11.6.46","window":2623396,"holding":3280,"po
 Final verification: native positive-save hash unchanged and province3280 building
 confirmed. Git diff whitespace check passes with cr-at-eol enabled for Windows
 line endings; no unrelated payload newline rewrites were made.
+
+
+### Stage 6.46 publication record — 2026-11-29
+
+The frozen 1.11.6.46 Stage 6 candidate was published to `origin/1.11` in
+commit `5d9e0ff58045d39fb143599050339c038a4eae07` (Publish AAWC 1.11.6.46
+Stage 6 candidate). Its release archive remains
+`release/AGOT_Alternate_World_Compatch_1.11.6.46.zip`, SHA-256
+`4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E`.
+Pull `origin/1.11` on the main-PC checkout before installing or testing; this
+publication supersedes the prior 1.11.6.43 test archive.
