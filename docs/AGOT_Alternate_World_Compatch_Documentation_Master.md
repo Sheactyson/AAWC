@@ -14875,6 +14875,25 @@ Final verification: native positive-save hash unchanged and province3280 buildin
 confirmed. Git diff whitespace check passes with cr-at-eol enabled for Windows
 line endings; no unrelated payload newline rewrites were made.
 
+### 1.11.6.46 Git-backed manual-test installation — 2026-11-29
+
+The main-PC checkout was fast-forwarded from `08d7e9a` to published
+`origin/1.11` commit `1b74bf6060e9a4d317e64dce573478b133c8f0e2`. The
+documented current candidate, AAWC `1.11.6.46`, was installed with the guarded
+installer into
+`C:/Users/sheac/Documents/Paradox Interactive/Crusader Kings III/mod` from
+`release/AGOT_Alternate_World_Compatch_1.11.6.46.zip` (SHA-256
+`4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E`).
+Exact post-install verification passed 507/507/507/507 source, archive,
+manifest, and installed entries with clean CRC and both installed descriptors
+reporting `1.11.6.46`. The prior installation is retained at
+`C:/Users/sheac/AAWC-installation-receipts/1.11.6.46-git-manual-test-20261129/previous-install`;
+the sibling `selection.json` records the hash-pinned installed receipt. CK3 and
+the Paradox launcher were closed throughout and were not launched afterward.
+This was an installation/documentation-only operation, so the shipping payload
+and version remain `1.11.6.46`; rendered/manual gameplay acceptance remains for
+the user.
+
 
 ### Stage 6.46 publication record — 2026-11-29
 
