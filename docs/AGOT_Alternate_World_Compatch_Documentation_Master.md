@@ -7,8 +7,7 @@ It packages the narrowly scoped after-lobby `hc_dummies` repair: a listed
 identity is removed only when it is neither Ruler-Designer-originated nor
 marked as the startup player by the preceding AAWC player hook. This protects
 both normal Create Adventurer entrants and Ruler Designer entrants while
-retaining cleanup of genuine disposable dummies. The candidate is intentionally
-unpublished.
+retaining cleanup of genuine disposable dummies.
 
 The standard single-current builder produced
 `release/AGOT_Alternate_World_Compatch_1.11.6.61.zip` and its adjacent
@@ -24,9 +23,25 @@ playset’s actual OneDrive CK3 mod directory and verified exact
 `evidence/stage6/AAWC_1.11.6.61_INSTALLED_PARITY.json`, and
 `evidence/stage6/AAWC_1.11.6.61_CONTROLLED_INSTALL/selection.json`.
 
-Runtime startup verification remains a separate live-test requirement; this
-packaging entry makes the repaired payload identifiable for that test. No
-commit, push, tag, or publication was performed.
+Runtime startup verification is recorded below. The candidate source and
+release artifacts were committed as
+`a1c0b2e694c7595a008e89658e15bf8b51f896dd` on the `1.11` branch, rebased on
+the then-current `origin/1.11`, for authorized publication to that branch.
+
+### AAWC 1.11.6.61 publication record (2026-12-04)
+
+AAWC `1.11.6.61` is published for main-PC testing on `origin/1.11`. The
+candidate commit is `a1c0b2e694c7595a008e89658e15bf8b51f896dd`; this
+publication record accompanies that candidate in the same verified push. Use
+`release/AGOT_Alternate_World_Compatch_1.11.6.61.zip` and verify its SHA-256:
+`020AAEE0CAC0354019B016124C034AC221CED39BE1BE76F44D1090BB049D602C`.
+The adjacent manifest is SHA-256
+`3EE683BFFC0B6DFBF2EF84A6259C82F50BC4EC4BB9E5097BABA303DC2559A0DB`.
+
+The focused Stage 6 source suite passed 23/23 immediately before publication;
+the documented live startup check confirmed a fresh Create Adventurer stayed
+alive and controllable beyond the former AGOT `hc_dummies` cleanup boundary.
+This remains a main-PC test candidate, not wider release certification.
 
 Current disposition (2026-11-29): **1.11.6.46** is the published
 Stage 6 follow-up candidate on `origin/1.11`. It retains the 1.11.6.44 normal-recruitment
