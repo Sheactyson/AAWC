@@ -1,4 +1,4 @@
-﻿# Called from code after history generation
+# Called from code after history generation
 # Empty scope
 on_game_start = {
 	on_actions = {
@@ -1913,6 +1913,7 @@ agot_qohorik_weaponsmith_pulse = {
 
 on_game_start_after_lobby = {
 	on_actions = {
+		aawc_1104_lineage_safe_landless_setup
 		agot_on_game_start_after_lobby
 		agot_administrative_setup
 		agot_barony_ruins
@@ -1925,7 +1926,6 @@ on_game_start_after_lobby = {
 		agot_silly_mode
 		agot_nf_estate_locations
 		agot_laamp_camp_locations
-		aawc_1104_lineage_safe_landless_setup
 		aawc_1104_age_of_silence_player_setup
 	}
 }
@@ -1934,6 +1934,15 @@ aawc_1104_lineage_safe_landless_setup = {
 	trigger = { aawc_tribal_shatter_active = yes }
 	effect = {
 		every_player = {
+			# Ruler Designer can reuse one of AGOT's extinct-house placeholder
+			# identities for a custom adventurer. Remove the selected player from
+			# AGOT's cleanup list before agot_on_game_start_after_lobby fires
+			# agot_house_customizer.0024 and kills every remaining list member.
+			remove_list_global_variable = { name = hc_dummies target = this }
+			# Player assignment is stable here, while CK3's ruler, government,
+			# primary-title, and landless-adventurer predicates are not. Preserve
+			# the selected identity before any later AAWC cleanup evaluates it.
+			add_character_flag = aawc_1101_after_lobby_player_protected
 			if = {
 				limit = { is_landless_adventurer = yes }
 				# `ep3_laamps.1001` generates up to two dynasty-less followers
@@ -2316,7 +2325,31 @@ agot_on_game_start_after_lobby = {
 					any_player = { has_trait = house_customizer }
 				}
 			}
-			trigger_event = agot_house_customizer.0024
+			if = {
+				limit = {
+					aawc_tribal_shatter_active = yes
+					has_game_rule = aawc_age_of_silence
+				}
+				# Create Adventurer and Ruler Designer can both reuse one of AGOT's
+				# extinct-house placeholders. AGOT's unfiltered cleanup would then kill
+				# the selected player at day zero. Preserve every identity captured by
+				# aawc_1104_lineage_safe_landless_setup; retain the designer-origin guard
+				# as an independent fallback, and purge only original disposable dummies.
+				every_in_global_list = {
+					variable = hc_dummies
+					limit = {
+						is_alive = yes
+						is_from_ruler_designer = no
+						NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
+					}
+					death = { death_reason = death_vanished }
+					set_to_lowborn = yes
+				}
+				error_log = "AAWC filtered AGOT house-customizer dummy cleanup for Age of Silence"
+			}
+			else = {
+				trigger_event = agot_house_customizer.0024
+			}
 		}
 		else = { # We fire this active the extinct house purger
 			trigger_event = {

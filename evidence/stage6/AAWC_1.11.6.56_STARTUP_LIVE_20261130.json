@@ -1,0 +1,34 @@
+{
+  "candidate": "1.11.6.56",
+  "date": "2026-11-30",
+  "test_type": "fresh normal-play Age of Silence startup",
+  "loaded_versions": {
+    "ck3": "1.19.0.6 (Scribe)",
+    "agot": "0.5.2.1",
+    "aawc": "1.11.6.56",
+    "dependencies": "1.1.2"
+  },
+  "playset_order": [
+    "A Game of Thrones",
+    "AGOT_Alternate_World_Compatch",
+    "AAWC Dependencies Modpack"
+  ],
+  "entrant": {
+    "name": "r56 Dedwyck",
+    "age": 25,
+    "native_title": "x_d_laamp_282",
+    "internal_character_id": 35308
+  },
+  "observed_result": {
+    "status": "failed",
+    "date": "7899.8.14",
+    "played_days": 0,
+    "screen": "Game Over",
+    "displayed_cause": "died in his sleep",
+    "runtime_source": "agot_house_customizer.0024 immediate, line 1802",
+    "caller": "agot_on_game_start_after_lobby, line 2323",
+    "first_blocker": "The selected Ruler Designer adventurer remained in AGOT's global hc_dummies list and was killed before later AAWC after-lobby hooks."
+  },
+  "rosby_reached": false,
+  "published": false
+}

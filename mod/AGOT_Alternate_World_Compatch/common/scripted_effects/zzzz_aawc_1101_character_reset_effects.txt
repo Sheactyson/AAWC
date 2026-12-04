@@ -740,6 +740,7 @@ aawc_1101_return_invalid_dummy_government_ruler_effect = {
 			is_landed = yes
 			agot_is_dummy_character = no
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 			NOR = {
 				this = title:c_ruins.holder
 				this = title:c_wilderness.holder
@@ -804,6 +805,7 @@ aawc_1101_return_dummy_barony_vassal_effect = {
 			is_landed = yes
 			agot_is_dummy_character = no
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 			highest_held_title_tier = tier_barony
 			OR = {
 				has_government = ruins_government
@@ -911,6 +913,7 @@ aawc_1101_final_generated_ruler_equalization_effect = {
 			is_landed = yes
 			agot_is_dummy_character = no
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 			NOR = {
 				this = title:c_ruins.holder
 				this = title:c_wilderness.holder
@@ -930,6 +933,7 @@ aawc_1101_final_generated_ruler_equalization_effect = {
 			is_landed = yes
 			agot_is_dummy_character = no
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 			highest_held_title_tier = tier_barony
 			OR = {
 				has_government = ruins_government
@@ -948,6 +952,7 @@ aawc_1101_final_generated_ruler_equalization_effect = {
 			is_landed = yes
 			agot_is_dummy_character = no
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 			NOT = { has_character_flag = aawc_1101_generated_start_ruler }
 			NOR = {
 				this = title:c_ruins.holder
@@ -980,20 +985,10 @@ aawc_1101_final_generated_ruler_equalization_effect = {
 			NOT = { has_character_flag = aawc_1101_generated_start_ruler }
 			NOT = { has_character_flag = aawc_1101_generated_start_courtier }
 			NOT = { any_player = { this = prev } }
+			NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }
 		}
 		change_global_variable = { name = aawc_1101_final_landed_lowborn_removed add = 1 }
 		aawc_1101_purge_lowborn_survivor_effect = yes
-	}
-
-	every_living_character = {
-		limit = {
-			is_landed = no
-			agot_is_dummy_character = no
-			NOT = { has_character_flag = aawc_1101_generated_start_courtier }
-			NOT = { any_player = { this = prev } }
-		}
-		change_global_variable = { name = aawc_1101_final_unlanded_removed add = 1 }
-		death = { death_reason = death_disappearance }
 	}
 
 	every_ruler = {

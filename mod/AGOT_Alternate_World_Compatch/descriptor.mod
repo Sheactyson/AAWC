@@ -3,7 +3,7 @@ tags={
     "Gameplay"
     "Total Conversion"
 }
-version="1.11.6.46"
+version="1.11.6.61"
 name="AGOT_Alternate_World_Compatch"
 replace_path="common/culture/eras"
 replace_path="common/defines"

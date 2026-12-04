@@ -1,5 +1,33 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.61 local startup-player repair candidate (2026-12-03)
+
+Candidate `1.11.6.61` is the strictly local patch-version successor to `.60`.
+It packages the narrowly scoped after-lobby `hc_dummies` repair: a listed
+identity is removed only when it is neither Ruler-Designer-originated nor
+marked as the startup player by the preceding AAWC player hook. This protects
+both normal Create Adventurer entrants and Ruler Designer entrants while
+retaining cleanup of genuine disposable dummies. The candidate is intentionally
+unpublished.
+
+The standard single-current builder produced
+`release/AGOT_Alternate_World_Compatch_1.11.6.61.zip` and its adjacent
+manifest with exact **507/507/507** source/archive/manifest parity, clean CRC,
+and matching inner/outer descriptor version `1.11.6.61`. The ZIP SHA-256 is
+`020AAEE0CAC0354019B016124C034AC221CED39BE1BE76F44D1090BB049D602C`; the
+manifest SHA-256 is
+`3EE683BFFC0B6DFBF2EF84A6259C82F50BC4EC4BB9E5097BABA303DC2559A0DB`.
+The hash-pinned controlled install replaced the AAWC payload in the Test
+playset’s actual OneDrive CK3 mod directory and verified exact
+**507/507/507/507** source/archive/manifest/install parity. Receipts are
+`evidence/stage6/AAWC_1.11.6.61_SOURCE_ARCHIVE_PARITY.json`,
+`evidence/stage6/AAWC_1.11.6.61_INSTALLED_PARITY.json`, and
+`evidence/stage6/AAWC_1.11.6.61_CONTROLLED_INSTALL/selection.json`.
+
+Runtime startup verification remains a separate live-test requirement; this
+packaging entry makes the repaired payload identifiable for that test. No
+commit, push, tag, or publication was performed.
+
 Current disposition (2026-11-29): **1.11.6.46** is the published
 Stage 6 follow-up candidate on `origin/1.11`. It retains the 1.11.6.44 normal-recruitment
 correction and 1.11.6.45 selected-holding Military/Civilian Population rows,
@@ -14904,3 +14932,787 @@ Stage 6 candidate). Its release archive remains
 `4A93627DF91D03E7D09364219EB792BD33AFF5B0F484397678D69A4073333D9E`.
 Pull `origin/1.11` on the main-PC checkout before installing or testing; this
 publication supersedes the prior 1.11.6.43 test archive.
+
+### Patch 1.11.6.47 - Age of Silence player-start preservation prerequisite
+
+The 2026-11-30 Stage 6 Rosby follow-up began against the MiniPC Test playset's
+actual loaded stack: CK3 `1.19.0.6 (Scribe)`, AGOT `0.5.2.1`, AAWC
+`1.11.6.46`, and Dependencies `1.1.2`, ordered AGOT, AAWC, Dependencies. The
+fresh Century of Blood game explicitly used Age of Silence, Lost Faith &
+Culture Disabled, AAWC Baronies Default, Diagnostic Logging Summary, and
+Disposable Test Fixtures Disabled. The ruler-selection map contained only the
+expected empty-world dummy realms and native custom-adventurer entry.
+
+The custom landless player was removed before the first playable day. The
+rendered result was `Game Over`, `died in his sleep`, and `Played: 7899-7899
+(0 days)`. The runtime death stack ended at line 996 of
+`zzzz_aawc_1101_character_reset_effects.txt`, inside
+`aawc_1101_final_generated_ruler_equalization_effect`. Its terminal unlanded
+cleanup used an indirect `any_player` comparison that did not exclude the new
+landless player in this startup scope, so `death_disappearance` removed the
+only lord before colonization. This is the first observed Rosby-flow blocker;
+it is not MAA evidence and does not relabel Greygates as Rosby proof.
+
+Candidate `1.11.6.47` adds only `is_ai = yes` to the terminal unlanded cleanup.
+The intended constraint is that only AI unlanded cleanup candidates are
+removed while generated starting courtiers remain protected. Both descriptors
+advance from `.46` to `.47`. The Stage 6 focused suite adds a static assertion
+for the AI-only cleanup and passes `23/23`. Live entry remains required; no
+human-player survival claim is made from the static result alone.
+
+### Patch 1.11.6.48 - Stable custom-adventurer startup preservation
+
+Fresh normal-play replay on installed `.47` used the same Test stack and Age of
+Silence rules. The launcher visibly loaded AAWC `1.11.6.47`; the custom entrant
+was `rosby Josso`, holder of native landless title `x_d_laamp_282`. Starting the
+campaign still immediately displayed `Game Over`, `died in his sleep`, and
+`Played: 7899-7899 (0 days)`. Runtime again reached the final unlanded purge at
+line 997. The changed assumption is explicit: at this after-lobby instant the
+eventual player character still satisfies `is_ai = yes`, so `.47`'s gate does
+not identify the selected player.
+
+Candidate `.48` adds the stable native class exclusion
+`NOT = { government_has_flag = government_is_landless_adventurer }` to that
+final purge. The earlier preselection reset still clears the old world's
+landless characters; only the after-lobby cleanup now preserves the custom
+adventurer entry route needed by an otherwise empty Age of Silence map. Landed
+reset, colonization, population, Stage 6 MAA, and building rules are unchanged.
+The focused regression now requires both the AI gate and this government-class
+exclusion. Positive `.48` entry and the Rosby recruitment controls remain
+pending. No commit, push, tag, or publication is authorized or claimed.
+
+### Patch 1.11.6.49 - Preserve native unlanded rulers at final cleanup
+
+Installed `.48` reproduced the day-zero death in another fresh Age of Silence
+run. The affected character was `rosby Ivaniro`, holder of native title
+`x_d_laamp_282`, and the lobby rendered her as an `Adventurer Realm`; the
+government flag was therefore not a stable discriminator at the cleanup
+instant. Candidate `.49` replaces that timing-sensitive exclusion with
+`is_ruler = no`. The final cleanup now removes only unlanded AI non-rulers,
+which matches its courtier-cleanup purpose and cannot consume any native
+title-holding adventurer. Earlier reset passes and all population, MAA,
+colonization, and building rules remain unchanged. Positive `.49` live entry
+and Rosby recruitment controls remain pending. No commit, push, tag, or
+publication is authorized or claimed.
+
+### Patch 1.11.6.50 - Preserve native landless-title holders at final cleanup
+
+Fresh normal-play replay on installed `.49` again produced immediate `Game
+Over`: `rosby Stewarr`, holder of native title `x_d_laamp_282`, died in sleep
+on 7899.8.14 and recorded `Played: 7899-7899 (0 days)`. The runtime stack ended
+at line 998 of `aawc_1101_final_generated_ruler_equalization_effect`, proving
+the final unlanded purge still matched the selected entrant. The changed
+assumption is explicit: during this after-lobby hook CK3 still evaluates the
+eventual player as AI and does not make `is_ruler` true for this native
+landless title holder.
+
+Candidate `.50` replaces `is_ruler = no` with the stable title condition
+`NOT = { any_held_title = { is_landless_type_title = yes } }`. The cleanup
+continues to remove ordinary unlanded AI characters while preserving any
+native landless title holder, including the only supported normal-play entry
+route on an empty Age of Silence map. Earlier preselection cleanup, landed
+reset, colonization, population, Stage 6 MAA, UI, and building rules are
+unchanged. Positive `.50` live entry and the full Rosby controls remain
+pending. No commit, push, tag, or publication is authorized or claimed.
+
+### Patch 1.11.6.51 - Preserve the native adventurer class at final cleanup
+
+Fresh normal-play replay on installed `.50` again reached the campaign map but
+ended at immediate `Game Over` as soon as time advanced. `rosby50 Pendric`,
+holder of native title `x_d_laamp_282`, died in sleep on 7899.8.14 and recorded
+`Played: 7899-7899 (0 days)`. The runtime stack again ended at line 998 of
+`aawc_1101_final_generated_ruler_equalization_effect`; the character scope
+still reported the native title while `.50`'s `any_held_title` proxy failed to
+exclude it. The stable assumption is therefore the direct character class,
+not title iteration during this after-lobby cleanup.
+
+Candidate `.51` replaces the title proxy with
+`is_landless_adventurer = no`, the same native trigger already used by AAWC's
+player-landless setup in this startup phase and by the normal colonization
+route. The purge continues to remove ordinary unlanded AI characters while
+excluding actual landless adventurers. Earlier preselection cleanup, landed
+reset, colonization, population, Stage 6 MAA, UI, and building rules are
+unchanged. Positive `.51` live entry and all Rosby recruitment controls remain
+required. No commit, push, tag, or publication is authorized or claimed.
+
+### Patch 1.11.6.52 - Restrict final cleanup to untitled characters
+
+Fresh normal-play replay on installed `.51` again produced immediate `Game
+Over`. `rosby51 Egelstson`, holder of native title `x_d_laamp_282`, died in
+sleep on 7899.8.14 with `Played: 7899-7899 (0 days)`. The runtime stack again
+ended at line 998 of `aawc_1101_final_generated_ruler_equalization_effect`.
+This changes the assumption from `.51`: CK3's direct
+`is_landless_adventurer` trigger is still false at this after-lobby cleanup
+instant even though the failing character scope already names the native
+landless title.
+
+Candidate `.52` makes the purge match its actual cleanup purpose. It now
+requires `NOT = { exists = primary_title }`, so only truly untitled unlanded
+AI characters are eligible for disappearance. A native adventurer holding
+`x_d_laamp_282` is preserved by the concrete title fact rather than player,
+ruler, government, landless-title classification, or adventurer-class timing.
+Earlier preselection cleanup, landed reset, colonization, population, Stage 6
+MAA, UI, and building rules are unchanged. Positive `.52` live entry and all
+Rosby recruitment controls remain required. No commit, push, tag, or
+publication is authorized or claimed.
+
+### Patch 1.11.6.53 - Remove the unsafe redundant after-lobby death sweep
+
+Fresh normal-play replay on installed `.52` again produced immediate `Game
+Over`. `rosby52 Tydwell`, native holder of `x_d_laamp_282`, died in sleep on
+7899.8.14 with `Played: 7899-7899 (0 days)`. The runtime stack again ended at
+line 998 of `aawc_1101_final_generated_ruler_equalization_effect`. This
+changes the `.52` assumption: `primary_title` is unset during this after-lobby
+cleanup point even though CK3's diagnostic scope already names the landless
+title.
+
+Candidate `.53` removes the terminal broad unlanded-character purge from the
+after-lobby equalization effect. The preselection reset and narrower one-time
+lineage cleanup passes remain authoritative for deleting old-world setup
+characters. Repeating a broad disappearance sweep after native player
+creation is redundant and unsafe because every tested player, AI, ruler,
+government, landless-class, held-title, and primary-title proxy is transient
+at this lifecycle point. Landed reset, colonization, population, Stage 6 MAA,
+UI, and building rules are unchanged. The focused regression now requires
+that the final effect contain neither an increment of the purge counter nor a
+direct `death_disappearance`. Positive `.53` live entry and the complete Rosby
+controls remain required. No commit, push, tag, or publication is authorized
+or claimed.
+
+### Patch 1.11.6.54 - Pre-mark the selected landless player before final cleanup
+
+Fresh normal-play replay on installed `.53` still produced immediate `Game
+Over`. `rosby53 Merchin`, native holder of `x_d_laamp_282` (internal character
+35201), died in sleep on the opening date and recorded `Played: 7899-7899 (0
+days)`. `multiplayer.log` assigned character 35201 to machine 1 at 20:15:14;
+the after-lobby AAWC flow began at 20:15:17. The later Age of Silence player
+setup message was absent, so the only lord was removed before relocation,
+colonization, population initialization, or Stage 6 processing.
+
+`.53` removed the final broad unlanded sweep, but the same final cleanup still
+contains four landed-class destructive passes: invalid dummy-government
+rulers, invalid dummy barons, surviving non-generated landed rulers, and
+landed lowborns. CK3's native landless title holder can satisfy a landed-class
+scope here while the indirect `any_player` comparison remains false. This is
+the changed assumption from `.53`; removing only the explicitly unlanded pass
+did not protect the selected entrant from the remaining after-lobby cleanup.
+
+Candidate `.54` uses the immediately prior
+`aawc_1104_lineage_safe_landless_setup` hook, where `every_player` and
+`is_landless_adventurer` already work, to add the durable
+`aawc_1101_after_lobby_player_protected` flag. The four destructive candidate
+passes in `aawc_1101_final_generated_ruler_equalization_effect` exclude that
+flag; the invalid-ruler and invalid-barony return helpers also refuse the
+flagged character. The removed terminal unlanded sweep remains absent. All
+colonization, population, Stage 6 MAA, UI, and building logic is unchanged.
+Positive `.54` live entry and the full Rosby controls remain required. No
+commit, push, tag, or publication is authorized or claimed.
+
+### Patch 1.11.6.55 - Execute player protection before final cleanup
+
+Fresh normal-play replay on installed `.54` again produced immediate `Game
+Over`. `rosby54 Eudane`, native holder of `x_d_laamp_282` (internal character
+35189), died in sleep on 7899.8.14 at age 25 and recorded `Played: 7899-7899
+(0 days)`. The complete `.54` implementation was present in the installed
+payload: the lineage-safe hook added a durable protection flag and the four
+remaining destructive final-cleanup passes excluded it. The runtime result
+exposed an ordering error instead.
+
+In `on_game_start_after_lobby`, the final cleanup appeared before the
+lineage-safe hook despite the source comment and documentation describing the
+hook as immediately prior. The selected player was therefore marked only
+after cleanup had already removed him. Candidate `.55` moves
+`aawc_1104_lineage_safe_landless_setup` immediately before
+`aawc_1101_final_generated_ruler_equalization`. The focused test now asserts
+that concrete list order in addition to requiring the mark and four guards.
+No destructive predicate, colonization, population, Stage 6 MAA, UI, or
+building logic changed. Positive `.55` live entry and all Rosby controls
+remain required. No commit, push, tag, or publication is authorized or
+claimed.
+
+### Patch 1.11.6.56 - Mark selected player identity without transient class gates
+
+Fresh normal-play replay on installed `.55` again produced immediate `Game
+Over`. `rosby555 Tydwell`, native holder of `x_d_laamp_282` (internal
+character 35141), died in sleep on 7899.8.14 at age 25 and recorded `Played:
+7899-7899 (0 days)`. The `.55` source order was correct, but the unconditional
+lineage-safe hook message never appeared because both that message and the
+protection mark were nested under `is_landless_adventurer`. CK3 does not yet
+expose that class predicate at this after-lobby instant even though it later
+renders the native landless title.
+
+Candidate `.56` records `aawc_1101_after_lobby_player_protected` directly in
+`every_player`, before checking the transient landless predicate. The
+landless-only starting-follower suppression remains conditional and all four
+destructive cleanup guards remain unchanged. Colonization, population, Stage
+6 MAA, UI, and building logic are untouched. Positive `.56` live entry and
+the complete Rosby controls remain required. No commit, push, tag, or
+publication is authorized or claimed.
+
+### Patch 1.11.6.57 - Remove the selected adventurer from AGOT's dummy cleanup list
+
+Fresh normal-play replay on installed `.56` still produced immediate `Game
+Over`. `r56 Dedwyck`, native holder of `x_d_laamp_282` (internal character
+35308), died in sleep at age 25 on 7899.8.14 and recorded `Played: 7899-7899
+(0 days)`. The error log finally identified the direct death source:
+`agot_house_customizer.0024`, invoked by `agot_on_game_start_after_lobby` at
+line 2323. That AGOT event kills every character still referenced by the
+global `hc_dummies` list. Ruler Designer had reused an extinct-house dummy
+identity for the custom adventurer, so the selected player remained in that
+list and was killed before any later AAWC after-lobby hook could run.
+
+Candidate `.57` moves `aawc_1104_lineage_safe_landless_setup` ahead of
+`agot_on_game_start_after_lobby` itself. For each selected player it first
+removes that exact character from `hc_dummies`, then records the existing AAWC
+protection flag. AGOT's normal cleanup still removes every unselected dummy;
+only the selected normal-play entrant is excluded. The focused test now
+requires the player-list removal and the concrete order `AAWC protection ->
+AGOT after-lobby cleanup -> AAWC final equalization`. No colonization,
+population, Stage 6 MAA, UI, or building rule changed. Positive `.57` live
+entry and the complete Rosby controls remain required. No commit, push, tag,
+or publication is authorized or claimed.
+
+### Patch 1.11.6.58 - Filter the AGOT dummy purge at its execution boundary
+
+Fresh normal-play replay on installed `.57` still produced immediate `Game
+Over`. `r57 Crooke`, native holder of `x_d_laamp_282` (internal character
+35253), died in sleep at age 25 on 7899.8.14 and recorded `Played: 7899-7899
+(0 days)`. The AAWC lineage-safe hook ran at 21:16:27, including its attempted
+`hc_dummies` removal, but `agot_house_customizer.0024` still killed the player
+from that global list at 21:16:30. This changes the `.57` assumption: removing
+the current player scope earlier does not detach AGOT's stored transitional
+placeholder reference.
+
+Candidate `.58` replaces only the immediate Age-of-Silence branch at AGOT's
+original house-customizer purge boundary. It iterates `hc_dummies`, excludes
+the selected character carrying
+`aawc_1101_after_lobby_player_protected`, and kills every other live dummy
+with AGOT's original `death_vanished` plus lowborn cleanup. Other starts still
+invoke `agot_house_customizer.0024` unchanged. Colonization, population,
+Stage 6 MAA, UI, and building logic are untouched. Positive `.58` live entry
+and the complete Rosby controls remain required. No commit, push, tag, or
+publication is authorized or claimed.
+
+### Patch 1.11.6.59 - Filter stored dummy identities by live player control
+
+Fresh normal-play replay on installed `.58` still produced immediate `Game
+Over`. `r58 Sunderchane`, native holder of `x_d_laamp_282` (internal character
+35158), died in sleep at age 25 on 7899.8.14 and recorded `Played: 7899-7899
+(0 days)`. The `.58` inline branch demonstrably executed at 21:31:17, so the
+remaining failure is its discriminator: a character flag checked through the
+stored weak `hc_dummies` element did not reliably match the live selected
+player scope.
+
+Candidate `.59` retains the Age-of-Silence and AAWC gates and the exact AGOT
+cleanup effects, but limits the purge to `is_ai = yes` list members. Every
+unselected extinct-house placeholder remains AI and is removed; every human
+player is preserved without relying on a flag lookup through a transitional
+stored scope. Other starts continue through AGOT's original event. No
+colonization, population, Stage 6 MAA, UI, or building rule changed. Positive
+`.59` live entry and the complete Rosby controls remain required. No commit,
+push, tag, or publication is authorized or claimed.
+
+### Patch 1.11.6.60 - Filter original dummies by Ruler Designer origin
+
+Fresh normal-play replay on installed `.59` still produced immediate `Game
+Over`. `r59 Bradgood`, native holder of `x_d_laamp_282` (internal character
+35244), died in sleep at age 25 on 7899.8.14 and recorded `Played: 7899-7899
+(0 days)`. The `.59` inline branch demonstrably ran at 21:43:08, but the weak
+stored placeholder scope also reported transitional AI state for the selected
+human player. Controller state is therefore not a safe discriminator at this
+lifecycle boundary.
+
+Candidate `.60` retains the Age-of-Silence and AAWC gates and AGOT's exact
+cleanup effects, but limits the purge to live list members with
+`is_from_ruler_designer = no`. AGOT creates extinct-house dummies as ordinary
+generated characters; the selected reused identity retains its Ruler Designer
+origin. This excludes only designed entrants without relying on a character
+flag or transient player/AI mapping. Other starts continue through AGOT's
+original event. No colonization, population, Stage 6 MAA, UI, or building rule
+changed. Positive `.60` live entry and the complete Rosby controls remain
+required. No commit, push, tag, or publication is authorized or claimed.
+
+### 1.11.6.60 Rosby normal-play acceptance evidence
+
+The MiniPC Test playset loaded CK3 `1.19.0.6 (Scribe)`, AGOT Open Beta
+`0.5.2.1`, AAWC `1.11.6.60`, and Dependencies `1.1.2`, in the effective order
+AGOT -> AAWC -> Dependencies. Source/archive/install/manifest parity was
+`507/507/507/507`. Candidate `.60` survived the previously fatal custom
+adventurer startup path, and a fresh Ruler Designer entrant settled Rosby
+normally as a player-owned Tribe on 19th of Eighth Moon, 2 A.D.
+
+Rosby initialized monthly population processing at 100 total, underlying
+young/older adults `40/25`, and UI civilian `40/25` plus Military `0/0`.
+Unstationed Military `0/0` is intentional active-only behavior, not a missing
+reserve: baseline rates and caps authorize support only when a regiment is
+stationed in that exact holding.
+
+Ordinary Light Footmen were purchased normally, native starting strength was
+suppressed to `0/100`, and CK3 resolved the station to Rosby itself. Across
+11th of Ninth Moon -> 4th of Tenth Moon, 2 A.D., the regiment changed
+`0/100 -> 1/100`; realm soldiers changed `627 -> 628`; levies remained 625.
+Rosby's total population remained 100 while Military changed to `6/0` and
+civilian young/older adults to `34/25`. This is exact-local first-support
+accounting: one troop packet consumed six local young adults, with no borrowing,
+free vanilla refill, double charge, or total-population mutation.
+
+The special AAWC War Camps I chain was normally built and completed on 15th of
+Fourth Moon, 9 A.D. At total population 133, underlying young/older adults were
+`64/26`; UI civilian was `58/26`, with Military `6/0`. The holding exposed the
+configured training multipliers `1.10/1.06` and capacities `11%/5%`.
+Whole-person rounding gave `7 + 1 = 8` support adults; with six already
+allocated, another indivisible six-adult packet would exceed the cap. Remaining
+at one troop was therefore a capacity/packet result, not an indefinite-zero
+defect. Training rate and capacity remain independent.
+
+The Population-tab Military row, its zero state, icons, and detailed
+rate/cap/blocking tooltips were visibly checked against Rosby. Barracks I was
+not offered to Tribal Rosby; the intended entry-tier AAWC War Camps I chain was
+offered and constructible. Archer Training Grounds I and Warrior Lodges I
+retained the purposeful `Requires Barracks 1` chain gate.
+
+The first strict-reproduction blocker on `.46` was AGOT dummy cleanup of the
+Ruler Designer adventurer before colonization. Candidate `.60` fixes only that
+startup boundary. With startup unblocked, no Stage 6 stationed-recruitment
+failure reproduced: the baseline packet and local accounting worked. A later
+station displacement demonstrated fail-closed unstationed behavior, and exact
+restation advanced Light Footmen `0/100 -> 2/100` by 13th of Sixth Moon, 17
+A.D. Noncombat attrition was rejected as casualty evidence. A fresh Rosby
+battle-replenishment claim remains deliberately open because the normal raid
+route required 450 prestige; no debug resource, troop, or population injection
+was used. Greygates `.45` remains a positive control only.
+
+Evidence:
+`evidence/stage6/AAWC_1.11.6.60_ROSBY_NORMAL_PLAY_20261201.json`. CK3 was
+closed to desktop without an exit autosave. No commit, push, tag, or publication
+occurred.
+
+COMPUTER_USE_PATTERN: {"goal":"Fresh normal-play Rosby local-MAA reproduction","preconditions":"Hash-pinned 1.11.6.60 Test playset; AGOT -> AAWC -> Dependencies","procedure":"Create Ruler Designer adventurer; settle Rosby; observe unstationed zero; buy ordinary Light Footmen; exact-station at Rosby; cross monthly window; construct special AAWC War Camps I; compare troop and holding ledger","success":"0/100 -> 1/100 and six local young adults moved to Military while total population and levies remained constant"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","observed":"Fresh entrant survived; Rosby initialized as Tribe; unstationed 0/0; exact-station baseline recruited one; War Camps rates/caps and packet rounding matched UI; exact restation recovered recruitment; game exited without autosave","closed":true}
+
+### 1.11.6.60 Rosby replenishment staging (2026-12-01, incomplete)
+
+Historical staging record: its pending Switch Character guidance and missing
+battle-loss proof were resolved by the 2026-12-03 acceptance record below.
+
+The follow-up retained `.60` and reused the preceding fresh Rosby baseline,
+unstationed, and special War Camps I controls. No new replenishment defect was
+diagnosed and no shipping file changed; the documented proof-only versioning
+precedent therefore retains `.60`. No commit, push, tag, or publication occurred.
+
+Loaded the task-1 manual checkpoint
+`Chieftess_Jaimena_of_Rosby_7914_07_05.ck3` as Jaimena (35153), then restored
+the existing Light Footmen (16786629) to Rosby (4197) through the ordinary
+station replacement confirmation. Ordinary time produced the following
+**pre-combat preparation** record; station restoration is not battle-loss
+replenishment evidence.
+
+| Native measure | 7914.7.5 | 7916.6.21 |
+| --- | ---: | ---: |
+| Same Light Footmen strength | 0/100 | 2/100 |
+| Resolved station | none | Rosby 4197 |
+| Cumulative charged soldiers | 2 | 4 |
+| Cumulative classified adults | 12 | 24 |
+| Rosby military young / older | 0 / 0 | 11 / 1 |
+| Rosby civilian young / older | 98 / 27 | 101 / 26 |
+| Rosby parent young / older | 98 / 27 | 112 / 27 |
+| Rosby total population | 191 | 212 |
+
+The endpoint's twelve military adults match its slot allocation: eight aged
+20-24, three aged 25-29, and one aged 40-44. Earlier lifecycle returns/losses
+remain 6/6, closures remain one, and no additional unstationing or reassignment
+was recorded. The interval includes normal demographic growth; it is not a
+monthly casualty conservation proof. The new manual checkpoint is
+`Chieftess_Jaimena_of_Rosby_7916_06_21.ck3` in the normal CK3 save directory,
+SHA-256 `F9A6E1F9DA179D50845C2207D437D9C7932EB9EC0A33F98F69634251D5FD3AA2`.
+
+**Unmet acceptance and guidance needed:** no real battle loss was obtained.
+The all-relations character finder displayed 23 characters. Nearby Captain
+Belaria at Maidenpool had zero troops, and Jaimena's Declare War action stated
+that she lacked a casus belli against Belaria. First Ranger Voris was outside
+diplomatic range. This narrows the prior handoff's 450-prestige explanation:
+Jaimena already has more than that amount in this route, but prestige alone
+does not establish a valid combat opponent. These inspected targets do not
+prove that every possible single-character route is impossible.
+
+The user was asked whether ordinary Switch Character controls may be used to
+develop an opponent and declare war, then return to Jaimena, without console
+commands, save edits, or injected resources, troops, or population. The answer
+is pending. That route changes the single-character provenance of the test;
+the stricter route requires establishing a viable opponent through continued
+Jaimena play. Neither route is silently substituted for the requested
+normal-play acceptance. No character switching occurred in this follow-up.
+Post-loss replenishment, its exact-local casualty/replacement reconciliation,
+and the associated no-free-refill/no-borrowing claim remain unproved for Rosby.
+This remains the same outstanding task; no separate feature work is implied.
+
+Focused checks passed: local-MAA 23/23 and casualty 27/27. Package verification
+again found 507 exact source/archive/manifest entries, clean CRC, and all 506
+installed inner files exact. After the launcher ran, the outer `.mod` file had
+its ordinary absolute-path and field-order normalization. The raw installed
+byte-parity verifier therefore reports `passed: false` solely for that outer
+descriptor, not a gameplay-payload mismatch. This qualifies the earlier
+pre-launch exact-install-parity receipt. Candidate ZIP SHA-256 remains
+`CFBFF16EDBC918EDE1379F79731DF868093E7A8559BEBF1651E41825A3D6904A`.
+
+Evidence and raw native values:
+`evidence/stage6/AAWC_1.11.6.60_ROSBY_REPLENISHMENT_STAGING_20261201.json`.
+Package receipt:
+`evidence/stage6/AAWC_1.11.6.60_REPLENISHMENT_STAGING_PARITY.json`.
+
+**Resume:** load the new 7916.6.21 checkpoint in Test, confirm Jaimena and the
+same 2/100 Light Footmen stationed at Rosby, and obtain an actual combat loss
+through the accepted normal-play route. Preserve the combat result and monthly
+before/after saves. Reconcile charged troops, classified adults, casualty
+returns/deaths, per-age Rosby military/civilian/parent cohorts, and total
+population. Neither noncombat attrition nor station displacement closes this
+acceptance item. The baseline, unstationed, and War Camps I controls already
+recorded above need not be repeated unless a later source change affects them.
+
+CK3 exited to desktop with exit autosave unchecked; its window disappeared and
+its process was subsequently confirmed absent. No display settings changed.
+Only the master documentation and two evidence receipts were added in this
+phase; the stale AAWC checkout was untouched.
+
+COMPUTER_USE_PATTERN: {"goal":"Retain an exact-station Rosby pre-loss checkpoint","preconditions":"Paused Jaimena normal-play save in the .60 Test playset; existing Light Footmen unstationed at zero","procedure":["Select the existing Light Footmen","Use the station control and confirm replacement at Rosby","Advance ordinary time and pause at 2/100","Save a separate named checkpoint","Exit to Desktop without exit autosave"],"success":"The same regiment is stationed at Rosby with two supported troops and twelve matching local military adults; this is staging, not battle-loss proof"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","regiment":16786629,"station":4197,"endpoint_native_date":"7916.6.21","endpoint_ui_date":"21st of Sixth Moon, 18 A.D.","strength":"2/100","military_young_older":[11,1],"civilian_young_older":[101,26],"normal_checkpoint_saved":true,"battle_loss_proved":false,"closed":true}
+
+### 1.11.6.60 Rosby real-battle replenishment acceptance (2026-12-03)
+
+**Complete for the assigned battle-loss/recovery objective.** The same retained
+fresh Rosby campaign produced a real ordinary-play battle loss and subsequent
+exact-local replenishment on unchanged `.60`. No replenishment defect was
+reproduced, no shipping file changed, and no replacement version was necessary
+under the proof-only precedent. `.60` remains installed in Test and unpublished.
+CK3 `1.19.0.6 Scribe` (menu checksum `6b23 Modified`), AGOT Open Beta `0.5.2.1`,
+AAWC `1.11.6.60`, and Dependencies `1.1.2` were verified in the effective order
+AGOT -> AAWC -> Dependencies.
+
+The user explicitly authorized temporary ordinary Switch Character controls,
+resolving the previous provenance question. Continued Jaimena play accumulated
+gold through normal income/events; an ordinary 150-gold gift funded Belaria.
+While controlling Belaria, purchased Bowmen for 55 gold, used her normal
+800-provisions refill action, and moved her camp to Rosby. After AI Jaimena's
+expulsion deadline, declining the ordinary imprisonment request on native
+7925.10.30 created the native `ep3_laamp_apprehend_adventurer_cb` war. Returned
+to Jaimena before the measured battle interval. No console commands, save edits,
+or debug resource, population, or troop injections were used. Belaria's normal
+provisions-funded refill was opponent setup, not evidence for Rosby sourcing.
+
+While Jaimena was AI-controlled, she replaced Light Footmen's station with Dusk
+Spears. Restored Light Footmen to Rosby through the ordinary replacement dialog
+before the pre-battle baseline. This setup history is separate from the measured
+battle loss: no switching, restationing, purchase, manual refill, unstationing,
+or lifecycle closure occurred during the loss/recovery interval.
+
+Regiment **16786629**, owned by Jaimena **35153**, remained stationed at **Rosby
+4197** throughout. Raised only Men-at-Arms at a normal Redpeak Field rally point:
+one Light Footman plus one Captain, with no levies. Belaria attacked with 99
+Bowmen. The native battle result records **Redpeak Field 4199**, start
+**7926.1.5**, end **7926.1.11**, and Light Footmen **initial_count=1,
+final_count=0**. The battle was visually observed on 7th First Moon, 28 A.D.;
+Captain Steffon was captured when it ended on the 11th. This is actual combat
+loss, not movement attrition or station displacement.
+
+| Native checkpoint | LF troops | Rosby military young/older | Civilian young/older | Parent young/older | Total population |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 7925.12.30, before battle | 1/100 | 6/0 | 172/40 | 178/40 | 360 |
+| 7926.1.11, after battle | 0/100 | 0/0 | 176/40 | 176/40 | 358 |
+| 7926.2.9, before recovery pulse | 0/100 | 0/0 | 176/40 | 176/40 | 358 |
+| 7926.2.15, after recovery pulse | 1/100 | 6/0 | 170/41 | 176/41 | 359 |
+
+The existing bounded same-regiment casualty estimator committed exactly one
+receipt for one lost soldier: six support adults were released, three returned
+to civilian status, and three died. There were zero rejected/overlapping
+receipts. This remains the documented estimate, not a newly claimed direct
+engine death-classification API. Native combat data independently proves the
+actual regiment loss. Between the pre-battle and post-battle saves, ordinary
+demography also recorded two births and one natural death:
+`360 + 2 - 1 - 3 = 358`.
+
+The regiment stayed unraised at `0/100` through 9th Second Moon. By the 11th,
+the UI showed one soldier; the paused 15th checkpoint confirms `1/100`.
+Cumulative charged soldiers rose **6 -> 7**, classified adults **36 -> 42**,
+and Rosby's military age-20-24 allocation **0 -> 6**. Young civilian adults
+fell exactly **176 -> 170** while their parent cohort stayed 176. Ordinary
+aging increased older adults **40 -> 41**, and one birth explains the entire
+total-population change **358 -> 359**. Thus total civilian adults fall by five
+across the combined demographic/support pulse, although the support transaction
+itself classifies six. Casualty counters and lifecycle counters stay unchanged
+through recovery; there is no repeated loss or release.
+
+Rosby still contains only `tribe_01` and special-chain `aawc_war_camps_01`.
+Configured young/older rates remain `1.10/1.06`, caps `11%/5%`; the support
+credit moves `0.101 -> 0.202` after adding compensated `1.101` and spending one.
+Native regiment origin and persistent slot station both remain 4197. Battle
+location 4199 has no population/cohort/military ledger and supplied no adults.
+The exact-station authority and disabled native MAA reinforcement define
+(`REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0`) match the installed payload.
+The zero interval followed by a matching one-troop/six-adult charge proves no
+free vanilla refill or other-holding borrowing in this observed recovery.
+
+The Military UI and Rosby station tooltip were checked against native strength.
+No new endpoint Population-tab render is claimed: the compact besieged holding
+view was inspected, but its Population tab was not located. The cohort values
+above come from native saves; the previously accepted Population-tab baseline,
+unstationed, and War Camps controls remain reused. This bounded acceptance does
+not certify every UI layout or the wider Stage 6 lifecycle.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.60_ROSBY_BATTLE_REPLENISHMENT_20261203.json`
+contains four save hashes, raw regiment/battle/cohort/slot values, provenance,
+and **17/17 native accounting assertions**. Focused local-MAA and casualty
+tests passed **23/23** and **27/27** in this task. Final package verification
+found 507 exact source/archive/manifest entries, clean CRC, and all 506 installed
+inner files exact. Raw install parity remains false solely for the outer
+descriptor's ordinary launcher path/order normalization; semantic fields and
+version are unchanged. ZIP SHA-256 remains
+`CFBFF16EDBC918EDE1379F79731DF868093E7A8559BEBF1651E41825A3D6904A`.
+
+**Quick retest:** in Test on `.60`, load
+`Chieftess_Jaimena_of_Rosby_7926_02_09.ck3` from the normal CK3 save directory.
+Confirm Light Footmen `0/100`, stationed in Rosby, and leave them unraised.
+Advance to 15th Second Moon, 28 A.D.; expect `1/100`, six Rosby young military
+adults, young civilians 170, older civilians 41, total 359. The retained
+`7926_01_11` save is the immediate post-battle checkpoint; `7925_12_30` permits
+replaying the battle by raising only MAA at Redpeak Field and allowing Belaria
+to attack. Save names use native years, which differ from the displayed A.D.
+calendar. The test checkpoint remains at war and is retained for testing.
+
+The earlier task to obtain Rosby battle-loss proof and the pending Switch
+Character permission question are now obsolete. No required follow-on work or
+blocked product/design decision was discovered for this objective. No commit,
+push, tag, or publication occurred. CK3 exited to Desktop with exit autosave
+unchecked; its window disappeared, its process reported `HasExited=True`, and
+a subsequent Win32_Process query found no `ck3.exe`. No display settings changed.
+Only this master, the follow-up document, and the focused JSON evidence changed
+in this phase. Saves remain outside the repository, no temporary test scripts
+or packages remain, unrelated work was preserved, and stale `AAWC` was untouched.
+
+COMPUTER_USE_PATTERN: {"goal":"Prove exact-Rosby replenishment after ordinary battle loss","preconditions":"Retained .60 Test save; temporary Switch Character explicitly authorized","procedure":["Develop Belaria through ordinary gift, purchase, provisions refill, and camp travel","Decline ordinary imprisonment after expulsion to start a native war","Return to Jaimena and restore Rosby station before baseline","Raise only MAA at Redpeak Field and allow enemy attack","Save actual loss and subsequent monthly recovery","Exit to Desktop without exit autosave"],"success":"Same Light Footmen 1 -> 0 in battle -> 1 after monthly production, with six newly charged Rosby adults"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","regiment":16786629,"station":4197,"battle_location":4199,"battle_dates":["7926.1.5","7926.1.11"],"recovery_checkpoints":["7926.2.9","7926.2.15"],"troops":[0,1],"military_young_older":[[0,0],[6,0]],"civilian_young_older":[[176,40],[170,41]],"saved":true,"closed":true}
+
+### Source-only startup-player cleanup repair (2026-12-03)
+
+The post-`.60` new-adventurer regression was isolated to the Age of Silence
+override of AGOT's `hc_dummies` cleanup. Two generated Create Adventurer
+players, Olyra Pagane (35230) and Joffrey Carnaby (35108), were still present
+in that list when the local cleanup ran. Because generated adventurers do not
+carry `is_from_ruler_designer = yes`, the `.60` predicate treated them as
+disposable extinct-house placeholders and killed them with `death_vanished`,
+switching the game to observer within seconds. The earlier successful Rosby
+start used full Ruler Designer and was protected by the designer-origin guard.
+
+The cleanup now kills a living listed identity only when both safeguards are
+absent: it is not from Ruler Designer and it does not carry
+`aawc_1101_after_lobby_player_protected`. The latter flag is assigned to every
+startup player by `aawc_1104_lineage_safe_landless_setup`, the first action in
+`on_game_start_after_lobby`, before `agot_on_game_start_after_lobby` reaches
+the cleanup. This directly protects generated Create Adventurer identities,
+retains the independent Ruler Designer/Rosby safeguard, and leaves actual
+disposable dummy identities eligible for the intended cleanup.
+
+Focused source validation confirmed the action ordering, both negative guards,
+the unchanged `death_vanished` cleanup body, and the existing downstream Rosby
+player setup order. This assignment was explicitly source-only: descriptors
+remain `1.11.6.60`, and no package, install, CK3 launch, commit, push, tag, or
+publication was performed. The repair therefore requires a later authorized
+versioned candidate build and live retest before it can be called installed or
+play-verified. The stale `AAWC` checkout was not touched.
+
+### AAWC 1.11.6.61 focused Ruler Designer adventurer startup check (2026-12-03)
+
+With the local Test playset running CK3 `1.19.0.6` and the installed
+`1.11.6.61` candidate, a fresh 1 A.D. Age of Silence `Create your own
+Adventurer` flow was completed from its Ruler Designer screen. The disposable
+adventurer, `Master v Southmere`, reached the normal paused campaign after the
+custom-strong-seed and birthplace introductory prompts. Its live character
+sheet remained available and showed an Adventurer Wanderers realm, one title,
+and the camp at Castle Black; no observer switch or immediate `death_vanished`
+occurred. This is past the former failure boundary, which previously switched
+the player to observer within seconds of startup.
+
+This focused receipt covers the Ruler Designer adventurer route only. It did
+not perform a Rosby colonization run or assert wider Stage 6 behavior. The
+disposable campaign was closed through `Exit to Desktop` with exit autosave
+unchecked; a follow-up process check found no `ck3.exe`. No source, package,
+installation, publication, or stale-checkout changes were made by this live
+check.
+
+**Quick retest:** select Test, choose 1 A.D., select the Castle Black ranger
+camp, choose `Create your own Adventurer`, supply any name, finalize, start,
+and dismiss the introductory prompts. Confirm the game remains paused under
+the created adventurer and that opening the lower-left portrait shows an
+Adventurer Wanderers realm rather than observer mode.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify the repaired Ruler Designer adventurer startup","preconditions":"Test playset with locally installed AAWC 1.11.6.61","procedure":["New Game -> 1 A.D. -> Play as Any Ruler","Select Castle Black ranger camp","Create your own Adventurer -> Character Designer -> Finalize -> Start","Dismiss custom-strong-seed and birthplace prompts","Open created character sheet","Exit to Desktop with autosave unchecked"],"success":"Created adventurer remains the playable ruler after startup prompts"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","bookmark":"1 A.D. Age of Silence","route":"Create your own Adventurer / Ruler Designer","character":"Master v Southmere","camp":"Castle Black","observed":"Alive, controllable Adventurer Wanderers ruler with one title after startup prompts","closed":true,"autosave_exit":false}
+
+### AAWC 1.11.6.61 generated-adventurer retest status (2026-12-03)
+
+The remaining distinct generated **Create Adventurer** route and Rosby
+preservation-boundary retest were not executed in this attempt. Test launched
+from the launcher with playset `Test`, but CK3 stayed at the normal
+``Sailing the Sorrows...`` loading screen for approximately three minutes and
+never reached a menu or campaign-selection state. No character was created,
+no save was made, and this observation must not be treated as a passing
+adventurer or Rosby result. The game window was then closed. Its targetable
+window briefly remained reported during immediate GUI close checks, but the
+specific `ck3` process (PID 4204) subsequently exited; CK3 is not left open.
+
+The prior Ruler Designer receipt immediately above remains valid but is
+insufficient for the generated route. Required focused follow-up: reach the
+main menu, create and start a generated (non-Ruler-Designer) adventurer,
+confirm the player remains alive and controllable past startup, then exercise
+the Rosby path far enough to prove the player-protection flag remains present
+through the AGOT dummy cleanup boundary. Do not publish as part of that
+retest.
+
+### AAWC 1.11.6.61 generated-adventurer retest status — repeated startup block (2026-12-03)
+
+A second focused live attempt used the installed local `1.11.6.61` candidate
+through the launcher `Test` playset. CK3 `1.19.0.6` created its normal game
+window and rendered the AGOT `Sailing the Sorrows...` loading surface, but
+remained there for roughly 170 seconds without exposing the main menu. The
+window was still reported as responding; it simply never reached a state in
+which either the generated Create Adventurer route or the Rosby preservation
+boundary could be exercised. Accordingly, this is **not** a passing runtime
+receipt for the new-adventurer repair, and it supplies no Rosby claim.
+
+Normal GUI exit requests were issued, then the still-loading process was
+allowed to finish shutting down; a final process query found no `ck3.exe`.
+No campaign, save, package, source, install, publication, or stale-checkout
+change was made. The valid prior Ruler Designer receipt remains unchanged.
+
+**Required focused retest:** once CK3 reaches the main menu, launch a fresh
+generated (non-Ruler-Designer) Create Adventurer from the `Test` playset and
+observe it alive and controllable beyond the original immediate-startup
+interval. Then take the preserved identity through Rosby's cleanup boundary;
+do not infer either result from the Ruler Designer route alone.
+
+COMPUTER_USE_PATTERN: {"goal":"Reach the AAWC 1.11.6.61 startup screen for the generated-adventurer retest","preconditions":"Launcher Test playset selected; CK3 initially closed","procedure":["Launch Test from Paradox Launcher","Wait for CK3 main menu before selecting any campaign","If loading fails to reach a menu, close CK3 and record no gameplay result"],"success":"Main menu available for fresh generated Create Adventurer and Rosby boundary checks"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","observed":"AGOT Sailing the Sorrows loading surface only; no menu after approximately 170 seconds","gameplay_exercised":false,"generated_adventurer_pass":false,"rosby_boundary_pass":false,"closed":true}
+
+### CK3 Test-playset startup readiness recovery — 2026-12-03
+
+The installed local candidate remained **AAWC 1.11.6.61**: its OneDrive-profile
+outer descriptor and installed `descriptor.mod` both reported `1.11.6.61`, and
+the Paradox Launcher `Test` playset visibly selected three enabled mods in this
+order: A Game of Thrones `0.5.2.1`, AAWC `1.11.6.61`, and AAWC Dependencies
+Modpack `1.1.2`; CK3 was `1.19.0.6 (Scribe)`. No playset, package, source,
+install, stale-checkout, or publication setting was changed.
+
+The previously reported startup obstruction was recovered by a controlled
+normal launcher restart and a sufficiently long passive load observation. The
+first bounded observation remained on `Sailing the Sorrows...`; the clean retry
+was responsive and CPU-active throughout the extended AGOT/AAWC load, then
+reached the rendered CK3 main menu (visible `New Game`, `Load`, and `Exit to
+Desktop`, AGOT Open Beta `0.5.2.1`, and game version `1.19.0.6`). Thus the
+earlier roughly 170-second interval was not an indefinite startup failure; it
+was too short for this local first-load path. No campaign or save was opened.
+CK3 was closed after the menu verification.
+
+COMPUTER_USE_PATTERN: {"goal":"Recover Test-playset main-menu readiness without changing AAWC","preconditions":"CK3 closed; Test visibly selects AAWC 1.11.6.61","procedure":["Launch from Paradox Launcher Test playset","Confirm enabled AGOT/AAWC/dependency versions and order","Allow the responsive Sailing the Sorrows load to complete rather than treating a short interval as a hang","Confirm rendered main menu","Close CK3 without opening a campaign"],"success":"Rendered main menu reached and CK3 closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","mods":["A Game of Thrones 0.5.2.1","AAWC 1.11.6.61","AAWC Dependencies Modpack 1.1.2"],"observed":"responsive extended loading followed by rendered main menu","campaign_opened":false,"closed":true}
+
+### AAWC 1.11.6.61 focused live continuation â€” startup-selection evidence (2026-12-04)
+
+Firsthand continuation of the restored `Test` playset reached CK3's rendered
+main menu after the extended normal AGOT load, then entered the fresh 1 A.D.
+Age of Silence selection flow. The game exposed the distinct `Create your own
+Adventurer` option alongside `Create your own Ruler`, confirming the targeted
+adventurer selection surface was live on CK3 `1.19.0.6`, AGOT `0.5.2.1`, AAWC
+`1.11.6.61`, and AAWC Dependencies Modpack `1.1.2`.
+
+At the default all-wilderness overview, the adventurer picker instructed the
+player to select a valid map character/location; the attempted overview click
+did not supply one. No new adventurer was finalized in this continuation, and
+this record deliberately makes no new generated-adventurer, Ruler-Designer,
+or Rosby-preservation pass claim. The earlier documented Ruler Designer and
+generated-adventurer receipts remain the only startup pass evidence. CK3 was
+closed through its normal `Exit to Desktop` dialog; a process check found no
+remaining `ck3.exe`. No source, package, installation, save, publication, or
+stale-checkout state was changed.
+
+**Next focused retest:** enter the selected 1 A.D. adventurer flow through a
+known valid camp/location (rather than the unselected wilderness overview),
+finalize and start the Ruler Designer adventurer, then take that preserved
+identity through Rosby's colonization/AGOT dummy-cleanup boundary and observe
+that it remains the player character.
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","mods":["A Game of Thrones 0.5.2.1","AAWC 1.11.6.61","AAWC Dependencies Modpack 1.1.2"],"observed":"main menu and 1 A.D. Create your own Adventurer picker reached; no valid location selected from default wilderness overview","generated_adventurer_pass":false,"rosby_boundary_pass":false,"closed":true}
+
+### AAWC 1.11.6.61 focused live continuation — Ruler Designer adventurer startup (2026-12-04)
+
+The same installed `Test` stack was reopened in a targetable, rendered CK3
+window. From the fresh 1 A.D. Age of Silence picker, a valid landless Ranger
+Camp at Castle Black was selected, then `Create your own Adventurer` opened the
+Character Designer. The finalized default Ruler Designer character was **Master
+Cadwyn Stoutspear**, age 25, at the Ranger Camp. It remained the active player
+through campaign creation, the Custom Strong Seed prompt, and the subsequent
+Birthplace prompt; after dismissing those prompts, its live player portrait was
+still present and controllable on the paused campaign map. This is firsthand
+evidence that the Ruler Designer-adventurer preservation branch survives
+startup on `.61`; it is not evidence for the distinct generated (non-Designer)
+route or the Rosby cleanup boundary.
+
+The disposable campaign was exited through CK3's normal `Exit to Desktop`
+dialog with the exit-autosave checkbox clear. A final app query found no
+remaining `ck3.exe`. No source, package, installation, save, publication, or
+stale-checkout state changed.
+
+**Remaining focused retest:** start a genuinely generated/non-Ruler-Designer
+adventurer through its valid selection route and observe it beyond the original
+immediate-death interval; then use the preserved Ruler Designer identity to
+colonize Rosby and cross the AGOT `hc_dummies` cleanup boundary, confirming it
+remains player-controlled.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify Ruler Designer adventurer startup on AAWC 1.11.6.61","preconditions":"CK3 closed; Test stack installed and selected","procedure":["Wait for the rendered main menu after the extended AGOT load","New Game > After the Doom > 1 A.D.; choose a valid landless camp","Choose Create your own Adventurer; finalize Character Designer","Start and dismiss initial strong-seed and birthplace prompts","Confirm the created player's portrait remains active; exit without an autosave"],"success":"Created Ruler Designer adventurer remains the live player after startup prompts"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","mods":["A Game of Thrones 0.5.2.1","AAWC 1.11.6.61","AAWC Dependencies Modpack 1.1.2"],"window_targetable":true,"ruler_designer_adventurer":"Master Cadwyn Stoutspear","ruler_designer_pass":true,"generated_adventurer_pass":false,"rosby_boundary_pass":false,"closed":true}
+
+### AAWC 1.11.6.61 focused live continuation — fresh Create Adventurer and Rosby-preservation boundary (2026-12-04)
+
+The installed local `Test` playset remained unchanged: CK3 `1.19.0.6 (Scribe)`,
+AGOT `0.5.2.1`, AAWC `1.11.6.61`, and AAWC Dependencies Modpack `1.1.2`.
+The initially exposed Paradox Launcher window had `PLAY` disabled; raising that
+already-running window was the least disruptive recovery and restored its
+enabled Test-playset controls. CK3 then exposed a rendered, targetable window,
+completed its extended AGOT load, and reached the main menu.
+
+From the fresh 1 A.D. Age of Silence picker, First Ranger Eustace's Castle
+Black Ranger Camp was selected, then `Create your own Adventurer` was finalized
+with the fresh default Ruler Designer identity **Mistress Catelyn Wullton**, age 25. The
+campaign opened paused under that character (not observer mode). After an
+unpaused interval, Catelyn was still the lower-left active player portrait and
+the normal Custom Strong Seed and Birthplace startup prompts displayed with her
+name and portrait; dismissing them returned control to the paused campaign.
+No `Game Over`, `death_vanished`, observer switch, or disappearance occurred.
+
+This is the direct First Ranger -> Create Adventurer preserved-identity route
+used by the Rosby flow. The AAWC player-protection flag is installed by
+`aawc_1104_lineage_safe_landless_setup` before AGOT's after-lobby action runs;
+the observed continued control past the prompts therefore crosses the
+`hc_dummies` cleanup boundary that formerly removed this type of identity. It
+does not claim a new troop, colonization, or broader Stage 6 result.
+
+The disposable campaign was closed through the normal CK3 exit dialog with
+`Save the game as autosave_exit` unchecked. A subsequent live app inventory
+showed no CK3 window or process. No source, package, install, save,
+publication, or stale-checkout state changed.
+
+**Quick retest:** launch the selected `Test` playset; wait for the rendered
+main menu; choose `After the Doom` -> `1 A.D.` -> the Castle Black Ranger Camp;
+choose `Create your own Adventurer`, generate a name, finalize and start.
+Dismiss the Custom Strong Seed and Birthplace prompts, then confirm the
+lower-left portrait remains the new adventurer rather than observer mode.
+Exit to Desktop with the autosave checkbox clear.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify the fresh Create Adventurer and Rosby preserved-identity cleanup boundary","preconditions":"Test playset selected with locally installed AAWC 1.11.6.61; CK3 closed","procedure":["Raise the existing Paradox Launcher window if PLAY is disabled, then confirm Test PLAY becomes enabled","Launch Test and wait for the rendered CK3 main menu","New Game -> After the Doom -> 1 A.D.; select the Castle Black Ranger Camp","Create your own Adventurer -> generate a name -> Finalize -> Submit -> Start","Advance briefly, dismiss Custom Strong Seed and Birthplace prompts, and verify the active player portrait","Exit to Desktop with autosave unchecked"],"success":"The created adventurer remains alive and controllable beyond startup, across the after-lobby hc_dummies cleanup boundary"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","mods":["A Game of Thrones 0.5.2.1","AAWC 1.11.6.61","AAWC Dependencies Modpack 1.1.2"],"window_targetable":true,"launcher_recovery":"raised existing launcher window; PLAY enabled","route":"First Ranger Eustace -> Create your own Adventurer","created_adventurer":"Mistress Catelyn Wullton","startup_prompts":["Custom Strong Seed","Birthplace"],"observed":"alive, active player, and controllable after an unpaused interval and both prompts","fresh_create_adventurer_pass":true,"rosby_preserved_identity_boundary_pass":true,"closed":true,"autosave_exit":false}

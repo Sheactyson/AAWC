@@ -1,0 +1,44 @@
+{
+  "candidate": "1.11.6.53",
+  "date": "2026-11-30",
+  "loaded_stack": {
+    "ck3": "1.19.0.6 (Scribe)",
+    "agot": "0.5.2.1",
+    "aawc": "1.11.6.53",
+    "dependencies": "1.1.2",
+    "order": ["AGOT", "AAWC", "Dependencies"]
+  },
+  "game_rules": {
+    "governments": "All Tribal (AAWC Required)",
+    "baronies": "Default",
+    "cultures": "Default",
+    "faiths": "Default",
+    "landed_titles": "Default",
+    "development": "Default",
+    "ruin_wilderness_generation": "Age of Silence",
+    "lost_faith_culture": "Disabled",
+    "diagnostic_logging": "Summary",
+    "disposable_test_fixtures": "Disabled"
+  },
+  "normal_play_entry": {
+    "character": "rosby53 Merchin",
+    "native_landless_title": "x_d_laamp_282",
+    "internal_character_id": 35201,
+    "result": "Game Over on the opening date; died in sleep; 7899-7899; 0 days"
+  },
+  "runtime_evidence": {
+    "playable_assignment_log": "multiplayer.log",
+    "playable_assignment_timestamp": "20:15:14",
+    "after_lobby_flow_timestamp": "20:15:17",
+    "age_of_silence_player_setup_reached": false,
+    "source_order": [
+      "aawc_1104_lineage_safe_landless_setup",
+      "aawc_1101_final_generated_ruler_equalization",
+      "aawc_1104_age_of_silence_player_setup"
+    ],
+    "conclusion": "Removing the terminal unlanded purge was insufficient. The selected native landless title holder still enters one of the final effect's landed-class destructive sweeps before player setup; their indirect any_player exemption is not stable in this lifecycle."
+  },
+  "classified_blocker": "Age of Silence after-lobby final cleanup before player relocation, colonization, or Stage 6 monthly processing",
+  "ck3_closed_after_test": true,
+  "published": false
+}

@@ -1,0 +1,135 @@
+{
+  "candidate": "1.11.6.60",
+  "date": "2026-12-01",
+  "published": false,
+  "loaded_versions": {
+    "ck3": "1.19.0.6 (Scribe)",
+    "agot": "Open Beta 0.5.2.1",
+    "aawc": "1.11.6.60",
+    "dependencies": "1.1.2"
+  },
+  "test_playset": {
+    "name": "Test",
+    "effective_order": [
+      "AGOT",
+      "AAWC",
+      "Dependencies"
+    ],
+    "installed_source_archive_manifest_parity": "507/507/507/507"
+  },
+  "campaign": {
+    "bookmark": "Age of Silence / Play as any Ruler in 1 A.C.",
+    "entry": "First Ranger Voris -> Create Adventurer, normal Ruler Designer",
+    "character": "Jaimena Tascer",
+    "age_at_creation": 25,
+    "culture": "Crownlander",
+    "settlement": "Rosby",
+    "settlement_date": "19th of Eighth Moon, 2 A.D.",
+    "holding_status": "player-owned Tribe; no longer a colony",
+    "normal_play": true,
+    "debug_troops_or_population_used": false
+  },
+  "startup": {
+    "result": "Candidate survived AGOT's house-customizer dummy purge and reached normal play",
+    "first_blocker_in_1_11_6_46_reproduction": "Ruler Designer adventurer identity reused an AGOT hc_dummies entry and was killed before colonization",
+    "candidate_change": "In the Age of Silence AAWC branch, purge only live hc_dummies entries with is_from_ruler_designer=no; all other starts retain AGOT's original event"
+  },
+  "rosby_initialization": {
+    "monthly_processing_active": true,
+    "initial_population_total": 100,
+    "underlying_young_adults": 40,
+    "underlying_older_adults": 25,
+    "ui_civilian_young_adults": 40,
+    "ui_civilian_older_adults": 25,
+    "ui_military_young_adults": 0,
+    "ui_military_older_adults": 0,
+    "holding_type": "Tribe"
+  },
+  "controls": {
+    "unstationed": {
+      "military_young_adults": 0,
+      "military_older_adults": 0,
+      "interpretation": "intentional active-only design; a nonzero rate and cap do not create an unstationed reserve"
+    },
+    "stationed_no_war_camps": {
+      "regiment_type": "Light Footmen",
+      "resolved_station": "Rosby itself",
+      "window": "11th of Ninth Moon to 4th of Tenth Moon, 2 A.D.",
+      "regiment_before": "0/100",
+      "regiment_after": "1/100",
+      "realm_soldiers_before": 627,
+      "realm_soldiers_after": 628,
+      "levies_before": 625,
+      "levies_after": 625,
+      "population_total_before": 100,
+      "population_total_after": 100,
+      "military_young_adults_after": 6,
+      "military_older_adults_after": 0,
+      "civilian_young_adults_after": 34,
+      "civilian_older_adults_after": 25,
+      "accounting": "one locally funded six-adult first-support packet; total population conserved"
+    },
+    "special_aawc_war_camps_i": {
+      "construction": "built through normal Tribal holding controls; completed 15th of Fourth Moon, 9 A.D.",
+      "configured_young_training_multiplier": 1.10,
+      "configured_older_training_multiplier": 1.06,
+      "configured_young_capacity": "11%",
+      "configured_older_capacity": "5%",
+      "population_total": 133,
+      "underlying_young_adults": 64,
+      "underlying_older_adults": 26,
+      "ui_civilian_young_adults": 58,
+      "ui_civilian_older_adults": 26,
+      "ui_military_young_adults": 6,
+      "ui_military_older_adults": 0,
+      "rounded_support_capacity": "floor(64*0.11) + floor(26*0.05) = 7 + 1 = 8 adults",
+      "next_packet_cost": "6 adults",
+      "result": "regiment remained 1/100 because 6 existing military adults plus another indivisible six-adult packet would exceed the eight-adult cap",
+      "interpretation": "rate and capacity are independent; War Camps improved both configured channels but did not override packet granularity or build a reserve"
+    }
+  },
+  "station_lifecycle_observation": {
+    "noncombat_attrition": "Fail-closed and did not qualify as replenishment evidence",
+    "station_displacement": "A second regiment occupied Rosby; the Light Footmen station cleared and its local six-adult support was returned/lost under the guarded lifecycle path",
+    "exact_restation": "After Light Footmen were restored as Rosby's exact station, the regiment advanced from 0/100 to 2/100 by 13th of Sixth Moon, 17 A.D.",
+    "cross_holding_borrowing_observed": false,
+    "free_vanilla_refill_observed": false,
+    "fresh_rosby_battle_replenishment_proved": false,
+    "reason_not_claimed": "The normal neighboring-adventurer raid required 450 prestige and could not be declared from the retained normal-play state; no debug resource, troop, or population injection was substituted.",
+    "positive_control_only": "The accepted Greygates 1.11.6.45 battle receipt remains a control, not proof of the Rosby battle path."
+  },
+  "ui_and_building_smoke": {
+    "military_row": "Population tab showed military young/older adults, a meaningful zero state, icons, and detailed rate/cap/blocking tooltips",
+    "barracks": "Barracks I was not offered to the Tribal holding",
+    "tribal_equivalent": "AAWC War Camps I was offered and constructible",
+    "purposeful_gates": "Archer Training Grounds I and Warrior Lodges I displayed Requires Barracks 1 and remained unavailable to the Tribal entry state"
+  },
+  "diagnosis": {
+    "first_actual_blocker": "Pre-colonization AGOT dummy cleanup of the custom Ruler Designer adventurer on 1.11.6.46",
+    "recruitment_result_on_1_11_6_60": "No stationed-local recruitment defect reproduced: exact-station baseline recruited one troop and charged six local young adults.",
+    "zero_before_station": "Intentional active-only condition",
+    "post_war_camps_stall_at_one": "Intentional capacity plus indivisible packet result, not an indefinite zero bug"
+  },
+  "computer_use_pattern": {
+    "goal": "Reproduce fresh Age of Silence Rosby recruitment through normal CK3 controls",
+    "preconditions": "Hash-pinned 1.11.6.60 installed in the MiniPC Test playset; AGOT -> AAWC -> Dependencies",
+    "procedure": [
+      "Create the only supported adventurer entrant through Ruler Designer",
+      "Settle Rosby through normal colonization",
+      "Observe the unstationed population ledger",
+      "Purchase ordinary Light Footmen and station them in Rosby",
+      "Advance across the monthly production window and compare regiment, levy, and population values",
+      "Construct the special AAWC War Camps I chain and compare rate, capacity, and rounded packet behavior"
+    ],
+    "observable_success": "0/100 to 1/100 with six local young adults moved to Military and no total-population or levy change"
+  },
+  "computer_use_trace": [
+    "Verified the game menu versions and Test-playset payload",
+    "Observed a fresh normal campaign survive startup, settle Rosby as a Tribe, and initialize population/monthly processing",
+    "Observed the Population-tab zero control and exact-station baseline debit/gain",
+    "Observed special-chain War Camps I construction and its detailed configured effects",
+    "Observed guarded station displacement and exact-restation recovery",
+    "Exited CK3 to desktop without an exit autosave and confirmed the process was closed"
+  ],
+  "ck3_closed_after_test": true
+}

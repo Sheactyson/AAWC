@@ -1,0 +1,44 @@
+{
+  "candidate": "1.11.6.55",
+  "date": "2026-11-30",
+  "loaded_stack": {
+    "ck3": "1.19.0.6 (Scribe)",
+    "agot": "0.5.2.1",
+    "aawc": "1.11.6.55 (hash-pinned installed descriptor; launcher cache displayed 1.11.6.51)",
+    "dependencies": "1.1.2",
+    "order": ["AGOT", "AAWC", "Dependencies"]
+  },
+  "game_rules": {
+    "shattered_realms": "Counties (AAWC Required)",
+    "governments": "All Tribal (AAWC Required)",
+    "baronies": "Default",
+    "cultures": "Default",
+    "faiths": "Default",
+    "landed_titles": "Default",
+    "development": "Default",
+    "ruin_wilderness_generation": "Age of Silence",
+    "lost_faith_culture": "Disabled",
+    "diagnostic_logging": "Summary",
+    "disposable_test_fixtures": "Disabled"
+  },
+  "normal_play_entry": {
+    "character": "rosby555 Tydwell",
+    "native_landless_title": "x_d_laamp_282",
+    "internal_character_id": 35141,
+    "result": "Game Over on the opening date; died in sleep at age 25; 7899-7899; 0 days"
+  },
+  "runtime_evidence": {
+    "after_lobby_flow_timestamp": "20:44:59",
+    "age_of_silence_player_setup_reached": false,
+    "lineage_safe_success_message_present": false,
+    "source_order": [
+      "aawc_1104_lineage_safe_landless_setup",
+      "aawc_1101_final_generated_ruler_equalization",
+      "aawc_1104_age_of_silence_player_setup"
+    ],
+    "conclusion": "The .55 hook order is correct, but the protection mark remained nested under is_landless_adventurer. That transient predicate was false before cleanup, so the selected player was never marked even though CK3 later rendered the native x_d_laamp_282 title."
+  },
+  "classified_blocker": "Protection identity was incorrectly gated by a transient after-lobby landless-adventurer predicate",
+  "ck3_closed_after_test": true,
+  "published": false
+}

@@ -17,6 +17,8 @@ TOOLTIPS = MOD / "localization" / "replace" / "english" / "zzzz_aawc_population_
 POPULATION_GUI = MOD / "gui" / "window_county_view.gui"
 POPULATION_LOCALIZATION = MOD / "localization" / "english" / "aawc_population_l_english.yml"
 MASTER = ROOT / "docs" / "AGOT_Alternate_World_Compatch_Documentation_Master.md"
+STARTUP_RESET = MOD / "common" / "scripted_effects" / "zzzz_aawc_1101_character_reset_effects.txt"
+STARTUP_ONACTION = MOD / "common" / "on_action" / "agot_on_actions" / "agot_game_start.txt"
 
 
 def read(path: Path) -> str:
@@ -54,11 +56,62 @@ class Stage6LocalMaaTests(unittest.TestCase):
         cls.population_gui = read(POPULATION_GUI)
         cls.population_localization = read(POPULATION_LOCALIZATION)
         cls.master = read(MASTER)
+        cls.startup_reset = read(STARTUP_RESET)
+        cls.startup_onaction = read(STARTUP_ONACTION)
 
     def test_files_have_balanced_braces(self) -> None:
-        for path in (LOCAL, FIXTURE, DECISIONS):
+        for path in (LOCAL, FIXTURE, DECISIONS, STARTUP_RESET, STARTUP_ONACTION):
             text = read(path)
             self.assertEqual(text.count("{"), text.count("}"), path)
+
+    def test_age_of_silence_player_survives_unlanded_startup_cleanup(self) -> None:
+        premark = block(self.startup_onaction, "aawc_1104_lineage_safe_landless_setup")
+        self.assertIn(
+            "add_character_flag = aawc_1101_after_lobby_player_protected",
+            premark,
+        )
+        self.assertIn(
+            "remove_list_global_variable = { name = hc_dummies target = this }",
+            premark,
+        )
+        self.assertLess(
+            premark.index(
+                "add_character_flag = aawc_1101_after_lobby_player_protected"
+            ),
+            premark.index("limit = { is_landless_adventurer = yes }"),
+        )
+        after_lobby = block(self.startup_onaction, "on_game_start_after_lobby")
+        self.assertLess(
+            after_lobby.index("aawc_1104_lineage_safe_landless_setup"),
+            after_lobby.index("agot_on_game_start_after_lobby"),
+        )
+        self.assertLess(
+            after_lobby.index("agot_on_game_start_after_lobby"),
+            after_lobby.index("aawc_1101_final_generated_ruler_equalization"),
+        )
+        agot_after_lobby = block(
+            self.startup_onaction, "agot_on_game_start_after_lobby"
+        )
+        self.assertIn("has_game_rule = aawc_age_of_silence", agot_after_lobby)
+        self.assertIn("variable = hc_dummies", agot_after_lobby)
+        self.assertIn("is_alive = yes", agot_after_lobby)
+        self.assertIn("is_from_ruler_designer = no", agot_after_lobby)
+        self.assertIn(
+            "AAWC filtered AGOT house-customizer dummy cleanup for Age of Silence",
+            agot_after_lobby,
+        )
+        cleanup = block(self.startup_reset, "aawc_1101_final_generated_ruler_equalization_effect")
+        self.assertGreaterEqual(
+            cleanup.count(
+                "NOT = { has_character_flag = aawc_1101_after_lobby_player_protected }"
+            ),
+            4,
+        )
+        self.assertNotRegex(
+            cleanup,
+            r"change_global_variable\s*=\s*\{\s*name\s*=\s*aawc_1101_final_unlanded_removed",
+        )
+        self.assertNotIn("death = { death_reason = death_disappearance }", cleanup)
 
     def test_slice_is_light_footmen_only_at_documented_cost(self) -> None:
         self.assertIn("is_maa_type = light_footmen", self.local)

@@ -1,0 +1,45 @@
+{
+  "candidate": "1.11.6.54",
+  "date": "2026-11-30",
+  "loaded_stack": {
+    "ck3": "1.19.0.6 (Scribe)",
+    "agot": "0.5.2.1",
+    "aawc": "1.11.6.54 (hash-pinned installed descriptor; launcher cache displayed 1.11.6.51)",
+    "dependencies": "1.1.2",
+    "order": ["AGOT", "AAWC", "Dependencies"]
+  },
+  "game_rules": {
+    "shattered_realms": "Counties (AAWC Required)",
+    "governments": "All Tribal (AAWC Required)",
+    "baronies": "Default",
+    "cultures": "Default",
+    "faiths": "Default",
+    "landed_titles": "Default",
+    "development": "Default",
+    "ruin_wilderness_generation": "Age of Silence",
+    "lost_faith_culture": "Disabled",
+    "diagnostic_logging": "Summary",
+    "disposable_test_fixtures": "Disabled"
+  },
+  "normal_play_entry": {
+    "character": "rosby54 Eudane",
+    "native_landless_title": "x_d_laamp_282",
+    "internal_character_id": 35189,
+    "result": "Game Over on the opening date; died in sleep at age 25; 7899-7899; 0 days"
+  },
+  "runtime_evidence": {
+    "playable_assignment_log": "multiplayer.log",
+    "playable_assignment_timestamp": "20:32:35",
+    "after_lobby_flow_timestamp": "20:32:39",
+    "age_of_silence_player_setup_reached": false,
+    "actual_source_order": [
+      "aawc_1101_final_generated_ruler_equalization",
+      "aawc_1104_lineage_safe_landless_setup",
+      "aawc_1104_age_of_silence_player_setup"
+    ],
+    "conclusion": "The .54 protection mark and guards were both present, but cleanup ran before the mark hook. The player flag therefore did not exist during the destructive final cleanup."
+  },
+  "classified_blocker": "After-lobby on-action order: destructive final cleanup precedes player protection and Age of Silence relocation",
+  "ck3_closed_after_test": true,
+  "published": false
+}
