@@ -1,5 +1,20 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.74 publication-preparation receipt (2026-12-05)
+
+The finalized `1.11.6.74` candidate is publication-ready from this authoritative
+checkout. Preflight confirmed branch `1.11` tracks `origin/1.11`, with remote
+`https://github.com/Sheactyson/AAWC.git`, a clean index, and no unrelated
+working-tree paths outside the approved 56-path candidate allowlist. The release
+archive is `release/AGOT_Alternate_World_Compatch_1.11.6.74.zip`, contains 508
+entries, and has SHA-256
+`E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`.
+The superseded `.61` archive and manifest deletions are intentional
+candidate-release hygiene; their `.74` replacements are retained. Publication
+preparation also removed only trailing whitespace from the changed defines and
+military-window lines. No candidate gameplay content or release artifact was
+otherwise changed by this preparation step.
+
 ## 1.11.6.74 holding-visibility live receipt (2026-12-05)
 
 The holding-compatible construction-list payload introduced in `.72` remains
