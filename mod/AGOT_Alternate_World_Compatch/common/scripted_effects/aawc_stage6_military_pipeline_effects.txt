@@ -1,0 +1,341 @@
+# AAWC 1.11.6.63 holding military pipeline.
+#
+# Persistent states are province-local and remain members of their parent age
+# cohorts and the existing military overlay:
+#   civilian -> Recruit -> Reserve -> Active (exact regiment slot)
+# Fractional monthly credits roll forward. Caps and base rates are populated by
+# aawc_s6_main_holding_refresh_pipeline_effect; no main building means no flow.
+
+# Province scope. Main-line definitions are the sole source of baseline caps
+# and rates. The zero initialization is a fail-closed state, not a fallback.
+aawc_s6_main_holding_refresh_pipeline_effect = {
+	set_variable = { name = aawc_s6_recruit_cap_pct value = 0 }
+	set_variable = { name = aawc_s6_reserve_cap_pct value = 0 }
+	set_variable = { name = aawc_s6_active_cap_pct value = 0 }
+	set_variable = { name = aawc_s6_recruit_conversion_pct value = 0 }
+	set_variable = { name = aawc_s6_reserve_conversion_pct value = 0 }
+	set_variable = { name = aawc_s6_active_conversion_pct value = 0 }
+	if = {
+		limit = { OR = {
+			has_building = castle_01 has_building = castle_02 has_building = castle_03 has_building = castle_04 has_building = castle_05
+			has_building = tribe_01 has_building = tribe_02
+			has_building = city_01 has_building = city_02 has_building = city_03 has_building = city_04 has_building = city_05
+			has_building = temple_01 has_building = temple_02 has_building = temple_03 has_building = temple_04
+			has_building = temple_citadel_01 has_building = temple_citadel_02 has_building = temple_citadel_03 has_building = temple_citadel_04
+		} }
+		set_variable = { name = aawc_s6_recruit_cap_pct value = 5 }
+		set_variable = { name = aawc_s6_reserve_cap_pct value = 5 }
+		set_variable = { name = aawc_s6_active_cap_pct value = 5 }
+		set_variable = { name = aawc_s6_recruit_conversion_pct value = 2 }
+		set_variable = { name = aawc_s6_reserve_conversion_pct value = 20 }
+		set_variable = { name = aawc_s6_active_conversion_pct value = 20 }
+	}
+}
+
+# Province scope. Materialize every persistent holding ledger once.
+aawc_s6_pipeline_ensure_ledgers_effect = {
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_credit } } set_variable = { name = aawc_s6_recruit_credit value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_credit } } set_variable = { name = aawc_s6_reserve_credit value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_active_credit } } set_variable = { name = aawc_s6_active_credit value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_total } } set_variable = { name = aawc_s6_recruit_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_total } } set_variable = { name = aawc_s6_reserve_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_active_total } } set_variable = { name = aawc_s6_active_total value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_pipeline_months } } set_variable = { name = aawc_s6_pipeline_months value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_15_19 } } set_variable = { name = aawc_s6_recruit_age_15_19 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_20_24 } } set_variable = { name = aawc_s6_recruit_age_20_24 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_25_29 } } set_variable = { name = aawc_s6_recruit_age_25_29 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_30_34 } } set_variable = { name = aawc_s6_recruit_age_30_34 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_35_39 } } set_variable = { name = aawc_s6_recruit_age_35_39 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_40_44 } } set_variable = { name = aawc_s6_recruit_age_40_44 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_45_49 } } set_variable = { name = aawc_s6_recruit_age_45_49 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_50_54 } } set_variable = { name = aawc_s6_recruit_age_50_54 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_recruit_age_55_59 } } set_variable = { name = aawc_s6_recruit_age_55_59 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_15_19 } } set_variable = { name = aawc_s6_reserve_age_15_19 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_20_24 } } set_variable = { name = aawc_s6_reserve_age_20_24 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_25_29 } } set_variable = { name = aawc_s6_reserve_age_25_29 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_30_34 } } set_variable = { name = aawc_s6_reserve_age_30_34 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_35_39 } } set_variable = { name = aawc_s6_reserve_age_35_39 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_40_44 } } set_variable = { name = aawc_s6_reserve_age_40_44 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_45_49 } } set_variable = { name = aawc_s6_reserve_age_45_49 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_50_54 } } set_variable = { name = aawc_s6_reserve_age_50_54 value = 0 } }
+	if = { limit = { NOT = { has_variable = aawc_s6_reserve_age_55_59 } } set_variable = { name = aawc_s6_reserve_age_55_59 value = 0 } }
+}
+
+# Province scope. Classify at most one civilian from a named young-adult band.
+aawc_s6_pipeline_recruit_band_effect = {
+	if = {
+		limit = { var:aawc_s6_pipeline_work > 0 }
+		set_variable = { name = aawc_s6_pipeline_available value = var:$BAND$ }
+		change_variable = { name = aawc_s6_pipeline_available add = { value = var:$MILITARY$ multiply = -1 } }
+		if = { limit = { has_variable = $RESERVED$ } change_variable = { name = aawc_s6_pipeline_available add = { value = var:$RESERVED$ multiply = -1 } } }
+		set_variable = { name = aawc_s6_pipeline_available value = { value = var:aawc_s6_pipeline_available min = 0 floor = yes } }
+		if = {
+			limit = { var:aawc_s6_pipeline_available >= 1 }
+			aawc_reforging_cohort_classify_military_effect = { BAND = $BAND$ MILITARY = $MILITARY$ AMOUNT = 1 }
+			if = { limit = { has_variable = aawc_s6_recruit_age_$AGE$ var:aawc_s6_recruit_age_$AGE$ > 0 } change_variable = { name = aawc_s6_recruit_age_$AGE$ add = 1 } }
+			else = { set_variable = { name = aawc_s6_recruit_age_$AGE$ value = 1 } }
+			set_variable = { name = aawc_s6_pipeline_work value = 0 }
+			set_variable = { name = aawc_s6_pipeline_committed value = 1 }
+		}
+		remove_variable = aawc_s6_pipeline_available
+	}
+}
+
+aawc_s6_pipeline_attempt_recruit_effect = {
+	if = {
+		limit = { var:aawc_s6_recruit_credit >= 1 var:aawc_s6_recruit_total < var:aawc_s6_recruit_cap }
+		set_variable = { name = aawc_s6_pipeline_work value = 1 }
+		set_variable = { name = aawc_s6_pipeline_committed value = 0 }
+		aawc_s6_pipeline_recruit_band_effect = { AGE = 20_24 BAND = aawc_reforging_cohort_age_20_24 MILITARY = aawc_reforging_military_age_20_24 RESERVED = aawc_stage4_reserved_age_20_24 }
+		aawc_s6_pipeline_recruit_band_effect = { AGE = 25_29 BAND = aawc_reforging_cohort_age_25_29 MILITARY = aawc_reforging_military_age_25_29 RESERVED = aawc_stage4_reserved_age_25_29 }
+		aawc_s6_pipeline_recruit_band_effect = { AGE = 30_34 BAND = aawc_reforging_cohort_age_30_34 MILITARY = aawc_reforging_military_age_30_34 RESERVED = aawc_stage4_reserved_age_30_34 }
+		aawc_s6_pipeline_recruit_band_effect = { AGE = 35_39 BAND = aawc_reforging_cohort_age_35_39 MILITARY = aawc_reforging_military_age_35_39 RESERVED = aawc_stage4_reserved_age_35_39 }
+		aawc_s6_pipeline_recruit_band_effect = { AGE = 15_19 BAND = aawc_reforging_cohort_age_15_19 MILITARY = aawc_reforging_military_age_15_19 RESERVED = aawc_stage4_reserved_age_15_19 }
+		if = { limit = { var:aawc_s6_pipeline_committed = 1 }
+			change_variable = { name = aawc_s6_recruit_credit add = -1 }
+			change_variable = { name = aawc_s6_recruit_total add = 1 }
+		}
+		remove_variable = aawc_s6_pipeline_work
+		remove_variable = aawc_s6_pipeline_committed
+	}
+}
+
+# Province scope. Move one Recruit to Reserve without changing population or
+# the military overlay: this is training/equipment, not new recruitment.
+aawc_s6_pipeline_reserve_band_effect = {
+	if = { limit = { var:aawc_s6_pipeline_work > 0 has_variable = aawc_s6_recruit_age_$AGE$ var:aawc_s6_recruit_age_$AGE$ > 0 }
+		change_variable = { name = aawc_s6_recruit_age_$AGE$ add = -1 }
+		if = { limit = { has_variable = aawc_s6_reserve_age_$AGE$ var:aawc_s6_reserve_age_$AGE$ > 0 } change_variable = { name = aawc_s6_reserve_age_$AGE$ add = 1 } }
+		else = { set_variable = { name = aawc_s6_reserve_age_$AGE$ value = 1 } }
+		set_variable = { name = aawc_s6_pipeline_work value = 0 }
+		set_variable = { name = aawc_s6_pipeline_committed value = 1 }
+	}
+}
+
+aawc_s6_pipeline_attempt_reserve_effect = {
+	if = { limit = { var:aawc_s6_reserve_credit >= 1 var:aawc_s6_recruit_total > 0 var:aawc_s6_reserve_total < var:aawc_s6_reserve_cap }
+		set_variable = { name = aawc_s6_pipeline_work value = 1 }
+		set_variable = { name = aawc_s6_pipeline_committed value = 0 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 20_24 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 25_29 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 30_34 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 35_39 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 15_19 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 40_44 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 45_49 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 50_54 }
+		aawc_s6_pipeline_reserve_band_effect = { AGE = 55_59 }
+		if = { limit = { var:aawc_s6_pipeline_committed = 1 }
+			change_variable = { name = aawc_s6_reserve_credit add = -1 }
+			change_variable = { name = aawc_s6_recruit_total add = -1 }
+			change_variable = { name = aawc_s6_reserve_total add = 1 }
+		}
+		remove_variable = aawc_s6_pipeline_work
+		remove_variable = aawc_s6_pipeline_committed
+	}
+}
+
+# Province scope. The unstationed portion: intake and reserve training run for
+# every directly owned populated holding, irrespective of regiment state.
+aawc_s6_pipeline_monthly_holding_effect = {
+	aawc_reforging_cohort_ensure_production_ledger_effect = yes
+	aawc_s6_pipeline_ensure_ledgers_effect = yes
+	aawc_s6_building_refresh_channels_effect = yes
+	if = { limit = { var:aawc_s6_recruit_cap_pct > 0 }
+		change_variable = { name = aawc_s6_pipeline_months add = 1 }
+		set_variable = { name = aawc_s6_recruit_cap value = aawc_reforging_ui_young_adults }
+		change_variable = { name = aawc_s6_recruit_cap multiply = { value = var:aawc_s6_recruit_cap_pct multiply = 0.01 } }
+		set_variable = { name = aawc_s6_recruit_cap value = { value = var:aawc_s6_recruit_cap min = 0 floor = yes } }
+		set_variable = { name = aawc_s6_pipeline_all_adults value = aawc_reforging_ui_young_adults }
+		change_variable = { name = aawc_s6_pipeline_all_adults add = aawc_reforging_ui_older_adults }
+		set_variable = { name = aawc_s6_reserve_cap value = var:aawc_s6_pipeline_all_adults }
+		change_variable = { name = aawc_s6_reserve_cap multiply = { value = var:aawc_s6_reserve_cap_pct multiply = 0.01 } }
+		set_variable = { name = aawc_s6_reserve_cap value = { value = var:aawc_s6_reserve_cap min = 0 floor = yes } }
+
+		set_variable = { name = aawc_s6_pipeline_credit_add value = aawc_reforging_ui_young_adults }
+		change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_recruit_conversion_pct multiply = 0.01 } }
+		change_variable = { name = aawc_s6_recruit_credit add = var:aawc_s6_pipeline_credit_add }
+		set_variable = { name = aawc_s6_recruit_credit value = { value = var:aawc_s6_recruit_credit min = 0 max = 20 } }
+		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
+		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
+		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
+		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
+		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
+
+		set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_recruit_total }
+		change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_reserve_conversion_pct multiply = 0.01 } }
+		change_variable = { name = aawc_s6_reserve_credit add = var:aawc_s6_pipeline_credit_add }
+		set_variable = { name = aawc_s6_reserve_credit value = { value = var:aawc_s6_reserve_credit min = 0 max = 20 } }
+		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
+		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
+		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
+		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
+		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
+
+		aawc_reforging_cohort_reconcile_effect = yes
+		aawc_reforging_cohort_refresh_mirrors_effect = yes
+		aawc_reforging_cohort_sync_legacy_population_effect = yes
+		remove_variable = aawc_s6_pipeline_credit_add
+		remove_variable = aawc_s6_pipeline_all_adults
+		remove_variable = aawc_s6_recruit_cap
+		remove_variable = aawc_s6_reserve_cap
+	}
+}
+
+# Province scope. Transfer one Reserve adult to the exact active slot. The
+# military overlay is unchanged; only readiness state and slot allocation move.
+aawc_s6_pipeline_active_band_effect = {
+	if = { limit = { var:aawc_s6_pipeline_work > 0 has_variable = aawc_s6_reserve_age_$AGE$ var:aawc_s6_reserve_age_$AGE$ > 0 }
+		change_variable = { name = aawc_s6_reserve_age_$AGE$ add = -1 }
+		scope:aawc_s6_local_owner = {
+			if = { limit = { has_variable = aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ var:aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ > 0 } change_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ add = 1 } }
+			else = { set_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_age_$AGE$ value = 1 } }
+			if = { limit = { has_variable = aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc var:aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc > 0 } change_variable = { name = aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc add = 1 } }
+			else = { set_variable = { name = aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc value = 1 } }
+		}
+		set_variable = { name = aawc_s6_pipeline_work value = 0 }
+		set_variable = { name = aawc_s6_pipeline_committed value = 1 }
+	}
+}
+
+aawc_s6_pipeline_attempt_active_effect = {
+	if = { limit = {
+		var:aawc_s6_active_credit >= 1 var:aawc_s6_reserve_total > 0 var:aawc_s6_active_total < var:aawc_s6_active_cap
+		scope:aawc_s6_local_current = { is_raised = no }
+	} 
+		set_variable = { name = aawc_s6_pipeline_work value = 1 }
+		set_variable = { name = aawc_s6_pipeline_committed value = 0 }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 20_24 BUCKET = young }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 25_29 BUCKET = young }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 30_34 BUCKET = young }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 35_39 BUCKET = young }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 15_19 BUCKET = young }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 40_44 BUCKET = older }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 45_49 BUCKET = older }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 50_54 BUCKET = older }
+		aawc_s6_pipeline_active_band_effect = { SLOT = $SLOT$ AGE = 55_59 BUCKET = older }
+		if = { limit = { var:aawc_s6_pipeline_committed = 1 }
+			change_variable = { name = aawc_s6_active_credit add = -1 }
+			change_variable = { name = aawc_s6_reserve_total add = -1 }
+			change_variable = { name = aawc_s6_active_total add = 1 }
+		}
+		remove_variable = aawc_s6_pipeline_work
+		remove_variable = aawc_s6_pipeline_committed
+	}
+}
+
+# Province scope. Materialize one native Light Footman only after six Active
+# adults have accumulated in this exact slot. This no longer drives intake.
+aawc_s6_pipeline_add_supported_troop_effect = {
+	if = { limit = {
+		scope:aawc_s6_local_owner.var:aawc_s6_pipeline_slot_target > scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+		scope:aawc_s6_local_current.maa_current_troops_count = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+		scope:aawc_s6_local_current.maa_current_troops_count < scope:aawc_s6_local_current.maa_max_troops_count
+		scope:aawc_s6_local_current = { is_raised = no }
+	}
+		scope:aawc_s6_local_owner = {
+			change_variable = { name = aawc_s6_local_slot_$SLOT$_supported_troops add = 1 }
+			change_variable = { name = aawc_s6_local_total_charged_soldiers add = 1 }
+			change_variable = { name = aawc_s6_local_total_classified_adults add = 6 }
+		}
+		scope:aawc_s6_local_current = { change_maa_troops_count = 1 }
+	}
+}
+
+# Province scope at an already identity-matched exact station.
+aawc_s6_pipeline_stationed_slot_effect = {
+	aawc_s6_pipeline_ensure_ledgers_effect = yes
+	aawc_s6_building_refresh_channels_effect = yes
+	# Remove any native/free increase before population-backed work.
+	scope:aawc_s6_local_owner = {
+		set_variable = { name = aawc_s6_pipeline_uncharged value = scope:aawc_s6_local_current.maa_current_troops_count }
+		change_variable = { name = aawc_s6_pipeline_uncharged add = { value = var:aawc_s6_local_slot_$SLOT$_supported_troops multiply = -1 } }
+	}
+	if = { limit = { scope:aawc_s6_local_owner.var:aawc_s6_pipeline_uncharged > 0 }
+		scope:aawc_s6_local_current = { change_maa_troops_count = { value = scope:aawc_s6_local_owner.var:aawc_s6_pipeline_uncharged multiply = -1 } }
+	}
+	else_if = { limit = {
+		scope:aawc_s6_local_owner.var:aawc_s6_pipeline_uncharged < 0
+		scope:aawc_s6_local_current = { is_raised = no }
+	}
+		scope:aawc_s6_local_owner = {
+			save_scope_as = aawc_s6_casualty_owner
+			aawc_s6_casualty_ensure_owner_effect = yes
+			set_variable = { name = aawc_s6_local_detected_loss value = var:aawc_s6_local_slot_$SLOT$_supported_troops }
+			change_variable = { name = aawc_s6_local_detected_loss add = { value = scope:aawc_s6_local_current.maa_current_troops_count multiply = -1 } }
+			set_variable = { name = aawc_s6_casualty_required_adults value = var:aawc_s6_local_detected_loss }
+			change_variable = { name = aawc_s6_casualty_required_adults multiply = var:aawc_s6_local_slot_$SLOT$_support_cost }
+		}
+		aawc_s6_casualty_reconcile_exact_slot_loss_effect = { SLOT = $SLOT$ }
+		scope:aawc_s6_local_owner = {
+			remove_variable = aawc_s6_local_detected_loss
+			remove_variable = aawc_s6_casualty_required_adults
+		}
+	}
+	if = { limit = {
+		var:aawc_s6_active_cap_pct > 0
+		scope:aawc_s6_local_current.maa_current_troops_count = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
+		scope:aawc_s6_local_current = { is_raised = no }
+		scope:aawc_s6_local_owner = { NOT = { has_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse } }
+	}
+		set_variable = { name = aawc_s6_pipeline_all_adults value = aawc_reforging_ui_young_adults }
+		change_variable = { name = aawc_s6_pipeline_all_adults add = aawc_reforging_ui_older_adults }
+		set_variable = { name = aawc_s6_active_cap value = var:aawc_s6_pipeline_all_adults }
+		change_variable = { name = aawc_s6_active_cap multiply = { value = var:aawc_s6_active_cap_pct multiply = 0.01 } }
+		set_variable = { name = aawc_s6_active_cap value = { value = var:aawc_s6_active_cap min = 0 floor = yes } }
+		if = { limit = { NOT = { has_variable = aawc_s6_active_credit_recent } }
+			set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_reserve_total }
+			change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_active_conversion_pct multiply = 0.01 } }
+			change_variable = { name = aawc_s6_active_credit add = var:aawc_s6_pipeline_credit_add }
+			set_variable = { name = aawc_s6_active_credit value = { value = var:aawc_s6_active_credit min = 0 max = 20 } }
+			set_variable = { name = aawc_s6_active_credit_recent value = 1 days = 27 }
+		}
+		aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ } aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ } aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ } aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ } aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ } aawc_s6_pipeline_attempt_active_effect = { SLOT = $SLOT$ }
+
+		scope:aawc_s6_local_owner = {
+			set_variable = { name = aawc_s6_pipeline_slot_target value = var:aawc_s6_local_slot_$SLOT$_young_alloc }
+			change_variable = { name = aawc_s6_pipeline_slot_target add = var:aawc_s6_local_slot_$SLOT$_older_alloc }
+			change_variable = { name = aawc_s6_pipeline_slot_target divide = 6 }
+			set_variable = { name = aawc_s6_pipeline_slot_target value = { value = var:aawc_s6_pipeline_slot_target min = 0 floor = yes } }
+		}
+		aawc_s6_pipeline_add_supported_troop_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_add_supported_troop_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_add_supported_troop_effect = { SLOT = $SLOT$ }
+		aawc_s6_pipeline_add_supported_troop_effect = { SLOT = $SLOT$ }
+		scope:aawc_s6_local_owner = { remove_variable = aawc_s6_pipeline_slot_target }
+		remove_variable = aawc_s6_pipeline_credit_add
+		remove_variable = aawc_s6_pipeline_all_adults
+		remove_variable = aawc_s6_active_cap
+	}
+	scope:aawc_s6_local_owner = {
+		remove_variable = aawc_s6_pipeline_uncharged
+		remove_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse
+	}
+}
+
+# Province scope. Keep non-active readiness ledgers aligned with cohort aging.
+aawc_s6_pipeline_age_state_effect = {
+	if = {
+		limit = {
+			var:aawc_s6_age_remaining > 0
+			has_variable = aawc_s6_$STATE$_age_$FROM$
+			var:aawc_s6_$STATE$_age_$FROM$ > 0
+		}
+		set_variable = { name = aawc_s6_pipeline_age_take value = var:aawc_s6_age_remaining }
+		if = { limit = { var:aawc_s6_pipeline_age_take > var:aawc_s6_$STATE$_age_$FROM$ }
+			set_variable = { name = aawc_s6_pipeline_age_take value = var:aawc_s6_$STATE$_age_$FROM$ }
+		}
+		set_variable = { name = aawc_s6_pipeline_age_take value = { value = var:aawc_s6_pipeline_age_take min = 0 floor = yes } }
+		if = { limit = { var:aawc_s6_pipeline_age_take > 0 }
+			change_variable = { name = aawc_s6_$STATE$_age_$FROM$ add = { value = var:aawc_s6_pipeline_age_take multiply = -1 } }
+			if = { limit = { has_variable = aawc_s6_$STATE$_age_$TO$ var:aawc_s6_$STATE$_age_$TO$ > 0 } change_variable = { name = aawc_s6_$STATE$_age_$TO$ add = var:aawc_s6_pipeline_age_take } }
+			else = { set_variable = { name = aawc_s6_$STATE$_age_$TO$ value = var:aawc_s6_pipeline_age_take } }
+			change_variable = { name = aawc_s6_age_remaining add = { value = var:aawc_s6_pipeline_age_take multiply = -1 } }
+		}
+		remove_variable = aawc_s6_pipeline_age_take
+	}
+}

@@ -1,0 +1,35 @@
+{
+  "candidate": "1.11.6.74",
+  "ck3": "1.19.0.6",
+  "agot": "0.5.2.1",
+  "dependencies": "1.1.2",
+  "archive_sha256": "E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B",
+  "installed_parity": "508/508/508/508",
+  "focused_tests": "72/72",
+  "define_validation_error_count": 0,
+  "startup_attempts": [
+    {
+      "resolution": "2560x1440 windowed",
+      "window_observed": true,
+      "capture": "FrameArrived timed out",
+      "input": "timed out",
+      "campaign_loaded": false,
+      "shutdown": "explicitly closed after bounded attempt"
+    },
+    {
+      "resolution": "1280x720 windowed (temporary)",
+      "window_observed": true,
+      "capture": "FrameArrived timed out",
+      "input": "not attempted without a confirmed screen state",
+      "campaign_loaded": false,
+      "shutdown": "process ended during extended active load; no new crash directory or Windows application-error event"
+    }
+  ],
+  "settings_restored": "2560x1440 windowed",
+  "ck3_closed": true,
+  "raised_damaged_regiment": "NOT RUN",
+  "unraised_damaged_regiment": "NOT RUN",
+  "exact_local_aawc_replenishment": "NOT RUN",
+  "maintenance_split": "NOT RUN",
+  "result": "define repair and package verified; live regression blocked by unavailable CK3 frame/input transport"
+}

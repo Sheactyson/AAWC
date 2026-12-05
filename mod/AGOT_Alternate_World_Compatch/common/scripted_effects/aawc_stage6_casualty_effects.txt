@@ -71,9 +71,9 @@ aawc_s6_casualty_preflight_band_effect = {
 	}
 }
 
-# Province scope. Release one planned band. The parity carry makes the complete
-# six-adult packet exactly 50% civilian return / 50% death even when individual
-# band allocations are odd.
+# Province scope. Remove one planned Active band. The parity carry makes the
+# complete six-adult Light Footman loss exactly three Reserve survivors and
+# three deaths even when individual band allocations are odd.
 aawc_s6_casualty_commit_band_effect = {
 	if = {
 		limit = {
@@ -98,8 +98,17 @@ aawc_s6_casualty_commit_band_effect = {
 			set_variable = { name = aawc_s6_casualty_band_death value = var:aawc_s6_casualty_band_take }
 			change_variable = { name = aawc_s6_casualty_band_death add = { value = var:aawc_s6_casualty_band_return multiply = -1 } }
 
-			aawc_reforging_cohort_release_military_effect = { BAND = $BAND$ MILITARY = $MILITARY$ AMOUNT = var:aawc_s6_casualty_band_take }
+			# Only deaths leave the military overlay. The returned half remains in
+			# its parent cohort and changes readiness from Active to Reserve.
+			aawc_reforging_cohort_release_military_effect = { BAND = $BAND$ MILITARY = $MILITARY$ AMOUNT = var:aawc_s6_casualty_band_death }
 			aawc_reforging_cohort_death_effect = { BAND = $BAND$ AMOUNT = var:aawc_s6_casualty_band_death }
+			if = { limit = { has_variable = aawc_s6_reserve_age_$AGE$ var:aawc_s6_reserve_age_$AGE$ > 0 }
+				change_variable = { name = aawc_s6_reserve_age_$AGE$ add = var:aawc_s6_casualty_band_return }
+			}
+			else = { set_variable = { name = aawc_s6_reserve_age_$AGE$ value = var:aawc_s6_casualty_band_return } }
+			change_variable = { name = aawc_s6_reserve_total add = var:aawc_s6_casualty_band_return }
+			change_variable = { name = aawc_s6_active_total add = { value = var:aawc_s6_casualty_band_take multiply = -1 } }
+			set_variable = { name = aawc_s6_active_total value = { value = var:aawc_s6_active_total min = 0 floor = yes } }
 			scope:aawc_s6_casualty_owner = {
 				change_variable = { name = aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ add = { value = prev.var:aawc_s6_casualty_band_take multiply = -1 } }
 				change_variable = { name = aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc add = { value = prev.var:aawc_s6_casualty_band_take multiply = -1 } }
@@ -120,20 +129,91 @@ aawc_s6_casualty_commit_band_effect = {
 aawc_s6_casualty_commit_loss_effect = {
 	set_variable = { name = aawc_s6_casualty_remaining value = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_required_adults }
 	set_variable = { name = aawc_s6_casualty_half_carry value = 0 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 BUCKET = young BAND = aawc_reforging_cohort_age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 BUCKET = young BAND = aawc_reforging_cohort_age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 BUCKET = young BAND = aawc_reforging_cohort_age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 BUCKET = young BAND = aawc_reforging_cohort_age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 BUCKET = young BAND = aawc_reforging_cohort_age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 BUCKET = older BAND = aawc_reforging_cohort_age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 BUCKET = older BAND = aawc_reforging_cohort_age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 BUCKET = older BAND = aawc_reforging_cohort_age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
-	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 BUCKET = older BAND = aawc_reforging_cohort_age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 AGE = 15_19 BUCKET = young BAND = aawc_reforging_cohort_age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 AGE = 20_24 BUCKET = young BAND = aawc_reforging_cohort_age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 AGE = 25_29 BUCKET = young BAND = aawc_reforging_cohort_age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 AGE = 30_34 BUCKET = young BAND = aawc_reforging_cohort_age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 AGE = 35_39 BUCKET = young BAND = aawc_reforging_cohort_age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 AGE = 40_44 BUCKET = older BAND = aawc_reforging_cohort_age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 AGE = 45_49 BUCKET = older BAND = aawc_reforging_cohort_age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 AGE = 50_54 BUCKET = older BAND = aawc_reforging_cohort_age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
+	aawc_s6_casualty_commit_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 AGE = 55_59 BUCKET = older BAND = aawc_reforging_cohort_age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
 	aawc_reforging_cohort_reconcile_effect = yes
 	aawc_reforging_cohort_refresh_mirrors_effect = yes
 	aawc_reforging_cohort_sync_legacy_population_effect = yes
 	remove_variable = aawc_s6_casualty_remaining
 	remove_variable = aawc_s6_casualty_half_carry
+}
+
+# Province scope at an exact, unchanged station during the owner's monthly
+# regiment pass. CK3's delayed combat-end callback no longer retains enough
+# live Army/Combat membership to authorize a debit, so an unraised exact
+# regiment's first observed count drop is the authoritative bounded receipt.
+# The same allocation preflight and commit used by the combat estimator is
+# retained; only the endpoint source differs. The caller supplies the exact
+# regiment, station, owner, supported count, and per-troop loss count.
+aawc_s6_casualty_reconcile_exact_slot_loss_effect = {
+	set_variable = { name = aawc_s6_casualty_remaining value = scope:aawc_s6_casualty_owner.var:aawc_s6_casualty_required_adults }
+	set_variable = { name = aawc_s6_casualty_preflight_valid value = 1 }
+	set_variable = { name = aawc_s6_casualty_check_young value = 0 }
+	set_variable = { name = aawc_s6_casualty_check_older value = 0 }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 15_19 BUCKET = young }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 20_24 BUCKET = young }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 25_29 BUCKET = young }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 30_34 BUCKET = young }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 35_39 BUCKET = young }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 40_44 BUCKET = older }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 45_49 BUCKET = older }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 50_54 BUCKET = older }
+	aawc_s6_casualty_validate_ledger_band_effect = { SLOT = $SLOT$ AGE = 55_59 BUCKET = older }
+	if = {
+		limit = { OR = {
+			NOT = { var:aawc_s6_casualty_check_young = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_young_alloc }
+			NOT = { var:aawc_s6_casualty_check_older = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_older_alloc }
+		} }
+		set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+	}
+	change_variable = { name = aawc_s6_casualty_check_young add = var:aawc_s6_casualty_check_older }
+	set_variable = { name = aawc_s6_casualty_check_expected value = scope:aawc_s6_casualty_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops }
+	change_variable = { name = aawc_s6_casualty_check_expected multiply = 6 }
+	set_variable = { name = aawc_s6_casualty_check_ceiling value = var:aawc_s6_casualty_check_expected }
+	change_variable = { name = aawc_s6_casualty_check_ceiling add = 6 }
+	if = {
+		limit = { OR = {
+			var:aawc_s6_casualty_check_young < var:aawc_s6_casualty_check_expected
+			var:aawc_s6_casualty_check_young >= var:aawc_s6_casualty_check_ceiling
+		} }
+		set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 }
+	}
+	remove_variable = aawc_s6_casualty_check_young
+	remove_variable = aawc_s6_casualty_check_older
+	remove_variable = aawc_s6_casualty_check_expected
+	remove_variable = aawc_s6_casualty_check_ceiling
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
+	aawc_s6_casualty_preflight_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
+	if = { limit = { var:aawc_s6_casualty_remaining > 0 } set_variable = { name = aawc_s6_casualty_preflight_valid value = 0 } }
+	if = {
+		limit = { var:aawc_s6_casualty_preflight_valid = 1 }
+		aawc_s6_casualty_commit_loss_effect = { SLOT = $SLOT$ }
+		scope:aawc_s6_casualty_owner = {
+			change_variable = { name = aawc_s6_local_slot_$SLOT$_supported_troops add = { value = var:aawc_s6_local_detected_loss multiply = -1 } }
+			change_variable = { name = aawc_s6_casualty_estimated_losses_total add = var:aawc_s6_local_detected_loss }
+			change_variable = { name = aawc_s6_casualty_commits_total add = 1 }
+			set_variable = { name = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse value = 1 }
+		}
+	}
+	else = {
+		scope:aawc_s6_casualty_owner = { change_variable = { name = aawc_s6_casualty_rejections_total add = 1 } }
+	}
+	remove_variable = aawc_s6_casualty_remaining
+	remove_variable = aawc_s6_casualty_preflight_valid
 }
 
 # Character scope. Clear the active window after either commit or rejection and

@@ -1,0 +1,1293 @@
+{
+  "schema_version": 1,
+  "purpose": "Effective source evidence; gate dispositions require separate authored review.",
+  "load_order": [
+    "CK3",
+    "AGOT",
+    "dependencies/AAWC_Dependencies_Modpack",
+    "mod/AGOT_Alternate_World_Compatch"
+  ],
+  "innovations": {
+    "amethyst_empress_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @amethyst_empress_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "anayana_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @anayana_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "aquan_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @aquan_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "baelor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @baelor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "bakkalon_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @bakkalon_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "chatana_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @chatana_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "dhosu_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @dhosu_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "drownedgod_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @drownedgod_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "drunken_god_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @drunken_god_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "father_of_waters_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @father_of_waters_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "fp3_innovation_fritware": {
+      "era": "culture_era_late_medieval",
+      "flags": [],
+      "source": "CK3/common/culture/innovations/00_fp3_innovations.txt",
+      "source_sha256": "9e2792b99b4315665017005f1e6128a4cff6ff0c1728cea146644698e2e7657c",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @misc_inventions\n\n\t potential = {\n\t \thas_fp3_dlc_trigger = yes\n\t \thas_innovation = fp3_innovation_fritware\n\t }\n\n\tcharacter_modifier = {\n\t\tdomain_tax_mult = 0.05\n\t}\n\n\tcustom = fp3_innovation_fritware_tooltip\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "fp3_innovation_mural_sextant": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "CK3/common/culture/innovations/00_fp3_innovations.txt",
+      "source_sha256": "9e2792b99b4315665017005f1e6128a4cff6ff0c1728cea146644698e2e7657c",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @misc_inventions\n\n\t potential = {\n\t \thas_fp3_dlc_trigger = yes\n\t \thas_innovation = fp3_innovation_mural_sextant\n\t }\n\n\tcharacter_modifier = {\n\t\tmonthly_learning_lifestyle_xp_gain_mult = 0.05\n\t\tcharacter_capital_county_monthly_development_growth_add = 0.2\n\t\tcharacter_capital_monthly_county_fertility_growth_add = 0.2\n\t}\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "gelenei_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @gelenei_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "hooded_wayfarer_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @hooded_wayfarer_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "hulabhar_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @hulabhar_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "innovation_advanced_bowmaking": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_military\n\tculture_era = culture_era_high_medieval\n\ticon = @advanced_bowmaking\n\n\tcustom = unlock_maa_crossbowmen\n\tunlock_building = workshops_01\n\t\n\t\n\t\n\t\n\n\tcustom = eligible_accolade_crossbower_attribute\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_agot_anti_dragon_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_maa_scorpions\n\tcustom = unlock_scorpion_defenses\n\tcustom = unlock_anti_dragon_workshop_bonuses\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_crownlands_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_crownlands_spears\n\n\tregion = world_westeros_the_crownlands\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_dorne_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_dornish_crossbows\n\n\tregion = world_westeros_dorne\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_free_companies": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regional",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_high_medieval_innovations.txt",
+      "source_sha256": "cbca9fb8ecc65f5d0881038b7a96d8ce119463561135448834e9cde402112633",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_high_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_westerosi_sellswords\n\n\tcharacter_modifier = {\n\t\tsame_culture_mercenary_hire_cost_mult = -0.25\n\t}\n\n\tculture_modifier = {\n\t\tmercenary_count_mult = 1\n\t}\n\n\tregion = world_essos_free_cities\n\n\tflag = global_regional\n\tflag = high_medieval_era_regular\n"
+    },
+    "innovation_agot_gavelkind": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @administration_3\n\n\tunlock_law = confederate_partition_succession_law\n\tunlock_law = partition_succession_law\n\tunlock_law = high_partition_succession_law\n\n\tcharacter_modifier = {\n\t\tdomain_limit = 1\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_agot_giants": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_tribal\n\ticon = @special_maa_02\n\n\tcustom = unlock_giants\n\n\tregion = world_westeros_beyond_the_wall\n\n\tflag = global_regional\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_agot_goldenheart_bowmen": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @weapons_and_armor_01\n\n\tpotential = {\n\t\thas_cultural_pillar = heritage_summer\n\t}\n\n\tcustom = unlock_goldenheart_bowmen\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_heraldry": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @raised_banner\n\n\tunlock_law = single_heir_succession_law\n\tunlock_law = single_heir_succession_law_youngest\n\tunlock_law = single_heir_dynasty_house\n\n\tcustom = more_courtly\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_landed_gentry": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @nobility_01\n\tregion = world_westeros_seven_kingdoms\n\n\tcustom = unlock_landed_knight_contract\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_mail": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @weapons_and_armor_02\n\n\tcustom = unlock_armored_footmen\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_marcher_longbows": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @weapons_and_armor_01\n\n\tregion = world_westeros_dornish_marches_andal\n\n\tcustom = unlock_marcher_longbowmen\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_northern_fighting": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_tribal\n\ticon = @special_maa_02\n\n\tcustom = unlock_northern_spears\n\n\tregion = world_westeros_the_north\n\n\tflag = global_regional\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_agot_professional_lances": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_late_medieval_innovations.txt",
+      "source_sha256": "c39f160060d36acfbf5647c7a22148d1966b4565dc3781031c4522d2a2833e0b",
+      "definition": "\n\tgroup = culture_group_military\n\tculture_era = culture_era_late_medieval\n\ticon = @knight\n\n\tmaa_upgrade = {\n\t\ttype = heavy_cavalry\n\t\tdamage = 4\n\t}\n\tmaa_upgrade = {\n\t\ttype = heavy_cavalry\n\t\tpursuit = 4\n\t}\n\tmaa_upgrade = {\n\t\ttype = light_cavalry\n\t\tdamage = 4\n\t}\n\tmaa_upgrade = {\n\t\ttype = light_cavalry\n\t\tpursuit = 4\n\t}\n\n\tcharacter_modifier = {\n\t\theavy_cavalry_maintenance_mult = -0.1\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n"
+    },
+    "innovation_agot_reach_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_reach_light_cavalry\n\n\tregion = world_westeros_the_reach_minus_dornish_marches\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_riverlands_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_riverlands_light_infantry\n\n\tregion = world_westeros_the_riverlands\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_rubies_and_iron": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @weapons_and_armor_01\n\n\tpotential = {\n\t\thas_cultural_pillar = heritage_hyrkoonan\n\t}\n\n\tcustom = unlock_ruby_spearwomen\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_siege_01": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @siege_weapons\n\n\tcustom = unlock_maa_battering_ram\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_agot_stepstone_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_stepstone_sailors\n\n\tregion = world_stepstones\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_stormlands_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_stormlands_heavy_infantry\n\n\tregion = world_westeros_the_stormlands_minus_dornish_marches\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_sword_bound": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @weapons_and_armor_01\n\n\tcustom = students_of_knighthood\n\tcustom = unlock_master_at_arms_court_position\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_agot_vale_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_vale_heavy_infantry\n\n\tregion = world_westeros_the_vale_mainland\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_agot_valyrian_knights": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regional",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_high_medieval_innovations.txt",
+      "source_sha256": "cbca9fb8ecc65f5d0881038b7a96d8ce119463561135448834e9cde402112633",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_high_medieval\n\ticon = @knight\n\n\tcustom = unlock_knights_of_the_dragon\n\n\tregion = world_westeros\n\tpotential = {\n\t\thas_cultural_pillar = heritage_valyrian\n\t}\n\n\tflag = global_regional\n\tflag = high_medieval_era_regular\n"
+    },
+    "innovation_agot_westerlands_fighting": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @special_maa_02\n\n\tcustom = unlock_westerlands_knights\n\n\tregion = world_westeros_the_westerlands\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_all_things": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/01_fp1_innovations.txt",
+      "source_sha256": "ca63cdf35d47665b3400ebe2097c998417b0193dff6d9932241903a65ba30992",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\t\n\t\n\tregion = world_westeros_beyond_the_wall\n\ticon = @raised_banner\n\n\tpotential = { has_fp1_dlc_trigger = yes }\n\n\tcustom = unlocks_authority_cooldown_breaking\n\tcustom = more_belligerents\n\tcharacter_modifier = { tribal_government_vassal_opinion = 5 }\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_arched_saddle": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @knight\n\n\tcustom = unlock_maa_armored_horsemen\n\tcustom = eligible_accolade_lancer_attribute\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_armilary_sphere": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @misc_inventions\n\n\tcharacter_modifier = {\n\t\tnaval_movement_speed_mult = 0.25\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_baliffs": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": " \n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @leadership_1\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tcounty_modifier = {\n\t\tbuilding_slot_add = 1\n\t}\n\n\tcharacter_modifier = {\n\t\ttax_slot_add  = 1\n\t}\n\tcustom = more_glory_hounds\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_bannus": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @raised_banner\n\n\tcustom = unlock_march_contract\n\tcustom = unlock_castellan_contract\n\n\tcharacter_modifier = {\n\t\t\n\t\t\n\t\tlevy_reinforcement_rate = 0.08\n\t\taccolades = 1\n\t\therd_conversion = 0.005\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_barracks": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @levy_building\n\n\tcustom = unlock_tribal_military_buildings\n\n\tcharacter_modifier = {\n\t\therd_capacity_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_battlements": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @fortifications\n\n\tcustom = unlock_early_medieval_fortification_buildings\n\t\n\tcustom = unlock_fortification_rights_contract\n\t\n\tcharacter_modifier = {\n\t\tmen_at_arms_maintenance = -0.05\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_block_printing": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @block_printing\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\towned_legend_spread_mult = 0.15\n\t}\n\t\n\tcounty_modifier = {\n\t\tdevelopment_growth_factor = 0.1\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tparameters = {\n\t\tcheaper_book_inspiration = yes\n\t\tblock_printing_scriptorium_bonuses = yes\n\t\tblock_printing_university_bonuses = yes\n\t\t\n\t\t\n\t}\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_bulkheads": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @bulkheads\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\tcoastal_sea_travel_danger = medium_sea_danger_reduction\n\t\tsea_travel_danger = medium_sea_danger_reduction\n\t}\n\n\tparameters = {\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = early_medieval_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_burhs": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": " \n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @civil_construction_2\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tcustom = unlock_early_medieval_military_buildings\n\t\n\tcharacter_modifier = {\n\t\tlevy_size = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_castle_baileys": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_high_medieval\n\ticon = @levy_building\n\n\tcustom = unlock_high_medieval_military_buildings\n\n\tcharacter_modifier = {\n\t\t\n\t\t\n\t\tlevy_reinforcement_rate = 0.08\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_casus_belli": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @administration_1\n\n\tunlock_casus_belli = individual_county_de_jure_cb\n\tunlock_casus_belli = individual_duchy_de_jure_cb\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_catapult": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_military\n\t\n\t\n\tculture_era = culture_era_early_medieval\n\ticon = @siege_weapons\n\n\tcustom = unlock_siege_maa_first_level\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tflag = global_regular\n\t\n\t\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_champa_rice": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @innovation_farm\n\n\tpotential = {\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t}\n\n\tcounty_modifier = {\n\t\twetlands_development_growth_factor = 0.15\n\t\twetlands_construction_gold_cost = -0.1\n\t\twetlands_levy_size = 0.1\n\t}\n\n\tparameters = {\n\t\t\n\t\t\n\t\tchampa_rice_building_bonuses = yes\n\t\tchampa_rice_wet_land_paddies = yes\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_chronicle_writing": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @administration_3\n\n\tcustom = multiple_claim_wars\n\tcustom = cb_discount_prestige_10\n\tcustom = more_zealot\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_city_planning": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @civil_construction_2\n\n\tunlock_building = city_01\n\tunlock_building = temple_01\n\tunlock_building = monastic_schools_01\n\tunlock_building = megalith_01\n\tunlock_building = market_villages_01\n\n\tcharacter_modifier = {\n\t\therd_capacity_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_coking": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @weapons_and_armor_01\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\tmen_at_arms_recruitment_cost = -0.15\n\t}\n\t\n\tcounty_modifier = {\n\t\tforest_development_growth_factor = 0.15\n\t\ttaiga_development_growth_factor = 0.15\n\t\tforest_construction_gold_cost = -0.15\n\t\ttaiga_construction_gold_cost = -0.15\n\t}\n\n\tparameters = {\n\t\tcoking_smith_bonuses = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_compass": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @compass\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\tcharacter_travel_speed = 5 \n\t\tcharacter_travel_safety = 5 \n\t\tmovement_speed = 0.05 \n\t}\n\n\tparameters = {\n\t\tcheaper_adventure_inspiration = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\t\n\t\n\tflag = early_medieval_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_composite_crossbow": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_maa",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @crossbow\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcan_progress = {\n\t\tcustom_tooltip = {\n\t\t\ttext = silk_road_crossbow_trigger_tt\n\t\t\tOR = {\n\t\t\t\thas_innovation = innovation_advanced_bowmaking\n\t\t\t\t\n\t\t\t\t\n\t\t\t}\n\t\t}\n\t}\n\n\tmaa_upgrade = {\n\t\tmen_at_arms = crossbowmen\n\t\tdamage = 5\n\t\tscreen = 5\n\t\tsiege_value = 0.1\n\t}\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tparameters = {\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_maa\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_court_officials": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @nobility_02\n\n\tcharacter_modifier = {\n\t\tdomain_limit = 1\n\t\ttax_slot_add = 1\n\t}\n\n\tcustom = more_courtly\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_cranes": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @civil_construction_1\n\n\tcustom = unlock_late_medieval_economic_buildings\n\n\tcharacter_modifier = {\n\t\tbuild_speed = -0.15\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_crop_rotation": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @farm\n\n\tcustom = unlock_tribal_economic_buildings\n\n\tcharacter_modifier = {\n\t\tcounty_fertility_growth_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_cupellation": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_maa",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @cupellation\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\t\n\tprovince_modifier = {\n\t\thills_tax_mult = 0.15\n\t\tmountains_tax_mult = 0.15\n\t\tdesert_mountains_tax_mult = 0.15\n\t}\n\n\tparameters = {\n\t\t\n\t\t\n\t\tcupellation_mine_building_bonuses = yes\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_maa\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_currency_01": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @currency\n\n\tcharacter_modifier = {\n\t\tdevelopment_growth_factor = 0.1\n\t\tmonthly_income_from_herd_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_currency_02": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @coinage\n\t\n\tcustom = unlock_coinage_rights_contract\n\n\tcharacter_modifier = {\n\t\tdevelopment_growth_factor = 0.1\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_currency_03": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @majesty_02\n\n\tcharacter_modifier = {\n\t\tdevelopment_growth_factor = 0.1\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_currency_04": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @administration_1\n\n\tcharacter_modifier = {\n\t\tdevelopment_growth_factor = 0.1\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_desert_tactics": {
+      "era": "culture_era_tribal",
+      "flags": [],
+      "source": "mod/AGOT_Alternate_World_Compatch/common/culture/innovations/zzzz_aawc_missing_dlc_innovation_stubs.txt",
+      "source_sha256": "1b6b50e40685fabd16a45614ad5924b7e86ca67885dc65a1765a3435f5beb6a3",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @maa_01\n\n\tai_weight_for_fascination = {\n\t\tvalue = 0\n\t}\n"
+    },
+    "innovation_development_01": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @civil_construction_1\n\n\tcustom = reduce_develop_county_penalty_01\n\n\tcharacter_modifier = {\n\t\tcounty_fertility_growth_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_development_02": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @nobility_03\n\n\tcustom = reduce_develop_county_penalty_02\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_development_03": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @civil_construction_2\n\n\tcustom = reduce_develop_county_penalty_03\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_development_04": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @misc_inventions\n\n\tcustom = reduce_develop_county_penalty_04\n\tcustom = more_parochial\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_divine_right": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @majesty_03\n\t\n\tunlock_casus_belli = de_jure_cb\n\t\n\tcustom = multiple_claim_wars_others\n\n\tcustom = unlock_palatinate_contract\n\t\n\tcustom = more_zealot\n\n\tcharacter_modifier = {\n\t\tshort_reign_duration_mult = -0.1\n\t\tmonthly_piety_gain_mult = 0.1\n\t\ttitle_creation_cost_mult = -0.2\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_double_entry_bookkeeping": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @double_entry_bookkeeping\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\tdomain_tax_mult = 0.05\n\t}\n\n\tparameters = {\n\t\tbookkeeping_collect_taxes_bonus = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = early_medieval_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_dragon_kiln": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @dragon_kiln\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tparameters = {\n\t\tunlock_dragon_kiln_buildings = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_elephantry": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regional",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\t\n\t\n\tgroup = culture_group_regional\n\t\n\t\n\tculture_era = culture_era_early_medieval\n\t\n\t\n\ticon = @elephant\n\n\tunlock_building = elephant_pens_01\n\n\tcustom = eligible_accolade_elephantry_attribute\n\tcustom = domicile_building_parameter_camp_reinforce_elephant_regiments_anywhere\n\n\t\n\tpotential = {\n\t\tOR = {\n\t\t\tthis = { has_cultural_pillar = heritage_ghiscari }\n\t\t\tthis = culture:rhoynar_original\n\t\t\tthis = culture:tyroshi\n\t\t\tthis = culture:lyseni\n\t\t\tthis = culture:hartalari\n\t\t\tthis = culture:volantene\n\t\t\tthis = culture:essosi_valyrian\n\t\t\tthis = culture:mantaryan\n\t\t\tthis = culture:tolosi\n\t\t\tthis = culture:elyrian\n\t\t\tthis = culture:painted_clansman\n\t\t\tAND = {\n\t\t\t\tany_parent_culture = {\n\t\t\t\t\tOR = {\n\t\t\t\t\t\tthis = culture:rhoynar_original\n\t\t\t\t\t\tthis = culture:tyroshi\n\t\t\t\t\t\tthis = culture:lyseni\n\t\t\t\t\t\tthis = culture:hartalari\n\t\t\t\t\t\tthis = culture:volantene\n\t\t\t\t\t\tthis = culture:essosi_valyrian\n\t\t\t\t\t\tthis = culture:mantaryan\n\t\t\t\t\t\tthis = culture:tolosi\n\t\t\t\t\t\tthis = culture:elyrian\n\t\t\t\t\t\tthis = culture:painted_clansman\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tNOR = {\n\t\t\t\t\tthis = culture:salt_dornish\n\t\t\t\t\tthis = culture:sand_dornish\n\t\t\t\t\tthis = culture:stone_dornish\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\tflag = global_regional\n\t\n\t\n\tflag = early_medieval_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_ermine_cloaks": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": " \n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @majesty_03\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tcharacter_modifier = {\n\t\tvassal_limit = 20\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_guilds": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @nobility_01\n\n\tcustom = unlock_high_medieval_economic_buildings\n\tunlock_building = caravanserai_01\n\tcounty_modifier = {\n\t\tbuilding_slot_add = 1\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_hoardings": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_high_medieval\n\ticon = @fortifications\n\n\tcustom = unlock_high_medieval_fortification_buildings\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_horseshoes": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @horseshoes\n\n\tcharacter_modifier = {\n\t\tmovement_speed = 0.1\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_house_soldiers": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_early_medieval\n\ticon = @maa_01\n\n\tcharacter_modifier = {\n\t\tmen_at_arms_cap = 1\n\t\tmen_at_arms_limit = 3\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_knighthood": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\t\n\t\n\tculture_era = culture_era_early_medieval\n\ticon = @knighthood\t\n\n\tcharacter_modifier = {\n\t\taccolades = 1\n\t\tglory_hound_opinion = 5\n\t\tknight_effectiveness_mult = 0.2\n\t\taccolade_glory_gain_mult = 0.1\n\t}\n\tcustom = students_of_knighthood\n\tcustom = more_glory_hounds\n\n\tflag = global_regular\n\t\n\t\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_lacquered_armor": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_maa",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @weapons_and_armor_02\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\theavy_infantry_maintenance_mult = -0.05\n\t\theavy_cavalry_maintenance_mult = -0.05\n\t}\n\t\n\tmaa_upgrade = {\n\t\ttype = skirmishers\n\t\ttoughness = 2\n\t}\n\tmaa_upgrade = {\n\t\ttype = heavy_infantry\n\t\ttoughness = 4\n\t}\n\tmaa_upgrade = {\n\t\ttype = heavy_cavalry\n\t\ttoughness = 8\n\t}\n\n\tparameters = {\n\t\thigher_quality_armor_artifacts_parameter = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_maa\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_land_grants": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @administration_3\n\n\tcustom = fabricate_claim_speed\n\tcustom = cb_discount_prestige_10\n\tcustom = more_parochial\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_ledger": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @administration_2\n\n\tcounty_modifier = {\n\t\tbuilding_slot_add = 1\n\t}\n\tcharacter_modifier = {\n\t\tmonthly_income_from_herd_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_legionnaires": {
+      "era": "culture_era_tribal",
+      "flags": [],
+      "source": "mod/AGOT_Alternate_World_Compatch/common/culture/innovations/zzzz_aawc_missing_dlc_innovation_stubs.txt",
+      "source_sha256": "1b6b50e40685fabd16a45614ad5924b7e86ca67885dc65a1765a3435f5beb6a3",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @maa_01\n\n\tai_weight_for_fascination = {\n\t\tvalue = 0\n\t}\n"
+    },
+    "innovation_longboats": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\t\n\t\n\ticon = @longboats\n\n\t\n\tpotential = {\n\t\thas_cultural_pillar = heritage_ironman\n\t}\n\n\tcharacter_modifier = {\n\t\tembarkation_cost_mult = -0.75\n\t\tnaval_movement_speed_mult = 0.25\n\t}\n\n\tcustom = unlocks_naval_raiding\n\tcustom = unlocks_sailable_major_rivers\n\tcustom = unlocks_adventure_intent\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_machicolations": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_late_medieval\n\ticon = @fortifications\n\tcustom = unlock_late_medieval_fortification_buildings\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_maesters": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_early_medieval_innovations.txt",
+      "source_sha256": "4596973c024f6d93cb0c0a00f4de0e7498e61369f7ff7ecb976267c85b9cc8b7",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_early_medieval\n\ticon = @administration_1\n\tregion = world_westeros_seven_kingdoms\n\n\tunlock_decision = decision_employ_maester\n\n\tflag = global_regional\n\tflag = early_medieval_era_regular\n"
+    },
+    "innovation_mangonel": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_military\n\t\n\t\n\tculture_era = culture_era_high_medieval\n\ticon = @siege_weapons\n\n\tcustom = unlock_siege_maa_second_level\n\t\n\tcustom = eligible_accolade_besieger_attribute\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tflag = global_regular\n\t\n\t\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_manorialism": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @fortifications\n\n\tcustom = unlock_early_medieval_economic_buildings\n\tcustom = more_parochial\n\t\n\tcharacter_modifier = {\n\t\tbuild_speed = -0.1\n\t}\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_men_at_arms": {
+      "era": "culture_era_tribal",
+      "flags": [],
+      "source": "mod/AGOT_Alternate_World_Compatch/common/culture/innovations/zzzz_aawc_missing_dlc_innovation_stubs.txt",
+      "source_sha256": "1b6b50e40685fabd16a45614ad5924b7e86ca67885dc65a1765a3435f5beb6a3",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @maa_02\n\n\tai_weight_for_fascination = {\n\t\tvalue = 0\n\t}\n"
+    },
+    "innovation_motte": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": " \n\tskill = stewardship\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @fortifications\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tcustom = unlock_tribal_fortification_buildings\n\n\tparameters = {\n\t\tnomad_motte_innovation_bonus = yes\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_mustering_grounds": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @leadership_2\n\n\tcharacter_modifier = {\n\t\tmen_at_arms_cap = 1\n\t\tmen_at_arms_limit = 2\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_noblesse_oblige": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @nobility_03\n\n\tcharacter_modifier = {\n\t\tcourtly_opinion = 5\n\t\tparochial_opinion = 5\n\t\tfellow_vassal_opinion = 5\n\t\taccolade_glory_gain_mult = 0.1\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_pharmacopoeia": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @pharmacopoeia\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\tcharacter_modifier = {\n\t\tlife_expectancy = 3\n\t}\n\tcounty_modifier = {\n\t\tepidemic_resistance = 5\n\t}\n\n\tparameters = {\n\t\tphysician_pharmacopoeia_bonus = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_plate_armor": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\t\n\t\n\tculture_era = culture_era_high_medieval\n\ticon =  @plate_armor\n\n\tmaa_upgrade = {\n\t\ttype = heavy_infantry\n\t\ttoughness = 10\n\t}\n\tmaa_upgrade = {\n\t\ttype = heavy_cavalry\n\t\ttoughness = 20\n\t}\n\n\tflag = global_regular\n\t\n\t\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_plenary_assemblies": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @plenary_assemblies\n\n\tunlock_law = crown_authority_1\n\n\tunlock_building = tribe_02\n\n\tcharacter_modifier = {\n\t\tvassal_herd_contribution_mult = 0.02\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_quilted_armor": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regular",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @quilted_armor\n\n\t\n\t\n\tcustom = eligible_accolade_vanguard_attribute\n\n\tcharacter_modifier = {\n\t\tnomadic_horde_toughness_mult = 0.02\n\t}\n\n\tflag = global_regular\n\tflag = tribal_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_rhoynar_sailing": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_regional\n\tculture_era = culture_era_tribal\n\ticon = @longboats\n\n\tpotential = {\n\t\thas_cultural_pillar = heritage_rhoynar\n\t}\n\n\tcharacter_modifier = {\n\t\tembarkation_cost_mult = -0.50\n\t\tnaval_movement_speed_mult = 0.15\n\t\tcoastal_sea_travel_danger = low_sea_danger_reduction\n\t\tsea_travel_danger = low_sea_danger_reduction\n\t}\n\n\tcustom = unlocks_sailable_major_rivers\n\tcustom = unlocks_adventure_intent\n\n\tflag = global_regional\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_rightful_ownership": {
+      "era": "culture_era_late_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_late_medieval\n\ticon = @leadership_1\n\n\tcharacter_modifier = {\n\t\ttitle_creation_cost_mult = -0.2\n\t}\n\tcustom = cb_discount_prestige_10\n\tcustom = more_glory_hounds\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_royal_armory": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_late_medieval\n\ticon = @levy_building\n\n\tcustom = unlock_late_medieval_military_buildings\n\n\tcharacter_modifier = {\n\t\t\n\t\t\n\t\tlevy_reinforcement_rate = 0.08\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_royal_prerogative": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regular",
+        "global_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_early_medieval_innovations.txt",
+      "source_sha256": "913456297a68efd6be8b446a4a89efda2fa90167cfd6ca41f60432048cd2e2ac",
+      "definition": "\n\tskill = diplomacy\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @majesty_01\n\n\tunlock_law = crown_authority_2\n\tunlock_law = crown_authority_3\n\tcustom = more_courtly\n\n\tflag = global_regular\n\tflag = early_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_early_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_sanitation": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regional",
+        "high_medieval_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/02_ce1_innovations.txt",
+      "source_sha256": "32badff6ea88c5d7ecde49650de8024fc1dbbe450aa267992da869786926f313",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @innovation_welfare_02\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tcounty_modifier = {\n\t\tepidemic_resistance = 10\n\t}\n\n\tcustom = unlocks_innovation_sanitation\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_regional\n\tflag = high_medieval_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_sappers": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_late_medieval\n\ticon = @sappers\n\n\tcharacter_modifier = {\n\t\tsiege_phase_time = -0.1\n\t}\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_scutage": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @leadership_2\n\n\tcustom = unlock_scutage_contract\n\t\n\tcharacter_modifier = {\n\t\trepublic_government_tax_contribution_mult = 0.05\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_sericulture": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": " \n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @sericulture\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\n\tparameters = {\n\t\tunlocks_silk_buildings_parameter = yes\n\t\treduces_court_fashion_costs_parameter = yes\n\t\t\n\t\t\n\t}\n\n\tcharacter_modifier = {\n\t\tmonthly_prestige_gain_per_legitimacy_level_add = 0.1\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = global_regional\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_standing_armies": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_late_medieval_innovations.txt",
+      "source_sha256": "bcdf2f44fb09f56be2c6dd7ca7a94a253b919965a800290307145b3bac4806e7",
+      "definition": "\n\tskill = martial\n\tgroup = culture_group_military\n\tculture_era = culture_era_late_medieval\n\ticon = @leadership_2\n\n\tcharacter_modifier = {\n\t\tmen_at_arms_cap = 1\n\t\tmen_at_arms_limit = 5\n\t\tmen_at_arms_title_limit = 1\n\t}\n\tcustom = more_belligerents\n\n\tflag = global_regular\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_trebuchet": {
+      "era": "culture_era_late_medieval",
+      "flags": [
+        "global_regular",
+        "late_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = learning\n\tgroup = culture_group_military\n\t\n\t\n\tculture_era = culture_era_late_medieval\n\ticon = @siege_weapons\n\n\tcustom = unlock_siege_maa_third_level\n\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\n\tflag = global_regular\n\t\n\t\n\tflag = late_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\thas_cultural_era_or_later = culture_era_late_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "innovation_unsullied": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "global_regional",
+        "tribal_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_agot_tribal_innovations.txt",
+      "source_sha256": "1aa0f9498ae5e148dff326361e332c9da4cc6e7838e2710582614fbc45a455bb",
+      "definition": "\n\tgroup = culture_group_military\n\tculture_era = culture_era_tribal\n\ticon = @maa_02\n\n\tpotential = {\n\t\thas_cultural_pillar = heritage_ghiscari\n\t}\n\n\t\n\n\tflag = global_regional\n\tflag = tribal_era_regular\n"
+    },
+    "innovation_war_camels": {
+      "era": "culture_era_early_medieval",
+      "flags": [
+        "early_medieval_era_regional",
+        "global_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/00_tribal_innovations.txt",
+      "source_sha256": "3ba8de91567901827e1a3db88580f999751f5af53b77998caf75f2d069b4f4cb",
+      "definition": "\n\tskill = stewardship\n\t\n\t\n\tgroup = culture_group_regional\n\t\n\t\n\tculture_era = culture_era_early_medieval\n\tregion = world_innovation_camels\n\ticon = @camel\n\n\tunlock_maa = camel_rider\n\tunlock_building = camel_farms_01\n\n\tcustom = eligible_accolade_camelry_attribute\n\n\t\n\tpotential = {\n\t\thas_cultural_pillar = heritage_qaathi\n\t}\n\n\tflag = global_regional\n\t\n\t\n\tflag = early_medieval_era_regional\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_waterworks": {
+      "era": "culture_era_tribal",
+      "flags": [
+        "tribal_era_regional"
+      ],
+      "source": "AGOT/common/culture/innovations/tgp_innovations.txt",
+      "source_sha256": "c22455914c87a473e59b1bc9fb444cbbf4243611b0d2de45895235f53b9d07b2",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_tribal\n\ticon = @waterworks\n\n\tpotential = {\n\t\t\n\t\t\n\t}\n\tcounty_modifier = {\n\t\tepidemic_resistance = 5\n\t}\n\n\tparameters = {\n\t\tunlocks_waterworks_buildings = yes\n\t\t\n\t\t\n\t}\n\n\t\n\tregion = world_essos_yi_ti\n\n\tflag = tribal_era_regional\n\t\n\t\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t}\n"
+    },
+    "innovation_windmills": {
+      "era": "culture_era_high_medieval",
+      "flags": [
+        "global_regular",
+        "high_medieval_era_regular"
+      ],
+      "source": "AGOT/common/culture/innovations/00_high_medieval_innovations.txt",
+      "source_sha256": "f1ea2fe5aee5274899524ea9a38ee2696610b4d8e79402c8ad685f8dae24c45b",
+      "definition": "\n\tskill = stewardship\n\tgroup = culture_group_civic\n\tculture_era = culture_era_high_medieval\n\ticon = @windmills\n\n\tunlock_building = windmills_01\n\tunlock_building = watermills_01\n\n\tcounty_modifier = {\n\t\tbuilding_slot_add = 1\n\t}\n\n\tflag = global_regular\n\tflag = high_medieval_era_regular\n\t\n\tai_weight_for_fascination = {\n\t\tvalue = 100\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_cultural_era_or_later = culture_era_high_medieval\n\t\t\t\t}\n\t\t\t}\n\t\t\tmultiply = 0\n\t\t}\n\t}\n"
+    },
+    "itaya_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @itaya_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "jade_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @jade_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "lion_of_night_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @lion_of_night_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "merling_king_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @merling_king_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "moon_pale_maiden_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @moon_pale_maiden_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "onyx_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @onyx_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "opal_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @opal_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "pantera_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @pantera_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "pearl_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @pearl_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "qarlon_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @qarlon_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "qhubar_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @qhubar_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "qoanasa_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @qoanasa_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "qunda_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @qunda_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "saagael_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @saagael_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "semosh_and_selloso_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @semosh_and_selloso_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "silent_god_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @silent_god_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_crone_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_crone_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_father_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_father_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_maiden_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_maiden_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_mother_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_mother_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_pattern_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_pattern_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_smith_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_smith_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_stranger_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_stranger_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "the_warrior_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @the_warrior_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "tolaq_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @tolaq_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "topaz_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @topaz_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "tourmaline_emperor_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @tourmaline_emperor_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "trios_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @trios_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "weeping_lady_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @weeping_lady_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "weirwood_deity_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @weirwood_deity_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "xholthar_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @xholthar_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    },
+    "yyndros_patron_icon": {
+      "era": "culture_era_early_medieval",
+      "flags": [],
+      "source": "AGOT/common/culture/innovations/00_agot_dummy_innovations.txt",
+      "source_sha256": "a05428b463ff061eb49226773b23a41d25430cfbc2db235af897dcb9c077db25",
+      "definition": "\n\tgroup = culture_group_civic\n\tculture_era = culture_era_early_medieval\n\ticon = @yyndros_patron_icon\n\n\tpotential = {\n\t\talways = no\n\t}\n"
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "candidate": "1.11.6.74",
+  "stack": {
+    "ck3": "1.19.0.6",
+    "agot": "0.5.2.1",
+    "dependencies": "1.1.2",
+    "playset": "Test"
+  },
+  "archive_sha256": "E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B",
+  "method": "Firsthand sky GUI; retained natural post-casualty save; normal time, raising, disbanding and saving; no console, injected troops/population, save editing or source/install changes. Text manual saves parsed directly; binary baseline parsed with existing focused reader.",
+  "bridge": "Fresh sky session worked; direct dowser launch gave Steam communication error, exited normally, launched through steam://rungameid/1158310; Test launched normally; extended AGOT load approximately six minutes. No OS/display/security settings changed.",
+  "records": [
+    {
+      "phase": "baseline_post_casualty",
+      "save": "baseline_post_casualty.ck3",
+      "sha256": "d84a0a56f7716e55cd8ce17bc909878980b2690f44b99b65e83e3b7b2358faf8",
+      "ui_date": "1st First Moon, 31 A.D.",
+      "native_troops_observed": 0,
+      "variables": {
+        "aawc_s6_recruit_total": 20.0,
+        "aawc_s6_reserve_total": 31.0,
+        "aawc_s6_active_total": 1.0,
+        "aawc_s6_pipeline_months": 35.0,
+        "aawc_s6_recruit_cap_pct": 11.0,
+        "aawc_s6_reserve_cap_pct": 8.0,
+        "aawc_s6_active_cap_pct": 11.0,
+        "aawc_s6_recruit_conversion_pct": 2.2,
+        "aawc_s6_reserve_conversion_pct": 21.2,
+        "aawc_s6_active_conversion_pct": 22.0,
+        "aawc_s6_casualty_estimated_losses_total": [
+          5.0,
+          0.0
+        ],
+        "aawc_s6_casualty_returned_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_dead_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_commits_total": [
+          2.0,
+          0.0
+        ],
+        "aawc_s6_casualty_rejections_total": [
+          1.0,
+          0.0
+        ],
+        "aawc_s6_local_slot_01_supported_troops": 0.0,
+        "aawc_s6_local_slot_01_young_alloc": 1.0,
+        "aawc_s6_local_slot_01_older_alloc": 0.0,
+        "aawc_s6_local_total_charged_soldiers": 10.0,
+        "aawc_s6_local_total_classified_adults": 60.0
+      }
+    },
+    {
+      "phase": "unraised",
+      "save": "Chieftess_Jaimena_of_Rosby_7929_03_12.ck3",
+      "sha256": "53183f6656aa745d1b27e294ba364d389e732190cf47223c99cc1301cf682025",
+      "ui_date": "12th Third Moon, 31 A.D.",
+      "variables": {
+        "aawc_s6_recruit_total": 20.0,
+        "aawc_s6_reserve_total": 11.0,
+        "aawc_s6_active_total": 21.0,
+        "aawc_s6_pipeline_months": 37.0,
+        "aawc_s6_recruit_cap_pct": 11.0,
+        "aawc_s6_reserve_cap_pct": 8.0,
+        "aawc_s6_active_cap_pct": 11.0,
+        "aawc_s6_recruit_conversion_pct": 2.2,
+        "aawc_s6_reserve_conversion_pct": 21.2,
+        "aawc_s6_active_conversion_pct": 22.0,
+        "aawc_s6_casualty_estimated_losses_total": [
+          5.0,
+          0.0
+        ],
+        "aawc_s6_casualty_returned_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_dead_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_commits_total": [
+          2.0,
+          0.0
+        ],
+        "aawc_s6_casualty_rejections_total": [
+          1.0,
+          0.0
+        ],
+        "aawc_s6_local_slot_01_supported_troops": 3.0,
+        "aawc_s6_local_slot_01_young_alloc": 21.0,
+        "aawc_s6_local_slot_01_older_alloc": 0.0,
+        "aawc_s6_local_total_charged_soldiers": 13.0,
+        "aawc_s6_local_total_classified_adults": 78.0
+      },
+      "station": 4197,
+      "regiment": 16786629,
+      "regiment_save_block": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=4197\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=3\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "control_save_block": "{\n\t\t\ttype=crownlands_spears\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "local_population_variables": {
+        "aawc_population_current": 381.0,
+        "aawc_reforging_military_total_mirror": 52.0,
+        "aawc_reforging_cohort_total_mirror": 381.0,
+        "aawc_reforging_military_age_55_59": 0.0,
+        "aawc_reforging_military_age_50_54": 0.0,
+        "aawc_reforging_military_age_45_49": 0.0,
+        "aawc_reforging_military_age_40_44": 0.0,
+        "aawc_reforging_military_age_35_39": 0.0,
+        "aawc_reforging_military_age_30_34": 6.0,
+        "aawc_reforging_military_age_25_29": 23.0,
+        "aawc_reforging_military_age_20_24": 23.0,
+        "aawc_reforging_military_age_15_19": 0.0,
+        "aawc_reforging_cohort_age_60_plus": 3.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 13.0,
+        "aawc_reforging_cohort_age_40_44": 38.0,
+        "aawc_reforging_cohort_age_35_39": 35.0,
+        "aawc_reforging_cohort_age_30_34": 32.0,
+        "aawc_reforging_cohort_age_25_29": 32.0,
+        "aawc_reforging_cohort_age_20_24": 38.0,
+        "aawc_reforging_cohort_age_15_19": 38.0,
+        "aawc_reforging_cohort_age_10_14": 38.0,
+        "aawc_reforging_cohort_age_05_09": 38.0,
+        "aawc_reforging_cohort_age_00_04": 65.0,
+        "aawc_s6_recruit_total": 20.0,
+        "aawc_s6_reserve_total": 11.0,
+        "aawc_s6_active_total": 21.0,
+        "aawc_s6_recruit_age_15_19": 0.0,
+        "aawc_s6_recruit_age_20_24": 2.0,
+        "aawc_s6_recruit_age_25_29": 18.0,
+        "aawc_s6_recruit_age_30_34": 0.0,
+        "aawc_s6_recruit_age_35_39": 0.0,
+        "aawc_s6_recruit_age_40_44": 0.0,
+        "aawc_s6_recruit_age_45_49": 0.0,
+        "aawc_s6_recruit_age_50_54": 0.0,
+        "aawc_s6_recruit_age_55_59": 0.0,
+        "aawc_s6_reserve_age_15_19": 0.0,
+        "aawc_s6_reserve_age_20_24": 1.0,
+        "aawc_s6_reserve_age_25_29": 5.0,
+        "aawc_s6_reserve_age_30_34": 5.0,
+        "aawc_s6_reserve_age_35_39": 0.0,
+        "aawc_s6_reserve_age_40_44": 0.0,
+        "aawc_s6_reserve_age_45_49": 0.0,
+        "aawc_s6_reserve_age_50_54": 0.0,
+        "aawc_s6_reserve_age_55_59": 0.0
+      },
+      "maintenance_prestige_observed": 0.02,
+      "exact_slot_age_allocations": {
+        "15_19": 0.0,
+        "20_24": 20.0,
+        "25_29": 0.0,
+        "30_34": 1.0,
+        "35_39": 0.0,
+        "40_44": 0.0,
+        "45_49": 0.0,
+        "50_54": 0.0,
+        "55_59": 0.0
+      }
+    },
+    {
+      "phase": "raised",
+      "save": "Chieftess_Jaimena_of_Rosby_7929_04_12.ck3",
+      "sha256": "dc1d01a76ae24a8a05d4c2a72b2a5a1ff146b6386b647e742c00b353c5743b31",
+      "ui_date": "12th Fourth Moon, 31 A.D.",
+      "variables": {
+        "aawc_s6_recruit_total": 12.0,
+        "aawc_s6_reserve_total": 19.0,
+        "aawc_s6_active_total": 21.0,
+        "aawc_s6_pipeline_months": 38.0,
+        "aawc_s6_recruit_cap_pct": 11.0,
+        "aawc_s6_reserve_cap_pct": 8.0,
+        "aawc_s6_active_cap_pct": 11.0,
+        "aawc_s6_recruit_conversion_pct": 2.2,
+        "aawc_s6_reserve_conversion_pct": 21.2,
+        "aawc_s6_active_conversion_pct": 22.0,
+        "aawc_s6_casualty_estimated_losses_total": [
+          5.0,
+          0.0
+        ],
+        "aawc_s6_casualty_returned_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_dead_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_commits_total": [
+          2.0,
+          0.0
+        ],
+        "aawc_s6_casualty_rejections_total": [
+          1.0,
+          0.0
+        ],
+        "aawc_s6_local_slot_01_supported_troops": 3.0,
+        "aawc_s6_local_slot_01_young_alloc": 21.0,
+        "aawc_s6_local_slot_01_older_alloc": 0.0,
+        "aawc_s6_local_total_charged_soldiers": 13.0,
+        "aawc_s6_local_total_classified_adults": 78.0
+      },
+      "station": 4197,
+      "regiment": 16786629,
+      "regiment_save_block": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=4197\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=3\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "control_save_block": "{\n\t\t\ttype=crownlands_spears\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "local_population_variables": {
+        "aawc_population_current": 382.0,
+        "aawc_reforging_military_total_mirror": 52.0,
+        "aawc_reforging_cohort_total_mirror": 382.0,
+        "aawc_reforging_military_age_55_59": 0.0,
+        "aawc_reforging_military_age_50_54": 0.0,
+        "aawc_reforging_military_age_45_49": 0.0,
+        "aawc_reforging_military_age_40_44": 0.0,
+        "aawc_reforging_military_age_35_39": 0.0,
+        "aawc_reforging_military_age_30_34": 6.0,
+        "aawc_reforging_military_age_25_29": 24.0,
+        "aawc_reforging_military_age_20_24": 22.0,
+        "aawc_reforging_military_age_15_19": 0.0,
+        "aawc_reforging_cohort_age_60_plus": 3.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 14.0,
+        "aawc_reforging_cohort_age_40_44": 37.0,
+        "aawc_reforging_cohort_age_35_39": 35.0,
+        "aawc_reforging_cohort_age_30_34": 32.0,
+        "aawc_reforging_cohort_age_25_29": 33.0,
+        "aawc_reforging_cohort_age_20_24": 38.0,
+        "aawc_reforging_cohort_age_15_19": 38.0,
+        "aawc_reforging_cohort_age_10_14": 38.0,
+        "aawc_reforging_cohort_age_05_09": 38.0,
+        "aawc_reforging_cohort_age_00_04": 65.0,
+        "aawc_s6_recruit_total": 12.0,
+        "aawc_s6_reserve_total": 19.0,
+        "aawc_s6_active_total": 21.0,
+        "aawc_s6_recruit_age_15_19": 0.0,
+        "aawc_s6_recruit_age_20_24": 0.0,
+        "aawc_s6_recruit_age_25_29": 12.0,
+        "aawc_s6_recruit_age_30_34": 0.0,
+        "aawc_s6_recruit_age_35_39": 0.0,
+        "aawc_s6_recruit_age_40_44": 0.0,
+        "aawc_s6_recruit_age_45_49": 0.0,
+        "aawc_s6_recruit_age_50_54": 0.0,
+        "aawc_s6_recruit_age_55_59": 0.0,
+        "aawc_s6_reserve_age_15_19": 0.0,
+        "aawc_s6_reserve_age_20_24": 3.0,
+        "aawc_s6_reserve_age_25_29": 11.0,
+        "aawc_s6_reserve_age_30_34": 5.0,
+        "aawc_s6_reserve_age_35_39": 0.0,
+        "aawc_s6_reserve_age_40_44": 0.0,
+        "aawc_s6_reserve_age_45_49": 0.0,
+        "aawc_s6_reserve_age_50_54": 0.0,
+        "aawc_s6_reserve_age_55_59": 0.0
+      },
+      "maintenance_prestige_observed": 0.06,
+      "exact_slot_age_allocations": {
+        "15_19": 0.0,
+        "20_24": 19.0,
+        "25_29": 1.0,
+        "30_34": 1.0,
+        "35_39": 0.0,
+        "40_44": 0.0,
+        "45_49": 0.0,
+        "50_54": 0.0,
+        "55_59": 0.0
+      }
+    },
+    {
+      "phase": "stood_down",
+      "save": "Chieftess_Jaimena_of_Rosby_7929_05_08.ck3",
+      "sha256": "99dfddfc34067f2768b85bb5c63631cfeed754054eacde520bf934c53b14ef18",
+      "ui_date": "8th Fifth Moon, 31 A.D.",
+      "variables": {
+        "aawc_s6_recruit_total": 19.0,
+        "aawc_s6_reserve_total": 14.0,
+        "aawc_s6_active_total": 26.0,
+        "aawc_s6_pipeline_months": 39.0,
+        "aawc_s6_recruit_cap_pct": 11.0,
+        "aawc_s6_reserve_cap_pct": 8.0,
+        "aawc_s6_active_cap_pct": 11.0,
+        "aawc_s6_recruit_conversion_pct": 2.2,
+        "aawc_s6_reserve_conversion_pct": 21.2,
+        "aawc_s6_active_conversion_pct": 22.0,
+        "aawc_s6_casualty_estimated_losses_total": [
+          5.0,
+          0.0
+        ],
+        "aawc_s6_casualty_returned_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_dead_total": [
+          15.0,
+          0.0
+        ],
+        "aawc_s6_casualty_commits_total": [
+          2.0,
+          0.0
+        ],
+        "aawc_s6_casualty_rejections_total": [
+          1.0,
+          0.0
+        ],
+        "aawc_s6_local_slot_01_supported_troops": 4.0,
+        "aawc_s6_local_slot_01_young_alloc": 26.0,
+        "aawc_s6_local_slot_01_older_alloc": 0.0,
+        "aawc_s6_local_total_charged_soldiers": 14.0,
+        "aawc_s6_local_total_classified_adults": 84.0
+      },
+      "station": 4197,
+      "regiment": 16786629,
+      "regiment_save_block": "{\n\t\t\ttype=light_footmen\n\t\t\torigin=4197\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=4\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "control_save_block": "{\n\t\t\ttype=crownlands_spears\n\t\t\tmax=100\n\t\t\towner=35153\n\t\t\tchunks={\n\t\t\t\t{\n\t\t\t\t\tmax=100\n\t\t\t\t\tcurrent=0\n\t\t\t\t}\n\t\t\t}\n\t\t}",
+      "local_population_variables": {
+        "aawc_population_current": 384.0,
+        "aawc_reforging_military_total_mirror": 59.0,
+        "aawc_reforging_cohort_total_mirror": 384.0,
+        "aawc_reforging_military_age_55_59": 0.0,
+        "aawc_reforging_military_age_50_54": 0.0,
+        "aawc_reforging_military_age_45_49": 0.0,
+        "aawc_reforging_military_age_40_44": 0.0,
+        "aawc_reforging_military_age_35_39": 0.0,
+        "aawc_reforging_military_age_30_34": 6.0,
+        "aawc_reforging_military_age_25_29": 25.0,
+        "aawc_reforging_military_age_20_24": 28.0,
+        "aawc_reforging_military_age_15_19": 0.0,
+        "aawc_reforging_cohort_age_60_plus": 3.0,
+        "aawc_reforging_cohort_age_55_59": 5.0,
+        "aawc_reforging_cohort_age_50_54": 6.0,
+        "aawc_reforging_cohort_age_45_49": 15.0,
+        "aawc_reforging_cohort_age_40_44": 36.0,
+        "aawc_reforging_cohort_age_35_39": 35.0,
+        "aawc_reforging_cohort_age_30_34": 32.0,
+        "aawc_reforging_cohort_age_25_29": 34.0,
+        "aawc_reforging_cohort_age_20_24": 38.0,
+        "aawc_reforging_cohort_age_15_19": 38.0,
+        "aawc_reforging_cohort_age_10_14": 38.0,
+        "aawc_reforging_cohort_age_05_09": 38.0,
+        "aawc_reforging_cohort_age_00_04": 66.0,
+        "aawc_s6_recruit_total": 19.0,
+        "aawc_s6_reserve_total": 14.0,
+        "aawc_s6_active_total": 26.0,
+        "aawc_s6_recruit_age_15_19": 0.0,
+        "aawc_s6_recruit_age_20_24": 7.0,
+        "aawc_s6_recruit_age_25_29": 12.0,
+        "aawc_s6_recruit_age_30_34": 0.0,
+        "aawc_s6_recruit_age_35_39": 0.0,
+        "aawc_s6_recruit_age_40_44": 0.0,
+        "aawc_s6_recruit_age_45_49": 0.0,
+        "aawc_s6_recruit_age_50_54": 0.0,
+        "aawc_s6_recruit_age_55_59": 0.0,
+        "aawc_s6_reserve_age_15_19": 0.0,
+        "aawc_s6_reserve_age_20_24": 0.0,
+        "aawc_s6_reserve_age_25_29": 9.0,
+        "aawc_s6_reserve_age_30_34": 5.0,
+        "aawc_s6_reserve_age_35_39": 0.0,
+        "aawc_s6_reserve_age_40_44": 0.0,
+        "aawc_s6_reserve_age_45_49": 0.0,
+        "aawc_s6_reserve_age_50_54": 0.0,
+        "aawc_s6_reserve_age_55_59": 0.0
+      },
+      "maintenance_prestige_observed": 0.02,
+      "exact_slot_age_allocations": {
+        "15_19": 0.0,
+        "20_24": 21.0,
+        "25_29": 4.0,
+        "30_34": 1.0,
+        "35_39": 0.0,
+        "40_44": 0.0,
+        "45_49": 0.0,
+        "50_54": 0.0,
+        "55_59": 0.0
+      }
+    }
+  ],
+  "ck3_closed": true,
+  "limitations": [
+    "Focused Light Footmen at Rosby and unstationed Dusk Spears control only.",
+    "Retained genuine battle-loss checkpoint; no new battle staged on .74.",
+    "Initial unraised interval spans two pipeline pulses; subsequent raised and stood-down intervals each span one.",
+    "No claim of all-government or all-unit release certification."
+  ],
+  "checks": [
+    "unraised: native/supported equality, exact station/identity, rolling remainder, per-age state conservation and cohort bounds, unstationed zero control passed",
+    "raised: native/supported equality, exact station/identity, rolling remainder, per-age state conservation and cohort bounds, unstationed zero control passed",
+    "stood_down: native/supported equality, exact station/identity, rolling remainder, per-age state conservation and cohort bounds, unstationed zero control passed",
+    "raised monthly pulse added no troops, Active allocation or charged support",
+    "stood-down pulse added one soldier, charged six adults, and converted five Reserve adults with prior three-adult remainder leaving two"
+  ],
+  "shutdown": "Normal Exit to Desktop with autosave_exit unchecked; sky inventory and process count zero confirmed",
+  "result": "PASS: frozen focused .74 reinforcement and maintenance acceptance"
+}

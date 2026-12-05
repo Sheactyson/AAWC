@@ -12,6 +12,7 @@ import re
 
 from generate_aawc_stage3_catalogue import ROOT, SOURCE, load_source, validate, require, json_bytes
 from validate_aawc_reforging_stage1_cohort_engine import definition_body, top_level_definitions
+from aawc_innovation_gates import emitted_innovations, policy as innovation_policy, render as render_innovation_gate
 
 MOD = ROOT / 'mod/AGOT_Alternate_World_Compatch'
 CONSTRUCTION = ROOT / 'catalogue/stage3/construction.json'
@@ -20,6 +21,7 @@ LOC = MOD / 'localization/english/aawc_stage3_buildings_l_english.yml'
 RETAINED_LOC = MOD / 'localization/english/aawc_retained_building_presentation_l_english.yml'
 METADATA = ROOT / 'catalogue/stage3/runtime_metadata.json'
 STAGE6_MILITARY_POLICY = ROOT / 'catalogue/stage6/military_building_audit_policy.json'
+STAGE6_PREREQUISITE_MATRIX = ROOT / 'catalogue/stage6/building_prerequisite_matrix.json'
 STANDARD_HOLDINGS = MOD / 'common/holdings/00_holdings.txt'
 REGIONAL_HOLDINGS = MOD / 'common/holdings/zz_aawc_regional_blocker_holdings.txt'
 HOLDING_TARGETS = {
@@ -38,6 +40,7 @@ GATE_KEYS = ('can_construct_potential', 'can_construct', 'can_construct_showing_
 # parameter and expose no construction allow-list.  They are populated holding
 # forms, but they are not valid Stage 3 construction surfaces.
 SETTLED = 'OR = { has_holding_type = castle_holding has_holding_type = tribal_holding has_holding_type = city_holding has_holding_type = church_holding has_holding_type = temple_citadel_holding has_holding_type = monastery_holding has_holding_type = pirate_den_holding has_holding_type = settlement_holding }'
+SUPPORTED_HOLDINGS = tuple(h for holdings in HOLDING_TARGETS.values() for h in holdings)
 URBAN = 'OR = { has_holding_type = city_holding has_holding_type = castle_holding }'
 MILITARY = 'OR = { has_holding_type = castle_holding has_holding_type = tribal_holding }'
 WATER = 'OR = { is_coastal = yes is_riverside_province = yes }'
@@ -107,22 +110,25 @@ PREREQUISITE_PROGRESSIONS = {
     'mustering_fields': (progression('barracks', REGULAR_6, 'Large civilian musters require an established military administration.'),),
     'regimental_grounds': (progression('barracks', REGULAR_8, 'Regimental drill expands from the barracks hierarchy.'),),
     'warrior_lodges': (progression('barracks', REGULAR_8, 'Permanent martial societies require a supporting barracks system.'),),
+    'workshops': (progression('smiths', REGULAR_8, 'Advanced bowmaking workshops require tools from an ordinary smith; basic crafts never require advanced bowmaking.'),),
+    'infirmaries': (progression('hospices', REGULAR_6, 'Professional clinical care develops from basic hospice care.'),),
+    'watchtowers': (progression('outposts', REGULAR_8, 'Permanent watchtowers extend an established local patrol network.'),),
     # Processing and specialist production require their material foundations.
     'breweries': (progression('cereal_fields', REGULAR_8, 'Brewing capacity follows the local grain supply.'),),
-    'farm_estates': (progression('cereal_fields', REGULAR_8, 'Manorial estates require a developed staple-farming base.'),),
-    'plantations': (progression('farm_estates', REGULAR_8, 'Plantation estates grow out of organized landed estates.'),),
-    'spice_plantation': (progression('plantations', REGULAR_8, 'Specialist spice estates require mature plantation administration.'),),
+    'farm_estates': (progression(('cereal_fields', 'paddy_fields', 'pastures'), REGULAR_8, 'Manorial estates retain grain, rice and pastoral routes instead of forcing cereal terrain onto every estate.'),),
+    'plantations': (progression(('pastures', 'cereal_fields'), REGULAR_8, 'Dryland plantation estates require local farming or pastoral land management, not wet/arable-only manors.'),),
+    'spice_plantation': (progression(('farm_estates', 'cereal_fields', 'paddy_fields'), REGULAR_8, 'Spice estates require farming on their own fertile terrain; desert plantations are not a compatible foundation.'),),
     'urban_farms': (progression('waterworks', REGULAR_8, 'Dense urban cultivation depends on progressively stronger water infrastructure.'),),
     'murex_farm': (progression('coastal_fisheries', REGULAR_8, 'Murex cultivation requires an established coastal harvesting base.'),),
     'wind_furnace': (progression('smiths', REGULAR_8, 'Advanced furnace engineering requires mature smithing workshops.'),),
     'powder_magazine': (progression('smiths', ((1, 2), (3, 3), (5, 4), (7, 5)), 'Powder manufacture and storage require progressively stronger metalworking support.'),),
-    'leatherworkers': (progression('workshops', REGULAR_6, 'Specialist hide processing requires general craft infrastructure as well as a hide supply.'),),
-    'shipwrights': (progression('workshops', ((1, 1), (3, 2)), 'Shipbuilding yards require an established craft district.'),),
+    'leatherworkers': (progression('smiths', REGULAR_6, 'Specialist hide processing requires basic toolmaking as well as a hide supply.'),),
+    'shipwrights': (progression('smiths', ((1, 1), (3, 2)), 'Shipbuilding yards require an basic toolmaking base.'),),
     # Civic and commercial specializations depend on basic urban institutions.
-    'guild_halls': (progression('workshops', REGULAR_8, 'Guild halls require a progressively developed city craft base.'),),
-    'caravanserai': (progression('workshops', REGULAR_8, 'Long-distance caravan services require a local craft and repair base.'),),
-    'river_docks': (progression('workshops', REGULAR_6, 'River commerce docks require a supporting craft district.'),),
-    'monument_works': (progression('workshops', REGULAR_6, 'Monumental construction requires organized local crafts.'),),
+    'guild_halls': (progression('smiths', REGULAR_8, 'Guild halls require a progressively developed toolmaking base.'),),
+    'caravanserai': (progression('smiths', REGULAR_8, 'Long-distance caravan services require a local toolmaking and repair base.'),),
+    'river_docks': (progression('smiths', REGULAR_6, 'River commerce docks require a supporting toolmaking base.'),),
+    'monument_works': (progression('smiths', REGULAR_6, 'Monumental construction requires organized local toolmaking.'),),
     'urban_tenements': (progression('public_squares', REGULAR_6, 'Dense housing follows the staged development of an urban public realm.'),),
     'sewers': (progression('waterworks', REGULAR_6, 'Engineered sewerage requires progressively developed water infrastructure.'),),
     'irrigation_estates': (progression(('waterworks', 'qanats'), ((1, 1), (3, 2), (5, 3), (7, 4)), 'Agricultural irrigation may advance through either public waterworks or qanat engineering.'),),
@@ -131,14 +137,14 @@ PREREQUISITE_PROGRESSIONS = {
     # Duchy institutions consume ordinary slots as foundations; none require a
     # second duchy building that could not coexist in the same capital.
     'duchy_agricultural_estates': (progression(('cereal_fields', 'farm_estates'), DUCHY_3, 'Regional estates require high-tier local agricultural infrastructure.'),),
-    'duchy_civic_court': (progression('capital_bureau', DUCHY_3, 'Duchy courts require a mature local civil service.'),),
+    'duchy_civic_court': (progression(('capital_bureau', 'hospices'), DUCHY_3, 'Duchy courts grow from civil administration or a permanent public-service institution, without requiring administrative government.'),),
     'duchy_grand_harbor': (progression('common_tradeport', DUCHY_3, 'A grand harbor authority requires a high-tier local port.'),),
     'duchy_grand_hospital': (progression('infirmaries', ((1, 3), (2, 4), (3, 6)), 'A regional hospital requires progressively advanced clinical infrastructure.'),),
     'duchy_military_college': (progression('barracks', DUCHY_3, 'A military college requires a mature professional barracks system.'),),
     'duchy_royal_theatre': (progression('public_squares', ((1, 3), (2, 4), (3, 5)), 'A royal theatre requires a mature public cultural realm.'),),
-    'archery_ranges': (progression('archery_yards', DUCHY_3, 'Regional ranges require high-tier local archery training grounds.'),),
+    'archery_ranges': (progression(('archery_yards', 'barracks'), DUCHY_3, 'Regional ranges require high-tier local archery training grounds.'),),
     'blacksmiths': (progression('smiths', DUCHY_3, 'Duchy blacksmithing requires high-tier local smiths.'),),
-    'jousting_lists': (progression('cavalry_courses', ((1, 2), (2, 4), (3, 6)), 'Jousting institutions require developed mounted training.'),),
+    'jousting_lists': (progression(('cavalry_courses', 'stables'), ((1, 2), (2, 4), (3, 6)), 'Jousting institutions require developed mounted training.'),),
     'military_academy': (progression('regimental_grounds', DUCHY_3, 'A military academy requires mature regimental drill grounds.'),),
     'royal_armory': (progression('smiths', ((1, 4), (2, 6), (3, 8)), 'A royal armory requires the highest tiers of local metalworking.'),),
     'siege_works': (
@@ -147,11 +153,11 @@ PREREQUISITE_PROGRESSIONS = {
     ),
     'march': (progression('ramparts', DUCHY_3, 'A marcher command requires mature local fortifications.'),),
     'scholastic_guilds': (progression('scholars_quarters', ((1, 2), (2, 4), (3, 6)), 'Duchy scholastic guilds require a mature lay scholarly community.'),),
-    'examination_hall': (progression('capital_bureau', DUCHY_3, 'Examination administration requires a mature civil service.'),),
-    'tax_assessor': (progression('capital_bureau', DUCHY_3, 'Regional assessment requires a mature civil service.'),),
+    'examination_hall': (progression(('capital_bureau', 'monastic_schools'), DUCHY_3, 'Examinations draw on civil administration or institutional schooling, retaining non-administrative merit governments.'),),
+    'tax_assessor': (progression(('capital_bureau', 'hospices'), DUCHY_3, 'Assessment requires civil administration or established public-service records rather than one government type.'),),
     'lighthouse': (progression('common_tradeport', DUCHY_3, 'A regional lighthouse authority requires a high-tier port.'),),
-    'royal_garden': (progression('public_squares', ((1, 3), (2, 4), (3, 5)), 'Royal gardens require a mature public amenities base.'),),
-    'leisure_palace': (progression('public_squares', ((1, 3), (2, 4), (3, 5)), 'A leisure palace requires a mature public amenities base.'),),
+    'royal_garden': (progression(('public_squares', 'orchards'), ((1, 3), (2, 4), (3, 5)), 'Royal gardens require a mature public amenities base.'),),
+    'leisure_palace': (progression(('public_squares', 'orchards'), ((1, 3), (2, 4), (3, 5)), 'A leisure palace requires a mature public amenities base.'),),
     'royal_forest': (progression('hunting_grounds', DUCHY_3, 'A royal preserve requires mature local game management.'),),
     'dragon_kiln': (progression('smiths', DUCHY_3, 'Dragon kiln engineering requires high-tier metalworking.'),),
     'glass_gardens': (progression('waterworks', DUCHY_3, 'Large glass gardens require high-tier water infrastructure.'),),
@@ -578,6 +584,69 @@ def matching_brace(text, opening):
             if depth == 0: return pos
     raise ValueError('unterminated brace block')
 
+
+def visibility_domains(data):
+    """Return the reviewed per-level holding domains from the Stage 6 proof.
+
+    The prerequisite matrix evaluates inherited holding triggers together with
+    same-holding building dependencies.  Its holding paths are therefore the
+    reviewed compatibility authority; terrain, site, innovation and other local
+    predicates remain ordinary visible construction failures.
+    """
+    matrix = load_source(STAGE6_PREREQUISITE_MATRIX)
+    levels = {level['id']: (chain['id'], level['tier'])
+              for chain in data['chains'] for level in chain['levels']}
+    require(matrix.get('schema_version') == 1, 'visibility matrix schema mismatch')
+    rows = matrix.get('levels', {})
+    require(set(rows) == set(levels), 'visibility matrix level coverage mismatch')
+    domains = {}
+    for bid, (cid, tier) in levels.items():
+        row = rows[bid]
+        require(row.get('chain') == cid and row.get('tier') == tier,
+                f'{bid}: stale visibility matrix identity')
+        holdings = tuple(h for h in SUPPORTED_HOLDINGS if h in row.get('holding_paths', {}))
+        require(holdings, f'{bid}: empty visibility holding domain')
+        require(set(row.get('holding_paths', {})) <= set(SUPPORTED_HOLDINGS),
+                f'{bid}: unsupported visibility holding')
+        domains[bid] = holdings
+    return domains
+
+
+def holding_visibility_gate(holdings):
+    terms = ' '.join(f'has_holding_type = {holding}' for holding in holdings)
+    return terms if len(holdings) == 1 else f'OR = {{ {terms} }}'
+
+
+SPICE_PLANTATION_SITE_GATE = '''is_county_capital = yes
+OR = {
+ terrain = terraced_hills
+ agot_is_jungle_terrain = yes
+ agot_is_farmlands_terrain = yes
+ agot_is_plains_terrain = yes
+}'''
+
+
+def reconcile_inherited_site_gates(cid, gates):
+    """Repair only the evidenced accidental Spice override."""
+    if cid == 'aawc_spice_plantation':
+        pattern = r'\bbuilding_spice_plantation_requirement_terrain\s*=\s*yes\b'
+        require(any(re.search(pattern, value) for value in gates.values()),
+                'Spice Plantation inherited site gate missing')
+        return {key: re.sub(pattern, SPICE_PLANTATION_SITE_GATE, value)
+                for key, value in gates.items()}
+    return gates
+
+
+def visible_local_requirements(potential):
+    """Move non-domain potential checks into the rendered failure surface.
+
+    AGOT's Wind Furnace override explicitly disables its native site and is
+    preserved as an unmet visible requirement.  Its Spice Plantation override
+    accidentally leaves an empty geographic OR; the retained county-capital and
+    terrain conditions are the complete usable AGOT-local site contract.
+    """
+    return potential
+
 def holding_buildings(text, holding):
     """Read a holding's registered first-tier building IDs."""
     match = re.search(r'(?m)^'+re.escape(holding)+r'\s*=\s*\{', text)
@@ -595,16 +664,17 @@ def holding_buildings(text, holding):
         if re.fullmatch(r'[A-Za-z0-9_]+', value): registered.append(value)
     return registered, buildings_close
 
-def register_stage3_roots(path, holdings, roots):
+def register_stage3_roots(path, holdings, roots_by_holding):
     """Add generated construction roots to the effective holding allow-lists."""
     raw = path.read_bytes(); had_bom = raw.startswith(b'\xef\xbb\xbf')
     text = raw.decode('utf-8-sig')
     marker = re.compile(r'(?m)^\s*'+re.escape(HOLDING_MARKER_START)+r'\s*$.*?^\s*'+re.escape(HOLDING_MARKER_END)+r'\s*$\n?', re.S)
     text = marker.sub('', text)
-    block = ('\t\t'+HOLDING_MARKER_START+'\n'
-             + ''.join('\t\t'+root+'\n' for root in roots)
-             + '\t\t'+HOLDING_MARKER_END+'\n')
     for holding in holdings:
+        roots = roots_by_holding[holding]
+        block = ('\t\t'+HOLDING_MARKER_START+'\n'
+                 + ''.join('\t\t'+root+'\n' for root in roots)
+                 + '\t\t'+HOLDING_MARKER_END+'\n')
         existing, closing = holding_buildings(text, holding)
         require(not (set(existing) & set(roots)), f'{holding}: unmanaged Stage 3 registration')
         line_start = text.rfind('\n', 0, closing) + 1
@@ -613,12 +683,14 @@ def register_stage3_roots(path, holdings, roots):
     # Reparse the emitted payload so a malformed insertion cannot be packaged.
     emitted = payload.decode('utf-8-sig')
     for holding in holdings:
+        roots = roots_by_holding[holding]
         registered, _ = holding_buildings(emitted, holding)
         require(set(roots) <= set(registered), f'{holding}: incomplete Stage 3 registration')
     return payload
 
 def compile_buildings(data, contract):
     validate(data)
+    visibility = visibility_domains(data)
     require(set(contract)=={'schema_version','policy','symbols','chains'} and contract['schema_version']==1 and contract['policy']=='authorized_identity_ecology_v1', 'construction schema/policy mismatch')
     require(set(contract['symbols'])=={'scripted_triggers','culture/innovations','buildings'},'engine symbol schema')
     chains = {c['id']:c for c in data['chains']}
@@ -664,10 +736,21 @@ def compile_buildings(data, contract):
                     key: '\n'.join(supported if line.strip() == unsupported else line for line in value.splitlines())
                     for key, value in gates.items()
                 }
-            gates['can_construct_potential'] = SETTLED+'\n'+gates['can_construct_potential']
+            gates = reconcile_inherited_site_gates(cid, gates)
+            inherited_potential = visible_local_requirements(gates['can_construct_potential'].strip())
+            if inherited_potential:
+                gates['can_construct_showing_failures_only'] = '\n'.join(
+                    value for value in (gates['can_construct_showing_failures_only'].strip(), inherited_potential)
+                    if value
+                )
+            gates['can_construct_potential'] = holding_visibility_gate(visibility[bid])
             era=l['gates']['era_innovation_proposal']
             require(era in ERAS,f'{bid}: unknown era')
-            if ERAS[era]: gates['can_construct_showing_failures_only']+='\nculture = { has_innovation = '+ERAS[era]+' }'
+            reviewed_innovations = innovation_policy(cid, l['tier'])
+            if reviewed_innovations is not None:
+                gates['can_construct_showing_failures_only'] += '\n' + render_innovation_gate(reviewed_innovations)
+            elif ERAS[era]:
+                gates['can_construct_showing_failures_only']+='\nculture = { has_innovation = '+ERAS[era]+' }'
             if c['kind']=='duchy':
                 gates['can_construct']+='\ncounty.holder = { has_title = prev.duchy }'
                 gates['is_enabled']+='\ncounty.holder = { has_title = prev.duchy }'
@@ -716,14 +799,17 @@ def compile_buildings(data, contract):
             if l['tier']==1:
                 localized('building_type_'+bid,re.sub(r'\s*\([^)]*\)','',c['player']['name']))
                 localized('building_type_'+bid+'_desc',flavor_description(c, l))
-            metadata.append({'id':bid,'chain':cid,'tier':l['tier'],'ai_value':ai,'native_role':l['native_role'], 'era_innovation':ERAS[era], 'gates':gates, 'prerequisite_progression':[{k:v for k,v in row.items() if k != 'text'} for row in progression_rows], 'provenance':r['provenance'], 'derivation':rule['rationale'], 'icon':icon,'model':'none: optional regular/duchy building asset; existing holding visualization retained'})
+            emitted = emitted_innovations(reviewed_innovations) if reviewed_innovations is not None else []
+            metadata.append({'id':bid,'chain':cid,'tier':l['tier'],'ai_value':ai,'native_role':l['native_role'], 'era_innovation':(emitted[-1] if emitted else None) if reviewed_innovations is not None else ERAS[era], 'visibility_holdings':list(visibility[bid]), 'gates':gates, 'prerequisite_progression':[{k:v for k,v in row.items() if k != 'text'} for row in progression_rows], 'provenance':r['provenance'], 'derivation':rule['rationale'], 'icon':icon,'model':'none: optional regular/duchy building asset; existing holding visualization retained'})
     # A holding's ``buildings`` allow-list feeds its ordinary construction
     # slots. Duchy chains are discovered by CK3 through their native
     # ``type = duchy_capital`` classification instead; registering their roots
     # here also leaks them into the ordinary building picker.
-    regular_roots = sorted(
-        c['levels'][0]['id'] for c in chains.values() if c['kind'] == 'regular'
-    )
+    regular_roots = sorted(c['levels'][0]['id'] for c in chains.values() if c['kind'] == 'regular')
+    roots_by_holding = {
+        holding: [root for root in regular_roots if holding in visibility[root]]
+        for holding in SUPPORTED_HOLDINGS
+    }
     artifacts = {
         BUILDINGS: ('\n'.join(script)+'\n').encode('utf-8-sig'),
         LOC: ('\n'.join(loc)+'\n').encode('utf-8-sig'),
@@ -731,7 +817,7 @@ def compile_buildings(data, contract):
         METADATA: json_bytes({'policy':contract['policy'],'target_definitions':771,'chains':131,'construction_status':'source_activated','rendered_certification':True,'effects_policy':EFFECTS_POLICY,'levels':metadata}),
     }
     for path, holdings in HOLDING_TARGETS.items():
-        artifacts[path] = register_stage3_roots(path, holdings, regular_roots)
+        artifacts[path] = register_stage3_roots(path, holdings, roots_by_holding)
     return artifacts
 
 def main():

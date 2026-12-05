@@ -8,8 +8,9 @@
 # - military adults remain inside their parent bands and total population;
 # - each regiment earns bounded training credit from the exact station's current
 #   young- or older-adult training multiplier; only fully funded credit may add;
-# - no station, station mismatch, insufficient local adults, raised state, or an
-#   ambiguous count drop produces a troop increase;
+# - no station, station mismatch, insufficient local adults, raised state, or
+#   ambiguous count produces a troop increase; an exact unraised drop is first
+#   reconciled through the casualty allocation preflight;
 # - an externally observed increase above the charged supported count is removed
 #   before any new local transaction can run.
 
@@ -185,32 +186,24 @@ aawc_s6_local_fund_one_light_footman_effect = {
 	remove_variable = aawc_s6_local_total_available
 }
 
-# Province scope. Clear one exact slot allocation from this persisted old
-# station. The military overlay is released in full; 75% of the same band is
-# returned to civilian availability and the whole-person remainder is removed
-# from the parent band as explicit dispersal/loss.
+# Province scope. Demobilize one exact slot allocation at its persisted old
+# station. Living Active adults return to Reserve 1:1; they do not become
+# civilians and are not killed merely because a regiment is reassigned.
 aawc_s6_local_release_slot_band_effect = {
 	set_variable = { name = aawc_s6_local_release_amount value = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$ }
-	if = {
-		limit = { var:aawc_s6_local_release_amount > var:$MILITARY$ }
-		set_variable = { name = aawc_s6_local_release_amount value = var:$MILITARY$ }
-	}
 	set_variable = { name = aawc_s6_local_release_amount value = { value = var:aawc_s6_local_release_amount min = 0 floor = yes } }
 	if = {
 		limit = { var:aawc_s6_local_release_amount > 0 }
-		set_variable = { name = aawc_s6_local_release_return value = var:aawc_s6_local_release_amount }
-		change_variable = { name = aawc_s6_local_release_return multiply = 0.75 }
-		set_variable = { name = aawc_s6_local_release_return value = { value = var:aawc_s6_local_release_return floor = yes } }
-		set_variable = { name = aawc_s6_local_release_loss value = var:aawc_s6_local_release_amount }
-		change_variable = { name = aawc_s6_local_release_loss add = { value = var:aawc_s6_local_release_return multiply = -1 } }
-		aawc_reforging_cohort_release_military_effect = { BAND = $BAND$ MILITARY = $MILITARY$ AMOUNT = var:aawc_s6_local_release_amount }
-		aawc_reforging_cohort_death_effect = { BAND = $BAND$ AMOUNT = var:aawc_s6_local_release_loss }
-		scope:aawc_s6_local_owner = {
-			change_variable = { name = aawc_s6_local_lifecycle_returned_total add = prev.var:aawc_s6_local_release_return }
-			change_variable = { name = aawc_s6_local_lifecycle_lost_total add = prev.var:aawc_s6_local_release_loss }
+		if = { limit = { var:aawc_s6_reserve_age_$AGE$ > 0 }
+			change_variable = { name = aawc_s6_reserve_age_$AGE$ add = var:aawc_s6_local_release_amount }
 		}
-		remove_variable = aawc_s6_local_release_loss
-		remove_variable = aawc_s6_local_release_return
+		else = { set_variable = { name = aawc_s6_reserve_age_$AGE$ value = var:aawc_s6_local_release_amount } }
+		change_variable = { name = aawc_s6_reserve_total add = var:aawc_s6_local_release_amount }
+		change_variable = { name = aawc_s6_active_total add = { value = var:aawc_s6_local_release_amount multiply = -1 } }
+		set_variable = { name = aawc_s6_active_total value = { value = var:aawc_s6_active_total min = 0 floor = yes } }
+		scope:aawc_s6_local_owner = {
+			change_variable = { name = aawc_s6_local_lifecycle_returned_total add = prev.var:aawc_s6_local_release_amount }
+		}
 	}
 	remove_variable = aawc_s6_local_release_amount
 }
@@ -226,15 +219,15 @@ aawc_s6_local_release_old_station_effect = {
         }
     }
 
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 BAND = aawc_reforging_cohort_age_15_19 MILITARY = aawc_reforging_military_age_15_19 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 BAND = aawc_reforging_cohort_age_20_24 MILITARY = aawc_reforging_military_age_20_24 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 BAND = aawc_reforging_cohort_age_25_29 MILITARY = aawc_reforging_military_age_25_29 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 BAND = aawc_reforging_cohort_age_30_34 MILITARY = aawc_reforging_military_age_30_34 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 BAND = aawc_reforging_cohort_age_35_39 MILITARY = aawc_reforging_military_age_35_39 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 BAND = aawc_reforging_cohort_age_40_44 MILITARY = aawc_reforging_military_age_40_44 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 BAND = aawc_reforging_cohort_age_45_49 MILITARY = aawc_reforging_military_age_45_49 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 BAND = aawc_reforging_cohort_age_50_54 MILITARY = aawc_reforging_military_age_50_54 }
-	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 BAND = aawc_reforging_cohort_age_55_59 MILITARY = aawc_reforging_military_age_55_59 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_15_19 AGE = 15_19 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_20_24 AGE = 20_24 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_25_29 AGE = 25_29 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_30_34 AGE = 30_34 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_35_39 AGE = 35_39 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_40_44 AGE = 40_44 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_45_49 AGE = 45_49 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_50_54 AGE = 50_54 }
+	aawc_s6_local_release_slot_band_effect = { SLOT = $SLOT$ LEDGER = age_55_59 AGE = 55_59 }
 	aawc_reforging_cohort_reconcile_effect = yes
 	aawc_reforging_cohort_refresh_mirrors_effect = yes
 	aawc_reforging_cohort_sync_legacy_population_effect = yes
@@ -378,11 +371,31 @@ aawc_s6_local_fund_matched_station_effect = {
 		scope:aawc_s6_local_current = { change_maa_troops_count = { value = scope:aawc_s6_local_owner.var:aawc_s6_local_uncharged_count multiply = -1 } }
 		if = { limit = { OR = { aawc_diagnostics_verbose_enabled = yes has_game_rule = aawc_reforging_disposable_fixtures } } error_log = "AAWC S6 LOCAL 1.11.6.18 BLOCKED UNCHARGED INCREASE" }
 	}
+	else_if = {
+		limit = {
+			scope:aawc_s6_local_owner.var:aawc_s6_local_uncharged_count < 0
+			scope:aawc_s6_local_current = { is_raised = no }
+		}
+		scope:aawc_s6_local_owner = {
+			save_scope_as = aawc_s6_casualty_owner
+			aawc_s6_casualty_ensure_owner_effect = yes
+			set_variable = { name = aawc_s6_local_detected_loss value = var:aawc_s6_local_slot_$SLOT$_supported_troops }
+			change_variable = { name = aawc_s6_local_detected_loss add = { value = scope:aawc_s6_local_current.maa_current_troops_count multiply = -1 } }
+			set_variable = { name = aawc_s6_casualty_required_adults value = var:aawc_s6_local_detected_loss }
+			change_variable = { name = aawc_s6_casualty_required_adults multiply = var:aawc_s6_local_slot_$SLOT$_support_cost }
+		}
+		aawc_s6_casualty_reconcile_exact_slot_loss_effect = { SLOT = $SLOT$ }
+		scope:aawc_s6_local_owner = {
+			remove_variable = aawc_s6_local_detected_loss
+			remove_variable = aawc_s6_casualty_required_adults
+		}
+	}
 	if = {
 		limit = {
 			scope:aawc_s6_local_current.maa_current_troops_count = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops
 			scope:aawc_s6_local_current.maa_current_troops_count < scope:aawc_s6_local_current.maa_max_troops_count
 			scope:aawc_s6_local_current = { is_raised = no }
+			scope:aawc_s6_local_owner = { NOT = { has_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse } }
 		}
 		aawc_s6_building_refresh_channels_effect = yes
 		set_variable = { name = aawc_s6_local_young_cap_probe value = aawc_reforging_ui_young_adults }
@@ -436,6 +449,7 @@ aawc_s6_local_fund_matched_station_effect = {
 	scope:aawc_s6_local_owner = {
 		remove_variable = aawc_s6_local_observed_count
 		remove_variable = aawc_s6_local_uncharged_count
+		remove_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse
 	}
 }
 
@@ -464,7 +478,7 @@ aawc_s6_local_process_slot_effect = {
 								if = {
 									limit = { this = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_station }
 									scope:aawc_s6_local_owner = { add_character_flag = aawc_s6_local_slot_$SLOT$_processed }
-									aawc_s6_local_fund_matched_station_effect = { SLOT = $SLOT$ }
+									aawc_s6_pipeline_stationed_slot_effect = { SLOT = $SLOT$ }
 								}
 								else = {
 									scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_station = { aawc_s6_local_release_old_station_effect = { SLOT = $SLOT$ } }
@@ -569,6 +583,12 @@ aawc_s6_local_process_character_effect = {
 		if = { limit = { NOT = { has_variable = aawc_s6_local_lifecycle_closures } } set_variable = { name = aawc_s6_local_lifecycle_closures value = 0 } }
 		if = { limit = { NOT = { has_variable = aawc_s6_local_unstationings } } set_variable = { name = aawc_s6_local_unstationings value = 0 } }
 		if = { limit = { NOT = { has_variable = aawc_s6_local_reassignments } } set_variable = { name = aawc_s6_local_reassignments value = 0 } }
+		# Recruitment and reserve training are holding processes, not regiment
+		# demand. They therefore run before and independently of slot enumeration.
+		every_directly_owned_province = {
+			limit = { aawc_population_valid_settlement_for_cohort_trigger = yes }
+			aawc_s6_pipeline_monthly_holding_effect = yes
+		}
 		every_maa_regiment = {
 			save_scope_as = aawc_s6_local_current
 			scope:aawc_s6_local_owner = {

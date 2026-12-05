@@ -1,0 +1,68 @@
+{
+  "candidate": "1.11.6.74",
+  "innovation_reconciliation_origin": "1.11.6.70",
+  "ck3": "1.19.0.6",
+  "agot": "0.5.2.1",
+  "dependencies": "1.1.2",
+  "archive_sha256": "E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B",
+  "installed_descriptors": [
+    "1.11.6.74",
+    "1.11.6.74"
+  ],
+  "static_validation": {
+    "focused_tests": "46/46",
+    "effective_innovation_definitions": 144,
+    "catalogue_levels": 771,
+    "source_inventory_parity": "verified"
+  },
+  "live_context": {
+    "save": "AAWC_74_INNOVATION_GATE_FIXTURE.ck3",
+    "fixture_sha256": "d3bc27b9ec0237fe58b1e39ac8d6f1917a5fbd1cf281918fa4ed61800e1dc3aa",
+    "fixture_only": true,
+    "original_evidence_save_untouched": true,
+    "holding": "Tribe of Rosby",
+    "population": 625,
+    "time_advanced": false,
+    "build_or_upgrade_executed": false
+  },
+  "observations": [
+    {
+      "path": "early entry",
+      "result": "The tribal construction list rendered entry-tier Amber Collection, Coastal Catch And Processing and Common Tradeport rows; Amber Collection 1 opened normally without an innovation blocker."
+    },
+    {
+      "path": "Bronze/local requirement interaction",
+      "result": "Amber Collection 2 rendered with only the unmet 111-gold and Amber Deposits province-modifier requirements. Its innovation gate was resolved for the loaded culture and did not reappear as an unconditional duplicate."
+    },
+    {
+      "path": "inherited military alternative",
+      "result": "War Camps 2 rendered with only the unmet 81-gold requirement. The inherited Barracks/permafrost innovation route was satisfied for the loaded culture and was not narrowed by a duplicate unconditional requirement."
+    },
+    {
+      "path": "early-medieval layered gate",
+      "result": "The actual Hill Farms 3 Upgrade tooltip rendered the tribal/holding mismatch in red and explicitly showed that the Crownlander Culture has the Manorialism Innovation."
+    },
+    {
+      "path": "later layered gate",
+      "result": "The actual Logging Camps 5 Upgrade tooltip rendered Guilds as satisfied, Windmills as the active missing cultural innovation, and the expected holding-type constraint. The maintained matrix resolves the additional already-satisfied and indirect prerequisites omitted by the tooltip."
+    },
+    {
+      "path": "retained main holding",
+      "result": "The Tribal Hold tooltip rendered from the retained main-holding slot and reported the current hold as non-upgradeable in the loaded state; its route remained present rather than being removed by the catalogue compiler."
+    }
+  ],
+  "error_log_counts": {
+    "zz_aawc_stage3_catalogue": 0,
+    "innovation_gate": 0,
+    "unknown_innovation": 0,
+    "invalid_innovation": 0,
+    "aawc_amber_collection": 0,
+    "aawc_war_camps": 0,
+    "aawc_hill_farms": 0,
+    "aawc_logging_camps": 0
+  },
+  "new_crash_directory": false,
+  "ck3_closed": true,
+  "launcher_closed": true,
+  "result": "Representative effective innovation-gate live receipt passed on the installed current descendant of the 1.11.6.70 reconciliation."
+}

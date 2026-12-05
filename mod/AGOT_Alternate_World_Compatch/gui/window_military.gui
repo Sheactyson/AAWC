@@ -484,9 +484,9 @@ types ArmiesView
 
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					# A landed ruler must retain the ordinary reinforcement control even
-					# if an incompatible government definition exposes this rule.
-					visible = "[Not(IsLandlessAdventurer( GetPlayer ))]"
+					# Population-backed governments use scripted holding progression and
+					# must not expose the native reinforcement toggle.
+					visible = "[And( Not( GetPlayer.GetGovernment.HasRule( 'conditional_maa_refill' ) ), Not(IsLandlessAdventurer( GetPlayer )) )]"
 
 					button_checkbox_label = {
 						onclick = "[MilitaryView.OnMilitaryReinforcementClick]"
@@ -502,6 +502,21 @@ types ArmiesView
 							text = "MONTHLY_REINFORCEMENT_COST_LABEL"
 							max_width = 300
 						}
+					}
+
+					expand = {}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GetPlayer.GetGovernment.HasRule( 'conditional_maa_refill' )]"
+
+					text_multi = {
+						text = "AAWC_POPULATION_MAINTENANCE_INFO"
+						align = nobaseline
+						autoresize = yes
+						max_width = 300
+						default_format = "#weak"
 					}
 
 					expand = {}
@@ -896,9 +911,9 @@ types ArmiesView
 
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					# A landed ruler must use the normal reinforcement controls even when an
-					# incompatible government lookup reports the adventurer type.
-					visible = "[Not(IsLandlessAdventurer( GetPlayer ))]"
+					# Population-backed governments use scripted holding progression and
+					# must not expose the native reinforcement toggle.
+					visible = "[And( Not( GetPlayer.GetGovernment.HasRule( 'conditional_maa_refill' ) ), Not(IsLandlessAdventurer( GetPlayer )) )]"
 
 					button_checkbox_label = {
 						onclick = "[MilitaryView.OnMilitaryReinforcementClick]"
@@ -913,6 +928,21 @@ types ArmiesView
 						{
 							text = "MONTHLY_REINFORCEMENT_COST_LABEL"
 						}
+					}
+
+					expand = {}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GetPlayer.GetGovernment.HasRule( 'conditional_maa_refill' )]"
+
+					text_multi = {
+						text = "AAWC_POPULATION_MAINTENANCE_INFO"
+						align = nobaseline
+						autoresize = yes
+						max_width = 350
+						default_format = "#weak"
 					}
 
 					expand = {}

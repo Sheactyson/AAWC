@@ -5,6 +5,11 @@
 # Living registry owners are searched, never inferred from current title owner.
 aawc_s6_local_age_allocations_effect = {
     set_variable = { name = aawc_s6_age_remaining value = $AMOUNT$ }
+	# Recruit and Reserve are persistent parts of the same military overlay.
+	# Consume their movers first; exact-slot Active allocation consumes only the
+	# remainder, so no age transition can be counted twice.
+	aawc_s6_pipeline_age_state_effect = { STATE = recruit FROM = $FROM$ TO = $TO$ }
+	aawc_s6_pipeline_age_state_effect = { STATE = reserve FROM = $FROM$ TO = $TO$ }
     if = {
         limit = { var:aawc_s6_age_remaining > 0 }
         save_scope_as = aawc_s6_age_station

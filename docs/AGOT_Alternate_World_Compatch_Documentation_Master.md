@@ -1,5 +1,1095 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.74 holding-visibility live receipt (2026-12-05)
+
+The holding-compatible construction-list payload introduced in `.72` remains
+unchanged in the current `.74` candidate and was revalidated against the current
+workspace. The five focused suites pass **51/51**: construction visibility
+19/19, prerequisite paths 11/11, progression/effects 9/9, innovation gates 9/9,
+and innovation dispositions 3/3. The Stage 3 generator check also reproduces all
+**131 chains / 771 levels** exactly. Static coverage verifies the exact per-level
+holding domain and failure-placement contract for castle, tribal, city, church,
+temple-citadel, monastery, pirate-den, and settlement holdings.
+
+Focused CK3 inspection used the installed Test stack and paused disposable saves;
+no time advanced and no construction or save mutation was requested. In Rosby’s
+tribal construction list, compatible entries including Amber Collection, Coastal
+Catch and Processing, Common Tradeport, Stilted Granaries, Wantilan, and Water
+Temples remained visible. The latter entries rendered the unmet government rule
+in red (`Requires that your Government Enables Bartering`). Barracks was absent
+from the tribal list, while the existing War Camps I slot and its War Camps II
+upgrade path remained present and rendered normally. This closes the reported
+tribal special-building/Barracks mismatch without hiding valid tribal military
+progression.
+
+A separate Pennon fixture confirmed `Holding Type: Castle` and opened its native
+construction list. Castle-compatible entries such as Amber Collection and Archer
+Training Grounds were present. The available disposable fixtures did not contain
+constructed city or temple holdings, so no city/temple rendered-list claim is
+added here; their holding-domain behavior remains covered by the exhaustive
+static validator rather than inferred from another holding type.
+
+The temporary save copies used only to surface retained fixtures at the top of
+CK3's load list were removed after testing. CK3 and the launcher are closed. The
+machine-readable receipt is
+`evidence/stage6/AAWC_1.11.6.74_VISIBILITY_LIVE_RESULT.json`. Because this task
+changed only documentation and evidence, the existing documentation/evidence-only
+policy retains `.74` without rebuilding or reinstalling the unchanged gameplay
+candidate. No product decision or required follow-on was discovered; broader
+whole-map rendered inspection remains optional release certification.
+
+## 1.11.6.74 prerequisite task revalidation (2026-12-05)
+
+The requeued prerequisite assignment was checked against the current workspace,
+not the interrupted execution placeholder. The .71 implementation survives in
+the .74 candidate and requires no additional gameplay change. All 131 chains /
+771 levels retain explicit per-level dependency or independence rationales in
+`catalogue/stage6/building_prerequisite_matrix.json`: 55 specialized chains
+(274 levels) carry authored dependencies; 76 chains deliberately have no added
+local-chain prerequisite. Inherited requirements still apply to those foundations.
+
+The full holding-aware audit was freshly regenerated in check-only mode across
+all eight supported holdings: 3,752 conditional holding/level paths, no missing
+paths and no positive cycles. Its current emitted-source hash is
+`6fe60a3bd586f1b524fd799341bb83897cbb290e4536d6bf2d3e6002b7f039b9`.
+It combines prerequisite tiers, upgrade ancestors, reconciled innovation eras,
+terrain, holding/government compatibility and the three-ordinary/one-duchy slot
+budget. Entry foundations and directional military, craft, civic, agricultural
+and duchy specializations remain intact. Wind Furnace's eight levels retain the
+explicit AGOT disabled-site exception; conditional prerequisite witnesses do not
+claim that this intentionally disabled site is buildable. Spice Plantation's
+previous site defect is already repaired by .72, not an outstanding follow-on.
+
+Fresh validation: prerequisite tests 11/11, innovation gates 9/9, construction
+19/19, progression/effects 9/9 and presentation 9/9 (57/57). Both construction
+generation and the reconciled innovation matrix pass check-only parity. Source
+and .74 archive match exactly at 508/508 files with clean ZIP CRC; archive SHA-256
+remains `E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`.
+
+Only this documentation receipt changed during revalidation. Per the existing
+documentation/evidence-only version policy, .74 is retained without rebuilding,
+installing or publishing. No live session was launched and CK3 was confirmed
+absent; no new runtime claim is made. Static witnesses do not simulate cash,
+construction time, slot acquisition or concrete map/save availability. Broader
+in-game construction certification remains optional for this prerequisite task.
+
+Changed assumption: the interrupted-task placeholder did not mean the current
+tree lacked the completed prerequisite work. No new required follow-on or blocked
+design choice was found. Reimplementation/repackaging of this prerequisite task
+is unnecessary; downstream work should use the current .74 candidate rather than
+the historical .71 package. Existing unrelated working-tree changes are preserved.
+
+## Innovation-gate isolated fixture continuation (2026-12-05)
+
+The focused innovation suites passed 16/16 again; matrix --check passed for
+771 catalogue levels. Installed descriptor remains 1.11.6.74. No shipping
+source, descriptor, package, or original save was edited in this continuation.
+The evidence-only policy therefore retains the existing versioned candidate.
+
+Prepared a separate `AAWC_74_INNOVATION_GATE_FIXTURE.ck3` in the OneDrive CK3
+save-games folder, derived from retained evidence checkpoint
+`AAWC_1.11.6.74_LIVE_REINFORCEMENT/Chieftess_Jaimena_of_Rosby_7929_05_08.ck3`.
+Only province 4197's building list changed: tribe_02, war_camps_01,
+amber_collection_01, hill_farms_02, logging_camps_04 (catalogue IDs carry the
+aawc_ prefix). Fixture SHA-256:
+`d3bc27b9ec0237fe58b1e39ac8d6f1917a5fbd1cf281918fa4ed61800e1dc3aa`.
+It is intentionally retained as an isolated gate-inspection fixture, not
+normal-play construction or military evidence. The original save is untouched.
+
+CK3 launched via the Test launcher and reached the paused Rosby campaign.
+The captured UI subsequently displayed the seeded levels. Amber Collection I's
+actual Upgrade tooltip read **Construct Amber Collection 2**, missing 111 gold
+and Amber Deposits, with no innovation blocker. Hill Farms II's actual Upgrade
+control was reached (195 gold, 11 months), but its requirements were not reliably
+captured at this checkpoint. No later-layered gate pass was claimed here. Source inventory identifies
+Ledger/Crop Rotation as tribal (Bronze), Manorialism as early medieval, and
+Guilds/Windmills as high medieval.
+
+Input reliability remained defective: fresh screenshot IDs intermittently
+returned `unknown screenshotId screenshot-0`; coordinate actions produced
+unexpected panels; a fresh read following an unsuccessful farm-tooltip action
+showed War Camps instead. Resetting node_repl and reimporting sky did not resolve
+this. Consequently the loaded fixture identity and innovation pass/fail states
+must be reconfirmed before treating these limited observations as acceptance.
+This is a desktop input/state attribution blocker, not a demonstrated gate bug.
+Alt+F4 did not confirm closure; the exact verified test process 24072 was stopped
+and the subsequent process query found no ck3. No campaign save was requested.
+
+This checkpoint's remaining work was completed in the `1.11.6.74 effective
+innovation-gate live receipt` below: the same named fixture was reloaded with a
+reliable frame channel and the Amber II, Hill Farms III and Logging Camps V
+controls were captured. No separate downstream task was discovered, and no
+design decision awaits user guidance. Full-tree
+whitespace checking additionally reports existing unrelated defines/GUI lines;
+those were preserved rather than modified in this gate-only task.
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.74","process":24072,"fixture":"AAWC_74_INNOVATION_GATE_FIXTURE.ck3","amber_actual_upgrade_tooltip":"Construct Amber Collection 2; missing 111 gold and Amber Deposits","later_gate_verified":false,"connection_reset_attempted":true,"blocker":"intermittent unknown screenshotId and inconsistent input/state attribution","closed":true}
+
+
+## Innovation-gate live inspection checkpoint (2026-12-05)
+
+Historical checkpoint: its unfinished Bronze and later-layered observations are
+superseded by the completed `1.11.6.74 effective innovation-gate live receipt`.
+
+Continued the same gate task on installed `.74`. The already-running CK3 process
+10492 completed loading into the retained paused Jaimena/Rosby campaign, dated
+8 Fifth Moon, 31 A.D. The enabled-mod file lists AGOT, AAWC and Dependencies;
+the installed AAWC descriptor reads `1.11.6.74`. The current archive SHA-256 is
+`E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`.
+Source and installed `zz_aawc_stage3_catalogue.txt` both hash to
+`6FE60A3BD586F1B524FD799341BB83897CBB290E4536D6BF2D3E6002B7F039B9`.
+
+Observed Rosby -> Buildings -> empty slot -> Amber Collection -> Preview.
+Amber Collection I's disabled Construct tooltip listed missing 31 gold and
+missing Amber Deposits Province Modifier, with no innovation blocker. This is
+a representative ungated-entry UI observation, not a successful construction
+transaction. Level II was selectable in the preview and displayed its effects;
+the bottom Construct control still concerned entry construction. Consequently
+that preview is **not evidence of level-II or later upgrade eligibility**.
+Bronze-level-two and later layered-gate runtime acceptance remain unfinished.
+
+The desktop provider intermittently returned `unknown screenshotId screenshot-0`
+even after fresh captures and window reselection. Coordinate actions also showed
+inconsistent placement, so no further gate result is inferred from attempted
+inputs. This is distinct from a game gate failure or an absent desktop pipe.
+Ordinary Alt+F4 and the exposed Close control did not produce confirmed closure;
+the exact verified CK3 test process was then stopped for cleanup. No campaign
+time advancement, console command, save edit or intentional save write occurred.
+
+No shipping change was made and no gate defect was demonstrated. The existing
+versioned `.74` package and prior focused static results are preserved; this
+evidence/documentation-only checkpoint does not require a version bump. No new
+product decision or separate required follow-on is identified. The remaining
+same-task checks need actual upgrade eligibility controls, not merely tier
+preview effects; a suitable retained higher-tier holding or isolated fixture
+will be needed for the later-layered check. Full gate acceptance is not claimed.
+
+COMPUTER_USE_PATTERN: {"goal":"Inspect entry innovation restrictions","preconditions":"Paused Rosby campaign on installed .74; operational capture and verified input placement","procedure":["Open Rosby holding","Select Buildings and an empty slot","Open Amber Collection Preview","Inspect level-I Construct tooltip"],"success":"Entry tooltip exposes gold and deposit blockers without an innovation blocker"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.74","process":10492,"campaign":"Jaimena of Rosby","date":"8 Fifth Moon 31 A.D.","entry_observation":"Amber Collection I: missing 31 gold and Amber Deposits; no innovation blocker","level_two_gate_verified":false,"later_layered_gate_verified":false,"input_issue":"intermittent unknown screenshotId and inconsistent placement","shipping_changed":false,"cleanup":"exact CK3 test process stopped after ordinary close attempts"}
+
+## Innovation-gate recovery checkpoint (2026-12-05)
+
+Historical recovery checkpoint: the representative in-game work it queued is
+completed in the receipt below.
+
+Resumed against the existing `.74` working tree without repeating the completed
+`.70` gate implementation or subsequent prerequisite/visibility changes. The
+focused innovation suites pass **16/16**; the disposition audit accounts for all
+144 effective definitions. The maintained gate matrix is semantically identical
+to current compiler metadata (771 catalogue levels and 23 retained main-holding
+routes). Its byte-parity check initially failed solely on line endings; running
+the existing matrix generator normalized the file and `--check` now passes.
+This does not independently prove every effective prerequisite path in game.
+
+The saved external prerequisite is available: `@oai/sky` discovered the launcher,
+read its Test/CK3 1.19.0.6 controls, and captured a clear launcher frame after the
+accessibility **Raise** action. Initial capture included an occluding VS Code
+window; ordinary activation returned `no screenshot targets found`. Refreshing
+the returned launcher window and using its advertised Raise action recovered
+capture without changing desktop or game settings. No CK3 campaign was launched;
+no innovation tooltip or construction-gate runtime pass is claimed here.
+
+Shipping source, descriptors, installation and `.74` package are unchanged;
+this inventory-format/documentation-only checkpoint needs no version rollover.
+Remaining same-task acceptance is representative in-game ungated-entry,
+Bronze-upgrade and later-layered-gate verification on the installed candidate,
+with any demonstrated gate defect repaired and versioned. The old capture blocker
+is no longer a reason to defer that attempt. No new separate follow-on task or
+product decision was identified. No publication or stale-checkout change occurred.
+
+COMPUTER_USE_PATTERN: {"goal":"Restore launcher capture for innovation gate verification","preconditions":"Installed Steam CK3 and Test playset; game closed","procedure":["Open CK3 launcher through steam://rungameid/1158310","Select the uniquely returned Paradox Launcher window","Read accessibility controls","If frame is occluded, invoke advertised window Raise action","Confirm clear Test launcher frame","Close launcher with window-scoped Alt+F4"],"success":"Clear launcher screenshot and accessible Test controls; game not launched"}
+
+COMPUTER_USE_TRACE: {"candidate":"AAWC 1.11.6.74 unchanged","application":"Paradox Launcher","playset":"Test","game_version":"1.19.0.6","capture_recovered":true,"recovery":"accessibility Raise","ck3_launched":false,"in_game_gate_checks":false}
+
+## 1.11.6.74 effective innovation-gate live receipt (2026-12-05)
+
+The effective innovation-gate reconciliation introduced in `1.11.6.70` has now
+received its missing rendered CK3 receipt against the installed current descendant,
+`1.11.6.74`. The Test stack was CK3 `1.19.0.6`, AGOT `0.5.2.1`, AAWC
+`1.11.6.74` and Dependencies `1.1.2`. Both installed descriptors report `.74`;
+the current archive SHA-256 is
+`E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`.
+
+The isolated `AAWC_74_INNOVATION_GATE_FIXTURE.ck3` loaded at 625 population. It
+was derived from the retained paused Rosby evidence save solely by seeding province
+4197 with Tribal Hold II, War Camps I, Amber Collection I, Hill Farms II and
+Logging Camps IV; its SHA-256 is
+`d3bc27b9ec0237fe58b1e39ac8d6f1917a5fbd1cf281918fa4ed61800e1dc3aa`.
+The original evidence save remained untouched.
+
+In the Tribe of Rosby construction UI, entry-tier Amber Collection, Coastal Catch
+And Processing and Common Tradeport rendered normally. Amber Collection I opened
+without an innovation blocker. Its level-two upgrade rendered only the still-unmet
+`111` gold and Amber Deposits province-modifier requirements; the Bronze innovation
+route was already satisfied for the loaded culture and was not duplicated as an
+unconditional added gate. War Camps II likewise rendered with only the still-unmet
+`81` gold requirement, showing that the inherited Barracks/permafrost alternative
+remained satisfied rather than being narrowed by the compiler.
+
+Hill Farms III rendered the tribal/holding mismatch in red while explicitly showing
+the Crownlander culture's Manorialism innovation as satisfied. Logging Camps V
+rendered Guilds as satisfied and Windmills as the active missing cultural innovation,
+alongside the expected holding-type constraint. These two actual upgrade controls
+provide the representative early-medieval and later layered receipts; the maintained
+matrix additionally resolves their indirect prerequisites and the already-satisfied
+gates CK3 omits from tooltips. The retained Tribal Hold II slot rendered throughout.
+No build, upgrade, save edit or time advance occurred.
+
+Current static reconciliation was rerun: innovation sources `4/4`, dispositions
+`3/3`, effective gates `9/9`, generated building schedules `19/19`, and prerequisite
+paths `11/11`, for `46/46`. The effective source inventory retains exact parity at
+`144` innovation definitions, and the gate audit retains `771/771` catalogue levels.
+The session error log contains zero references to the generated catalogue, gate
+matrix, unknown/invalid innovations, Amber Collection, War Camps, Hill Farms or
+Logging Camps. No new crash directory was produced. CK3 and the launcher are
+closed.
+
+Evidence: `evidence/stage6/AAWC_1.11.6.74_INNOVATION_GATE_LIVE_RESULT.json`.
+
+Changed assumption: CK3's disabled-button tooltip can omit satisfied direct gates,
+show a satisfied child of a compound/inherited gate, and show an unresolved child
+in red. The live receipt must therefore be read together with the effective matrix:
+omission is consistent with a resolved gate, not evidence that the gate was removed.
+No product decision or required follow-on is blocked; broader whole-catalogue live
+certification remains outside this focused reconciliation.
+
+`COMPUTER_USE_PATTERN`: launch the installed Test stack directly -> allow the
+extended AGOT startup -> load `AAWC_74_INNOVATION_GATE_FIXTURE.ck3` -> open Rosby
+Buildings -> inspect an entry construction row -> inspect the Amber Collection II,
+War Camps II, Hill Farms III and Logging Camps V upgrade controls -> confirm the
+retained Tribal Hold slot -> exit without autosave -> confirm CK3 and the launcher
+are closed, without building, advancing time or editing either source save.
+
+`COMPUTER_USE_TRACE`: AAWC `1.11.6.74`; isolated fixture SHA-256
+`d3bc27b9ec0237fe58b1e39ac8d6f1917a5fbd1cf281918fa4ed61800e1dc3aa`; Rosby
+`625`; early rows rendered; Amber II blockers `111 gold + Amber Deposits`; War
+Camps II blocker `81 gold`; Hill Farms III `Manorialism satisfied + holding route
+blocked`; Logging Camps V `Guilds satisfied + Windmills missing + holding route
+blocked`; retained Tribal Hold II rendered; candidate-specific error matches `0`;
+new crash directory `false`; CK3 and launcher closed `true`.
+
+## 1.11.6.74 focused live reinforcement regression accepted (2026-12-05)
+
+The Windows bridge worked in a fresh `@oai/sky` session: window discovery,
+screenshots, launcher navigation, CK3 controls, saving and normal exit were
+observed directly. Opening `dowser.exe` without Steam first produced a Steam
+communication error; closing that launcher and launching through
+`steam://rungameid/1158310` restored the normal Test launcher. No helper,
+Windows, display, security, mod or installation settings were changed. The
+AGOT startup took approximately six minutes before the rendered main menu.
+The earlier capture-timeout receipt below remains historical evidence, but
+its NOT RUN status is superseded by this completed focused regression.
+
+The launcher visibly confirmed **Test**, CK3 `1.19.0.6`, AGOT `0.5.2.1`,
+AAWC `1.11.6.74`, and Dependencies `1.1.2`; the CK3 menu confirmed its game
+and AGOT versions. The installed descriptor was independently read as `.74`.
+The current ZIP SHA-256 was rechecked unchanged as
+`E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`.
+No shipping file changed, so the documentation/evidence-only version policy
+retains `.74` without rebuilding or reinstalling it.
+
+Loaded the retained natural post-casualty `autosave_1.ck3` as Jaimena
+(35153), with Light Footmen regiment **16786629** stationed at **Rosby
+4197**, native/supported strength zero, one remaining Active adult and
+31 Reserve. This is the previously documented real battle-loss checkpoint,
+not a newly staged battle on `.74`. No console, troop/population injection,
+save edit, station reassignment or native reinforcement control was used.
+Ordinary time, Raise All, Disband All and native manual saves produced:
+
+| Observation | Pipeline month | Native / supported troops | Recruit | Reserve | Active / exact allocation | Displayed prestige maintenance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Loaded loss endpoint, 1st First Moon 31 A.D. | 35 | 0 / 0 | 20 | 31 | 1 / 1 | 0.02 |
+| Unraised, 12th Third Moon | 37 | 3 / 3 | 20 | 11 | 21 / 21 | 0.02 |
+| Raised, 12th Fourth Moon | 38 | 3 / 3 | 12 | 19 | 21 / 21 | 0.06 |
+| Stood down, 8th Fifth Moon | 39 | 4 / 4 | 19 | 14 | 26 / 26 | 0.02 |
+
+The physical `1st Army of Rosby` contained the three Light Footmen. Their
+strength stayed three across the raised monthly boundary; Active allocation
+and cumulative charged support also stayed unchanged. Thus neither native
+refill nor scripted Active conversion added troops in this raised interval,
+consistent with the documented raised-state refusal. Recruit-to-Reserve
+training continued independently (Recruit -8, Reserve +8).
+
+Disbanding removed the formed army and immediately restored `0.02` maintenance
+while strength was still three. The next unraised pulse converted **five
+Reserve to Active** (19 -> 14; 21 -> 26). The previous three-adult remainder
+plus five new Active adults funded one six-adult soldier and left two adults
+rolling toward the next. Cumulative charged soldiers rose **13 -> 14** and
+classified support adults **78 -> 84**. The unstationed Dusk Spears control
+(16786632, `crownlands_spears`) stayed **0/100** throughout. No unintended
+native refill was observed in either state.
+
+All three manual saves independently preserve station 4197 and regiment
+16786629. Direct save checks passed native/supported equality, allocation
+sum equality, the valid 0-5 adult remainder, per-age
+`military = Recruit + Reserve + exact-slot Active`, and military cohort bounds
+within the same holding's physical cohorts. The native manual saves contain
+text gamestates and were read directly; the original raw-binary baseline was
+read with the existing focused scalar reader. No reader implementation change
+was needed. Evidence and SHA-256 identities:
+`evidence/stage6/AAWC_1.11.6.74_LIVE_REINFORCEMENT_RESULT.json`.
+Raw checkpoint copies are retained in the corresponding ignored
+`AAWC_1.11.6.74_LIVE_REINFORCEMENT/` directory.
+
+CK3 exited through **Exit to Desktop** with exit autosave unchecked; both
+window inventory and process checks confirmed it closed. The launcher is
+also closed. Existing saves were not overwritten by the three distinct manual
+checkpoints. No commit, push or stale-checkout change occurred.
+
+**Retest:** load `Chieftess_Jaimena_of_Rosby_7929_03_12.ck3` from Test. Confirm
+Rosby Light Footmen 3/100 at 0.02; raise and leave the army standing across
+one month, expecting 3/100 at 0.06. Disband, confirm immediate 0.02, then
+advance the next monthly pulse and compare its exact local allocation with
+the supported count. The retained `...7929_04_12.ck3` and
+`...7929_05_08.ck3` are the raised and stood-down comparison endpoints.
+Exit CK3 afterward.
+
+**Scope:** the frozen focused `.74` acceptance is satisfied. No new product
+decision or required separate follow-on was discovered; the bridge-restoration
+and reinforcement-blocker tasks can close. The changed environmental assumption
+is that capture/input now works without a settings repair; this session does
+not establish the root cause of the earlier timeout. Broader unit/government,
+construction-visibility and whole-release certification are not certified by
+this military slice. The prior 72/72 static suite and package parity receipts
+were preserved, not rerun or presented as new test results.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify damaged MAA refill and maintenance on AAWC .74","preconditions":"Test stack selected; retained natural Rosby post-casualty checkpoint; operational sky capture","procedure":["Launch CK3 through Steam and verify Test versions","Allow extended AGOT load; load autosave_1","Observe unraised Light Footmen and save endpoint","Raise All; advance one monthly boundary; save endpoint","Disband All; observe immediate low maintenance; advance next monthly boundary; save endpoint","Audit native counts and exact local ledgers; Exit to Desktop without exit autosave"],"success":"No raised growth; population-funded unraised growth; maintenance 0.02 -> 0.06 -> 0.02; CK3 closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.74","playset":"Test","station":4197,"regiment":16786629,"pipeline_months":[35,37,38,39],"native_troops":[0,3,3,4],"active_allocation":[1,21,21,26],"maintenance":[0.02,0.02,0.06,0.02],"unstationed_control_troops":0,"console_or_save_edit":false,"closed":true,"result":"focused acceptance passed"}
+
+## 1.11.6.74 supported MAA reinforcement-control candidate (2026-12-05)
+
+Candidate `1.11.6.74` replaces CK3's rejected
+`REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0` override with the valid native
+`0.1` value. Native reinforcement remains disabled for the population-backed
+government set through CK3's supported `conditional_maa_refill = yes` rule;
+the Stage 6 exact-holding script remains the only authority that can add a
+supported soldier. The zero starting-count rule remains intact, so a newly
+recruited regiment still begins empty and must be funded by local Active
+adults.
+
+Focused static coverage now rejects the zero define, requires the valid native
+value, checks all 17 retained population-government rule declarations, and
+preserves the exact-local one-soldier and raised-state refusal invariants.
+The maintenance, exact-local, pipeline, and casualty suites pass `72/72`.
+The standard builder produced `508/508/508` source/archive/manifest parity;
+the hash-pinned Test-profile install then passed exact `508/508/508/508`
+parity. ZIP SHA-256 is
+`E92FB41569BF57799B1636293A0127F1F6A10982DCF7F3938F595BB94887BF0B`;
+manifest SHA-256 is
+`0B4F98EEF22E9EA00CA002720ED5259199B4D75E9035EC61CCEF1F4E8E3FDB16`.
+The install receipt is
+`evidence/stage6/AAWC_1.11.6.74_REINFORCEMENT_CONTROL_TEST_INSTALL/`.
+
+Two fresh CK3 startup attempts loaded the `.74` Test stack far enough to
+create the normal log set. Both current logs contain zero occurrences of the
+former `REGIMENT_MONTHLY_MAA_REINFORCE_SPEED` validation error, establishing
+that CK3 accepts the repaired define. The Windows capture service returned
+`FrameArrived timed out` on every 2560x1440 and temporary 1280x720 capture,
+while both supported input paths timed out before delivering a verifiable
+action. The first responsive process was explicitly closed after the bounded
+attempt; the second ended during the documented extended AGOT load interval
+without a new crash directory or Application Error/Windows Error Reporting
+event. The temporary resolution change was restored to `2560x1440`, and CK3
+and the launcher are closed.
+
+Consequently the damaged-regiment runtime matrix remains **NOT RUN on .74**:
+no native growth while raised, exact one-soldier AAWC growth with matching
+local Active allocation while unraised, and the retained `0.02 -> 0.06 ->
+0.02` maintenance split still require a capture/input-capable CK3 session.
+Prior `.66` evidence is retained as regression context but is not promoted to
+`.74` acceptance. The bounded attempt receipt is
+`evidence/stage6/AAWC_1.11.6.74_REINFORCEMENT_CONTROL_RUNTIME_ATTEMPT.json`.
+No product decision is blocked; only the required live verification is.
+
+## 1.11.6.73 prerequisite and holding-visibility candidate (2026-12-05)
+
+This is the versioned Test-playset candidate for the already validated combined
+prerequisite and holding-compatible construction-list work. It carries the
+unchanged `.72` gameplay payload: the 771-level, eight-holding visibility model,
+the reviewed prerequisite paths, and their generated catalogue remain exactly as
+validated. The only source changes for this candidate are the two descriptor
+versions and this release record; no gameplay rule, generated building output, or
+test assertion was altered during packaging.
+
+The release builder creates the single current candidate and its full file-hash
+manifest. The controlled Test installer selects the archive by recorded SHA-256,
+requires exact source/archive/manifest parity before replacement, then checks the
+installed tree against the same manifest. Final verification passed exact
+**508/508/508/508** source, archive, installed Test-profile and manifest parity;
+both installed descriptors remain `1.11.6.73`, and ZIP CRC is clean. Archive
+SHA-256 is `4AC41927E833228411012F8E9FDFC8B49BDC6EE39C481AB6B9FF6E3E697B796A`;
+the manifest-file SHA-256 is
+`4A95E0F8E2863076DAE32E5A64F5EF3F5CBDEA6EB557A7E91B604265B896B62F`.
+The final receipt is recorded in
+`evidence/stage6/AAWC_1.11.6.73_COMBINED_TEST_PROFILE_INSTALL_PARITY.json`.
+
+## 1.11.6.72 holding-compatible construction lists (2026-12-05)
+
+Construction-list visibility now separates immutable holding compatibility from
+visible local requirements. The Stage 3 compiler consumes the reviewed per-level
+holding paths in `catalogue/stage6/building_prerequisite_matrix.json`, emits only
+that holding domain in `can_construct_potential`, and registers each regular root
+only in compatible holding allow-lists. Tribal, castle, city, church,
+temple-citadel, monastery, pirate-den and settlement lists therefore exclude
+chains that cannot start in that holding. Nomad and herder holdings remain outside
+the catalogue because their native definitions expose no building slots.
+
+Inherited terrain, location, culture, innovation, prerequisite and other local
+mechanics move to `can_construct_showing_failures_only` instead of hiding a
+holding-compatible chain. `show_disabled = yes` remains on every catalogue level,
+so those unmet requirements render as disabled/red reasons. Authored building
+dependencies remain in `can_construct`; the move changes discovery and tooltip
+placement, not their semantics. The generated metadata records each level's exact
+`visibility_holdings`, and the per-holding generated marker blocks contain only
+compatible regular roots.
+
+The inherited-site audit distinguishes two superficially similar cases. AGOT
+explicitly sets `building_wind_furnace_requirement_terrain` to `always = no` and
+comments out the entire native site, so AAWC preserves that intentional disable as
+a visible unmet Wind Furnace requirement. AGOT's Spice Plantation override instead
+kept its county-capital and terrain checks but left an empty geographic `OR` after
+commenting only the vanilla map regions. AAWC repairs that accidental override for
+the catalogue by retaining `is_county_capital = yes` and the AGOT terraced-hills,
+jungle, farmlands and plains terrain routes; it does not invent a replacement
+regional whitelist or alter AGOT's legacy building definition.
+
+Focused source validation covers all **771 levels / 131 chains** and all eight
+supported construction holding types, plus representative holding-compatible,
+holding-incompatible, terrain-blocked, innovation-blocked and prerequisite-blocked
+fixtures. Barracks is absent from Tribal while War Camps remains present there;
+City Walls is city-only; Pirate Control is pirate-den-only. Wind Furnace remains
+listed but disabled on compatible holdings, and Spice Plantation has a satisfiable
+county-capital/terrain site path. Prerequisite graph and source-bound matrix checks
+remain acyclic and complete. The five focused suites pass **51/51** (construction
+visibility 19, prerequisite paths 11, progression/effects 9, innovation gates 9,
+innovation dispositions 3). The Stage 3 generator parity check and the full
+holding-aware prerequisite audit also pass.
+
+Generated regular-root counts by holding are: Castle `74`, Tribal `24`, City
+`73`, Church `70`, Temple Citadel `68`, Monastery `63`, Pirate Den `72`, and
+Settlement `10`. These are compatibility counts, not claims that every listed
+root is presently affordable or locally eligible; those remaining blockers are
+the visible red requirements this change intentionally preserves.
+
+Package/install verification passes exact **508/508/508/508** source, archive,
+manifest and active Test-profile installation parity with clean ZIP CRC. The
+active install is the OneDrive Paradox profile mounted by CK3, not the portable
+non-OneDrive fallback. Archive SHA-256:
+`E6A9D49A1DC6707D102BD8C95AA371F7788A3A4BCE81AA22D9BDC28728609DC6`.
+Receipts are retained in
+`evidence/stage6/AAWC_1.11.6.72_VISIBILITY_PACKAGE_PARITY.json` and
+`evidence/stage6/AAWC_1.11.6.72_VISIBILITY_TEST_PROFILE_INSTALL_PARITY.json`.
+
+The pinned Test stack mounted AGOT, AAWC Dependencies and the exact parity-checked
+`.72` OneDrive install. Its closed startup `error.log` contains zero references to
+the generated catalogue, holding allow-lists, representative visibility chains,
+or either inherited site trigger. A rendered construction-list inspection was not
+claimed: Windows Graphics Capture twice returned `FrameArrived timed out`, while
+CK3 exposed no accessibility tree. The attempt was stopped rather than driving an
+unobservable screen, and CK3 was closed; no `ck3.exe` remains.
+
+**Separate required startup finding:** the same closed log reports
+`NArmy::REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0` is invalid because the value
+must be greater than zero. This is inherited from the completed military refill
+work and is outside construction visibility, but it contradicts the documented
+sole-refill define assumption and requires its own focused maintenance/reinforcement
+reconciliation. Existing duplicate-localization warnings are unchanged and are
+not attributed to this visibility change.
+
+## 1.11.6.71 satisfiable building prerequisite paths (2026-12-05)
+
+Assigned prerequisite implementation only; visibility and final combined
+install/live verification remain downstream. The compiler now applies **56
+tier-scaled requirements across 55 specialized chains**. All **131 chains / 771
+levels** have a prerequisite rationale or explicit independence rationale in
+`catalogue/stage6/building_prerequisite_matrix.json`. The editable authority is
+`scripts/generate_aawc_stage3_buildings.py`; the full schedule table is in
+`catalogue/stage3/PROGRESSION_EFFECTS_POLICY.md`.
+
+Basic craft/port/monument paths now use Smiths instead of advanced-bowmaking
+Workshops; advanced Workshops themselves require Smiths. Farm Estates retain
+cereal, paddy and pastoral routes. Dryland Plantations use local farming/pasture
+management rather than incompatible manor terrain. Spice prerequisites use fertile
+farming rather than desert plantations. City duchy archery and jousting can use
+Barracks and Stables instead of castle-only training grounds. Civic, examination
+and garden alternatives avoid forcing every path through one government or urban
+holding. Professional Infirmaries require Hospices; Watchtowers require Outposts.
+Other purposeful dependencies and independent foundations remain. Icons and
+detailed prerequisite tooltips are generated from the same rows as actual gates.
+
+`scripts/audit_aawc_building_prerequisites.py` uses pinned
+`z3-solver==4.15.4.0` to check emitted predicates, upgrade ancestors, local
+prerequisites, exclusions, native main holdings, terrain, government identity and
+innovation eras. Its native trigger snapshot records effective CK3/AGOT provenance
+and hashes. The graph has no self-dependencies or positive cycles. Conditional
+witnesses fit at most three ordinary slots and one duchy slot. Ordinary tier-two
+paths remain Bronze-reachable except retained native late-entry Workshop,
+Caravanserai and mill licenses. Cash, ordinary slot acquisition, construction time
+and actual map/save availability are not simulated. Culture, faith, geography,
+DLC and county conditions remain conditional inputs, not universal availability.
+
+**Separate required discovery:** effective AGOT
+`common/scripted_triggers/00_building_requirement_triggers.txt` disables
+`building_wind_furnace_requirement_terrain` with `always = no` and leaves an empty
+region `OR` in `building_spice_plantation_requirement_terrain`. These independently
+block 16 levels before AAWC prerequisites. The matrix explicitly flags them; tests
+confirm literal construction remains unsatisfiable. Their prerequisite-only proofs
+assume a valid site predicate and are NOT actual buildability claims. Reconcile
+these two native site policies in a separate scoped follow-up. The .70 matrix's
+blanket reachable flag is not sufficient evidence of native site eligibility.
+
+Baseline preservation: .70 archive and .71 source have byte-identical retained
+main-building overlays and the same ordered innovation-reference sequence in the
+generated catalogue. The innovation matrix remains current under its audit.
+Receipt: `evidence/stage6/AAWC_1.11.6.71_PREREQUISITE_BASELINE_PARITY.json`.
+
+Focused tests: prerequisite solver **11/11**, progression/effects **9/9**,
+construction **17/17**, innovation paths **9/9**, presentation **9/9**: **55/55**.
+The old progression test/document still called the already-implemented Stage 6
+adapter deferred; those obsolete assertions were reconciled without changing
+military behavior. Generator and full matrix parity are checked separately.
+No CK3 launch, install, commit or publication is claimed. Test remains installed
+on .70 until the later combined installation; this phase produces a .71 package.
+
+Changed assumptions: a DAG alone does not prove reachability; prerequisite holding,
+terrain and technology conditions must coexist. Workshops are advanced bowmaking,
+not universal basic crafts. Visibility must account for dependency-compatible
+holding domains: Barracks-dependent specializations do not acquire tribal access
+from their own broad base predicate. Existing visibility, combined installation
+and integrated verification tasks remain required; none is obsolete. No
+prerequisite design choice is blocked. The two native site defects above require
+a distinct follow-up.
+
+Package verification: source/archive/manifest **508/508/508**, matching .71
+descriptors and clean ZIP CRC. SHA-256:
+`54576CC367A0E354D76408BC20AE25CDF985627B267CFC6365C2293C8A01FBE4`.
+Receipt: `evidence/stage6/AAWC_1.11.6.71_PREREQUISITE_PACKAGE_PARITY.json`.
+The matrix records **3,752 conditional holding/level paths**. Install its pinned
+audit dependency with `python -m pip install -r scripts/requirements-prerequisite-audit.txt`;
+replay with `python -B scripts/audit_aawc_building_prerequisites.py --check`.
+Changed-file whitespace checks pass. Broader whitespace diagnostics remain in
+inherited, untouched military files. The single-current-package builder removed
+the superseded .70 archive/manifest after baseline parity was recorded. No temporary
+helper scripts were left behind, stale AAWC was untouched, and CK3 is not running.
+
+## 1.11.6.70 effective innovation-gate reconciliation (2026-12-05)
+
+Intermediate candidate completing the source-level effective-gate reconciliation
+left open by `.69`. `scripts/aawc_innovation_gates.py` now records inherited native
+cultural alternatives separately from AAWC-authored direct schedules. When a native
+OR route already owns an innovation check, the compiler does not emit the same
+innovation as an unconditional added requirement. This preserves Barracks/Castle
+Baileys military alternatives; Motte/Battlements/Hoardings/Machicolations defensive
+alternatives; Royal Armory smith access; Guilds trade access; City Planning sacred
+pool access; and the inherited agricultural, mill and cultural routes. Authored
+direct schedules therefore augment native alternatives instead of silently
+narrowing them.
+
+The maintained `catalogue/stage6/innovation_gate_matrix.json` is schema 3 and
+records all 771 catalogue levels, their policy, inherited and emitted direct gates,
+resolved indirect triggers, reachability and inherited-review disposition. The
+matrix resolves holding, government, terrain and permafrost trigger families rather
+than leaving them as opaque prerequisite names. Every one of the 144 effective
+innovation definitions retains a deliberate disposition in
+`catalogue/stage6/innovation_dispositions.json`; Plenary Assemblies is explicitly
+the reachable Bronze upgrade gate for `tribe_02`.
+
+Retained native main holdings are now a checked 23-route matrix:
+`castle_01..05`, `city_01..05`, `settlement_01..03`, `temple_01..04`,
+`temple_citadel_01..04` and `tribe_01..02`. Their exact gates are parsed from
+`zzzz_aawc_population_building_effects.txt` and asserted reachable and era ordered.
+Representative early/Bronze/later paths use Motte/Battlements/Hoardings/
+Machicolations for castles; City Planning/Manorialism/Windmills/Cranes for civic
+and temple paths; ungated settlement entry; and Plenary Assemblies for the Bronze
+tribal upgrade. Ordinary level-two catalogue schedules remain ungated or Bronze;
+later entry gates remain only on chains whose theme legitimately starts later.
+
+Static verification: 9 innovation-gate tests, 3 disposition tests and 17 generated
+construction tests pass (`29/29`). The generator and gate audit pass for `131`
+chains / `771` levels, the disposition audit passes for all `144` innovation
+definitions, and the game-plus-AGOT source inventory has exact `144`-definition
+parity. The latest CK3 error log contains no reference to
+`zz_aawc_stage3_catalogue.txt`, the gate matrix, or an unknown innovation. Existing
+unrelated AGOT missing-title/localization diagnostics and the previously documented
+AAWC UTF-8-BOM warnings remain outside this reconciliation.
+
+Package and install: both descriptors are `1.11.6.70`; the archive, source and
+manifest contain the same `508` entries with clean ZIP CRC. Archive SHA-256 is
+`27CCC642F01D448DE2EB84E617114C667B049061AB9D32A35FDE3F6CFD13207A`;
+manifest-file SHA-256 is
+`8547F87A4E58B8E316252DBF8809CE388D52465DF8141CCF2C1EF9AFB6CB17D2`.
+The controlled installer selected that archive and installed the 508-entry payload
+into the Test mod directory, rewriting only the outer descriptor's absolute `path=`
+as required by CK3. The Test playset displayed AGOT `0.5.2.1`, AAWC `1.11.6.70`
+and AAWC Dependencies `1.1.2` under CK3 `1.19.0.6`.
+
+Observed live result: the normal-scale `.70` stack completed the extended AGOT
+startup, reached the main menu, loaded the retained Rosby save and displayed the
+paused `Tribe of Rosby` holding at 625 population without a candidate-specific
+startup/configuration error. The construction rows were below the visible panel at
+the user's `1.3` UI scale. Two temporary reduced-scale relaunches (`1.0`, then
+`1.1`) lost the desktop frame channel before a gate tooltip could be observed; the
+processes were closed, no exit save was written, and the original `1.3` scale was
+restored. Therefore this is a valid installed/startup/Rosby receipt, but not a claim
+that early, Bronze and later gate tooltips were visually inspected in CK3.
+
+`COMPUTER_USE_PATTERN`: normal Test-stack launch -> allow the extended “Sailing the
+Sorrows” interval -> reach main menu -> Continue retained Rosby -> open Domain
+Holdings -> observe paused tribal holding -> exit to desktop with exit autosave
+unchecked.
+
+`COMPUTER_USE_TRACE`: success at normal scale (main menu and retained Rosby loaded;
+Tribe of Rosby visible; no save written); tooltip-extension attempts at 1.0 and 1.1
+failed at the desktop frame channel, not at a reported CK3 gate/configuration error;
+both CK3 processes were closed and UI scale restored to 1.3.
+
+Changed assumption: authored innovation schedules must complement native conditional
+alternatives; duplicating an innovation outside the native OR expression is a
+semantic narrowing, not harmless redundancy. No product/design choice is blocked.
+The separate construction-list holding-visibility task remains required and is not
+made obsolete by this matrix reconciliation. The only unmet acceptance evidence is
+a live visual receipt of representative gate tooltips, blocked by the current
+desktop frame channel.
+
+## 1.11.6.69 innovation eligibility and mill-route repair (2026-12-05)
+
+Intermediate candidate; effective progression and representative in-game checks
+remain incomplete. This continuation preserves the .68 catalogue schedules and
+adds maintained `catalogue/stage6/innovation_dispositions.json`, generated and
+checked by `scripts/audit_aawc_innovation_dispositions.py`. Every one of the 144
+effective innovation entries has source provenance, eligibility evidence, a
+construction disposition/reason, scheduled chains, and current catalogue references.
+The review distinguishes 57 ordinary research entries, 31 regional research
+entries, 6 culture-restricted research entries, 45 disabled patron display entries,
+2 self-ownership/event-only discoveries and 3 inert legacy military definitions.
+Regional and cultural innovations count as attainable within their restrictions;
+they are not treated as universally available. Era flags alone are insufficient:
+Rightful Ownership has no regular flag but an ordinary research definition;
+Anti-Dragon Fighting has a regional flag but no region/potential restriction.
+Source eligibility is not a runtime discovery receipt.
+
+Dispositions retain succession, CB, contract and battlefield techniques in their
+native roles instead of imposing arbitrary construction licenses. Regional unit
+unlocks and local modifiers retain their native role or inherited conditional
+routes. Plenary Assemblies explicitly records its native tribe_02 unlock, with
+retained main-line reconciliation still pending. Thematic omissions corrected in
+this candidate: commerce now layers Currency III before Currency IV, civic tier 2
+includes Bronze development knowledge, and tier-5 infantry facilities include
+Castle Baileys. These stay cumulative and era-ordered.
+
+Confirmed .68 regression repaired: an unconditional added Windmills requirement
+had nullified existing early cultural mill routes. The compiler now leaves that
+innovation to the inherited mill OR expressions, preserving Manorialism/cultural,
+forestry/hill-farm and watermill-without-innovation routes. Later Cranes remains
+an independent requirement; cultural entry does not bypass later engineering.
+This is a source-level repair, not a claim that every mill path has been live-tested.
+
+Verified: 14 innovation tests and 17 construction tests pass; generator, gate
+matrix and disposition inventory parity pass. Tests cover source completeness,
+potential-based eligibility, exclusion of inaccessible scheduled prerequisites,
+cumulative era order, Bronze tier-two direct gates and mill-route preservation.
+No CK3 launch, install, or remote publication was performed. Existing unrelated
+working-tree changes and stale AAWC remain untouched.
+
+Package verified: exact 508/508/508 source/archive/manifest parity and clean ZIP
+CRC. SHA-256: `74060E817554A51DE43FA41A23A6D76AC96D07B44CCACA7D2078BD4041CD8D5E`.
+
+Remaining SAME task: reconcile other inherited cultural/holder-culture gates,
+resolve indirect prerequisites and retained native main holdings, validate effective
+entry/tier-two reachability and progression, then install and perform representative
+in-game checks. The blanket mill override problem is resolved; the remaining
+inherited-review flags must not be interpreted as completion. No external blocker,
+new separate required task, or product decision awaiting user guidance was found.
+
+
+## 1.11.6.68 complete catalogue direct schedules (2026-12-05)
+
+Intermediate development package; effective progression and live acceptance are
+still pending. This extends .67 from 18 chains / 139 levels to all 131 catalogue
+chains / 771 levels. The 113 remaining chains now have explicit thematic direct
+schedules in `scripts/aawc_innovation_gates.py`; no current catalogue chain falls
+back to the generic era gate. The maintained matrix records each level's policy,
+inherited and effective direct innovation references, and indirect trigger names.
+Retained native main holdings are not yet included in that 771-level count.
+
+Ordinary schedules start ungated and add Bronze knowledge at level 2, then early,
+high and late knowledge at levels 3, 5 and 7 where the chain has those levels.
+Short ordinary chains intentionally stop earlier. Military schedules distinguish
+infantry organization, bowmaking, mounted equipment and armor production;
+fortifications layer Motte/Battlements/Hoardings/Machicolations. Trade uses coinage
+and guilds; extraction uses accounting, estates, powered processing and cranes;
+civic facilities use planning/development; administration uses records, bailiffs,
+legal authority and court officials. Maritime facilities add navigation and guild
+organization. Sacred and scholarly institutions use planning/records, chronicles
+and institution-scale patronage. Each chain has an explicit rationale in the matrix.
+
+Entry exceptions are explicit for regional duchy institutions, knightly tournaments,
+specialized advanced-bow workshops, mills and regional firecraft. These do not
+claim that all inherited entry predicates have been reconciled. The regional
+Dragon Kiln restriction remains attached to specialist firecraft, never to ordinary
+industry. War Camps retains its native permafrost OR Barracks upgrade route: the
+focused construction regression caught that adding an unconditional Barracks gate
+would narrow it, so the new gate also preserves the alternative.
+
+Verified: 6 direct-policy tests and 17 construction tests pass, including complete
+catalogue membership, per-tier cumulative era ordering, Bronze tier-two limits,
+entry exceptions, representative thematic boundaries, compiler consumption, and
+War Camps alternative preservation. Direct-gate tests are not evidence of effective
+reachability through inherited cultural/holding gates. No game was launched, no
+installation was changed, and no remote publication was performed in this phase.
+
+Package validation: exact 508/508/508 source/archive/manifest parity and clean ZIP CRC.
+Focused changed-file whitespace checks pass; the wider working tree contains
+pre-existing CRLF whitespace warnings in other modified files, left untouched.
+
+Remaining same-task acceptance: innovation eligibility and thematic dispositions;
+reconcile inherited cultural alternatives, indirect main-holding requirements and
+retained native main lines; verify effective first/second-tier and era progression;
+install the resulting candidate and run representative in-game gate checks. No
+external blocker or separately scoped required follow-on was discovered. The earlier
+.67 paragraph about 113 missing direct schedules is now obsolete; its historical
+warnings about inherited gates remain applicable.
+
+## 1.11.6.67 innovation gates - partial implementation (2026-12-05)
+
+This is an intermediate development package, not an accepted completion of the
+innovation overhaul. The installed Test playset was not changed by this phase.
+The earlier .66 source-audit checkpoint below is historical.
+
+The construction compiler now consumes `scripts/aawc_innovation_gates.py` for
+18 explicitly assigned agricultural, pastoral, storage and milling chains (139
+levels). These replace the blanket direct era gate: Crop Rotation at tier 2,
+Manorialism at tier 3, Windmills at tier 5 and Cranes at tier 7 for cultivation;
+pastoral chains use Land Grants instead of Windmills. Granaries begin with
+Ledger and progress through estate collection and guild distribution. Milling
+chains explicitly begin with Windmills, then add Cranes at tier 3. Ordinary
+first levels receive no new direct gate; ordinary second levels receive only
+Bronze-era direct gates. Gates accumulate rather than replace earlier knowledge.
+These are authored direct requirements, not a claim about all effective paths.
+
+`catalogue/stage6/innovation_gate_matrix.json` accounts for all 771 catalogue
+levels, including each inherited direct innovation reference. Unreviewed rows
+are explicitly null/pending; they are NOT classified as intentionally ungated.
+The remaining 113 chains retain the prior generator policy. Inherited predicates
+and cultural bypasses remain present and require reconciliation with the new
+schedules; retained native main lines and indirect building dependencies also
+remain unreviewed. In particular, adding a direct mill requirement can narrow
+an inherited culture-specific early route, so this package must not be presented
+as a finished balance release before that review.
+
+Package verification: source/archive/manifest parity is 508/508/508; installed files were not compared. ZIP SHA-256: `4D294174C7DEBFBC6B2E1997CD4DAA77CFAB4ECCD9E27B8359A00D58C96F320B`. Generator/matrix parity and Git whitespace checks pass.
+
+Verification: 4/4 direct-policy tests (coverage, cumulative era order, first-level
+and Bronze-tier-two rules, thematic boundaries, explicit pending status), and
+17/17 existing construction tests pass. The compiler validates generated gate
+symbols and syntax. No in-game check was performed and CK3 was not launched.
+No military, maintenance, visibility or inter-building prerequisite redesign
+was undertaken in this phase; prior working-tree changes are preserved.
+
+Same-task continuation: finish innovation eligibility/dispositions, author the
+remaining thematic schedules, reconcile direct/indirect and cultural gates,
+cover retained main lines, validate effective era limits and completeness,
+then package/install the final iteration and run representative live gate checks.
+No new external blocker or separately scoped required follow-on was discovered.
+
+
+## Building innovation-gate overhaul — source audit in progress (2026-12-05)
+
+This work is not yet an implemented or accepted candidate. The installed and
+packaged payload remains `1.11.6.66`; no descriptor or shipping payload has
+changed in this source-audit step, in accordance with the versioning policy.
+
+`scripts/audit_aawc_innovation_sources.py` now records the effective Test-stack
+innovation definitions in `catalogue/stage6/innovation_source_inventory.json`.
+The inventory applies file replacement, descriptor `replace_path`, and ordered
+definition overrides across CK3, AGOT, Dependencies, and AAWC. Each entry records
+its source hash, era, flags, and uncommented definition, including eligibility
+predicates. Explicit `--game` and `--agot` roots keep machine paths out of the
+maintained snapshot; `--check` verifies exact current-source parity.
+
+The current snapshot contains 144 definitions: 55 carry `global_regular`,
+45 are patron-icon entries, and six non-patron definitions carry no flags.
+These counts are source classifications, **not** a determination of which
+technologies are regularly achievable. Regional technologies, unavailable DLC
+content, and compatibility stubs still require explicit eligibility review.
+The current generator adds generic Manorialism/Windmills/Cranes gates in
+addition to inherited predicates; replacing only those explicit gates would
+miss technology requirements inside referenced building-requirement triggers.
+
+Remaining work in this same objective: author the complete thematic disposition
+and gate matrix for the 131 catalogue chains / 771 levels and retained native
+main lines; resolve effective era labels and indirect requirements; integrate
+the matrix into generation; validate completeness, first-tier exceptions,
+Bronze-Age level-two limits, and ordered cumulative gates; produce the next
+substantive version; install and perform representative in-game gate checks.
+No gate implementation or in-game acceptance is claimed at this checkpoint.
+Source-inventory tests pass 4/4 (file replacement, definition override,
+`replace_path`, and comment/nested-scope boundaries); current-stack snapshot
+parity and CRLF-aware Git diff hygiene also pass. CK3 was not launched.
+
+## 1.11.6.66 population-controlled MAA maintenance candidate (2026-12-05)
+
+Candidate `1.11.6.66` hardens the engine-facing maintenance contract used by
+the Stage 6 Recruit -> Reserve -> Active pipeline. CK3 charges a regiment's
+configured low maintenance when it is unraised and either fully reinforced or
+reinforcement is disabled; it charges high maintenance while the regiment is
+raised or understrength with native reinforcement active. AAWC already sets
+`REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0` and gives the playtested tribal
+government `conditional_maa_refill = yes`. Together these make the population
+pipeline the only reinforcement authority and put an understrength, unraised
+regiment on the low-maintenance path.
+
+AAWC's overridden Military footer nevertheless replaced CK3's
+`conditional_maa_refill` visibility guard with a landed-character check in
+both layout variants. It therefore exposed the native Monthly Reinforcement
+toggle even though the Rosby regiment detail correctly reported that its
+government could reinforce only manually. Both footer variants now hide that
+toggle whenever `conditional_maa_refill` is active and instead explain the
+population-controlled contract: partial unraised regiments pay unraised
+maintenance, raised maintenance applies only while physically formed, and
+troop growth comes only from local Recruit -> Reserve -> Active progression.
+
+No population-pipeline rule changed. Recruit and Reserve progression still
+runs before regiment enumeration; Active conversion still requires the exact
+stationed holding; the only positive scripted troop mutation is one soldier
+after one fully funded rolling credit; and the native monthly reinforcement
+rate remains zero. The new maintenance suite passes `7/7`; retained pipeline,
+exact-station, and casualty suites pass `11/11`, `23/23`, and `30/30`, for a
+focused total of `71/71`. CRLF-aware Git diff hygiene and GUI brace balance
+also pass.
+
+The standard builder produced exact `508/508/508` source/archive/manifest
+parity. ZIP SHA-256 is
+`095AA45612D4BA537506F989A7400400709BD8B6FCB5749077F49C4FD40F381A`;
+manifest SHA-256 is
+`6BA591986CBFFE82D4C3EFCB1ED80B1712C9959AB5E4C0CA199970FD82F3CD84`.
+The hash-pinned controlled installer and final verifier passed exact
+`508/508/508/508` source/archive/manifest/install parity in the OneDrive Test
+playset. Receipts are under
+`evidence/stage6/AAWC_1.11.6.66_MAA_MAINTENANCE_CONTROLLED_INSTALL/`.
+
+Pre-change live baseline on the installed `.65` payload used Rosby's partial
+Light Footmen regiment at `4/100`: unraised maintenance was `0.02` prestige per
+month, physically raising the army changed it to `0.06`, and standing the army
+down returned it to `0.02`. The army view then showed no formed army.
+
+Replacement live acceptance on the hash-pinned `.66` install reproduced that
+entire boundary. The partial `4/100` Light Footmen regiment was stationed at
+Rosby but unraised and displayed `0.02` prestige maintenance. The Military
+footer displayed the Population-Controlled Reinforcement explanation and did
+not display the native Monthly Reinforcement checkbox. Raising all armies and
+advancing time formed `1st Army of Rosby` on the map at `630` total soldiers;
+the same partial regiment then displayed `0.06` prestige maintenance. After
+`Disband All`, the formed army disappeared and the same `4/100` regiment
+immediately returned to `0.02`. The unstationed Dusk Spears control remained
+`0/100` throughout, so this maintenance test did not reintroduce native or
+demand-driven troop growth. CK3 was exited after the observation.
+
+COMPUTER_USE_PATTERN: {"application":"Crusader Kings III 1.19.0.6","goal":"Verify partial-unraised, physically raised, and stood-down MAA maintenance on the installed AAWC 1.11.6.66 candidate","preconditions":"Test playset loaded AAWC 1.11.6.66; Rosby Light Footmen were 4/100 and stationed; Dusk Spears were 0/100 and unstationed","steps":["resume the Rosby save","open Military and record partial-unraised cost","raise all armies and advance time until the physical army forms","record the raised cost and army presence","disband all","record the stood-down cost and absence of a formed army"],"verification":"Light Footmen cost 0.02 -> 0.06 -> 0.02; 1st Army of Rosby existed only in the raised state; Dusk Spears stayed 0/100; the population-controlled footer was shown and the native reinforcement toggle was absent"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.66","observed":["partial-unraised Light Footmen 4/100 at 0.02 prestige","physically formed 1st Army of Rosby at 630 total soldiers and Light Footmen cost 0.06","stood-down Light Footmen 4/100 at 0.02 with no formed army","unstationed Dusk Spears stayed 0/100","population-controlled footer visible and native reinforcement checkbox absent"],"result":"accepted","shutdown":"CK3 closed"}
+
+## 1.11.6.65 pipeline-integrated casualty-reconciliation candidate (2026-12-05)
+
+Candidate `1.11.6.65` supersedes `.64` after the installed Rosby save proved
+that `.64` connected its exact-count loss receipt to the superseded local-
+funding effect instead of the new readiness pipeline's stationed-slot effect.
+The real pipeline is now the sole caller for this fallback. It computes the
+negative native count delta only after exact regiment/station matching, rejects
+raised state, runs the complete casualty ledger preflight, and blocks Active
+conversion and native refill during the successful receipt pulse.
+
+The live save also exposed a valid partial-Active invariant: four fully formed
+Light Footmen can have 25 Active adults allocated to their exact slot—24 for
+the four troops plus one adult rolling toward the next troop. The fallback
+therefore requires total exact-slot allocation to be at least
+`supported troops * 6` and strictly less than that value plus six. This accepts
+only the legitimate 0–5 partial remainder, rejects underfunded and overfull
+ledgers, and lets a four-troop loss remove exactly 24 Active while preserving
+the one incomplete Active allocation.
+
+Focused verification passes pipeline `11/11`, exact-station `23/23`, casualty
+`30/30`, and building runtime `7/7`, with clean Git diff hygiene. The standard
+builder produced 508 source/archive/manifest entries. ZIP SHA-256 is
+`F93B55EA02C8AE44F8648BB9DB50A391990CC8A9AB9388D6D9858B9479971315`;
+manifest SHA-256 is
+`81408EF2708F8971B607AE583446F42FB1659E91ABE5D5B3D8100F239443D93B`.
+The full release validator checked all 507 mod-tree files and 298 structural
+files with no structural failure. Its only failures remain the inherited nine
+duplicate localization IDs and twenty missing building references already
+present before this pipeline work. The final hash-pinned controlled installer
+and parity verifier passed exact `508/508/508/508`
+source/archive/manifest/install equality in the Test playset. The final receipt
+is
+`evidence/stage6/AAWC_1.11.6.65_FINAL_CONTROLLED_INSTALL/selection.json`.
+Replacement live evidence follows.
+
+Live acceptance is complete on CK3 `1.19.0.6`, AGOT `0.5.2.1`, AAWC
+`1.11.6.65`, and AAWC Dependencies `1.1.2`. The test resumed the real Rosby
+post-battle checkpoint at pipeline month 34 with Recruit `20`, Reserve `19`,
+Active `25`, native/supported Light Footmen `0/4`, and exact-slot allocation
+`25`. The first `.65` monthly pulse produced the raw-binary autosave receipt at
+pipeline month 35: Recruit `20`, Reserve `31`, Active `1`, supported Light
+Footmen `0`, and exact-slot allocation `1`. Player casualty counters changed
+from estimated losses `1` to `5`, returned `3` to `15`, dead `3` to `15`, and
+commits `1` to `2`, while rejections stayed `1`. The exact observed delta is
+therefore four native losses, `Active -24`, `Reserve +12`, twelve deaths, and
+one committed reconciliation; the valid one-adult rolling remainder was
+preserved.
+
+Reloading that same month-35 autosave and advancing one bounded monthly pulse
+to 4th Second Moon produced native Light Footmen `1/100` in Rosby while the
+unstationed Dusk Spears control remained `0/100`. This is the required
+post-casualty refill: six locally accumulated Active adults formed one native
+soldier only for the exact stationed slot. Together with the retained `.63`
+unstationed Recruit/Reserve and stationed Active observations, the integrated
+live matrix now covers unstationed progression, exact-station Active
+progression, cap/rate loading, exact casualty accounting, same-pulse refill
+blocking, and later bounded replenishment. The exit-save attempt after the
+first run did not complete, so it is not evidence; the completed annual raw
+autosave is the audited receipt. The focused save reader now accepts both
+normal embedded-ZIP CK3 saves and debug-mode raw `SAV` binary autosaves.
+
+`COMPUTER_USE_PATTERN: {"application":"Crusader Kings III 1.19.0.6","goal":"Verify exact-slot casualty reconciliation and bounded refill","preconditions":"Test playset loaded AAWC 1.11.6.65; Rosby Light Footmen had fallen from 4 to 0 with 25 exact-slot Active adults allocated","steps":["resume the paused Rosby checkpoint","advance across the first monthly pulse","audit the completed annual autosave","reload that audited checkpoint","set speed one","advance exactly one monthly boundary","pause and open Military"],"verification":"first pulse records Active 25->1, Reserve 19->31, supported 4->0, allocation 25->1; following pulse shows Rosby Light Footmen 1/100 and unstationed Dusk Spears 0/100"}`
+
+`COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.65","observed":["pipeline month 35 Recruit 20 Reserve 31 Active 1","casualty counter deltas losses +4 returned +12 dead +12 commits +1 rejections +0","exact slot supported 4->0 and allocation 25->1","next monthly pulse native Light Footmen 0/100->1/100","unstationed Dusk Spears remained 0/100","CK3 and launcher closed after testing"],"result":"accepted"}`
+
+## 1.11.6.64 exact monthly casualty-reconciliation candidate (2026-12-04)
+
+Candidate `1.11.6.64` retains the `.63` holding military pipeline and repairs
+the one failed live acceptance boundary. CK3 `1.19.0.6` does not retain the
+captured Army/Combat membership required by the delayed combat-end callback,
+so the prior estimator correctly rejected the receipt and left the regiment's
+population allocation unchanged. The next exact monthly station pass now uses
+the persisted regiment identity, owner, station, supported troop count, support
+cost, and complete per-age allocation ledger to reconcile the first observed
+unraised count drop. The full existing allocation preflight must succeed before
+any population value changes. A successful receipt reduces supported strength,
+debits six Active adults per lost Light Footman, returns exactly half to
+Reserve, records the other half as deaths, and blocks refill for that same
+monthly pulse. The retained combat estimator may still commit earlier when its
+stronger endpoint remains valid; matching supported strength prevents a second
+monthly debit.
+
+This is deliberately an exact-slot fallback, not an owner/type search and not
+a direct engine-casualty value (CK3 exposes no such value to script). Raised or
+ambiguous states remain rejected. The focused suites pass pipeline `11/11`,
+exact-station `23/23`, casualty `29/29`, and building runtime `7/7`; Git diff
+hygiene also passes. The release validator checked all 507 payload files and
+298 structural files with no structural failure. Its only reported failures
+remain the inherited nine duplicate localization IDs and twenty missing
+building references already present in `.63`.
+
+The standard builder produced 508 source/archive/manifest entries. ZIP
+SHA-256 is
+`2D0D75D6732412CA07C1FDD1307605B1E333BEECA0CEEE5D33AB6B0695E3E6C2`;
+manifest SHA-256 is
+`4863930CFD52E099076A910D0EC4470E7B410E0F2D5691462001E1871880C82A`.
+The hash-pinned controlled installer verified and installed the same 508
+entries into the Test playset.
+
+Live disposition: superseded before acceptance. The installed post-battle
+Rosby save advanced from month 25 to month 34 with the native Light Footmen
+regiment still `0/100`, Active still `25`, Reserve still `19`, supported troops
+still `4`, and exact slot allocation `25`. This proved both that the actual
+pipeline never called `.64`'s fallback and that a valid partial Active adult
+exists beyond the four complete six-adult packets. `.65` incorporates both
+observations; `.64` is not accepted as casualty or replenishment evidence.
+
+## 1.11.6.63 holding military-pipeline candidate (2026-12-04)
+
+Candidate `1.11.6.63` is the live-test successor to `.62`. It retains the
+documented civilian -> Recruit -> Reserve -> Active design and changes only
+the zero-bucket handling discovered by the first live interval. CK3 does not
+retain every zero-valued per-age variable as a readable variable. Annual
+cohort aging therefore reached the new Recruit/Reserve mover with legitimate
+empty bands and `.62` attempted to compare those absent variables, producing
+repeated `Failed to fetch variable` errors from
+`aawc_s6_pipeline_age_state_effect`.
+
+The corrected mover now treats an absent source band as zero without reading
+it, materializes a destination only when a positive adult actually moves, and
+applies the same `has_variable` guard to Recruit -> Reserve, Reserve -> Active,
+slot allocation, and casualty-return age ledgers. This is a log-correctness
+and empty-state repair; it does not change the 5%/5%/5% caps, the documented
+2%/20%/20% starting conversion rates, exact-holding station rule, six-Active
+Light Footman cost, or `Active -6 / Reserve +3` casualty transaction.
+
+The corrected package contained 508 source/archive/manifest entries. Its ZIP
+SHA-256 was
+`899601D10884B45F95C596DF8EA4BD93C6A3D57F348C2F7B67B90082A66CA590`;
+the manifest SHA-256 was
+`A8F1D2F47F7B0BFD8FC655696913C15689383D37C05E9BA33870CA3D747346A8`.
+The controlled Test-playset install succeeded.
+
+Live Rosby evidence accepted for the progression boundary: an unstationed
+branch reached month 28 with Recruit `20`, Reserve `19`, Active `0`; a separate
+exact-station branch reached month 21 with Recruit `20`, Reserve `18`, Active
+`25`, while Light Footmen grew `0 -> 4` and the unstationed Dusk Spears stayed
+`0`. The loaded channels were Recruit/Reserve/Active caps `11%/8%/11%` and
+conversion rates `2.2%/21.2%/22%`, reflecting the recognized main holding and
+building modifiers. Both runs had zero focused pipeline log errors.
+
+The `.63` casualty attempt is retained as negative evidence: four raised Light
+Footmen were lost in a real battle and the native regiment reached `0/100`, but
+the delayed callback rejected the now-missing Army/Combat membership. At the
+next save, Active remained `25` and Reserve `19`, so `.63` does not satisfy the
+casualty-accounting acceptance boundary and is superseded by `.64`.
+
+## 1.11.6.62 holding military-pipeline candidate (2026-12-04)
+
+Candidate `1.11.6.62` replaces the demand-sized Light Footmen intake path with
+a persistent exact-holding readiness pipeline: civilian -> Recruit -> Reserve
+-> Active. Recruit intake and Recruit-to-Reserve training run on the monthly
+holding pulse whether or not any regiment is stationed. Reserve-to-Active
+conversion runs only through a durable Light Footmen slot whose native
+`regiment_station` resolves to that exact Province. Fractional credits persist
+and roll forward; each successful conversion moves one adult, so a regiment no
+longer requests a six-adult recruitment batch. Six Active adults assigned to
+one slot materialize one native Light Footman.
+
+The recognized primary holding chains (`castle`, `tribe`, `city`, `temple`,
+and `temple_citadel`) are the sole baseline source. Each supplies a 5% Recruit
+cap over young adults, a 5% Reserve cap over all eligible adults, and a 5%
+Active cap over all eligible adults. The initial explicitly documented rate
+choice is 2% of the young-adult cohort per month into Recruit, 20% of the
+current Recruit pool per month into Reserve, and 20% of the current Reserve
+pool per month into Active. These are separate rolling values even where the
+latter two begin equal. A province without a recognized primary building
+fails closed at zero; there is no global hardcoded fallback.
+
+The existing exhaustive Stage 6 military-building audit is now an adapter into
+all three readiness stages. Young-adult capacity bonuses add to Recruit and
+Active caps, experienced-adult capacity bonuses add to the Reserve cap, and
+the audited rate multipliers scale the corresponding base conversion rates.
+The generator preserves this mapping and the existing disposable military-
+center fixture.
+
+All readiness states remain members of their parent age cohorts and total
+population. Recruit and Reserve ledgers age with those cohorts. Reassignment
+demobilizes living Active adults back to Reserve 1:1. A verified Light Footman
+combat loss still consumes the troop-specific six Active adults, but now
+returns exactly three to the holding's Reserve ledger and removes the other
+three from their parent cohorts. Thus the readiness transaction is explicitly
+`Active -6`, `Reserve +3`, deaths `3`, rather than returning survivors to the
+civilian pool.
+
+Focused source verification passes the new 9-test pipeline suite, retained
+23-test exact-station suite, 27-test combat receipt suite, and 7-test building
+runtime suite. The reference progression model demonstrates capped unstationed
+Recruit/Reserve accumulation, zero unstationed Active, stationed Active growth,
+and the `-6/+3` casualty transaction. These are static/model results only;
+the installed candidate's live CK3 observations and final package hashes are
+recorded separately once completed.
+
+Live disposition: superseded before acceptance. The isolated Rosby branch ran
+without Light Footmen and crossed multiple monthly and annual aging pulses,
+but the resulting `game.log` identified repeated absent-age-bucket reads at
+pipeline line 301. The run was saved as a local `autosave_exit` diagnostic and
+closed normally; no `.62` live result is accepted as proof of the pipeline.
+
 ## 1.11.6.61 local startup-player repair candidate (2026-12-03)
 
 Candidate `1.11.6.61` is the strictly local patch-version successor to `.60`.

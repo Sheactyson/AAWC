@@ -1,11 +1,12 @@
 ﻿# Generated from catalogue/stage6/military_building_audit_policy.json.
 # Province scope. Values are cumulative for the exact current tier only.
-# Rate is stored as percent-of-baseline (100 = 1.00x); capacity is pp.
+# Main-holding baselines come from the pipeline adapter; this file adds building bonuses.
 aawc_s6_building_refresh_channels_effect = {
+	aawc_s6_main_holding_refresh_pipeline_effect = yes
 	set_variable = { name = aawc_s6_young_training_rate_x100 value = 100 }
 	set_variable = { name = aawc_s6_older_training_rate_x100 value = 100 }
-	set_variable = { name = aawc_s6_young_capacity_pct value = 5 }
-	set_variable = { name = aawc_s6_older_capacity_pct value = 2 }
+	set_variable = { name = aawc_s6_young_capacity_pct value = 0 }
+	set_variable = { name = aawc_s6_older_capacity_pct value = 0 }
 
 	# aawc_barracks: rate_and_capacity
 	if = {
@@ -390,9 +391,6 @@ aawc_s6_building_refresh_channels_effect = {
 		limit = {
 			OR = {
 				has_building = aawc_military_academy_03
-				# Test-rule-only adapter for a fresh campaign whose selected
-				# county has no de jure duchy-capital building slot. Production
-				# holdings never receive this variable.
 				AND = {
 					has_game_rule = aawc_reforging_disposable_fixtures
 					has_variable = aawc_s6_fixture_military_center_override
@@ -459,6 +457,17 @@ aawc_s6_building_refresh_channels_effect = {
 		change_variable = { name = aawc_s6_young_capacity_pct add = 5 }
 		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
 	}
+
+	# Map audited bonuses into the three-state holding interface.
+	change_variable = { name = aawc_s6_recruit_cap_pct add = var:aawc_s6_young_capacity_pct }
+	change_variable = { name = aawc_s6_reserve_cap_pct add = var:aawc_s6_older_capacity_pct }
+	change_variable = { name = aawc_s6_active_cap_pct add = var:aawc_s6_young_capacity_pct }
+	change_variable = { name = aawc_s6_recruit_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }
+	change_variable = { name = aawc_s6_reserve_conversion_pct multiply = { value = var:aawc_s6_older_training_rate_x100 multiply = 0.01 } }
+	change_variable = { name = aawc_s6_active_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }
+	set_variable = { name = aawc_s6_recruit_cap_pct value = { value = var:aawc_s6_recruit_cap_pct min = 0 max = 100 } }
+	set_variable = { name = aawc_s6_reserve_cap_pct value = { value = var:aawc_s6_reserve_cap_pct min = 0 max = 100 } }
+	set_variable = { name = aawc_s6_active_cap_pct value = { value = var:aawc_s6_active_cap_pct min = 0 max = 100 } }
 
 	# Independent safety bounds; rate is deliberately not derived from cap.
 	set_variable = { name = aawc_s6_young_capacity_pct value = { value = var:aawc_s6_young_capacity_pct min = 0 max = 100 } }

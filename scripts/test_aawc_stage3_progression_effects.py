@@ -31,8 +31,8 @@ class ProgressionEffects(unittest.TestCase):
                            for bid, _, body in parse(script)}
 
     def test_progression_policy_has_expected_bounded_coverage(self):
-        self.assertEqual(len(g.PREREQUISITE_PROGRESSIONS), 52)
-        self.assertEqual(sum(len(value) for value in g.PREREQUISITE_PROGRESSIONS.values()), 53)
+        self.assertEqual(len(g.PREREQUISITE_PROGRESSIONS), 55)
+        self.assertEqual(sum(len(value) for value in g.PREREQUISITE_PROGRESSIONS.values()), 56)
         self.assertLess(len(g.PREREQUISITE_PROGRESSIONS), len(self.chains))
         for target, requirements in g.PREREQUISITE_PROGRESSIONS.items():
             self.assertIn(target, self.chains)
@@ -120,7 +120,7 @@ class ProgressionEffects(unittest.TestCase):
             'custom_holding_modifiers': 'deferred_population_scaling',
             'custom_county_modifiers': 'deferred_population_scaling',
             'custom_holder_modifiers': 'deferred_population_scaling',
-            'custom_military_modifiers': 'deferred_military_lifecycle',
+            'custom_military_modifiers': 'implemented_holding_local_rate_and_capacity',
             'neutral_effect_desc_bridge': 'implemented_non_gameplay',
             'retained_main_line_native_modifiers': 'implemented_preserved',
             'retained_old_growth_capacity_effect_desc': 'removed',
@@ -157,8 +157,8 @@ class ProgressionEffects(unittest.TestCase):
     def test_dedicated_policy_document_records_graph_and_effect_decisions(self):
         path = g.ROOT / 'catalogue/stage3/PROGRESSION_EFFECTS_POLICY.md'
         text = path.read_text(encoding='utf-8')
-        self.assertIn('52 specialized chains', text)
-        self.assertIn('53 positive prerequisite requirements', text)
+        self.assertIn('55 specialized chains', text)
+        self.assertIn('56 positive prerequisite requirements', text)
         for key, row in g.EFFECTS_POLICY.items():
             with self.subTest(policy=key):
                 self.assertIn(f'`{key}`', text)

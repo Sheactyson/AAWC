@@ -22,12 +22,13 @@ def main() -> None:
     lines = [
         "# Generated from catalogue/stage6/military_building_audit_policy.json.",
         "# Province scope. Values are cumulative for the exact current tier only.",
-        "# Rate is stored as percent-of-baseline (100 = 1.00x); capacity is pp.",
+        "# Main-holding baselines come from the pipeline adapter; this file adds building bonuses.",
         "aawc_s6_building_refresh_channels_effect = {",
+		"\taawc_s6_main_holding_refresh_pipeline_effect = yes",
         f"\tset_variable = {{ name = aawc_s6_young_training_rate_x100 value = {int(contract['base_training_rate_multiplier'] * 100)} }}",
         f"\tset_variable = {{ name = aawc_s6_older_training_rate_x100 value = {int(contract['base_training_rate_multiplier'] * 100)} }}",
-        f"\tset_variable = {{ name = aawc_s6_young_capacity_pct value = {contract['young_adult_base_capacity_pp']} }}",
-        f"\tset_variable = {{ name = aawc_s6_older_capacity_pct value = {contract['older_adult_base_capacity_pp']} }}",
+        "\tset_variable = { name = aawc_s6_young_capacity_pct value = 0 }",
+        "\tset_variable = { name = aawc_s6_older_capacity_pct value = 0 }",
     ]
 
     for chain_id, assignment in policy["assignments"].items():
@@ -36,10 +37,22 @@ def main() -> None:
         lines += ["", f"\t# {chain_id}: {assignment['channel']}"]
         for tier in range(tier_count, 0, -1):
             keyword = "if" if tier == tier_count else "else_if"
-            lines += [
-                f"\t{keyword} = {{",
-                f"\t\tlimit = {{ has_building = {chain_id}_{tier:02} }}",
-            ]
+            lines.append(f"\t{keyword} = {{")
+            if chain_id == "aawc_military_academy" and tier == 3:
+                lines += [
+                    "\t\tlimit = {",
+                    "\t\t\tOR = {",
+                    "\t\t\t\thas_building = aawc_military_academy_03",
+                    "\t\t\t\tAND = {",
+                    "\t\t\t\t\thas_game_rule = aawc_reforging_disposable_fixtures",
+                    "\t\t\t\t\thas_variable = aawc_s6_fixture_military_center_override",
+                    "\t\t\t\t\tvar:aawc_s6_fixture_military_center_override = 1",
+                    "\t\t\t\t}",
+                    "\t\t\t}",
+                    "\t\t}",
+                ]
+            else:
+                lines.append(f"\t\tlimit = {{ has_building = {chain_id}_{tier:02} }}")
             values = {
                 "aawc_s6_young_training_rate_x100": ladder["young_rate_bonus_pct"][tier - 1],
                 "aawc_s6_older_training_rate_x100": ladder["older_rate_bonus_pct"][tier - 1],
@@ -55,6 +68,17 @@ def main() -> None:
 
     lines += [
         "",
+		"\t# Map audited bonuses into the three-state holding interface.",
+		"\tchange_variable = { name = aawc_s6_recruit_cap_pct add = var:aawc_s6_young_capacity_pct }",
+		"\tchange_variable = { name = aawc_s6_reserve_cap_pct add = var:aawc_s6_older_capacity_pct }",
+		"\tchange_variable = { name = aawc_s6_active_cap_pct add = var:aawc_s6_young_capacity_pct }",
+		"\tchange_variable = { name = aawc_s6_recruit_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }",
+		"\tchange_variable = { name = aawc_s6_reserve_conversion_pct multiply = { value = var:aawc_s6_older_training_rate_x100 multiply = 0.01 } }",
+		"\tchange_variable = { name = aawc_s6_active_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }",
+		"\tset_variable = { name = aawc_s6_recruit_cap_pct value = { value = var:aawc_s6_recruit_cap_pct min = 0 max = 100 } }",
+		"\tset_variable = { name = aawc_s6_reserve_cap_pct value = { value = var:aawc_s6_reserve_cap_pct min = 0 max = 100 } }",
+		"\tset_variable = { name = aawc_s6_active_cap_pct value = { value = var:aawc_s6_active_cap_pct min = 0 max = 100 } }",
+		"",
         "\t# Independent safety bounds; rate is deliberately not derived from cap.",
         "\tset_variable = { name = aawc_s6_young_capacity_pct value = { value = var:aawc_s6_young_capacity_pct min = 0 max = 100 } }",
         "\tset_variable = { name = aawc_s6_older_capacity_pct value = { value = var:aawc_s6_older_capacity_pct min = 0 max = 100 } }",

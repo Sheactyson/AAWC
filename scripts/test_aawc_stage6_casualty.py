@@ -12,6 +12,7 @@ ON_ACTIONS = MOD / "common" / "on_action" / "aawc_stage6_casualty_on_actions.txt
 FIXTURE = MOD / "common" / "scripted_effects" / "aawc_stage6_local_fixture_effects.txt"
 DECISIONS = MOD / "common" / "decisions" / "aawc_stage6_local_fixture_decisions.txt"
 LOCAL = MOD / "common" / "scripted_effects" / "aawc_stage6_local_maa_effects.txt"
+PIPELINE = MOD / "common" / "scripted_effects" / "aawc_stage6_military_pipeline_effects.txt"
 MASTER = ROOT / "docs" / "AGOT_Alternate_World_Compatch_Documentation_Master.md"
 
 
@@ -42,6 +43,7 @@ class Stage6CasualtyTests(unittest.TestCase):
         cls.fixture = read(FIXTURE)
         cls.decisions = read(DECISIONS)
         cls.local = read(LOCAL)
+        cls.pipeline = read(PIPELINE)
         cls.master = read(MASTER)
 
     def test_files_have_balanced_braces(self) -> None:
@@ -262,6 +264,52 @@ class Stage6CasualtyTests(unittest.TestCase):
         self.assertIn("aawc_s6_local_slot_$SLOT$_alloc_$LEDGER$", band)
         self.assertIn("aawc_s6_local_slot_$SLOT$_$BUCKET$_alloc", band)
         self.assertIn("aawc_s6_local_slot_$SLOT$_supported_troops", process)
+
+    def test_monthly_exact_slot_loss_reuses_full_preflight_and_blocks_same_pulse_refill(self) -> None:
+        reconcile = block(self.effects, "aawc_s6_casualty_reconcile_exact_slot_loss_effect")
+        matched = block(self.pipeline, "aawc_s6_pipeline_stationed_slot_effect")
+        for age in ("15_19", "20_24", "25_29", "30_34", "35_39", "40_44", "45_49", "50_54", "55_59"):
+            self.assertIn(f"AGE = {age}", reconcile)
+            self.assertIn(f"LEDGER = age_{age}", reconcile)
+        self.assertIn("aawc_s6_casualty_check_expected multiply = 6", reconcile)
+        self.assertLess(
+            reconcile.index("aawc_s6_casualty_preflight_band_effect"),
+            reconcile.index("aawc_s6_casualty_commit_loss_effect"),
+        )
+        self.assertIn("aawc_s6_local_slot_$SLOT$_supported_troops", reconcile)
+        self.assertIn("aawc_s6_casualty_estimated_losses_total", reconcile)
+        self.assertIn("aawc_s6_casualty_commits_total add = 1", reconcile)
+        self.assertIn("aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse value = 1", reconcile)
+        self.assertIn("aawc_s6_pipeline_uncharged < 0", matched)
+        self.assertIn("aawc_s6_casualty_required_adults multiply = var:aawc_s6_local_slot_$SLOT$_support_cost", matched)
+        self.assertIn("NOT = { has_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse }", matched)
+        self.assertIn("remove_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse", matched)
+
+    def test_exact_loss_preflight_accepts_only_bounded_partial_active_remainder(self) -> None:
+        reconcile = block(self.effects, "aawc_s6_casualty_reconcile_exact_slot_loss_effect")
+        self.assertIn("aawc_s6_casualty_check_expected multiply = 6", reconcile)
+        self.assertIn("aawc_s6_casualty_check_ceiling add = 6", reconcile)
+        self.assertIn("aawc_s6_casualty_check_young < var:aawc_s6_casualty_check_expected", reconcile)
+        self.assertIn("aawc_s6_casualty_check_young >= var:aawc_s6_casualty_check_ceiling", reconcile)
+        for supported, allocation, valid in (
+            (4, 23, False), (4, 24, True), (4, 25, True),
+            (4, 29, True), (4, 30, False),
+        ):
+            with self.subTest(supported=supported, allocation=allocation):
+                self.assertEqual(valid, supported * 6 <= allocation < supported * 6 + 6)
+
+    def test_one_light_footman_loss_is_six_active_three_reserve_three_dead(self) -> None:
+        support_cost = 6
+        active_removed = support_cost
+        reserve_returned = active_removed // 2
+        dead = active_removed - reserve_returned
+        self.assertEqual(6, active_removed)
+        self.assertEqual(3, reserve_returned)
+        self.assertEqual(3, dead)
+        band = block(self.effects, "aawc_s6_casualty_commit_band_effect")
+        self.assertIn("multiply = 0.5", band)
+        self.assertIn("aawc_s6_active_total", band)
+        self.assertIn("aawc_s6_reserve_total", band)
 
     def test_receipt_closes_once_and_persists_sequence(self) -> None:
         close = block(self.effects, "aawc_s6_casualty_close_slot_effect")

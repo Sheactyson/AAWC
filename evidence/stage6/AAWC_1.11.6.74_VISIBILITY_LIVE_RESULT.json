@@ -1,0 +1,72 @@
+{
+  "candidate": "1.11.6.74",
+  "date": "2026-12-05",
+  "objective": "Verify holding-compatible construction-list visibility without hiding locally blocked compatible chains.",
+  "test_stack": {
+    "ck3": "1.19.0.6",
+    "agot": "0.5.2.1",
+    "aawc": "1.11.6.74",
+    "aawc_dependencies": "1.1.2"
+  },
+  "static_validation": {
+    "focused_suites_passed": 51,
+    "focused_suites_total": 51,
+    "breakdown": {
+      "construction_visibility": "19/19",
+      "prerequisite_paths": "11/11",
+      "progression_effects": "9/9",
+      "innovation_gates": "9/9",
+      "innovation_dispositions": "3/3"
+    },
+    "generator_check": "passed",
+    "chains": 131,
+    "levels": 771,
+    "supported_holding_types": [
+      "castle_holding",
+      "tribal_holding",
+      "city_holding",
+      "church_holding",
+      "temple_citadel_holding",
+      "monastery_holding",
+      "pirate_den_holding",
+      "settlement_holding"
+    ]
+  },
+  "live_validation": {
+    "tribal": {
+      "fixture": "Rosby",
+      "compatible_entries_visible": [
+        "Amber Collection",
+        "Coastal Catch and Processing",
+        "Common Tradeport",
+        "Stilted Granaries",
+        "Wantilan",
+        "Water Temples"
+      ],
+      "visible_unmet_requirement": "Requires that your Government Enables Bartering",
+      "barracks_absent": true,
+      "war_camps_present": true,
+      "war_camps_upgrade_path_present": true
+    },
+    "castle": {
+      "fixture": "Pennon",
+      "holding_type_observed": "Castle",
+      "compatible_entries_visible": [
+        "Amber Collection",
+        "Archer Training Grounds"
+      ]
+    },
+    "city_and_temple_rendered_check": "not claimed; available disposable fixtures contained no constructed city or temple holdings",
+    "campaign_time_advanced": false,
+    "construction_started": false,
+    "save_requested": false
+  },
+  "cleanup": {
+    "temporary_fixture_copies_removed": true,
+    "ck3_closed": true,
+    "launcher_closed": true
+  },
+  "result": "accepted",
+  "gameplay_files_changed": false,
+  "version_retained": "1.11.6.74"
+}

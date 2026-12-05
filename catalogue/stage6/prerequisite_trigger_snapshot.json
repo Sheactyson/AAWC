@@ -1,0 +1,287 @@
+{
+  "building_agot_slave_camps_requirement_terrain": {
+    "body": "\n\talways = yes\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_agot_steppe_farms_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tagot_is_steppe_terrain = yes\n\t}\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_agot_urban_farms_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tagot_is_urban_terrain = yes\n\t}\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_apiaries_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_forest_terrain = yes\n\t\tagot_is_highlands_terrain = yes\n\t\tagot_is_cloudforest_terrain = yes\n\t}\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_barracks_requirement_terrain": {
+    "body": "\n\t#OR = {\n\t#\tterrain = farmlands\n\t#\tterrain = plains\n\t#\tterrain = drylands\n\t#\tterrain = floodplains # new\n\t#\tterrain = hills\n\t#\tterrain = mountains\n\t#\tterrain = forest\n\t#\tterrain = taiga\n\t#\tterrain = jungle\n\t#\tterrain = wetlands\n\t#\tterrain = steppe\n\t#}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_breweries_requirement": {
+    "body": "\n\ttrigger_if = {\n\t\tlimit = {\n\t\t\thas_building_or_higher = temple_$NUMBER$\n\t\t}\n\t\tOR = {\n\t\t\t#AGOT Disabled\n\t\t\t# faith = faith:catholic\n\t\t\tfaith = { has_doctrine_parameter = allows_brewery }\n\t\t}\n\t}\n\ttrigger_else = {\n    \tbuilding_requirement_castle_city_church = { LEVEL = $NUMBER$ }\n\t\t#AGOT Disabled\n\t\t# culture = { has_cultural_parameter = allows_brewery }\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_building_moat_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_wetlands_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\t\tagot_is_steppe_terrain = yes\n\t\tagot_is_urban_terrain = yes\n\t}\n\n\t#needs to mirror building_curtain_walls_requirement_terrain\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_camel_farms_requirement_terrain": {
+    "body": "\n\tgeographical_region = world_innovation_camels # new\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = desert\n\t\t# terrain = desert_mountains\n\t\t# terrain = oasis\n\t\t# terrain = floodplains\n\t\t# terrain = drylands # new\n\t\tagot_is_desert_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_canyon_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_caravanserai_requirement_terrain": {
+    "body": "\n\tcounty ?= {\n\t\tany_county_province = {\n\t\t\tOR = {\n\t\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t\t#terrain = drylands\n\t\t\t\t#terrain = desert\n\t\t\t\t#terrain = oasis\n\t\t\t\t#terrain = floodplains\n\t\t\t\t#terrain = steppe\n\t\t\t\t#terrain = desert_mountains\n\t\t\t\tagot_is_drylands_terrain = yes\n\t\t\t\tagot_is_desert_terrain = yes\n\t\t\t\tagot_is_oasis_terrain = yes\n\t\t\t\tagot_is_floodplains_terrain = yes\n\t\t\t\tagot_is_steppe_terrain = yes\n\t\t\t\tagot_is_desert_mountains_terrain = yes\n\t\t\t\tagot_is_canyon_terrain = yes\n\t\t\t\t#AGOT Disabled\n\t\t\t\t# AND = {\n\t\t\t\t# \tgeographical_region = world_europe_west_iberia\n\t\t\t\t# \thas_global_variable = fp2_struggle_conciliation_ending\n\t\t\t\t# }\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_cereal_fields_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = farmlands\n\t\t# terrain = plains\n\t\t# terrain = drylands\n\t\t# AND = {\n\t\t# \tterrain = floodplains\n\t\t# \tNOR = {\n\t\t# \t\tgeographical_region = graphical_east_asia\n\t\t# \t\tgeographical_region = custom_viet_lands\n\t\t# \t}\n\t\t# }\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\n\t\tcounty = {\n\t\t\tOR = {\n\t\t\t\thas_county_modifier = fertile_desert_mountains_modifier\n\t\t\t\thas_county_modifier = dodekapolis_modifier\n\t\t\t}\n\t\t}\n\n\t\thas_building_or_higher = qanats_05\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_common_tradeport_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tis_coastal = yes\n\t\tis_riverside_province = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_curtain_walls_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = farmlands\n\t\t# terrain = plains\n\t\t# terrain = wetlands\n\t\t# terrain = floodplains\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_wetlands_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\n\t\t#AGOT Added, vanilla terrain moved\n\t\tagot_is_steppe_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_urban_terrain = yes\n\t\tagot_is_frozen_flats_terrain = yes\n\n\t\t#AGOT Note: needs to mirror building_building_moat_requirement_terrain\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_elephant_pens_requirement_terrain": {
+    "body": "\n\t#AGOT Modified, terrain type triggers\n\t# terrain = jungle\n\tagot_is_jungle_terrain = yes\n\tOR = {\n\t\tgeographical_region = world_innovation_elephants\n\t\tculture = { has_cultural_parameter = elephant_pens_building_bonuses }\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_examination_hall_requirement_terrain": {
+    "body": "\n\tis_county_capital = yes\n\n\tscope:holder = {\n\t\tgovernment_has_flag = government_has_merit\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_farm_estates_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = farmlands\n\t\tagot_is_farmlands_terrain = yes\n\t\tAND = {\n\t\t\tOR = {\n\t\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t\t# terrain = hills\n\t\t\t\t# terrain = jungle\n\t\t\t\tagot_is_hills_terrain = yes\n\t\t\t\tagot_is_jungle_terrain = yes\n\t\t\t}\n\t\t\tcounty.culture = { has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle }\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_hill_farms_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = hills\n\t\t# terrain = terraced_hills\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_terraced_hills_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_highlands_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_hill_forts_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = mountains\n\t\t# terrain = desert_mountains\n\t\t# terrain = hills\n\t\t# terrain = terraced_hills\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_terraced_hills_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_highlands_terrain = yes\n\t\tagot_is_glacier_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_hillside_grazing_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = mountains\n\t\t# terrain = desert_mountains\n\t\t# terrain = hills\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_canyon_terrain = yes\n\t\tagot_is_highlands_terrain = yes\n\t}\n\tgeographical_region = world_horse_buildings_in_hills_and_mountains\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_horse_pastures_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = steppe\n\t\t# geographical_region = world_steppe_east\n\t\tagot_is_steppe_terrain = yes\n\t\tculture = { has_cultural_parameter = unlock_horse_pastures_building }\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_hospices_requirement_terrain": {
+    "body": "\n\t\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_hunting_grounds_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = plains\n\t\t# terrain = drylands\n\t\t# terrain = steppe\n\t\t# terrain = hills\n\t\t# terrain = taiga\n\t\t# terrain = forest\n\t\t# terrain = jungle\n\t\t# terrain = wetlands\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_steppe_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_taiga_terrain = yes\n\t\tagot_is_forest_terrain = yes\n\t\tagot_is_jungle_terrain = yes\n\t\tagot_is_wetlands_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_the_bog_terrain = yes\n\t\tagot_is_highlands_terrain = yes\n\t\tagot_is_cloudforest_terrain = yes\n\t\tagot_is_taiga_bog_terrain = yes\n\t\tagot_is_frozen_flats_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_ironwood_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tagot_is_taiga_terrain = yes\n\t\tagot_is_taiga_bog_terrain = yes\n\t}\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_logging_camps_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = taiga\n\t\t# terrain = forest\n\t\t# terrain = jungle\n\t\tagot_is_taiga_terrain = yes\n\t\tagot_is_forest_terrain = yes\n\t\tagot_is_jungle_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_cloudforest_terrain = yes\n\t\tagot_is_taiga_bog_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_military_camps_requirement_terrain": {
+    "body": "\n\t#OR = { # All Terrains\n\t#\tterrain = farmlands\n\t#\tterrain = plains\n\t#\tterrain = drylands\n\t#\tterrain = desert\n\t#\tterrain = oasis\n\t#\tterrain = floodplains\n\t#\tterrain = steppe\n\t#\tterrain = mountains\n\t#\tterrain = desert_mountains\n\t#\tterrain = wetlands\n\t#\tterrain = forest\n\t#\tterrain = taiga\n\t#\tterrain = jungle\n\t#\tterrain = hills\n\t#}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_monastic_schools_holding_level_requirement_trigger": {
+    "body": "\n\ttrigger_if = {\n\t\tlimit = { scope:holder.faith = { has_doctrine_parameter = monastic_schools_allowed_in_every_holding_type } }\n\t\tOR = {\n\t\t\thas_building_or_higher = castle_$LEVEL$\n\t\t\thas_building_or_higher = city_$LEVEL$\n\t\t\thas_building_or_higher = temple_$LEVEL$\n\t\t\thas_building_or_higher = temple_citadel_$LEVEL$\n\t\t}\n\t}\n\ttrigger_else = {\n\t\thas_building_or_higher = temple_$LEVEL$\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_murex_farm_requirement_terrain": {
+    "body": "\n\tis_county_capital = yes\n\tis_coastal = yes\n\t#AGOT Modified\n\t#geographical_region = mediteranean_coast\n\t#NOR = {\n\t#\tthis.barony = title:b_salmydessus\n\t#\tthis.barony = title:b_chelai\n\t#}\n\t#AGOT Needs flavor\n\tgeographical_region = world_essos_free_cities\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_orchards_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = floodplains\n\t\t# terrain = oasis\n\t\tagot_is_floodplains_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t\thas_building_or_higher = qanats_05\n\t\tculture = {\n\t\t\thas_cultural_parameter = vegetarian_fruit_orchard_allowed\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_outposts_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = wetlands\n\t\t# terrain = taiga\n\t\t# terrain = forest\n\t\t# terrain = jungle\n\t\tagot_is_wetlands_terrain = yes\n\t\tagot_is_taiga_terrain = yes\n\t\tagot_is_forest_terrain = yes\n\t\tagot_is_jungle_terrain = yes\n\n\t\t#AGOT Added\n\t\tagot_is_steppe_terrain = yes\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_desert_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\t\n\t\t#AGOT Added Terrains\n\t\tagot_is_the_bog_terrain = yes\n\t\tagot_is_taiga_bog_terrain = yes\n\t\tagot_is_cloudforest_terrain = yes\n\t\tagot_is_highlands_terrain = yes\n\t\tagot_is_canyon_terrain = yes\n\t\tagot_is_glacier_terrain = yes\n\t\tagot_is_frozen_flats_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_paddy_fields_requirement_terrain": {
+    "body": "\n\tcustom_tooltip = {\n\t\ttext = building_paddy_fields_requirement_terrain_tt\n\t\tOR = {\n\t\t\tterrain = terraced_hills\n\t\t\t#AGOT Disabled, AUH TODO\n\t\t\t# AND = {\n\t\t\t# \tterrain = floodplains\n\t\t\t# \tOR = {\n\t\t\t# \t\tgeographical_region = graphical_east_asia\n\t\t\t# \t\tgeographical_region = custom_viet_lands\n\t\t\t# \t}\n\t\t\t# }\n\t\t\tAND = {\n\t\t\t\t#AGOT Modified\n\t\t\t\t# terrain = wetlands\n\t\t\t\tagot_is_wetlands_terrain = yes\n\t\t\t\tcounty.culture = { has_cultural_parameter = champa_rice_wet_land_paddies }\n\t\t\t}\n\t\t\tAND = {\n\t\t\t\tOR = {\n\t\t\t\t\t#AGOT Modified\n\t\t\t\t\t# terrain = hills\n\t\t\t\t\t# terrain = jungle\n\t\t\t\t\tagot_is_hills_terrain = yes\n\t\t\t\t\tagot_is_jungle_terrain = yes\n\t\t\t\t}\n\t\t\t\tcounty.culture = { has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle }\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_pastures_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = farmlands\n\t\t# terrain = plains\n\t\t# terrain = steppe\n\t\t# terrain = desert\n\t\t# terrain = drylands\n\t\t# terrain = oasis\n\t\t# terrain = mountains\n\t\t# terrain = desert_mountains\n\t\t# terrain = hills\n\t\t# terrain = floodplains\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_plains_terrain = yes\n\t\tagot_is_steppe_terrain = yes\n\t\tagot_is_desert_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\tagot_is_hills_terrain = yes\n\t\tagot_is_floodplains_terrain = yes\n\t\tAND = {\n\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t# terrain = jungle\n\t\t\tagot_is_jungle_terrain = yes\n\t\t\tNOT = { geographical_region = world_innovation_elephants }\n\t\t}\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_frozen_flats_terrain = yes # Reindeer\n\t\tagot_is_canyon_terrain = yes\n\t\tagot_is_highlands_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_peat_quarries_requirement_terrain": {
+    "body": "\n\t#AGOT Modified, terrain type triggers\n\t# terrain = wetlands\n\tOR = {\n\t\tagot_is_wetlands_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_the_bog_terrain = yes\n\t\tagot_is_taiga_bog_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_plantations_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = drylands\n\t\t# terrain = desert\n\t\t# terrain = oasis\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_desert_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_qanats_requirement_terrain": {
+    "body": "\n \tcounty ?= {\n\t\tculture = { has_cultural_parameter = unlocks_qanat_building }\n\t\tcounty_has_province_with_terrain = {\n\t\t\tterrain = hills\n\t\t\tterrain = mountains\n\t\t\tterrain = desert_mountains\n\t\t\tterrain = desert\n\t\t\tterrain = drylands\n\n\t\t\t#AGOT Added\n\t\t\tterrain = majorroad_hills\n\t\t\tterrain = minorroad_hills\n\t\t\tterrain = majorroad_mountains\n\t\t\tterrain = minorroad_mountains\n\t\t\tterrain = majorroad_desert_mountains\n\t\t\tterrain = minorroad_desert_mountains\n\t\t\tterrain = majorroad_desert\n\t\t\tterrain = minorroad_desert\n\t\t\tterrain = majorroad_drylands\n\t\t\tterrain = minorroad_drylands\n\t\t\tterrain = canyon\n\t\t\tterrain = majorroad_canyon\n\t\t\tterrain = minorroad_canyon\n\t\t\tterrain = highlands\n\t\t\tterrain = majorroad_highlands\n\t\t\tterrain = minorroad_highlands\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_quarries_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = mountains\n\t\t# terrain = desert_mountains\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t\tculture = { has_cultural_parameter = can_build_quarries_everywhere }\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_glacier_terrain = yes\n\t\tagot_is_canyon_terrain = yes\n\t}\n\t#AGOT Added\n\tNOT = {\n\t\tgeographical_region = world_westeros_the_iron_islands\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_ramparts_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = taiga\n\t\t# terrain = forest\n\t\t# terrain = jungle\n\t\tagot_is_taiga_terrain = yes\n\t\tagot_is_forest_terrain = yes\n\t\tagot_is_jungle_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_taiga_bog_terrain = yes\n\t\tagot_is_cloudforest_terrain = yes\n\t\tagot_is_the_bog_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_regimental_grounds_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers\n\t\t# terrain = floodplains\n\t\t# terrain = farmlands\n\t\tagot_is_floodplains_terrain = yes\n\t\tagot_is_farmlands_terrain = yes\n\n\t\t#AGOT Added Terrains\n\t\tagot_is_urban_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_castle_city_church": {
+    "body": "\n\ttrigger_if = {\n\t\tlimit = { has_holding_type = castle_holding }\n\t\thas_building_or_higher = castle_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = city_holding }\n\t\thas_building_or_higher = city_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = church_holding }\n\t\thas_building_or_higher = temple_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = temple_citadel_holding }\n\t\thas_building_or_higher = temple_citadel_$LEVEL$\n\t}\n\t#AGOT Added\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = monastery_holding }\n\t\thas_building_or_higher = monastery_$LEVEL$\n\t}\n\t#AGOT Added\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = pirate_den_holding }\n\t\thas_holding_type = pirate_den_holding\n\t}\n\ttrigger_else = {\n\t\tcustom_description = {\n\t\t\ttext = \"building_requirement_castle_city_church_failed\"\n\t\t\talways = no\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_castle_city_church_temple_citadel_tribe": {
+    "body": "\n\ttrigger_if = {\n\t\tlimit = { has_holding_type = castle_holding }\n\t\thas_building_or_higher = castle_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = city_holding }\n\t\thas_building_or_higher = city_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = church_holding }\n\t\thas_building_or_higher = temple_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = temple_citadel_holding }\n\t\thas_building_or_higher = temple_citadel_$LEVEL$\n\t}\n\ttrigger_else_if = {\n\t\tlimit = { has_holding_type = tribal_holding }\n\t\ttrigger_if = {\n\t\t\tlimit = {\n\t\t\t\t$LEVEL$ > 1\n\t\t\t}\n\t\t\thas_building_or_higher = tribe_02\n\t\t}\n\t\ttrigger_else = { has_building_or_higher = tribe_01 }\n\t}\n\ttrigger_else = {\n\t\tcustom_description = {\n\t\t\ttext = \"building_requirement_castle_city_church_tribe_failed\"\n\t\t\talways = no\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_herder": {
+    "body": "\n\tscope:holder ?= {\n\t\tgovernment_has_flag = government_is_herder\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_herder_holding_in_county": {
+    "body": "\n\tNOT = {\n\t\tcounty = {\n\t\t\tany_county_province = {\n\t\t\t\thas_holding_type = herder_holding\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_nomad": {
+    "body": "\n\tscope:holder ?= {\n\t\tgovernment_has_flag = government_is_nomadic\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_nomad_holding_in_county": {
+    "body": "\n\tNOT = {\n\t\tcounty = {\n\t\t\tany_county_province = {\n\t\t\t\thas_holding_type = nomad_holding\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_pirate": {
+    "body": "\n\tscope:holder = {\n\t\tgovernment_has_flag = government_is_pirate_trigger_check\n\t}\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_requirement_tribal": {
+    "body": "\n\tscope:holder ?= {\n\t\tOR = {\n\t\t\tgovernment_has_flag = government_is_tribal\n\t\t\tgovernment_has_flag = government_is_nomadic\n\t\t\tgovernment_has_flag = government_is_wanua\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_tribal_holding_in_county": {
+    "body": "\n\tNOT = {\n\t\tcounty = {\n\t\t\tany_county_province = {\n\t\t\t\thas_holding_type = tribal_holding\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_requirement_wanua": {
+    "body": "\n\tscope:holder ?= {\n\t\tgovernment_has_flag = government_is_wanua\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_smiths_requirement_terrain": {
+    "body": "\n\t# All terrains\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_spice_plantation_requirement_terrain": {
+    "body": "\n\tis_county_capital = yes\n\n\t# cloves, nutmeg: present on Muluku Islands\n\t# cinnamomum verum: India, Sri Lanka, Bangladesh and Myanmar\n\t# cinnamomum malabathrum: Eastern Himalayas & Western Ghats\n\tOR = {\n\t\t#AGOT Modified\n\t\t# geographical_region = world_asia_southeast_mainland\n\t\t# geographical_region = world_asia_borneo\n\t\t# geographical_region = world_asia_sulawesi_maluku\n\t\t# geographical_region = world_asia_indonesia \n\t\t# geographical_region = world_india\n\t\t# geographical_region = world_burma\n\t}\n\tOR = {\n\t\t#AGOT Disabled\n\t\t# terrain = jungle\n\t\t# terrain = farmlands\n\t\tterrain = terraced_hills\n\t\t#AGOT Modified\n\t\t# terrain = plains\n\t\tagot_is_jungle_terrain = yes\n\t\tagot_is_farmlands_terrain = yes\n\t\tagot_is_plains_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_stables_requirement_terrain": {
+    "body": "\n\t# All terrains\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_urban_terrain": {
+    "body": "\n\tagot_is_urban_terrain = yes\n",
+    "sha256": "171aee9bfbe4caced1f223b9f00568f21bd58dabd670a82001c96866ee19ca95",
+    "source": "AGOT/common/scripted_triggers/00_agot_building_requirement_triggers.txt"
+  },
+  "building_warrior_lodges_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\tAND = {\n\t\t\tOR = {\n\t\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t\t# terrain = mountains\n\t\t\t\t# terrain = desert_mountains\n\t\t\t\t# terrain = hills\n\t\t\t\tagot_is_mountains_terrain = yes\n\t\t\t\tagot_is_desert_mountains_terrain = yes\n\t\t\t\tagot_is_hills_terrain = yes\n\n\t\t\t\t#AGOT Added Terrains\n\t\t\t\tagot_is_glacier_terrain = yes\n\t\t\t\tagot_is_canyon_terrain = yes\n\t\t\t\tagot_is_highlands_terrain = yes\n\t\t\t}\n\t\t\tNOT = { geographical_region = world_horse_buildings_in_hills_and_mountains }\n\t\t}\n\t\tculture = { has_cultural_parameter = warrior_lodges_lift_restrictions }\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_watchtowers_requirement_terrain": {
+    "body": "\n\tOR = {\n\t\t#AGOT Modified, terrain type triggers, moved steppe\n\t\t# terrain = desert\n\t\t# terrain = drylands\n\t\t# terrain = oasis\n\t\t# terrain = steppe\n\t\tagot_is_desert_terrain = yes\n\t\tagot_is_drylands_terrain = yes\n\t\tagot_is_oasis_terrain = yes\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_watermills_requirement_terrain": {
+    "body": "\n\tcounty ?= {\n\t\tany_county_province = {\n\t\t\tOR = {\n\t\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t\t# terrain = mountains\n\t\t\t\t# terrain = wetlands\n\t\t\t\t# terrain = forest\n\t\t\t\t# terrain = taiga\n\t\t\t\t# terrain = jungle\n\t\t\t\t# terrain = terraced_hills\n\t\t\t\tagot_is_mountains_terrain = yes\n\t\t\t\tagot_is_wetlands_terrain = yes\n\t\t\t\tagot_is_forest_terrain = yes\n\t\t\t\tagot_is_taiga_terrain = yes\n\t\t\t\tagot_is_jungle_terrain = yes\n\t\t\t\tagot_is_terraced_hills_terrain = yes\n\n\t\t\t\t#AGOT Added Terrains\n\t\t\t\tagot_is_canyon_terrain = yes\n\t\t\t\tagot_is_cloudforest_terrain = yes\n\t\t\t\tagot_is_taiga_bog_terrain = yes\n\n\t\t\t\tis_riverside_province = yes\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_waterworks_requirement_terrain": {
+    "body": "\n\tis_county_capital = yes\n\tNOR = {\n\t\t#AGOT Modified\n\t\t# terrain = mountains\n\t\t# terrain = desert_mountains\n\t\tagot_is_mountains_terrain = yes\n\t\tagot_is_desert_mountains_terrain = yes\n\t}\n\tscope:holder.culture = { has_cultural_parameter = unlocks_waterworks_buildings }\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_wind_furnace_requirement_terrain": {
+    "body": "\n\talways = no\n\t#geographical_region = world_india\n\t#OR = {\n\t#\tis_coastal = yes\n\t#\tAND = {\n\t#\t\tscope:holder.top_liege = {\n\t#\t\t\tany_realm_county = {\n\t#\t\t\t\tany_county_province = {\n\t#\t\t\t\t\thas_building_or_higher = konasamudram_mines_01\n\t#\t\t\t\t}\n\t#\t\t\t}\n\t#\t\t}\n\t#\t\tduchy = {\n\t#\t\t\tany_de_jure_county = {\n\t#\t\t\t\tany_county_province = {\n\t#\t\t\t\t\thas_building_or_higher = konasamudram_mines_01\n\t#\t\t\t\t}\n\t#\t\t\t}\n\t#\t\t}\n\t#\t}\n\t\t\n\t#}\n\t\n\t#scope:holder.culture = { has_innovation = innovation_wootz_steel }\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_windmills_requirement_terrain": {
+    "body": "\n\tcounty ?= {\n\t\tany_county_province = {\n\t\t\tOR = {\n\t\t\t\t#AGOT Modified, terrain type triggers\n\t\t\t\t# terrain = farmlands\n\t\t\t\t# terrain = plains\n\t\t\t\t# terrain = hills\n\t\t\t\tagot_is_farmlands_terrain = yes\n\t\t\t\tagot_is_plains_terrain = yes\n\t\t\t\tagot_is_hills_terrain = yes\n\t\t\t\tagot_is_highlands_terrain = yes\n\t\t\t\tis_coastal = yes\n\t\t\t}\n\t\t}\n\t}\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  },
+  "building_workshops_requirement_terrain": {
+    "body": "\n\t# All terrains\n",
+    "sha256": "40d2226b660aeafdc1c6af69849d355842801c693eb757c3a9a8ba62c1c0403b",
+    "source": "AGOT/common/scripted_triggers/00_building_requirement_triggers.txt"
+  }
+}

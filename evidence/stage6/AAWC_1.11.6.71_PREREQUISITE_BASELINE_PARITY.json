@@ -1,0 +1,7 @@
+{
+  "baseline": "1.11.6.70",
+  "candidate": "1.11.6.71",
+  "innovation_reference_sequence_unchanged": true,
+  "retained_main_building_overlay_sha256": "5ba0ef93dcd158d2cc4965b3603b7526395c2e702aeb5bf1444f4c99013c315f",
+  "baseline_archive_sha256": "27ccc642f01d448de2eb84e617114c667b049061ab9d32a35fde3f6cfd13207a"
+}

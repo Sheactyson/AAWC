@@ -1,4 +1,5 @@
 ﻿l_english:
+ AAWC_POPULATION_MAINTENANCE_INFO:0 "#high Population-Controlled Reinforcement#!\nPartially staffed Men-at-Arms pay unraised maintenance while unraised. Raised maintenance applies only while the regiment is physically formed on the map. Troop growth is supplied only by the local Recruit → Reserve → Active pipeline."
  aawc_stage4_pending_settlement_modifier:0 "Pending Settlement Funding"
  aawc_stage4_pending_settlement_modifier_desc:0 "This new holding has no funded residents. Population initialization, growth, taxes, levies, workforce, development, and settlement privileges remain suspended until an exact real-source population packet is committed."
  aawc_population_top_liege_only_tt:0 "Only an independent top liege may launch reclamation or colonization expeditions."

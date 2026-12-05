@@ -215,10 +215,19 @@ class Stage6LocalMaaTests(unittest.TestCase):
         self.assertLess(scale, restore)
         self.assertLess(restore, credit)
 
-    def test_uncharged_increase_is_removed_and_ambiguous_loss_fails_closed(self) -> None:
+    def test_uncharged_increase_is_removed_and_exact_unraised_loss_reconciles(self) -> None:
         process = block(self.local, "aawc_s6_local_fund_matched_station_effect")
         self.assertIn("aawc_s6_local_uncharged_count > 0", process)
         self.assertIn("change_maa_troops_count = { value = scope:aawc_s6_local_owner.var:aawc_s6_local_uncharged_count multiply = -1 }", process)
+        self.assertIn("aawc_s6_local_uncharged_count < 0", process)
+        self.assertIn("scope:aawc_s6_local_current = { is_raised = no }", process)
+        self.assertIn("save_scope_as = aawc_s6_casualty_owner", process)
+        self.assertIn("name = aawc_s6_local_detected_loss value = var:aawc_s6_local_slot_$SLOT$_supported_troops", process)
+        self.assertIn("scope:aawc_s6_local_current.maa_current_troops_count multiply = -1", process)
+        self.assertIn("aawc_s6_casualty_required_adults multiply = var:aawc_s6_local_slot_$SLOT$_support_cost", process)
+        self.assertIn("aawc_s6_casualty_reconcile_exact_slot_loss_effect = { SLOT = $SLOT$ }", process)
+        self.assertIn("NOT = { has_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse }", process)
+        self.assertIn("remove_variable = aawc_s6_local_slot_$SLOT$_loss_reconciled_this_pulse", process)
         self.assertIn("maa_current_troops_count = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops", process)
         self.assertIn("REFUSED AMBIGUOUS COUNT OR RAISED STATE", process)
 
@@ -232,9 +241,11 @@ class Stage6LocalMaaTests(unittest.TestCase):
         self.assertIn("NEW DEBIT DEFERRED", process)
         self.assertIn("REPEATED UNSTATIONED SLOT $SLOT$ NO SECOND RETURN", process)
         self.assertEqual(release.count("aawc_s6_local_release_slot_band_effect"), 9)
-        self.assertIn("multiply = 0.75", band)
-        self.assertIn("aawc_reforging_cohort_release_military_effect", band)
-        self.assertIn("aawc_reforging_cohort_death_effect", band)
+        self.assertIn("aawc_s6_reserve_age_$AGE$", band)
+        self.assertIn("aawc_s6_reserve_total", band)
+        self.assertIn("aawc_s6_active_total", band)
+        self.assertNotIn("aawc_reforging_cohort_release_military_effect", band)
+        self.assertNotIn("aawc_reforging_cohort_death_effect", band)
         self.assertIn("aawc_s6_local_slot_$SLOT$_supported_troops value = 0", release)
         self.assertIn("aawc_s6_local_lifecycle_closures add = 1", release)
 
@@ -269,8 +280,9 @@ class Stage6LocalMaaTests(unittest.TestCase):
         self.assertIn("REFUSED UNREGISTERED UNSTATIONED AND REMOVED UNCHARGED TROOPS", processor)
         self.assertIn("aawc_population_maa_replenishment_cost_light_footmen:0 \"#Y Local Support Cost:#! @soldier_icon! #high 6#! eligible adults per supported soldier\"", self.tooltips)
 
-    def test_native_starting_strength_and_background_refill_are_zero(self) -> None:
-        self.assertRegex(self.defines, r"(?m)^\s*REGIMENT_MONTHLY_MAA_REINFORCE_SPEED\s*=\s*0\.0\b")
+    def test_native_starting_strength_is_zero_and_refill_define_is_valid(self) -> None:
+        self.assertRegex(self.defines, r"(?m)^\s*REGIMENT_MONTHLY_MAA_REINFORCE_SPEED\s*=\s*0\.1\b")
+        self.assertNotRegex(self.defines, r"(?m)^\s*REGIMENT_MONTHLY_MAA_REINFORCE_SPEED\s*=\s*0\.0\b")
         self.assertRegex(self.defines, r"(?m)^\s*REGIMENT_MAA_STARTING_COUNT\s*=\s*0\b")
 
     def test_population_tab_exposes_exact_station_military_and_civilian_adults(self) -> None:

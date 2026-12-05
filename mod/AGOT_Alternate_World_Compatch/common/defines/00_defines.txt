@@ -711,10 +711,11 @@ NArmy = {
 	#REGIMENT_MONTHLY_REINFORCE_SPEED = 0.03		
 	REGIMENT_MONTHLY_REINFORCE_SPEED = 0.0085		# Monthly reinforcement percentage of unraised chunks [0-1]
 	# Reforged Stage 6: native/background MAA reinforcement is disabled. Exact
-	# holding-local authorities add supported soldiers only after a successful
-	# adult-classification transaction; legacy AAWC handling remains isolated to
-	# regiment types not yet migrated.
-	REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.0		# AAWC is the sole MAA refill authority
+	# Keep CK3's native rate valid. Population-backed governments suppress native
+	# refill through the supported conditional_maa_refill rule; AAWC's exact-
+	# holding authority adds supported soldiers only after a successful local
+	# adult-classification transaction.
+	REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.1
 	#AGOT Modified, increased levies to resemble canon numbers without increased income
 	#GOLD_COST_PER_SOLDIER = 0.003					# Gold maintenance cost per soldier
 	GOLD_COST_PER_SOLDIER = 0.002					# Gold maintenance cost per soldier
