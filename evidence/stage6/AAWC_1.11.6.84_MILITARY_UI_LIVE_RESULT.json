@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "candidate": "1.11.6.84",
+  "game": "Crusader Kings III 1.19.0.6",
+  "date": "2026-12-06",
+  "checkpoint": {
+    "holding": "Rosby",
+    "in_game_date": "1st of Ninth Moon, 34 A.D.",
+    "population_panel": {
+      "recruits": {
+        "current": 21,
+        "capacity": 21,
+        "status": "AT CAPACITY"
+      },
+      "reserves": {
+        "current": 22,
+        "capacity": 22,
+        "status": "AT CAPACITY"
+      },
+      "active": {
+        "current": 30,
+        "capacity": 30,
+        "status": "AT CAPACITY",
+        "base_conversion_percent": 20.0,
+        "building_conversion_percent": 2.0,
+        "effective_conversion_percent": 22.0,
+        "base_capacity_percent": 5.0,
+        "building_capacity_percentage_points": 6.0,
+        "effective_capacity_percent": 11.0,
+        "room_remaining": 0
+      },
+      "building_contributor": "War Camps 1: Recruit/Active rate +10%; Recruit/Active cap +6 pp; Reserve rate +6%; Reserve cap +3 pp",
+      "stationed_regiment": "Light Footmen",
+      "current_maa": 5,
+      "active_per_maa": 6
+    },
+    "native_military_panel": {
+      "regiment": "Light Footmen",
+      "current_maa": 5,
+      "maximum_maa": 100,
+      "state": "Unraised",
+      "stationed_in": "Rosby",
+      "local_support_cost": "6 eligible adults per supported soldier"
+    }
+  },
+  "layout": {
+    "military_section_below_existing_content": true,
+    "three_readiness_cards_aligned": true,
+    "station_row_readable": true,
+    "tooltips_readable": true,
+    "raw_or_failed_localization_keys_observed": false,
+    "incorrect_or_failed_values_observed": false
+  },
+  "closed_session_log": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\logs\\error.log",
+    "ui_specific_match_patterns": [
+      "aawc_s6_ui",
+      "aawc_stage6_military_ui",
+      "title.holder.var",
+      "aawc_s6_ui_stationed_receipt"
+    ],
+    "matching_lines": 0
+  },
+  "package": {
+    "entries": 510,
+    "archive_sha256": "A993DF9116B1D41C35FEC7AD9805A7A1E88FB6A02A7AAB7AB33954573354F4F7",
+    "manifest_sha256": "CFDAC680F5C5AA73DD88A3AE9BFFA723186DAF47FB10DC130F5CBB3AD06882ED",
+    "source_archive_parity": true,
+    "installed_parity": true
+  },
+  "shutdown": {
+    "exit_autosave_requested": false,
+    "ck3_process_present_after_exit": false
+  }
+}

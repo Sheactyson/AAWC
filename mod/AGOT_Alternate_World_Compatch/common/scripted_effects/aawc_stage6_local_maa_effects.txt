@@ -212,6 +212,9 @@ aawc_s6_local_release_slot_band_effect = {
 # only once because every per-band allocation and supported count is cleared in
 # the owner record before the slot can be processed again.
 aawc_s6_local_release_old_station_effect = {
+	remove_variable = aawc_s6_ui_stationed_receipt
+	remove_variable = aawc_s6_ui_stationed_maa_receipt
+	remove_variable = aawc_s6_ui_active_per_maa_receipt
     # Any local mutation invalidates an open estimate, even if endpoint values later match.
     scope:aawc_s6_local_owner = {
         if = { limit = { has_variable = aawc_s6_casualty_slot_$SLOT$_active }

@@ -138,6 +138,9 @@ aawc_s6_pipeline_attempt_reserve_effect = {
 # Province scope. The unstationed portion: intake and reserve training run for
 # every directly owned populated holding, irrespective of regiment state.
 aawc_s6_pipeline_monthly_holding_effect = {
+	remove_variable = aawc_s6_ui_stationed_receipt
+	remove_variable = aawc_s6_ui_stationed_maa_receipt
+	remove_variable = aawc_s6_ui_active_per_maa_receipt
 	aawc_reforging_cohort_ensure_production_ledger_effect = yes
 	aawc_s6_pipeline_ensure_ledgers_effect = yes
 	aawc_s6_building_refresh_channels_effect = yes
@@ -244,6 +247,9 @@ aawc_s6_pipeline_add_supported_troop_effect = {
 
 # Province scope at an already identity-matched exact station.
 aawc_s6_pipeline_stationed_slot_effect = {
+	set_variable = { name = aawc_s6_ui_stationed_receipt value = 1 }
+	set_variable = { name = aawc_s6_ui_stationed_maa_receipt value = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_supported_troops }
+	set_variable = { name = aawc_s6_ui_active_per_maa_receipt value = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_support_cost }
 	aawc_s6_pipeline_ensure_ledgers_effect = yes
 	aawc_s6_building_refresh_channels_effect = yes
 	# Remove any native/free increase before population-backed work.

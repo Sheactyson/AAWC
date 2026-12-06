@@ -3,7 +3,7 @@ tags={
 	"Gameplay"
 	"Total Conversion"
 }
-version="1.11.6.74"
+version="1.11.6.84"
 name="AGOT_Alternate_World_Compatch"
 dependencies={
 	"A Game of Thrones"

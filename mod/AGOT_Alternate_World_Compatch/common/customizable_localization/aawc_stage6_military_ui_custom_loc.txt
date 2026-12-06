@@ -1,0 +1,146 @@
+﻿# Generated from catalogue/stage6/military_building_audit_policy.json for the Population military tooltip.
+
+AAWC_S6Military_aawc_barracks = {
+	type = province
+	text = { trigger = { has_building = aawc_barracks_08 } localization_key = aawc_s6_military_building_aawc_barracks_08 }
+	text = { trigger = { has_building = aawc_barracks_07 } localization_key = aawc_s6_military_building_aawc_barracks_07 }
+	text = { trigger = { has_building = aawc_barracks_06 } localization_key = aawc_s6_military_building_aawc_barracks_06 }
+	text = { trigger = { has_building = aawc_barracks_05 } localization_key = aawc_s6_military_building_aawc_barracks_05 }
+	text = { trigger = { has_building = aawc_barracks_04 } localization_key = aawc_s6_military_building_aawc_barracks_04 }
+	text = { trigger = { has_building = aawc_barracks_03 } localization_key = aawc_s6_military_building_aawc_barracks_03 }
+	text = { trigger = { has_building = aawc_barracks_02 } localization_key = aawc_s6_military_building_aawc_barracks_02 }
+	text = { trigger = { has_building = aawc_barracks_01 } localization_key = aawc_s6_military_building_aawc_barracks_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_military_camps = {
+	type = province
+	text = { trigger = { has_building = aawc_military_camps_08 } localization_key = aawc_s6_military_building_aawc_military_camps_08 }
+	text = { trigger = { has_building = aawc_military_camps_07 } localization_key = aawc_s6_military_building_aawc_military_camps_07 }
+	text = { trigger = { has_building = aawc_military_camps_06 } localization_key = aawc_s6_military_building_aawc_military_camps_06 }
+	text = { trigger = { has_building = aawc_military_camps_05 } localization_key = aawc_s6_military_building_aawc_military_camps_05 }
+	text = { trigger = { has_building = aawc_military_camps_04 } localization_key = aawc_s6_military_building_aawc_military_camps_04 }
+	text = { trigger = { has_building = aawc_military_camps_03 } localization_key = aawc_s6_military_building_aawc_military_camps_03 }
+	text = { trigger = { has_building = aawc_military_camps_02 } localization_key = aawc_s6_military_building_aawc_military_camps_02 }
+	text = { trigger = { has_building = aawc_military_camps_01 } localization_key = aawc_s6_military_building_aawc_military_camps_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_war_camps = {
+	type = province
+	text = { trigger = { has_building = aawc_war_camps_02 } localization_key = aawc_s6_military_building_aawc_war_camps_02 }
+	text = { trigger = { has_building = aawc_war_camps_01 } localization_key = aawc_s6_military_building_aawc_war_camps_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_oath_warriors_building = {
+	type = province
+	text = { trigger = { has_building = aawc_oath_warriors_building_04 } localization_key = aawc_s6_military_building_aawc_oath_warriors_building_04 }
+	text = { trigger = { has_building = aawc_oath_warriors_building_03 } localization_key = aawc_s6_military_building_aawc_oath_warriors_building_03 }
+	text = { trigger = { has_building = aawc_oath_warriors_building_02 } localization_key = aawc_s6_military_building_aawc_oath_warriors_building_02 }
+	text = { trigger = { has_building = aawc_oath_warriors_building_01 } localization_key = aawc_s6_military_building_aawc_oath_warriors_building_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_regimental_grounds = {
+	type = province
+	text = { trigger = { has_building = aawc_regimental_grounds_08 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_08 }
+	text = { trigger = { has_building = aawc_regimental_grounds_07 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_07 }
+	text = { trigger = { has_building = aawc_regimental_grounds_06 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_06 }
+	text = { trigger = { has_building = aawc_regimental_grounds_05 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_05 }
+	text = { trigger = { has_building = aawc_regimental_grounds_04 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_04 }
+	text = { trigger = { has_building = aawc_regimental_grounds_03 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_03 }
+	text = { trigger = { has_building = aawc_regimental_grounds_02 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_02 }
+	text = { trigger = { has_building = aawc_regimental_grounds_01 } localization_key = aawc_s6_military_building_aawc_regimental_grounds_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_warrior_lodges = {
+	type = province
+	text = { trigger = { has_building = aawc_warrior_lodges_08 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_08 }
+	text = { trigger = { has_building = aawc_warrior_lodges_07 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_07 }
+	text = { trigger = { has_building = aawc_warrior_lodges_06 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_06 }
+	text = { trigger = { has_building = aawc_warrior_lodges_05 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_05 }
+	text = { trigger = { has_building = aawc_warrior_lodges_04 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_04 }
+	text = { trigger = { has_building = aawc_warrior_lodges_03 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_03 }
+	text = { trigger = { has_building = aawc_warrior_lodges_02 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_02 }
+	text = { trigger = { has_building = aawc_warrior_lodges_01 } localization_key = aawc_s6_military_building_aawc_warrior_lodges_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_archery_yards = {
+	type = province
+	text = { trigger = { has_building = aawc_archery_yards_08 } localization_key = aawc_s6_military_building_aawc_archery_yards_08 }
+	text = { trigger = { has_building = aawc_archery_yards_07 } localization_key = aawc_s6_military_building_aawc_archery_yards_07 }
+	text = { trigger = { has_building = aawc_archery_yards_06 } localization_key = aawc_s6_military_building_aawc_archery_yards_06 }
+	text = { trigger = { has_building = aawc_archery_yards_05 } localization_key = aawc_s6_military_building_aawc_archery_yards_05 }
+	text = { trigger = { has_building = aawc_archery_yards_04 } localization_key = aawc_s6_military_building_aawc_archery_yards_04 }
+	text = { trigger = { has_building = aawc_archery_yards_03 } localization_key = aawc_s6_military_building_aawc_archery_yards_03 }
+	text = { trigger = { has_building = aawc_archery_yards_02 } localization_key = aawc_s6_military_building_aawc_archery_yards_02 }
+	text = { trigger = { has_building = aawc_archery_yards_01 } localization_key = aawc_s6_military_building_aawc_archery_yards_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_pirate_troop = {
+	type = province
+	text = { trigger = { has_building = aawc_pirate_troop_06 } localization_key = aawc_s6_military_building_aawc_pirate_troop_06 }
+	text = { trigger = { has_building = aawc_pirate_troop_05 } localization_key = aawc_s6_military_building_aawc_pirate_troop_05 }
+	text = { trigger = { has_building = aawc_pirate_troop_04 } localization_key = aawc_s6_military_building_aawc_pirate_troop_04 }
+	text = { trigger = { has_building = aawc_pirate_troop_03 } localization_key = aawc_s6_military_building_aawc_pirate_troop_03 }
+	text = { trigger = { has_building = aawc_pirate_troop_02 } localization_key = aawc_s6_military_building_aawc_pirate_troop_02 }
+	text = { trigger = { has_building = aawc_pirate_troop_01 } localization_key = aawc_s6_military_building_aawc_pirate_troop_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_pirate_military = {
+	type = province
+	text = { trigger = { has_building = aawc_pirate_military_06 } localization_key = aawc_s6_military_building_aawc_pirate_military_06 }
+	text = { trigger = { has_building = aawc_pirate_military_05 } localization_key = aawc_s6_military_building_aawc_pirate_military_05 }
+	text = { trigger = { has_building = aawc_pirate_military_04 } localization_key = aawc_s6_military_building_aawc_pirate_military_04 }
+	text = { trigger = { has_building = aawc_pirate_military_03 } localization_key = aawc_s6_military_building_aawc_pirate_military_03 }
+	text = { trigger = { has_building = aawc_pirate_military_02 } localization_key = aawc_s6_military_building_aawc_pirate_military_02 }
+	text = { trigger = { has_building = aawc_pirate_military_01 } localization_key = aawc_s6_military_building_aawc_pirate_military_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_archery_ranges = {
+	type = province
+	text = { trigger = { has_building = aawc_archery_ranges_03 } localization_key = aawc_s6_military_building_aawc_archery_ranges_03 }
+	text = { trigger = { has_building = aawc_archery_ranges_02 } localization_key = aawc_s6_military_building_aawc_archery_ranges_02 }
+	text = { trigger = { has_building = aawc_archery_ranges_01 } localization_key = aawc_s6_military_building_aawc_archery_ranges_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_jousting_lists = {
+	type = province
+	text = { trigger = { has_building = aawc_jousting_lists_03 } localization_key = aawc_s6_military_building_aawc_jousting_lists_03 }
+	text = { trigger = { has_building = aawc_jousting_lists_02 } localization_key = aawc_s6_military_building_aawc_jousting_lists_02 }
+	text = { trigger = { has_building = aawc_jousting_lists_01 } localization_key = aawc_s6_military_building_aawc_jousting_lists_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_military_academy = {
+	type = province
+	text = { trigger = { has_building = aawc_military_academy_03 } localization_key = aawc_s6_military_building_aawc_military_academy_03 }
+	text = { trigger = { has_building = aawc_military_academy_02 } localization_key = aawc_s6_military_building_aawc_military_academy_02 }
+	text = { trigger = { has_building = aawc_military_academy_01 } localization_key = aawc_s6_military_building_aawc_military_academy_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_duchy_military_college = {
+	type = province
+	text = { trigger = { has_building = aawc_duchy_military_college_03 } localization_key = aawc_s6_military_building_aawc_duchy_military_college_03 }
+	text = { trigger = { has_building = aawc_duchy_military_college_02 } localization_key = aawc_s6_military_building_aawc_duchy_military_college_02 }
+	text = { trigger = { has_building = aawc_duchy_military_college_01 } localization_key = aawc_s6_military_building_aawc_duchy_military_college_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+AAWC_S6Military_aawc_slave_martial = {
+	type = province
+	text = { trigger = { has_building = aawc_slave_martial_03 } localization_key = aawc_s6_military_building_aawc_slave_martial_03 }
+	text = { trigger = { has_building = aawc_slave_martial_02 } localization_key = aawc_s6_military_building_aawc_slave_martial_02 }
+	text = { trigger = { has_building = aawc_slave_martial_01 } localization_key = aawc_s6_military_building_aawc_slave_martial_01 }
+	text = { fallback = yes localization_key = aawc_s6_military_building_empty }
+}
+
+

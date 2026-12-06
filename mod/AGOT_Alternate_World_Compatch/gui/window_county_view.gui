@@ -3145,6 +3145,59 @@ window = {
 																	}
 																}
 															}
+														vbox = {
+															name = "aawc_stage6_military"
+															layoutpolicy_horizontal = expanding
+															background = { using = Background_Area }
+															margin = { 6 6 }
+															spacing = 6
+															text_single = { raw_text = "@soldier_icon! [Localize('AAWC_S6_MILITARY')]" using = Font_Size_Medium default_format = "#high" }
+															text_single = { text = "AAWC_S6_MILITARY_NOTE" using = Font_Size_Small }
+															hbox = {
+																layoutpolicy_horizontal = expanding
+																spacing = 8
+																vbox = {
+																	layoutpolicy_horizontal = expanding
+																	background = { using = Background_Area_Dark }
+																	margin = { 4 4 }
+																	tooltip = "AAWC_S6_RECRUIT_TT"
+																	text_single = { text = "AAWC_S6_RECRUITS" align = center using = Font_Size_Small }
+																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_cap'))]" align = center using = Font_Size_Medium }
+																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																}
+																vbox = {
+																	layoutpolicy_horizontal = expanding
+																	background = { using = Background_Area_Dark }
+																	margin = { 4 4 }
+																	tooltip = "AAWC_S6_RESERVE_TT"
+																	text_single = { text = "AAWC_S6_RESERVES" align = center using = Font_Size_Small }
+																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_cap'))]" align = center using = Font_Size_Medium }
+																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																}
+																vbox = {
+																	layoutpolicy_horizontal = expanding
+																	background = { using = Background_Area_Dark }
+																	margin = { 4 4 }
+																	tooltip = "AAWC_S6_ACTIVE_TT"
+																	text_single = { text = "AAWC_S6_ACTIVE" align = center using = Font_Size_Small }
+																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_cap'))]" align = center using = Font_Size_Medium }
+																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																}
+															}
+															vbox = {
+																layoutpolicy_horizontal = expanding
+																background = { using = Background_Area_Dark }
+																margin = { 5 5 }
+																spacing = 3
+																tooltip = "AAWC_S6_STATION_TT"
+																text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #high [Localize('AAWC_S6_LIGHT_FOOTMEN')]#!" using = Font_Size_Small }
+																text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #N [Localize('AAWC_S6_NO_REGIMENT')]#!" using = Font_Size_Small }
+																text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_CURRENT_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed_maa'))]#!    [Localize('AAWC_S6_ACTIVE_PER_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_per_maa'))]#!" using = Font_Size_Small }
+															}
+														}
 														}
 													}
 												}

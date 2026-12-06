@@ -14,6 +14,10 @@ LOCAL = MOD / "common/scripted_effects/aawc_stage6_local_maa_effects.txt"
 CASUALTY = MOD / "common/scripted_effects/aawc_stage6_casualty_effects.txt"
 BUILDINGS = MOD / "common/scripted_effects/aawc_stage6_building_effects.txt"
 AGING = MOD / "common/scripted_effects/aawc_stage6_allocation_aging_effects.txt"
+UI_VALUES = MOD / "common/script_values/aawc_stage6_military_ui_values.txt"
+UI_CUSTOM = MOD / "common/customizable_localization/aawc_stage6_military_ui_custom_loc.txt"
+UI_GUI = MOD / "gui/window_county_view.gui"
+UI_LOC = MOD / "localization/english/aawc_population_l_english.yml"
 
 
 def read(path: Path) -> str:
@@ -74,11 +78,21 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         cls.casualty = read(CASUALTY)
         cls.buildings = read(BUILDINGS)
         cls.aging = read(AGING)
+        cls.ui_values = read(UI_VALUES)
+        cls.ui_custom = read(UI_CUSTOM)
+        cls.ui_gui = read(UI_GUI)
+        cls.ui_loc = read(UI_LOC)
 
     def test_affected_scripts_are_structurally_balanced(self) -> None:
-        for path in (PIPELINE, LOCAL, CASUALTY, BUILDINGS, AGING):
+        for path in (PIPELINE, LOCAL, CASUALTY, BUILDINGS, AGING, UI_VALUES, UI_CUSTOM, UI_GUI):
             text = read(path)
             self.assertEqual(text.count("{"), text.count("}"), path)
+
+    def test_new_runtime_assets_are_bom_encoded_and_physically_line_delimited(self) -> None:
+        for path in (UI_VALUES, UI_CUSTOM, UI_LOC):
+            self.assertTrue(path.read_bytes().startswith(b"\xef\xbb\xbf"), path)
+        self.assertNotIn("}\\n", self.ui_custom)
+        self.assertNotIn("AAWC_S6StationedRegiment", self.ui_custom)
 
     def test_main_holding_is_the_only_baseline_source(self) -> None:
         main = block(self.pipeline, "aawc_s6_main_holding_refresh_pipeline_effect")
@@ -181,12 +195,64 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         model.reserve += 3
         self.assertEqual((model.active, model.reserve), (0, 3))
 
+    def test_population_military_section_exposes_complete_pipeline(self) -> None:
+        section = self.ui_gui[self.ui_gui.index('name = "aawc_stage6_military"'):]
+        for key in ("AAWC_S6_RECRUITS", "AAWC_S6_RESERVES", "AAWC_S6_ACTIVE", "AAWC_S6_STATION_TT"):
+            self.assertIn(key, section)
+        for value in (
+            "aawc_s6_ui_recruit_total", "aawc_s6_ui_reserve_total", "aawc_s6_ui_active_total",
+            "aawc_s6_ui_recruit_cap", "aawc_s6_ui_reserve_cap", "aawc_s6_ui_active_cap",
+            "aawc_s6_ui_stationed_maa", "aawc_s6_ui_active_per_maa",
+        ):
+            self.assertIn(value, section)
+            self.assertIn(value, self.ui_values)
+        self.assertIn("AAWC_S6_CAN_CONVERT", section)
+        self.assertIn("AAWC_S6_AT_CAPACITY", section)
+        self.assertLess(self.ui_gui.index("aawc_stage2_living_conditions"), self.ui_gui.index("aawc_stage6_military"))
+
+    def test_population_military_tooltips_show_base_building_effect_and_effective_values(self) -> None:
+        for key in ("AAWC_S6_RECRUIT_TT", "AAWC_S6_RESERVE_TT", "AAWC_S6_ACTIVE_TT"):
+            line = next(line for line in self.ui_loc.splitlines() if line.lstrip().startswith(key + ":"))
+            for phrase in ("Base:", "Building effect:", "Effective:", "Room remaining:", "Building contributors"):
+                self.assertIn(phrase, line)
+        for chain in (
+            "aawc_barracks", "aawc_military_camps", "aawc_war_camps", "aawc_regimental_grounds",
+            "aawc_archery_yards", "aawc_pirate_troop", "aawc_pirate_military", "aawc_military_academy",
+        ):
+            self.assertIn(f"AAWC_S6Military_{chain}", self.ui_custom)
+            self.assertIn(f"aawc_s6_military_building_{chain}_", self.ui_loc)
+        self.assertNotIn("\\t", self.ui_custom)
+
+    def test_station_state_is_explicit_and_slot_bounded(self) -> None:
+        self.assertIn("AAWC_S6_NO_REGIMENT", self.ui_loc)
+        self.assertIn("AAWC_S6_LIGHT_FOOTMEN", self.ui_loc)
+        self.assertIn("six-Active-per-MAA", read(ROOT / "docs/AGOT_Alternate_World_Compatch_Documentation_Master.md"))
+        for slot in range(1, 17):
+            variable = f"aawc_s6_local_slot_{slot:02d}_station"
+            self.assertNotIn(f"aawc_s6_ui_slot_{slot:02d}_here", self.ui_values)
+        monthly = block(self.pipeline, "aawc_s6_pipeline_monthly_holding_effect")
+        stationed = block(self.pipeline, "aawc_s6_pipeline_stationed_slot_effect")
+        released = block(self.local, "aawc_s6_local_release_old_station_effect")
+        for receipt in (
+            "aawc_s6_ui_stationed_receipt",
+            "aawc_s6_ui_stationed_maa_receipt",
+            "aawc_s6_ui_active_per_maa_receipt",
+        ):
+            self.assertIn(f"var:{receipt}", self.ui_values)
+            self.assertIn(f"remove_variable = {receipt}", monthly)
+            self.assertIn(f"set_variable = {{ name = {receipt}", stationed)
+            self.assertIn(f"remove_variable = {receipt}", released)
+        self.assertNotIn("title.holder.var:aawc_s6_local_slot_", self.ui_values)
+        self.assertNotIn("change_variable", self.ui_values)
+        self.assertNotIn("set_variable", self.ui_values)
+
     def test_versioned_candidate_and_master_record(self) -> None:
         inner = read(MOD / "descriptor.mod")
         outer = read(ROOT / "mod/AGOT_Alternate_World_Compatch.mod")
         master = read(ROOT / "docs/AGOT_Alternate_World_Compatch_Documentation_Master.md")
-        self.assertIn('version="1.11.6.74"', inner)
-        self.assertIn('version="1.11.6.74"', outer)
+        self.assertIn('version="1.11.6.84"', inner)
+        self.assertIn('version="1.11.6.84"', outer)
+        self.assertIn("1.11.6.84 Population-tab military observability candidate", master)
         self.assertIn("1.11.6.65 pipeline-integrated casualty-reconciliation candidate", master)
 
 

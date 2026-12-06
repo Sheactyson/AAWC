@@ -1,5 +1,131 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.84 Population-tab military observability candidate (2026-12-06)
+
+- Live `.83` comparison against CK3's native Military panel proved the Rosby
+  Light Footmen regiment was unraised, `4 / 100`, stationed in Rosby, and cost
+  six eligible adults per supported soldier while the Population row still
+  failed closed. `.84` replaces the fragile GUI-to-owner scope traversal with
+  a province-side receipt maintained by the already-authoritative exact-slot
+  monthly process and cleared at the start of each holding pulse or immediately
+  when the old station is released. The GUI remains read-only and now consumes
+  the same slot's supported-troop count and support cost directly.
+
+- Final live validation used the parity-pinned `.84` installation and advanced
+  the retained Rosby checkpoint through the exact-slot monthly process. At the
+  paused `1st of Ninth Moon, 34 A.D.` checkpoint, the Population Military
+  section rendered cleanly below the existing content with aligned cards:
+  Recruits `21 / 21`, Reserves `22 / 22`, and Active `30 / 30`, each explicitly
+  marked `AT CAPACITY`. The Active tooltip showed current `30`, base conversion
+  `20%`, building effect `+2.0%`, effective conversion `22.0%`, base capacity
+  `5%`, building effect `+6 percentage points`, effective capacity `11% = 30
+  people`, and `0` room remaining. Its named contributor line identified War
+  Camps 1 and its Recruit/Active and Reserve rate/capacity effects.
+- The repaired exact-station row rendered `Stationed regiment: Light Footmen`,
+  `Current MAA: 5`, and `Active per MAA: 6`; its tooltip repeated the same
+  staffing values and explained the exact-station conversion boundary. CK3's
+  native Military panel independently showed Light Footmen `5 / 100`, unraised,
+  stationed in Rosby, with `6 eligible adults per supported soldier`. No raw or
+  failed localization keys, misleading values, overlap, or unreadable spacing
+  were observed. The closed-session error log had zero matches for the new UI
+  bindings/receipt identifiers, and CK3 was exited without an exit autosave and
+  confirmed absent afterward.
+- Focused military-pipeline validation passes `15 / 15`; `git diff --check`
+  passes. The 510-entry source, archive, manifest, and controlled install match
+  exactly. Archive SHA-256 is
+  `A993DF9116B1D41C35FEC7AD9805A7A1E88FB6A02A7AAB7AB33954573354F4F7`;
+  manifest SHA-256 is
+  `CFDAC680F5C5AA73DD88A3AE9BFFA723186DAF47FB10DC130F5CBB3AD06882ED`.
+  Machine-readable live evidence is recorded in
+  `evidence/stage6/AAWC_1.11.6.84_MILITARY_UI_LIVE_RESULT.json`.
+
+COMPUTER_USE_PATTERN: {"goal":"Validate Population-tab Military section","preconditions":"CK3 1.19.0.6, installed parity-pinned 1.11.6.84, retained Rosby checkpoint","procedure":["Resume the checkpoint and advance through the exact-slot monthly process","Open Rosby's Population tab and scroll to Military","Inspect totals, capacity states, calculations, contributors, and station tooltip","Compare the station row against the native Military panel","Exit to desktop without autosave"],"success":"Readable aligned layout; correct rate/capacity math; Light Footmen identity, current MAA, and six-Active staffing match native state; no failed keys; CK3 closed"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.84","holding":"Rosby","in_game_date":"1st of Ninth Moon, 34 A.D.","population":{"recruits":"21/21","reserves":"22/22","active":"30/30"},"station":{"regiment":"Light Footmen","current_maa":5,"active_per_maa":6},"native":{"regiment":"Light Footmen","current_maa":"5/100","stationed_in":"Rosby","support_cost":6},"shutdown":"CK3 process absent"}
+
+## 1.11.6.83 Population-tab military observability candidate (2026-12-06)
+
+- Live `.82` testing proved that the script-value `ROOT` was not a stable
+  province reference once evaluated inside the owner scope. `.83` keeps each
+  comparison at the original displayed-province scope and compares `this`
+  directly with `title.holder.var:aawc_s6_local_slot_##_station`. This matches
+  the persisted province-valued station without relying on `ROOT` or `PREV`.
+
+## 1.11.6.82 Population-tab military observability candidate (2026-12-06)
+
+- Live `.81` validation confirmed the Military section's readable three-card
+  layout, Rosby totals (`19 / 19` Recruits, `14 / 19` Reserves, `26 / 26`
+  Active), capacity states, and complete War Camps 1 rate/capacity tooltip.
+  It also proved that `PREV` inside the inline `title.holder` block resolves to
+  the intervening title rather than the displayed province, leaving the
+  stationed-regiment row correctly fail-closed but false. `.82` compares each
+  durable owner-slot station with the script value's province `ROOT`; this is
+  the bounded repair to retest against the retained Rosby Light Footmen save.
+
+## 1.11.6.81 Population-tab military observability candidate (2026-12-05)
+
+- Live `.80` testing proved that `PREV` inside a scripted-trigger call still
+  resolved within the trigger's reset scope rather than to the displayed
+  province. `.81` removes that obsolete trigger adapter and performs each
+  durable owner-slot station comparison inline in the province script value,
+  preserving the province as `PREV`. This is the final station-row repair to
+  validate against the retained Rosby Light Footmen checkpoint.
+
+## 1.11.6.80 Population-tab military observability candidate (2026-12-05)
+
+- Live `.79` validation rendered the full War Camps 1 contributor line and
+  confirmed all rate/capacity math without new military-UI parser errors. It
+  also caught the station adapter comparing the owner's station variable to
+  the scripted trigger's character `ROOT` rather than the calling province.
+  `.80` uses `PREV` for the displayed province, so the retained Rosby exact
+  station can expose Light Footmen, 4 current MAA, and 6 Active per MAA.
+
+## 1.11.6.79 Population-tab military observability candidate (2026-12-05)
+
+- Live `.78` validation confirmed the Military section's layout and the Rosby
+  ledger values (`19 / 19` Recruits, `14 / 19` Reserves, and `26 / 26` Active),
+  but CK3's parser log proved the generated contributor definitions contained
+  literal `\\t` tokens. `.79` replaces them with physical indentation and adds
+  a regression assertion, allowing the named installed building tier and its
+  rate/capacity effects to render beneath the already verified aggregate math.
+
+## 1.11.6.78 Population-tab military observability candidate (2026-12-05)
+
+- The third live pass proved that routing the new keys through the Stage 6 fixture localization asset still left them unresolved even though Population labels from the established Population localization asset loaded correctly. `.78` moves the military key block into `aawc_population_l_english.yml`, restores the fixture localization file to its published content, normalizes contributor line breaks, and uses signed numeric formatting so future negative building effects remain explicit.
+
+## 1.11.6.77 Population-tab military observability candidate (2026-12-05)
+
+- The second live pass proved the standalone localization asset was still not entering CK3's loaded localization table. `.77` moves the military keys into the already-established Stage 6 localization asset, restores physical records in the generated customizable-localization file, adds BOMs to all new script assets, and replaces the invalid province-to-title custom-text link with explicit GUI station/no-station states.
+
+## 1.11.6.76 Population-tab military observability candidate (2026-12-05)
+
+- Live `.75` validation caught that the new English localization asset had been serialized with literal `\\n` record separators, so CK3 correctly calculated the values but displayed raw keys. `.76` restores physical YAML line breaks while retaining localization escapes inside tooltip bodies.
+
+## 1.11.6.75 Population-tab military observability candidate (2026-12-05)
+
+Candidate `1.11.6.75` adds a dedicated Military section at the bottom of the
+selected holding's Population panel. Three aligned readiness cards expose the
+persistent Recruit, Reserve, and exact-slot Active totals alongside their live
+whole-person capacities and an explicit `CAN CONVERT` / `AT CAPACITY` state.
+Each card has a stage-specific tooltip showing its baseline conversion rate,
+the aggregate building change, final effective rate, baseline capacity,
+building-added capacity percentage points, final percentage and person cap,
+and remaining room.
+
+The contributor list is generated from the accepted Stage 6 military-building
+policy and names the holding's current contributing tier with its young and
+older rate/capacity effects. The station row explicitly distinguishes no
+supported regiment from the exact Light Footmen station and reports the
+population-backed MAA count plus the six-Active-per-MAA staffing requirement.
+All display accessors are read-only and fail closed at zero; they do not
+initialize or advance the military pipeline.
+
+Implementation files: `gui/window_county_view.gui`, the Stage 6 military UI
+script values/triggers/custom localization, and
+`localization/english/aawc_population_l_english.yml`. Focused static,
+package-parity, and live CK3 layout/value/tooltip evidence will be appended to
+this record after validation. CK3 has not yet been launched for this candidate.
+
 ## 1.11.6.74 publication-preparation receipt (2026-12-05)
 
 The finalized `1.11.6.74` candidate is publication-ready from this authoritative

@@ -1,0 +1,46 @@
+﻿# AAWC 1.11.6.81 read-only Population-tab military adapters.
+# Candidate 1.11.6.84. These values never initialize or mutate the military pipeline.
+
+aawc_s6_ui_recruit_total = { value = 0 if = { limit = { has_variable = aawc_s6_recruit_total } value = var:aawc_s6_recruit_total } }
+aawc_s6_ui_reserve_total = { value = 0 if = { limit = { has_variable = aawc_s6_reserve_total } value = var:aawc_s6_reserve_total } }
+aawc_s6_ui_active_total = { value = 0 if = { limit = { has_variable = aawc_s6_active_total } value = var:aawc_s6_active_total } }
+
+aawc_s6_ui_recruit_rate = { value = 0 if = { limit = { has_variable = aawc_s6_recruit_conversion_pct } value = var:aawc_s6_recruit_conversion_pct } }
+aawc_s6_ui_reserve_rate = { value = 0 if = { limit = { has_variable = aawc_s6_reserve_conversion_pct } value = var:aawc_s6_reserve_conversion_pct } }
+aawc_s6_ui_active_rate = { value = 0 if = { limit = { has_variable = aawc_s6_active_conversion_pct } value = var:aawc_s6_active_conversion_pct } }
+aawc_s6_ui_recruit_rate_building = { value = aawc_s6_ui_recruit_rate subtract = 2 }
+aawc_s6_ui_reserve_rate_building = { value = aawc_s6_ui_reserve_rate subtract = 20 }
+aawc_s6_ui_active_rate_building = { value = aawc_s6_ui_active_rate subtract = 20 }
+
+aawc_s6_ui_recruit_cap_pct = { value = 0 if = { limit = { has_variable = aawc_s6_recruit_cap_pct } value = var:aawc_s6_recruit_cap_pct } }
+aawc_s6_ui_reserve_cap_pct = { value = 0 if = { limit = { has_variable = aawc_s6_reserve_cap_pct } value = var:aawc_s6_reserve_cap_pct } }
+aawc_s6_ui_active_cap_pct = { value = 0 if = { limit = { has_variable = aawc_s6_active_cap_pct } value = var:aawc_s6_active_cap_pct } }
+aawc_s6_ui_recruit_cap_building = { value = aawc_s6_ui_recruit_cap_pct subtract = 5 }
+aawc_s6_ui_reserve_cap_building = { value = aawc_s6_ui_reserve_cap_pct subtract = 5 }
+aawc_s6_ui_active_cap_building = { value = aawc_s6_ui_active_cap_pct subtract = 5 }
+
+aawc_s6_ui_recruit_cap = {
+	value = aawc_reforging_ui_young_adults
+	multiply = aawc_s6_ui_recruit_cap_pct
+	multiply = 0.01
+	min = 0
+	floor = yes
+}
+aawc_s6_ui_all_adults = { value = aawc_reforging_ui_young_adults add = aawc_reforging_ui_older_adults min = 0 }
+aawc_s6_ui_reserve_cap = { value = aawc_s6_ui_all_adults multiply = aawc_s6_ui_reserve_cap_pct multiply = 0.01 min = 0 floor = yes }
+aawc_s6_ui_active_cap = { value = aawc_s6_ui_all_adults multiply = aawc_s6_ui_active_cap_pct multiply = 0.01 min = 0 floor = yes }
+
+aawc_s6_ui_recruit_remaining = { value = aawc_s6_ui_recruit_cap subtract = aawc_s6_ui_recruit_total min = 0 }
+aawc_s6_ui_reserve_remaining = { value = aawc_s6_ui_reserve_cap subtract = aawc_s6_ui_reserve_total min = 0 }
+aawc_s6_ui_active_remaining = { value = aawc_s6_ui_active_cap subtract = aawc_s6_ui_active_total min = 0 }
+
+# Exact-slot processing writes a province-side receipt. The GUI reads only that
+# local receipt, avoiding unstable GUI-to-character scope chains.
+aawc_s6_ui_stationed = { value = 0 if = { limit = { has_variable = aawc_s6_ui_stationed_receipt } value = var:aawc_s6_ui_stationed_receipt } }
+aawc_s6_ui_stationed_maa = { value = 0 if = { limit = { has_variable = aawc_s6_ui_stationed_maa_receipt } value = var:aawc_s6_ui_stationed_maa_receipt } }
+
+aawc_s6_ui_active_per_maa = {
+	value = 0
+	if = { limit = { has_variable = aawc_s6_ui_active_per_maa_receipt } value = var:aawc_s6_ui_active_per_maa_receipt }
+}
+
