@@ -1,0 +1,34 @@
+{
+  "candidate": "1.11.6.88",
+  "installed_entries": 511,
+  "checkpoint": "AAWC_74_INNOVATION_GATE_FIXTURE",
+  "start_date": "8 Fifth Moon 31 AD",
+  "observed_endpoint": "9 Sixth Moon 31 AD",
+  "paused_endpoint": "13 Sixth Moon 31 AD",
+  "start": {
+    "adults": 239,
+    "military": 59,
+    "recruits": "19/19",
+    "reserves": "14/19",
+    "active": "26/26"
+  },
+  "end": {
+    "adults": 240,
+    "military": 59,
+    "recruits": "19/8",
+    "reserves": "14/0",
+    "active": "26/12",
+    "stationed": "Light Footmen"
+  },
+  "new_related_errors": 0,
+  "new_log_bytes": 2746,
+  "delta_sha256": "a2ed7cf4519768e8247ecf22ff16a8988def1db481d8a291ec7d049f814a7efd",
+  "conversion_progressed": false,
+  "conversion_capacity_after_recompute": false,
+  "cap_policy": "awaiting user decision; no-cap-collapse acceptance not met",
+  "restored_version": "1.11.6.86",
+  "restored_entries": 510,
+  "restoration": "exact previous-install hash parity; Launcher Test visibly rescanned .86",
+  "saved": false,
+  "evidence_directory": "C:\\Users\\sheac\\AppData\\Local\\Temp\\AAWC-monthly-88-install"
+}

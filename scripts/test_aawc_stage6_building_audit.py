@@ -5,115 +5,79 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOGUE_PATH = ROOT / "catalogue" / "stage3" / "catalogue.json"
-POLICY_PATH = ROOT / "catalogue" / "stage6" / "military_building_audit_policy.json"
-AUDIT_PATH = ROOT / "evidence" / "stage6" / "AAWC_STAGE6_BUILDING_MILITARY_AUDIT.csv"
-MASTER_PATH = ROOT / "docs" / "AGOT_Alternate_World_Compatch_Documentation_Master.md"
+CATALOGUE = json.loads((ROOT / "catalogue/stage3/catalogue.json").read_text(encoding="utf-8"))
+POLICY = json.loads((ROOT / "catalogue/stage6/military_building_audit_policy.json").read_text(encoding="utf-8"))
+INVENTORY = json.loads((ROOT / "catalogue/stage6/maa_specialist_inventory.json").read_text(encoding="utf-8"))
+with (ROOT / "evidence/stage6/AAWC_STAGE6_BUILDING_MILITARY_AUDIT.csv").open(encoding="utf-8", newline="") as handle:
+    ROWS = list(csv.DictReader(handle))
 
 
 class Stage6BuildingAuditTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
-        cls.policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
-        with AUDIT_PATH.open(encoding="utf-8", newline="") as handle:
-            cls.rows = list(csv.DictReader(handle))
-        cls.master = MASTER_PATH.read_text(encoding="utf-8")
-
-    def test_exact_active_catalogue_coverage(self):
-        expected = {
-            level["id"]
-            for chain in self.catalogue["chains"]
-            for level in chain["levels"]
-        }
-        observed = {row["tier_id"] for row in self.rows}
-        self.assertEqual(131, len(self.catalogue["chains"]))
+    def test_exact_catalogue_and_disposition_coverage(self):
+        expected = {level["id"] for chain in CATALOGUE["chains"] for level in chain["levels"]}
         self.assertEqual(771, len(expected))
-        self.assertEqual(expected, observed)
-        self.assertEqual(771, len(self.rows))
-
-    def test_every_chain_has_one_explicit_disposition(self):
-        expected = {chain["id"] for chain in self.catalogue["chains"]}
-        observed = {row["chain_id"] for row in self.rows}
-        relevant = set(self.policy["assignments"])
-        self.assertEqual(expected, observed)
-        self.assertEqual(14, len(relevant))
-        self.assertEqual(relevant, {row["chain_id"] for row in self.rows if row["disposition"] != "excluded"})
-        for row in self.rows:
+        self.assertEqual(expected, {row["tier_id"] for row in ROWS})
+        self.assertEqual(19, len(POLICY["assignments"]))
+        for row in ROWS:
             self.assertTrue(row["rationale"].strip())
-
-    def test_replaced_tiers_are_current_only_and_monotonic(self):
-        by_chain = {}
-        for row in self.rows:
             self.assertEqual("current_tier_only", row["replacement_semantics"])
-            by_chain.setdefault(row["chain_id"], []).append(row)
-        for chain_rows in by_chain.values():
-            chain_rows.sort(key=lambda row: int(row["tier"]))
-            self.assertEqual(list(range(1, len(chain_rows) + 1)), [int(row["tier"]) for row in chain_rows])
-            for field in ("young_rate_bonus_pct", "older_rate_bonus_pct", "young_capacity_pp", "older_capacity_pp"):
-                values = [int(row[field]) for row in chain_rows]
-                self.assertEqual(values, sorted(values))
 
-    def test_rate_and_capacity_channels_are_independent(self):
-        for row in self.rows:
-            rates = int(row["young_rate_bonus_pct"]) + int(row["older_rate_bonus_pct"])
-            caps = int(row["young_capacity_pp"]) + int(row["older_capacity_pp"])
-            if row["disposition"] == "rate_only":
-                self.assertGreater(rates, 0)
-                self.assertEqual(0, caps)
-            elif row["disposition"] == "capacity_only":
-                self.assertEqual(0, rates)
-                self.assertGreater(caps, 0)
-            elif row["disposition"] == "rate_and_capacity":
-                self.assertGreater(rates, 0)
-                self.assertGreater(caps, 0)
-            else:
-                self.assertEqual(0, rates + caps)
+    def test_general_roles_have_explicit_signed_tradeoffs(self):
+        by_id = {row["tier_id"]: row for row in ROWS}
+        reserve = by_id["aawc_mustering_fields_05"]
+        self.assertEqual("20", reserve["reserve_cap_pct"])
+        self.assertEqual("10", reserve["reserve_rate_pct"])
+        self.assertEqual("-10", reserve["active_rate_pct"])
+        recruitment = by_id["aawc_military_camps_08"]
+        self.assertEqual("15", recruitment["recruit_cap_pct"])
+        self.assertEqual("20", recruitment["recruit_rate_pct"])
+        self.assertEqual("-10", recruitment["reserve_rate_pct"])
+        professional = by_id["aawc_regimental_grounds_08"]
+        self.assertEqual("15", professional["active_cap_pct"])
+        self.assertEqual("20", professional["active_rate_pct"])
+        self.assertEqual("-5", professional["recruit_cap_pct"])
 
-    def test_cohort_contract_and_military_centers(self):
-        contract = self.policy["catalogue_contract"]
-        self.assertEqual(5, contract["young_adult_base_capacity_pp"])
-        self.assertEqual(2, contract["older_adult_base_capacity_pp"])
-        self.assertEqual(1.0, contract["base_training_rate_multiplier"])
-        self.assertFalse(contract["children_eligible"])
-        self.assertFalse(contract["elderly_eligible"])
-        by_id = {row["tier_id"]: row for row in self.rows}
-        for chain in ("aawc_military_academy", "aawc_duchy_military_college"):
-            top = by_id[f"{chain}_03"]
-            self.assertGreater(int(top["young_rate_bonus_pct"]), 0)
-            self.assertGreater(int(top["older_rate_bonus_pct"]), 0)
-            self.assertGreater(int(top["young_capacity_pp"]), 0)
-            self.assertGreater(int(top["older_capacity_pp"]), 0)
+    def test_neutral_general_cap_ceiling_is_exactly_ten(self):
+        rows = sorted((row for row in ROWS if row["chain_id"] == "aawc_barracks"), key=lambda row: int(row["tier"]))
+        expected = [1, 2, 3, 4, 5, 6, 8, 10]
+        for field in ("recruit_cap_pct", "reserve_cap_pct", "active_cap_pct"):
+            self.assertEqual(expected, [int(row[field]) for row in rows])
+        for field in ("recruit_rate_pct", "reserve_rate_pct", "active_rate_pct"):
+            self.assertEqual({0}, {int(row[field]) for row in rows})
 
-    def test_master_records_contract_and_every_relevant_chain(self):
-        start = self.master.index("## Stage 6 active-building military audit contract")
-        end = self.master.index("\n## 1.11.6.2 full building-icon redraw", start)
-        section = self.master[start:end]
-        self.assertIn("131 active chains / 771 active levels", section)
-        self.assertIn("5%", section)
-        self.assertIn("2%", section)
-        self.assertIn("1.00x", section)
-        self.assertIn("current building tier", section)
-        self.assertIn("Children and elderly adults are ineligible", section)
-        for chain_id in self.policy["assignments"]:
-            self.assertIn(f"`{chain_id}`", section)
+    def test_effect_ladders_are_monotonic_toward_authored_top(self):
+        for chain_id in POLICY["assignments"]:
+            rows = sorted((row for row in ROWS if row["chain_id"] == chain_id), key=lambda row: int(row["tier"]))
+            for field in POLICY["effect_fields"]:
+                values = [int(row[field]) for row in rows]
+                if values[-1] >= 0:
+                    self.assertEqual(values, sorted(values), (chain_id, field))
+                else:
+                    self.assertEqual(values, sorted(values, reverse=True), (chain_id, field))
 
-    def test_specialized_holding_can_exceed_documented_caps(self):
-        by_id = {row["tier_id"]: row for row in self.rows}
-        selected = [
-            by_id["aawc_barracks_08"],
-            by_id["aawc_military_camps_08"],
-            by_id["aawc_duchy_military_college_03"],
-        ]
-        young_cap = self.policy["catalogue_contract"]["young_adult_base_capacity_pp"] + sum(int(row["young_capacity_pp"]) for row in selected)
-        older_cap = self.policy["catalogue_contract"]["older_adult_base_capacity_pp"] + sum(int(row["older_capacity_pp"]) for row in selected)
-        young_rate = 1.0 + sum(int(row["young_rate_bonus_pct"]) / 100 for row in selected)
-        older_rate = 1.0 + sum(int(row["older_rate_bonus_pct"]) / 100 for row in selected)
-        self.assertGreater(young_cap, 50)
-        self.assertGreater(older_cap, 30)
-        self.assertGreater(young_rate, 1.0)
-        self.assertGreater(older_rate, 1.0)
+    def test_every_audited_maa_has_exactly_one_specialist_family(self):
+        roster = INVENTORY["roster"]
+        self.assertEqual(288, INVENTORY["audited_count"])
+        self.assertEqual(288, len(roster))
+        self.assertEqual(288, len({row["id"] for row in roster}))
+        families = POLICY["specialist_contract"]["families"]
+        for row in roster:
+            self.assertIn(row["family"], families)
+            self.assertEqual(families[row["family"]]["chain"], row["chain"])
+            self.assertGreaterEqual(row["population_cost"], 1)
+            self.assertNotIn(row["engine_type"], POLICY["specialist_contract"]["excluded_engine_types"])
+        self.assertEqual(set(families), {row["family"] for row in roster})
+
+    def test_specialist_chain_contract_is_explicit(self):
+        contract = POLICY["specialist_contract"]
+        self.assertTrue(contract["matching_station_only"])
+        self.assertEqual(20, contract["active_rate_bonus_pct_at_max"])
+        self.assertEqual(20, contract["active_staffing_discount_pct_at_max"])
+        self.assertEqual(-5, contract["reserve_cap_drawback_pct_at_max"])
+        for family, row in contract["families"].items():
+            assignment = POLICY["assignments"][row["chain"]]
+            self.assertEqual(family, assignment["specialist_family"])
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)

@@ -1,80 +1,68 @@
-param(
-    [switch]$Check
-)
+param([switch]$Check)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $cataloguePath = Join-Path $repoRoot 'catalogue/stage3/catalogue.json'
-$chainSourcePath = Join-Path $repoRoot 'evidence/stage3/imported/AAWC_Reforging_Proposed_Building_Chains_v2.csv'
 $policyPath = Join-Path $repoRoot 'catalogue/stage6/military_building_audit_policy.json'
 $outputPath = Join-Path $repoRoot 'evidence/stage6/AAWC_STAGE6_BUILDING_MILITARY_AUDIT.csv'
-
 $catalogue = Get-Content -LiteralPath $cataloguePath -Raw | ConvertFrom-Json
-$sourceRows = Import-Csv -LiteralPath $chainSourcePath
 $policy = Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json
-$sourceById = @{}
-foreach ($row in $sourceRows) { $sourceById[$row.chain_id] = $row }
 
-if ($catalogue.chains.Count -ne $policy.catalogue_contract.active_chains) {
-    throw "Active chain count drift: $($catalogue.chains.Count)"
+function Get-LadderValue([int]$Top, [int]$Tier, [int]$Count) {
+    if ($Top -eq 0) { return 0 }
+    $magnitude = [Math]::Max(1, [Math]::Round([Math]::Abs($Top) * $Tier / $Count, 0, [MidpointRounding]::ToEven))
+    if ($Top -lt 0) { return -$magnitude }
+    return $magnitude
 }
 
+if ($catalogue.chains.Count -ne $policy.catalogue_contract.active_chains) { throw 'Active chain count drift' }
+$fields = @($policy.effect_fields)
 $rows = foreach ($chain in $catalogue.chains) {
-    $chainId = $chain.id
-    if (-not $sourceById.ContainsKey($chainId)) { throw "Missing chain-source row: $chainId" }
-    $source = $sourceById[$chainId]
-    $assignment = $policy.assignments.PSObject.Properties[$chainId].Value
-    $specificExclusion = $policy.specific_exclusions.PSObject.Properties[$chainId].Value
-    if ($assignment) {
-        $ladder = $policy.ladders.PSObject.Properties[$assignment.ladder].Value
-        foreach ($field in @('young_rate_bonus_pct','older_rate_bonus_pct','young_capacity_pp','older_capacity_pp')) {
-            if ($ladder.$field.Count -ne $chain.levels.Count) {
-                throw "Ladder $($assignment.ladder) field $field does not match $chainId tier count"
+    $assignment = $policy.assignments.PSObject.Properties[$chain.id].Value
+    for ($index = 0; $index -lt $chain.levels.Count; $index++) {
+        $tier = $index + 1
+        $values = @{}
+        foreach ($field in $fields) { $values[$field] = 0 }
+        if ($assignment) {
+            if ($chain.id -eq 'aawc_barracks') {
+                $neutral = $policy.neutral_cap_ladder[$index]
+                foreach ($field in @('recruit_cap_pct','reserve_cap_pct','active_cap_pct')) { $values[$field] = $neutral }
+            }
+            if ($chain.id -ne 'aawc_barracks') {
+                foreach ($property in $assignment.max_effects.PSObject.Properties) {
+                    $values[$property.Name] = Get-LadderValue ([int]$property.Value) $tier $chain.levels.Count
+                }
             }
         }
-    }
-    else {
-        $categoryReason = $policy.category_exclusions.PSObject.Properties[$source.category].Value
-        $reason = if ($specificExclusion) { $specificExclusion } elseif ($categoryReason) { $categoryReason } else { $policy.category_exclusions.default }
-    }
-
-    for ($index = 0; $index -lt $chain.levels.Count; $index++) {
-        $level = $chain.levels[$index]
+        $hasGlobal = ($values.Values | Where-Object { $_ -ne 0 }).Count -gt 0
+        $hasSpecialist = $assignment -and $assignment.specialist_family
+        $disposition = if ($hasGlobal -and $hasSpecialist) { 'global_and_specialist' } elseif ($hasGlobal) { 'global' } elseif ($hasSpecialist) { 'specialist' } else { 'excluded' }
         [pscustomobject][ordered]@{
-            chain_id = $chainId
-            display_name = $source.display_name
-            category = $source.category
-            tier_id = $level.id
-            tier = $level.tier
+            chain_id = $chain.id
+            tier_id = $chain.levels[$index].id
+            tier = $tier
             tier_count = $chain.levels.Count
-            disposition = if ($assignment) { $assignment.channel } else { 'excluded' }
-            young_adults = if ($assignment) { 'eligible' } else { 'no_effect' }
-            older_adults = if ($assignment) { 'eligible' } else { 'no_effect' }
-            children = 'ineligible'
-            elderly = 'ineligible'
-            young_rate_bonus_pct = if ($assignment) { $ladder.young_rate_bonus_pct[$index] } else { 0 }
-            older_rate_bonus_pct = if ($assignment) { $ladder.older_rate_bonus_pct[$index] } else { 0 }
-            young_capacity_pp = if ($assignment) { $ladder.young_capacity_pp[$index] } else { 0 }
-            older_capacity_pp = if ($assignment) { $ladder.older_capacity_pp[$index] } else { 0 }
-            rationale = if ($assignment) { $assignment.rationale } else { $reason }
+            disposition = $disposition
+            role = if ($assignment) { $assignment.role } else { '' }
+            specialist_family = if ($hasSpecialist) { $assignment.specialist_family } else { '' }
+            recruit_rate_pct = $values.recruit_rate_pct
+            reserve_rate_pct = $values.reserve_rate_pct
+            active_rate_pct = $values.active_rate_pct
+            recruit_cap_pct = $values.recruit_cap_pct
+            reserve_cap_pct = $values.reserve_cap_pct
+            active_cap_pct = $values.active_cap_pct
+            rationale = if ($assignment) { $assignment.rationale } else { $policy.category_exclusions.default }
             replacement_semantics = 'current_tier_only'
         }
     }
 }
-
-if ($rows.Count -ne $policy.catalogue_contract.active_levels) {
-    throw "Active level count drift: $($rows.Count)"
-}
-
-$csv = $rows | ConvertTo-Csv -NoTypeInformation
-$rendered = ($csv -join "`r`n") + "`r`n"
+if ($rows.Count -ne $policy.catalogue_contract.active_levels) { throw 'Active level count drift' }
+$rendered = (($rows | ConvertTo-Csv -NoTypeInformation) -join "`n") + "`n"
 if ($Check) {
     if (-not (Test-Path -LiteralPath $outputPath)) { throw "Missing generated audit: $outputPath" }
-    $existing = Get-Content -LiteralPath $outputPath -Raw
-    if ($existing -ne $rendered) { throw 'Generated Stage 6 building audit is stale' }
-    Write-Output "PASS: $($catalogue.chains.Count) chains / $($rows.Count) tiers; generated audit is current"
-}
-else {
+    if ((Get-Content -LiteralPath $outputPath -Raw) -ne $rendered) { throw 'Generated Stage 6 building audit is stale' }
+    Write-Output "PASS: $($catalogue.chains.Count) chains / $($rows.Count) tiers; differentiated audit is current"
+} else {
     [System.IO.File]::WriteAllText($outputPath, $rendered, [System.Text.UTF8Encoding]::new($false))
     Write-Output "WROTE: $outputPath ($($catalogue.chains.Count) chains / $($rows.Count) tiers)"
 }

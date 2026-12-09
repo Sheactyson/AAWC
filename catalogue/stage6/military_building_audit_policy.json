@@ -1,170 +1,71 @@
 {
-  "schema_version": 1,
-  "policy_id": "aawc_stage6_holding_military_building_audit_20261126",
+  "schema_version": 2,
+  "policy_id": "aawc_stage6_differentiated_military_buildings_20261208",
   "catalogue_contract": {
     "active_chains": 131,
     "active_levels": 771,
-    "young_adult_base_capacity_pp": 5,
-    "older_adult_base_capacity_pp": 2,
-    "base_training_rate_multiplier": 1.0,
-    "children_eligible": false,
-    "elderly_eligible": false,
+    "base_recruit_cap_pct": 5,
+    "base_reserve_cap_pct": 5,
+    "base_active_cap_pct": 5,
+    "base_recruit_rate_pct": 2,
+    "base_reserve_rate_pct": 20,
+    "base_active_rate_pct": 20,
     "tier_semantics": "Only the holding's current tier contributes its cumulative row; replaced lower tiers are not added again.",
-    "rate_semantics": "Rate bonuses add to the 1.00x base training-throughput multiplier and never change capacity.",
-    "capacity_semantics": "Capacity bonuses are percentage-point additions to the cohort cap and never change training speed."
+    "cap_semantics": "Recruit cap uses young adults; Reserve and Active caps use all adults.",
+    "rate_semantics": "Each monthly rate is a percentage of its own stage cap and preserves fractional carry.",
+    "age_wording_owner": "Population hover help owns age eligibility; building descriptions use Recruit, Reserve and Active labels only."
   },
-  "ladders": {
-    "dual_regular_8": {
-      "young_rate_bonus_pct": [5, 10, 15, 20, 25, 30, 35, 40],
-      "older_rate_bonus_pct": [3, 6, 9, 12, 15, 18, 21, 24],
-      "young_capacity_pp": [2, 4, 6, 8, 10, 12, 15, 18],
-      "older_capacity_pp": [1, 2, 3, 4, 5, 6, 8, 10]
-    },
-    "dual_war_camps_2": {
-      "young_rate_bonus_pct": [10, 20],
-      "older_rate_bonus_pct": [6, 12],
-      "young_capacity_pp": [6, 12],
-      "older_capacity_pp": [3, 6]
-    },
-    "rate_regular_8": {
-      "young_rate_bonus_pct": [5, 10, 15, 20, 25, 30, 35, 40],
-      "older_rate_bonus_pct": [3, 6, 9, 12, 15, 18, 21, 24],
-      "young_capacity_pp": [0, 0, 0, 0, 0, 0, 0, 0],
-      "older_capacity_pp": [0, 0, 0, 0, 0, 0, 0, 0]
-    },
-    "rate_oath_4": {
-      "young_rate_bonus_pct": [10, 20, 30, 40],
-      "older_rate_bonus_pct": [6, 12, 18, 24],
-      "young_capacity_pp": [0, 0, 0, 0],
-      "older_capacity_pp": [0, 0, 0, 0]
-    },
-    "rate_pirate_6": {
-      "young_rate_bonus_pct": [7, 14, 21, 28, 35, 42],
-      "older_rate_bonus_pct": [4, 8, 12, 16, 20, 24],
-      "young_capacity_pp": [0, 0, 0, 0, 0, 0],
-      "older_capacity_pp": [0, 0, 0, 0, 0, 0]
-    },
-    "capacity_pirate_6": {
-      "young_rate_bonus_pct": [0, 0, 0, 0, 0, 0],
-      "older_rate_bonus_pct": [0, 0, 0, 0, 0, 0],
-      "young_capacity_pp": [3, 6, 9, 12, 15, 18],
-      "older_capacity_pp": [2, 4, 6, 8, 10, 12]
-    },
-    "rate_specialist_3": {
-      "young_rate_bonus_pct": [15, 30, 45],
-      "older_rate_bonus_pct": [10, 20, 30],
-      "young_capacity_pp": [0, 0, 0],
-      "older_capacity_pp": [0, 0, 0]
-    },
-    "dual_military_center_3": {
-      "young_rate_bonus_pct": [20, 40, 60],
-      "older_rate_bonus_pct": [15, 30, 45],
-      "young_capacity_pp": [5, 10, 15],
-      "older_capacity_pp": [4, 8, 12]
-    },
-    "capacity_administration_3": {
-      "young_rate_bonus_pct": [0, 0, 0],
-      "older_rate_bonus_pct": [0, 0, 0],
-      "young_capacity_pp": [5, 10, 15],
-      "older_capacity_pp": [4, 8, 12]
-    }
-  },
+  "effect_fields": ["recruit_rate_pct", "reserve_rate_pct", "active_rate_pct", "recruit_cap_pct", "reserve_cap_pct", "active_cap_pct"],
+  "neutral_cap_ladder": [1, 2, 3, 4, 5, 6, 8, 10],
   "assignments": {
-    "aawc_barracks": {
-      "channel": "rate_and_capacity",
-      "ladder": "dual_regular_8",
-      "rationale": "Barracks are explicitly soldier support and training with military capacity and recruitment."
-    },
-    "aawc_military_camps": {
-      "channel": "rate_and_capacity",
-      "ladder": "dual_regular_8",
-      "rationale": "Military Camps are explicitly soldier support and training with military capacity and recruitment."
-    },
-    "aawc_war_camps": {
-      "channel": "rate_and_capacity",
-      "ladder": "dual_war_camps_2",
-      "rationale": "War Camps are short tribal soldier-support and training infrastructure with explicit capacity and recruitment roles."
-    },
-    "aawc_oath_warriors_building": {
-      "channel": "rate_only",
-      "ladder": "rate_oath_4",
-      "rationale": "The oathbound military chapter explicitly accelerates military recruitment; it does not house additional standing troops."
-    },
-    "aawc_regimental_grounds": {
-      "channel": "rate_only",
-      "ladder": "rate_regular_8",
-      "rationale": "Drill and recruitment grounds explicitly accelerate military recruitment; their catalogue role does not add standing capacity."
-    },
-    "aawc_warrior_lodges": {
-      "channel": "rate_only",
-      "ladder": "rate_regular_8",
-      "rationale": "Warrior lodges and martial societies explicitly accelerate military recruitment without adding troop housing."
-    },
-    "aawc_archery_yards": {
-      "channel": "rate_only",
-      "ladder": "rate_regular_8",
-      "rationale": "Archer Training Grounds explicitly recruit and train archers; their catalogue role is recruitment speed, not general capacity."
-    },
-    "aawc_pirate_troop": {
-      "channel": "rate_only",
-      "ladder": "rate_pirate_6",
-      "rationale": "The chain's distinct identity is sea-raider troop recruitment, so it accelerates local adult conversion without adding housing."
-    },
-    "aawc_pirate_military": {
-      "channel": "capacity_only",
-      "ladder": "capacity_pirate_6",
-      "rationale": "Raider military logistics support more locally stationed adults but do not themselves train civilians faster."
-    },
-    "aawc_archery_ranges": {
-      "channel": "rate_only",
-      "ladder": "rate_specialist_3",
-      "rationale": "Regional archery ranges are a duchy-scale specialist training institution, not troop housing."
-    },
-    "aawc_jousting_lists": {
-      "channel": "rate_only",
-      "ladder": "rate_specialist_3",
-      "rationale": "Jousting grounds are a duchy-scale specialist training institution, not troop housing."
-    },
-    "aawc_military_academy": {
-      "channel": "rate_and_capacity",
-      "ladder": "dual_military_center_3",
-      "rationale": "A Military Academy is a full military center: instruction raises throughput and its permanent institution supports a larger standing class."
-    },
-    "aawc_duchy_military_college": {
-      "channel": "rate_and_capacity",
-      "ladder": "dual_military_center_3",
-      "rationale": "The Professional Military College is the catalogue's regional staff-training center and therefore improves both throughput and institutional capacity."
-    },
-    "aawc_slave_martial": {
-      "channel": "capacity_only",
-      "ladder": "capacity_administration_3",
-      "rationale": "Coercive military administration can organize and retain a larger standing class, but does not count as voluntary training throughput."
-    }
+    "aawc_barracks": {"role": "Neutral readiness", "max_effects": {"recruit_cap_pct": 10, "reserve_cap_pct": 10, "active_cap_pct": 10}, "specialist_family": null, "rationale": "The only broad no-drawback cap option; it reaches ten percent in every personnel stage at tier eight."},
+    "aawc_military_camps": {"role": "Recruitment focus", "max_effects": {"recruit_cap_pct": 15, "recruit_rate_pct": 20, "reserve_rate_pct": -10}, "specialist_family": "heavy_infantry", "rationale": "A large intake and fast recruiting pipeline trades away reserve training speed."},
+    "aawc_mustering_fields": {"role": "Reserve focus", "max_effects": {"reserve_cap_pct": 20, "reserve_rate_pct": 10, "active_rate_pct": -10}, "specialist_family": null, "rationale": "A deep trained reserve converts to Active service more slowly."},
+    "aawc_war_camps": {"role": "Rapid mobilization", "max_effects": {"recruit_rate_pct": 25, "active_rate_pct": 15, "reserve_cap_pct": -10}, "specialist_family": null, "rationale": "Rapid mobilization sacrifices reserve depth."},
+    "aawc_regimental_grounds": {"role": "Professional corps", "max_effects": {"active_cap_pct": 15, "active_rate_pct": 20, "recruit_cap_pct": -5}, "specialist_family": "spearmen", "rationale": "A larger professional corps reduces broad recruitment capacity."},
+    "aawc_warrior_lodges": {"role": "Veteran cadre", "max_effects": {"reserve_rate_pct": 15, "active_rate_pct": 15, "recruit_rate_pct": -10}, "specialist_family": "skirmishers", "rationale": "Veteran instruction improves later stages but slows new intake."},
+    "aawc_oath_warriors_building": {"role": "Faith cadre", "max_effects": {"active_rate_pct": 20, "reserve_cap_pct": -5}, "specialist_family": null, "rationale": "A compact oathbound cadre activates quickly but retains fewer reserves."},
+    "aawc_pirate_military": {"role": "Raider reserve", "max_effects": {"reserve_cap_pct": 18, "active_rate_pct": -8}, "specialist_family": null, "rationale": "Raider logistics retain more reserves at the cost of slower activation."},
+    "aawc_pirate_troop": {"role": "Raider conversion", "max_effects": {"active_rate_pct": 20, "reserve_cap_pct": -8}, "specialist_family": null, "rationale": "A smaller reserve supports faster raider activation."},
+    "aawc_military_academy": {"role": "Command focus", "max_effects": {"recruit_rate_pct": 10, "reserve_rate_pct": 10, "active_rate_pct": 10}, "specialist_family": null, "rationale": "Duchy-scale command instruction raises all conversion rates without increasing caps."},
+    "aawc_duchy_military_college": {"role": "Logistics focus", "max_effects": {"recruit_rate_pct": 5, "reserve_rate_pct": 5, "active_rate_pct": 5, "recruit_cap_pct": 5, "reserve_cap_pct": 5, "active_cap_pct": 5}, "specialist_family": null, "rationale": "A modest no-drawback duchy institution improves every personnel channel."},
+    "aawc_slave_martial": {"role": "Coercive reserve", "max_effects": {"reserve_cap_pct": 20, "active_rate_pct": 10, "recruit_rate_pct": -15}, "specialist_family": null, "rationale": "Coercive administration retains a deep reserve but suppresses voluntary recruiting."},
+    "aawc_archery_yards": {"role": "Archer specialist", "max_effects": {}, "specialist_family": "archers", "rationale": "Matching bow and crossbow regiments receive the specialist benefit only."},
+    "aawc_stables": {"role": "Light-cavalry specialist", "max_effects": {}, "specialist_family": "light_cavalry", "rationale": "Matching light cavalry receives the specialist benefit only."},
+    "aawc_cavalry_courses": {"role": "Heavy-cavalry specialist", "max_effects": {}, "specialist_family": "heavy_cavalry", "rationale": "Matching heavy cavalry and chariots receive the specialist benefit only."},
+    "aawc_horse_pastures": {"role": "Horse-archer specialist", "max_effects": {}, "specialist_family": "archer_cavalry", "rationale": "Matching horse archers receive the specialist benefit only."},
+    "aawc_camel_farms": {"role": "Camel specialist", "max_effects": {}, "specialist_family": "camel_cavalry", "rationale": "Matching camel cavalry receives the specialist benefit only."},
+    "aawc_elephant_pens": {"role": "Elephant specialist", "max_effects": {}, "specialist_family": "elephant_cavalry", "rationale": "Matching staffed war beasts receive the specialist benefit only."},
+    "aawc_siege_works": {"role": "Siege specialist", "max_effects": {}, "specialist_family": "siege", "rationale": "Matching siege and anti-dragon crews receive the specialist benefit only."}
   },
-  "specific_exclusions": {
-    "aawc_mustering_fields": "Civilian levy muster organization is explicitly separate from professional Men-at-Arms and does not alter the standing military class.",
-    "aawc_cavalry_courses": "Mounted Training Fields provide mounted stationing/support-efficiency effects; the catalogue does not authorize general adult training rate or capacity.",
-    "aawc_blacksmiths": "Duchy blacksmiths provide equipment/stationed combat effects, not adult training or standing capacity.",
-    "aawc_march": "Marcher fortifications provide defense/stationed combat effects, not adult training or standing capacity.",
-    "aawc_royal_armory": "The Royal Armory provides equipment/stationed combat effects, not adult training or standing capacity.",
-    "aawc_siege_works": "Siege Works provide siege/stationed combat effects, not adult training or standing capacity.",
-    "aawc_dragon_kiln": "Dragon Kiln effects are siege or unit-specific combat effects pending verification, not adult training or standing capacity.",
-    "aawc_powder_magazine": "Powder Magazine effects are siege or unit-specific combat effects pending verification, not adult training or standing capacity.",
-    "aawc_pirate_control": "Pirate coercion/control is a governance and raid effect, not adult training or standing capacity.",
-    "aawc_pirate_economic": "Pirate smuggling and black markets are economic effects, not adult training or standing capacity.",
-    "aawc_pirate_fortification": "Pirate strongholds are fortification effects, not adult training or standing capacity.",
-    "aawc_pirate_supply": "Raider stores affect supply, not adult training or percentage standing capacity.",
-    "aawc_kora_kora_yards": "Warboat yards affect maritime/raid capability, not adult training or percentage standing capacity."
+  "specialist_contract": {
+    "active_rate_bonus_pct_at_max": 20,
+    "active_staffing_discount_pct_at_max": 20,
+    "reserve_cap_drawback_pct_at_max": -5,
+    "matching_station_only": true,
+    "minimum_active_staffing": 1,
+    "inventory": "catalogue/stage6/maa_specialist_inventory.json",
+    "families": {
+      "skirmishers": {"chain": "aawc_warrior_lodges", "engine_types": ["skirmishers", "peasant_militia"]},
+      "spearmen": {"chain": "aawc_regimental_grounds", "engine_types": ["spearmen", "pikemen"]},
+      "heavy_infantry": {"chain": "aawc_military_camps", "engine_types": ["heavy_infantry"]},
+      "archers": {"chain": "aawc_archery_yards", "engine_types": ["archers", "crossbowmen"]},
+      "light_cavalry": {"chain": "aawc_stables", "engine_types": ["light_cavalry"]},
+      "heavy_cavalry": {"chain": "aawc_cavalry_courses", "engine_types": ["heavy_cavalry", "chariot_cavalry"]},
+      "archer_cavalry": {"chain": "aawc_horse_pastures", "engine_types": ["archer_cavalry", "nomadic_horde"]},
+      "camel_cavalry": {"chain": "aawc_camel_farms", "engine_types": ["camel_cavalry"]},
+      "elephant_cavalry": {"chain": "aawc_elephant_pens", "engine_types": ["elephant_cavalry"]},
+      "siege": {"chain": "aawc_siege_works", "engine_types": ["siege_weapon", "anti_dragon", "gunpowder"]}
+    },
+    "excluded_engine_types": ["dragon", "wyvern"]
   },
-  "category_exclusions": {
-    "stable": "Mounted husbandry and stables affect unit support efficiency or stationed bonuses, not general adult training rate or standing capacity.",
-    "forge": "Forge chains affect equipment or stationed combat performance, not adult training rate or standing capacity.",
-    "security": "Fortification chains affect defense, garrison potential, or fort level, not the standing Men-at-Arms adult class.",
-    "watch": "Watch chains affect raid resistance or defender advantage, not adult training rate or standing capacity.",
-    "duchy mil": "This duchy-military identity lacks a catalogue-supported training or standing-capacity role; its stationed/combat role remains separate.",
-    "pirate": "This pirate subtype lacks a catalogue-supported adult training or standing-capacity role; its raid, maritime, fort, or supply role remains separate.",
-    "dragon": "This specialist chain affects siege or unit-specific combat output, not adult training rate or standing capacity.",
-    "barrack": "This barrack-category exception is not professional standing Men-at-Arms training or capacity.",
-    "default": "The catalogue assigns civilian, economic, health, faith, learning, supply, development, transport, or amenities effects only; no adult military training-rate or standing-capacity effect is authorized."
-  }
+  "progression_contract": {
+    "supported_holdings": ["castle_holding", "tribal_holding", "city_holding", "church_holding", "temple_citadel_holding", "monastery_holding", "pirate_den_holding", "settlement_holding"],
+    "tier_1_2_portable": true,
+    "holding_tier_ceilings": {"castle_holding": 8, "tribal_holding": 2, "city_holding": 4, "church_holding": 6, "temple_citadel_holding": 6, "monastery_holding": 6, "pirate_den_holding": 4, "settlement_holding": 2},
+    "ordinary_military_chains": ["aawc_barracks", "aawc_military_camps", "aawc_mustering_fields", "aawc_war_camps", "aawc_regimental_grounds", "aawc_warrior_lodges", "aawc_oath_warriors_building", "aawc_pirate_military", "aawc_pirate_troop", "aawc_archery_yards", "aawc_cavalry_courses", "aawc_camel_farms", "aawc_elephant_pens", "aawc_horse_pastures", "aawc_stables", "aawc_smiths", "aawc_wind_furnace", "aawc_workshops", "aawc_leatherworkers", "aawc_shipwrights", "aawc_powder_magazine", "aawc_kora_kora_yards", "aawc_pirate_control", "aawc_pirate_economic", "aawc_pirate_fortification", "aawc_pirate_supply", "aawc_building_moat", "aawc_curtain_walls", "aawc_hill_forts", "aawc_ramparts", "aawc_city_walls", "aawc_palisades", "aawc_idjang_forts", "aawc_outposts", "aawc_watchtowers"],
+    "duchy_military_chains": ["aawc_archery_ranges", "aawc_blacksmiths", "aawc_duchy_military_college", "aawc_jousting_lists", "aawc_march", "aawc_military_academy", "aawc_royal_armory", "aawc_siege_works", "aawc_slave_martial", "aawc_dragon_kiln"]
+  },
+  "specific_exclusions": {},
+  "category_exclusions": {"default": "This chain has no direct military-personnel effect; its economic, civic, faith, fortification, supply, or equipment identity is retained."}
 }

@@ -229,7 +229,6 @@ class Buildings(unittest.TestCase):
                ('sewers','can_construct',{'development':9}),
                ('sewers','can_construct',{'buildings':set()}),
                ('public_baths','can_construct',{'river':False,'buildings':set()}),
-               ('cavalry_courses','can_construct',{'buildings':set()}),
                ('scholars_quarters','can_construct',{'buildings':set()}),
                ('duchy_grand_hospital','can_construct',{'buildings':set()}),
                ('duchy_civic_court','can_construct',{'duchy_owner':False}),
@@ -242,7 +241,7 @@ class Buildings(unittest.TestCase):
     def test_heritage_restrictions_and_exceptions_remain_explicit(self):
         for name,token in [('gold_mines','agot_province_gold_veins'),('amber_collection','agot_province_amber_deposits'),
                            ('godswood','can_build_weirwood_groves'),('dragon_kiln','unlock_dragon_kiln_buildings'),
-                           ('tribe','tribal_holding'),('temple_citadel','government_is_mandala'),('pirate_control','pirate_den_01')]:
+                           ('tribe','tribal_holding'),('temple_citadel','government_is_mandala'),('pirate_control','government_is_pirate_trigger_check')]:
             for r in self.metadata:
                 if r['chain']=='aawc_'+name:self.assertIn(token,'\n'.join(r['gates'].values()))
 
@@ -258,26 +257,26 @@ class Buildings(unittest.TestCase):
             with self.subTest(bid=row['id']):
                 self.assertNotIn('unlock_powder_magazines', gates)
                 self.assertIn('has_innovation = innovation_dragon_kiln', gates)
-                self.assertIn('building_requirement_castle_city_church', gates)
+                self.assertNotIn('building_requirement_castle_city_church', gates)
                 self.assertTrue(evaluate(visible_failures,fixture))
                 self.assertFalse(evaluate(visible_failures,{**fixture,'innovations':fixture['innovations']-{'innovation_dragon_kiln'}}))
                 if row['era_innovation'] is not None:
                     self.assertIn('has_innovation = '+row['era_innovation'], gates)
 
-    def test_tribal_war_camps_preserve_reachable_native_upgrade_gate(self):
+    def test_war_camps_and_barracks_are_portable_foundations(self):
         rows = {row['id']: row for row in self.metadata}
         entry = rows['aawc_war_camps_01']['gates']
         upgrade = rows['aawc_war_camps_02']['gates']
         self.assertNotIn('has_innovation', '\n'.join(entry.values()))
-        self.assertIn('has_building_or_higher = tribe_01', entry['can_construct_showing_failures_only'])
-        self.assertEqual(entry['is_enabled'], 'building_requirement_tribal = yes')
+        self.assertNotIn('has_building_or_higher = tribe_01', entry['can_construct_showing_failures_only'])
+        self.assertFalse(entry['is_enabled'])
         self.assertEqual(rows['aawc_war_camps_02']['era_innovation'], 'innovation_barracks')
         self.assertTrue(upgrade['can_construct_showing_failures_only'].endswith(
             'OR = { mpo_permafrost_building_trigger = yes culture = { has_innovation = innovation_barracks } }'))
         self.assertNotIn('innovation_manorialism', '\n'.join(upgrade.values()))
         self.assertIn('innovation_barracks', upgrade['can_construct_showing_failures_only'])
         self.assertIn('mpo_permafrost_building_trigger', upgrade['can_construct_showing_failures_only'])
-        self.assertIn('building_requirement_tribal = no', rows['aawc_barracks_01']['gates']['can_construct_showing_failures_only'])
+        self.assertNotIn('building_requirement_tribal = no', rows['aawc_barracks_01']['gates']['can_construct_showing_failures_only'])
         self.assertIsNone(rows['aawc_barracks_02']['era_innovation'])
         barracks_upgrade = rows['aawc_barracks_02']['gates']['can_construct_showing_failures_only']
         self.assertIn('has_cultural_parameter = next_level_barracks', barracks_upgrade)
@@ -286,10 +285,10 @@ class Buildings(unittest.TestCase):
     def test_visibility_distinguishes_holding_identity_from_visible_local_failures(self):
         rows={row['id']:row for row in self.metadata}
         representative={
-            'aawc_barracks_01': {'castle_holding','church_holding','city_holding','monastery_holding','pirate_den_holding','temple_citadel_holding'},
-            'aawc_war_camps_01': {'tribal_holding'},
-            'aawc_city_walls_01': {'city_holding'},
-            'aawc_pirate_control_01': {'pirate_den_holding'},
+            'aawc_barracks_01': set(g.SUPPORTED_HOLDINGS),
+            'aawc_war_camps_01': set(g.SUPPORTED_HOLDINGS),
+            'aawc_city_walls_01': set(g.SUPPORTED_HOLDINGS),
+            'aawc_pirate_control_01': set(g.SUPPORTED_HOLDINGS),
             'aawc_tribe_01': {'tribal_holding'},
         }
         for bid,expected in representative.items():
@@ -300,10 +299,10 @@ class Buildings(unittest.TestCase):
         self.assertNotIn('terrain',str(terrain['can_construct_potential']))
         self.assertIn('agot_is_hills_terrain',str(terrain['can_construct_showing_failures_only']))
 
-        innovation=self.definitions['aawc_wind_furnace_02']
+        innovation=self.definitions['aawc_wind_furnace_03']
         self.assertNotIn('innovation',str(innovation['can_construct_potential']))
         self.assertIn('innovation_quilted_armor',str(innovation['can_construct_showing_failures_only']))
-        self.assertIn('aawc_smiths_01',str(innovation['can_construct']))
+        self.assertIn('aawc_smiths_02',str(innovation['can_construct']))
 
     def test_wind_furnace_and_spice_plantation_site_gates_are_audited(self):
         for tier in range(1,9):

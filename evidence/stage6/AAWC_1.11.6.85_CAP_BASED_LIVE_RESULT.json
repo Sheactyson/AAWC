@@ -1,0 +1,64 @@
+{
+  "candidate": "1.11.6.85",
+  "test_date": "2026-12-08",
+  "ck3_version": "1.19.0.6",
+  "installed_root": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\mod",
+  "baseline": {
+    "save": "autosave_2.ck3",
+    "holding": "Rosby",
+    "in_game_date": "1st of First Moon, 34 A.D.",
+    "recruits": 20,
+    "recruit_cap": 20,
+    "reserves": 18,
+    "reserve_cap": 19,
+    "active": 27,
+    "active_cap": 27,
+    "cap_percentages": {
+      "recruit": 11.0,
+      "reserve": 8.0,
+      "active": 11.0
+    },
+    "rate_percentages": {
+      "recruit": 2.2,
+      "reserve": 21.2,
+      "active": 22.0
+    },
+    "stationed_supported_troops": 4
+  },
+  "live_progression": {
+    "end_observed_date": "10th of Fifth Moon, 34 A.D.",
+    "completed_monthly_boundaries": 4,
+    "visible_pipeline_failure": false,
+    "notes": "The retained Rosby checkpoint advanced across the Second, Third, Fourth, and Fifth Moon monthly boundaries with the 1.11.6.85 installation active. Tutorial and character-event overlays were dismissed without changing the military fixture."
+  },
+  "closed_session_log": {
+    "path": "C:\\Users\\sheac\\OneDrive\\Documents\\Paradox Interactive\\Crusader Kings III\\logs\\error.log",
+    "changed_identifier_matches": {
+      "aawc_s6_pipeline_credit_add": 0,
+      "aawc_s6_recruit_cap": 0,
+      "aawc_s6_reserve_cap": 0,
+      "aawc_s6_active_cap": 0,
+      "aawc_s6_recruit_credit": 0,
+      "aawc_s6_reserve_credit": 0,
+      "aawc_s6_active_credit": 0
+    },
+    "new_ck3_crash_bundle": false,
+    "windows_application_crash_record": false
+  },
+  "shutdown": {
+    "ck3_process_absent": true,
+    "launcher_process_absent": true,
+    "method": "The loading screen ignored repeated native Close requests, so the exact verified ck3.exe test process was force-closed after confirming that no intended save data remained.",
+    "newer_candidate_restored": "1.11.6.86"
+  },
+  "package": {
+    "archive_sha256": "3A500EB21FE65A32A8F7EC74B3ED15D953BE3D681139911E2DA0C6D5367821E2",
+    "manifest_sha256": "0AF19AF05E8277E03380374AA6AD7E203C7F0723055403EEB1C59BE58FAC27DD",
+    "entries": 510
+  },
+  "scope": {
+    "exact_arithmetic_proof": "Focused deterministic suites provide the exact fractional-credit, cap-limit, station, and casualty assertions.",
+    "live_proof": "The packaged candidate loaded the retained fixture and executed four monthly pulses without an error tied to the changed cap/credit identifiers."
+  },
+  "passed": true
+}

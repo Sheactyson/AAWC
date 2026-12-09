@@ -6,13 +6,16 @@ monastery_holding = {
 	buildings = {
 		# BEGIN AAWC STAGE 3 CONSTRUCTIBLE ROOTS (generated)
 		aawc_apiaries_01
+		aawc_archery_yards_01
 		aawc_barracks_01
 		aawc_breweries_01
 		aawc_building_moat_01
 		aawc_camel_farms_01
 		aawc_capital_bureau_01
 		aawc_caravanserai_01
+		aawc_cavalry_courses_01
 		aawc_cereal_fields_01
+		aawc_city_walls_01
 		aawc_coastal_fisheries_01
 		aawc_common_tradeport_01
 		aawc_curtain_walls_01
@@ -26,22 +29,32 @@ monastery_holding = {
 		aawc_horse_pastures_01
 		aawc_hospices_01
 		aawc_hunting_grounds_01
+		aawc_idjang_forts_01
 		aawc_iron_island_mines_01
 		aawc_ironwood_01
 		aawc_irrigation_estates_01
+		aawc_kora_kora_yards_01
 		aawc_leatherworkers_01
 		aawc_logging_camps_01
 		aawc_military_camps_01
 		aawc_monastic_schools_01
 		aawc_murex_farm_01
+		aawc_mustering_fields_01
 		aawc_oath_faithful_building_01
 		aawc_oath_poor_building_01
 		aawc_oath_warriors_building_01
 		aawc_orchards_01
 		aawc_outposts_01
 		aawc_paddy_fields_01
+		aawc_palisades_01
 		aawc_pastures_01
 		aawc_peat_quarries_01
+		aawc_pirate_control_01
+		aawc_pirate_economic_01
+		aawc_pirate_fortification_01
+		aawc_pirate_military_01
+		aawc_pirate_supply_01
+		aawc_pirate_troop_01
 		aawc_plantations_01
 		aawc_powder_magazine_01
 		aawc_public_baths_01
@@ -61,6 +74,7 @@ monastery_holding = {
 		aawc_steppe_farms_01
 		aawc_terraced_farms_01
 		aawc_urban_farms_01
+		aawc_war_camps_01
 		aawc_warrior_lodges_01
 		aawc_watchtowers_01
 		aawc_watermills_01
@@ -3958,13 +3972,16 @@ pirate_den_holding = {
 		aawc_blk_sothoryos_blight_famine_barren_wastes_deadly_green_famine_clearing_land_without_mercy_root
 		# BEGIN AAWC STAGE 3 CONSTRUCTIBLE ROOTS (generated)
 		aawc_apiaries_01
+		aawc_archery_yards_01
 		aawc_barracks_01
 		aawc_breweries_01
 		aawc_building_moat_01
 		aawc_camel_farms_01
 		aawc_capital_bureau_01
 		aawc_caravanserai_01
+		aawc_cavalry_courses_01
 		aawc_cereal_fields_01
+		aawc_city_walls_01
 		aawc_coastal_fisheries_01
 		aawc_common_tradeport_01
 		aawc_curtain_walls_01
@@ -3978,15 +3995,18 @@ pirate_den_holding = {
 		aawc_horse_pastures_01
 		aawc_hospices_01
 		aawc_hunting_grounds_01
+		aawc_idjang_forts_01
 		aawc_iron_island_mines_01
 		aawc_ironwood_01
 		aawc_irrigation_estates_01
+		aawc_kora_kora_yards_01
 		aawc_leatherworkers_01
 		aawc_logging_camps_01
 		aawc_market_villages_01
 		aawc_military_camps_01
 		aawc_monastic_schools_01
 		aawc_murex_farm_01
+		aawc_mustering_fields_01
 		aawc_oath_faithful_building_01
 		aawc_oath_poor_building_01
 		aawc_oath_warriors_building_01
@@ -4022,6 +4042,7 @@ pirate_den_holding = {
 		aawc_terraced_farms_01
 		aawc_trade_guilds_01
 		aawc_urban_farms_01
+		aawc_war_camps_01
 		aawc_warrior_lodges_01
 		aawc_watchtowers_01
 		aawc_watermills_01
@@ -7959,16 +7980,49 @@ settlement_holding = {
 		aawc_blk_sothoryos_blight_famine_barren_wastes_severe_green_famine_clearing_hunger_district_root
 		aawc_blk_sothoryos_blight_famine_barren_wastes_deadly_green_famine_clearing_land_without_mercy_root
 		# BEGIN AAWC STAGE 3 CONSTRUCTIBLE ROOTS (generated)
+		aawc_archery_yards_01
+		aawc_barracks_01
+		aawc_building_moat_01
+		aawc_camel_farms_01
+		aawc_cavalry_courses_01
+		aawc_city_walls_01
 		aawc_coastal_fisheries_01
+		aawc_curtain_walls_01
+		aawc_elephant_pens_01
+		aawc_hill_forts_01
 		aawc_hillside_grazing_01
 		aawc_horse_pastures_01
+		aawc_idjang_forts_01
+		aawc_kora_kora_yards_01
+		aawc_leatherworkers_01
+		aawc_military_camps_01
 		aawc_monastic_schools_01
+		aawc_mustering_fields_01
 		aawc_oath_faithful_building_01
 		aawc_oath_poor_building_01
 		aawc_oath_warriors_building_01
+		aawc_outposts_01
+		aawc_palisades_01
+		aawc_pirate_control_01
+		aawc_pirate_economic_01
+		aawc_pirate_fortification_01
+		aawc_pirate_military_01
+		aawc_pirate_supply_01
+		aawc_pirate_troop_01
+		aawc_powder_magazine_01
+		aawc_ramparts_01
+		aawc_regimental_grounds_01
 		aawc_river_fisheries_01
 		aawc_saltworks_01
+		aawc_shipwrights_01
+		aawc_smiths_01
+		aawc_stables_01
 		aawc_terraced_farms_01
+		aawc_war_camps_01
+		aawc_warrior_lodges_01
+		aawc_watchtowers_01
+		aawc_wind_furnace_01
+		aawc_workshops_01
 		# END AAWC STAGE 3 CONSTRUCTIBLE ROOTS (generated)
 	}
 }

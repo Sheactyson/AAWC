@@ -35,7 +35,6 @@ ASSIGNMENTS = {k: ('agriculture', v) for k, v in AGRICULTURE.items()}
 ASSIGNMENTS.update({
     'pastures': ('pastoral', 'Managed fodder, estate organization and land grants support expanding grazing estates.'),
     'hillside_grazing': ('pastoral', 'Managed fodder, estate organization and land grants support expanding hill grazing.'),
-    'horse_pastures': ('pastoral', 'Pasture husbandry scales through fodder management and organized grazing estates; mounted combat technology is not a condition for breeding horses.'),
     'stilted_granaries': ('storage', 'Stock records, estate collection and guild distribution enable progressively larger granaries.'),
     'watermills': ('mill', 'The effective innovation explicitly unlocks watermills; crane engineering enables larger mill works.'),
     'windmills': ('mill', 'Windmills explicitly enable this chain; crane engineering enables larger mill works.'),
@@ -46,9 +45,10 @@ ASSIGNMENTS.update({
 # Long chains then layer early/high/late knowledge at tiers 3/5/7. Short
 # chains deliberately stop earlier; level count alone is not an era unlock.
 SCHEDULES.update({
-    'infantry': [(2, 'innovation_barracks'), (3, 'innovation_house_soldiers'), (5, 'innovation_castle_baileys'), (5, 'innovation_plate_armor'), (7, 'innovation_standing_armies')],
-    'archery': [(2, 'innovation_mustering_grounds'), (3, 'innovation_house_soldiers'), (5, 'innovation_advanced_bowmaking'), (7, 'innovation_royal_armory')],
+    'infantry': [(2, 'innovation_barracks'), (3, 'innovation_house_soldiers'), (5, 'innovation_plate_armor'), (7, 'innovation_standing_armies')],
+    'archery': [(2, 'innovation_mustering_grounds'), (3, 'innovation_advanced_bowmaking'), (5, 'innovation_royal_armory'), (7, 'innovation_standing_armies')],
     'cavalry': [(2, 'innovation_mustering_grounds'), (3, 'innovation_horseshoes'), (5, 'innovation_arched_saddle'), (7, 'innovation_agot_professional_lances')],
+    'heavy_cavalry': [(2, 'innovation_mustering_grounds'), (3, 'innovation_arched_saddle'), (5, 'innovation_plate_armor'), (7, 'innovation_agot_professional_lances')],
     'armor': [(2, 'innovation_quilted_armor'), (3, 'innovation_agot_mail'), (5, 'innovation_plate_armor'), (7, 'innovation_royal_armory')],
     'fortification': [(2, 'innovation_motte'), (3, 'innovation_battlements'), (5, 'innovation_hoardings'), (7, 'innovation_machicolations')],
     'commerce': [(2, 'innovation_currency_01'), (3, 'innovation_currency_02'), (5, 'innovation_currency_03'), (5, 'innovation_guilds'), (7, 'innovation_currency_04')],
@@ -73,7 +73,8 @@ SCHEDULES.update({
 GROUPS = {
     'infantry': ('barracks military_camps mustering_fields regimental_grounds war_camps warrior_lodges pirate_military pirate_troop oath_warriors_building slave_martial', 'Drill organization, household service, protective equipment and permanent armies support increasingly specialized troop facilities.'),
     'archery': ('archery_yards', 'Mustering and household organization precede advanced bow production and centralized armories.'),
-    'cavalry': ('stables cavalry_courses camel_farms elephant_pens', 'Organized mustering precedes improved hoof care, saddle equipment and professional mounted service; animal availability remains a separate local condition.'),
+    'cavalry': ('stables camel_farms horse_pastures', 'Organized mustering precedes improved hoof care, saddle equipment and professional mounted service; animal availability remains a separate local condition.'),
+    'heavy_cavalry': ('cavalry_courses elephant_pens', 'Heavy mounted formations require advanced saddles, plate protection and professional mounted service; animal availability remains a separate local condition.'),
     'armor': ('smiths wind_furnace', 'Armor production advances from quilted equipment through mail and plate to centralized armory supply.'),
     'fortification': ('building_moat city_walls curtain_walls hill_forts idjang_forts outposts palisades pirate_fortification ramparts watchtowers', 'Earthwork fortification precedes battlements, timber defenses and advanced defensive masonry.'),
     'commerce': ('common_tradeport market_villages trade_guilds guild_halls caravanserai pirate_economic tax_assessor', 'Coinage supports basic exchange; improved money and guild organization sustain larger commercial institutions.'),

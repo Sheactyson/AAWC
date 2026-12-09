@@ -4,6 +4,7 @@
 aawc_s6_ui_recruit_total = { value = 0 if = { limit = { has_variable = aawc_s6_recruit_total } value = var:aawc_s6_recruit_total } }
 aawc_s6_ui_reserve_total = { value = 0 if = { limit = { has_variable = aawc_s6_reserve_total } value = var:aawc_s6_reserve_total } }
 aawc_s6_ui_active_total = { value = 0 if = { limit = { has_variable = aawc_s6_active_total } value = var:aawc_s6_active_total } }
+aawc_s6_ui_military_total = { value = aawc_s6_ui_recruit_total add = aawc_s6_ui_reserve_total add = aawc_s6_ui_active_total min = 0 }
 
 aawc_s6_ui_recruit_rate = { value = 0 if = { limit = { has_variable = aawc_s6_recruit_conversion_pct } value = var:aawc_s6_recruit_conversion_pct } }
 aawc_s6_ui_reserve_rate = { value = 0 if = { limit = { has_variable = aawc_s6_reserve_conversion_pct } value = var:aawc_s6_reserve_conversion_pct } }

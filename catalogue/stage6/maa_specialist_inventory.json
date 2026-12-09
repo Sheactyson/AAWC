@@ -1,0 +1,2317 @@
+{
+  "audited_count": 288,
+  "effective_stack_order": [
+    "CK3",
+    "AGOT",
+    "AAWC_Dependencies_Modpack",
+    "AAWC"
+  ],
+  "policy_id": "aawc_stage6_named_maa_specialist_inventory_20261208",
+  "roster": [
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "abudrar",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "abulu_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "accolade_maa_archers",
+      "population_cost": 8,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_camel_farms",
+      "engine_type": "camel_cavalry",
+      "family": "camel_cavalry",
+      "id": "accolade_maa_cameliers",
+      "population_cost": 7,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "accolade_maa_crossbowers",
+      "population_cost": 11,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "accolade_maa_elephantiers",
+      "population_cost": 20,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "accolade_maa_horse_archers",
+      "population_cost": 12,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "accolade_maa_lancers",
+      "population_cost": 15,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "accolade_maa_outriders",
+      "population_cost": 7,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "accolade_maa_pikes",
+      "population_cost": 9,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "accolade_maa_skirmishers",
+      "population_cost": 6,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "accolade_maa_vanguards",
+      "population_cost": 9,
+      "source": "AGOT/01_accolade_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "akritai",
+      "population_cost": 5,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "ar_archers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "arbor_marines",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_reach_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "archers_of_the_nile",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "armored_footmen",
+      "population_cost": 9,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "armored_horsemen",
+      "population_cost": 11,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "asa_scouts",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_hyrkoon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "asawira",
+      "population_cost": 12,
+      "source": "CK3/00_fp3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "ash_wardens",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_shadow_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "ayrudzi",
+      "population_cost": 7,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "ayyar",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "ballista_elephant",
+      "population_cost": 15,
+      "source": "AGOT/10_tgp_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "ballistrai",
+      "population_cost": 7,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "barrow_knights",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "basilisk_riders",
+      "population_cost": 9,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "bat_catchers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "battering_ram",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "black_blood_cavalry",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_ironman_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "black_soles",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "chariot_cavalry",
+      "family": "heavy_cavalry",
+      "id": "black_wall_chariots",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_doom_maa_types.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "blood_mutants",
+      "population_cost": 11,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "bloody_blades",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "blue_eyes",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "bondi",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "bone_collectors",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_hyrkoon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "bowmen",
+      "population_cost": 8,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "brindled_warriors",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "bronze_cavalry",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "bronze_raiders",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "bush_hunter",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "butterflies",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "cailin_archers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "cairn_wardens",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_camel_farms",
+      "engine_type": "camel_cavalry",
+      "family": "camel_cavalry",
+      "id": "camel_rider",
+      "population_cost": 6,
+      "source": "CK3/00_regional_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "cannibal_bows",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "cape_watch",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "caravan_guards",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "cataphract",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "cataphract_archers",
+      "population_cost": 11,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_camel_farms",
+      "engine_type": "camel_cavalry",
+      "family": "camel_cavalry",
+      "id": "civic_guard",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_qaathi_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "clan_champions",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "clan_raiders",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "cohort_of_the_three_thousand",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "coin_collectors",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "collar_breakers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "collared_bows",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_slavers_bay_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "conrois",
+      "population_cost": 9,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "corsairs",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "crescent_blades",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "crossbowmen",
+      "population_cost": 10,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "crownlands_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "cruel_chains",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "cymmeri_iron_shirts",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "demon_guards",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_doom_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "depth_killers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "disputant_scouts",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_three_daughters_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "chariot_cavalry",
+      "family": "heavy_cavalry",
+      "id": "dogsled_chariots",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "dornish_crossbows",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "dothraki_archers",
+      "population_cost": 13,
+      "source": "AGOT/00_agot_cultural_great_grass_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "dothraki_screamers",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "dragonguard",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_crownlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "dragonsworn",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_doom_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "drainers",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "dream_questors",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "druzhina",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "dust_devils",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "eastwatch_sailors",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_nights_watch_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "elyrian_longbowmen",
+      "population_cost": 8,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "elyrian_sailors",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_slavers_bay_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "emishi_horse_archers",
+      "population_cost": 6,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "esoteric_grenadiers",
+      "population_cost": 9,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "festival_guards",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "fiery_hand",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "finger_scouts",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_vale_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "fire_flingers",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "firstborne",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "flower_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "frog_spears",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "gakgung_archers",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "garden_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "garudas",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "gate_sailors",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_qaathi_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "gendarme",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "giant_regiment",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "giant_spotted_spider",
+      "population_cost": 6,
+      "source": "AAWC_Dependencies_Modpack/cos_special_regiment_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "gipp_wicker_shields",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "spearmen",
+      "family": "spearmen",
+      "id": "goedendag",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "gogossi_berserkers",
+      "population_cost": 8,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "goldcloaks",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "goldenheart_bowmen",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "green_daggers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "green_hand",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "greenblood_oars",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_dorne_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "grey_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "grey_wolves",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "greycloaks",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "guinea_warrior",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "hammers_of_justice",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "handpicked_faithful",
+      "population_cost": 9,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "head_collectors",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "heavy_horse_archers",
+      "population_cost": 12,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "hill_runners",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "holy_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "honeywine_quirrels",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_reach_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "spearmen",
+      "family": "spearmen",
+      "id": "horn_warrior",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "horse_archers",
+      "population_cost": 10,
+      "source": "AGOT/00_cultural_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "house_guard",
+      "population_cost": 12,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "hunters_of_the_moon",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_vale_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "huscarl",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "hussar",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "ice_skatters",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "indentured_legion",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "indigo_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "iron_legion",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_ghis_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "ironborn_reavers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_ironman_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "jade_dragons",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "jade_sailors",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "japanese_horse_archers",
+      "population_cost": 6,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "jomsviking_pirates",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "khandayat",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "kheshig",
+      "population_cost": 12,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "knights_of_the_dragon",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "laamp_settler_maa",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_special_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "lake_wardens",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "lastborne",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "library_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "light_footmen",
+      "population_cost": 8,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "light_horsemen",
+      "population_cost": 7,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "lions_of_night",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "lockstep_legion",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_ghis_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "longbowmen",
+      "population_cost": 7,
+      "source": "AGOT/00_cultural_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "maa_bandits",
+      "population_cost": 6,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "maa_marauders",
+      "population_cost": 6,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "maa_poachers",
+      "population_cost": 6,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "maa_thieves",
+      "population_cost": 8,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "mangonel",
+      "population_cost": 8,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "mangudai",
+      "population_cost": 6,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "mantaryan_monsters",
+      "population_cost": 12,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "marauding_basilisks",
+      "population_cost": 6,
+      "source": "AAWC_Dependencies_Modpack/cos_special_regiment_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "marcher_longbowmen",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "market_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_ghis_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "marsh_walkers",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_crownlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "maturkan_warriors",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "metsanvartija",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "misty_shields",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_reach_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "monaspa",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "moraqi_elephants",
+      "population_cost": 16,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "morne_guardians",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "moroshi_pikes",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "mother_sworn",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "mountain_spears",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_hairy_man_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "mountaineer",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "mubarizun",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "mulaththamun",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "myrish_crossbows",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_three_daughters_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "nomad_lancers",
+      "population_cost": 10,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "nomadic_horde",
+      "family": "archer_cavalry",
+      "id": "nomadic_riders",
+      "population_cost": 7,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "northern_spears",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "nw_rangers",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_nights_watch_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "nw_trackers",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_nights_watch_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "onager",
+      "population_cost": 7,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "onyx_crows",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "opal_cranes",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "ornate_helms",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_three_daughters_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "palace_guards",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "pale_cavalry",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_qaathi_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "pass_pikes",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_dorne_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "patriarchal_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_hyrkoon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "pearl_phoenixes",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "pen_guards",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "pesilat_warriors",
+      "population_cost": 3,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "peasant_militia",
+      "family": "skirmishers",
+      "id": "pikemen_militia",
+      "population_cost": 9,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "pikemen_unit",
+      "population_cost": 9,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "pirate_archers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_pirate_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "pirate_pikemen",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_pirate_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "pirate_skirmishers",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_pirate_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "pit_fighters",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_slavers_bay_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "poison_stings",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "poorfellow_skirmishers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "port_guard",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_hairy_man_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "purple_marines",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "qarlons_fallen",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_essos_andal_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "rain_bringers",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_westerlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "reach_light_cavalry",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "redcloaks",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "river_bows",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_riverlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "riverlands_light_infantry",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "royal_crossbowmen",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_crownlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "ruby_spearwomen",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "samurai",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sand_couriers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_hyrkoon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "sand_steeds",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_dorne_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "sar_wardens",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_hairy_man_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "spearmen",
+      "family": "spearmen",
+      "id": "sarawit",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_horse_pastures",
+      "engine_type": "archer_cavalry",
+      "family": "archer_cavalry",
+      "id": "sarsfield_horse_archers",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_legacy_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "spearmen",
+      "family": "spearmen",
+      "id": "schiltron",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "anti_dragon",
+      "family": "siege",
+      "id": "scorpions",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_dragon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "chariot_cavalry",
+      "family": "heavy_cavalry",
+      "id": "scythed_chariots",
+      "population_cost": 13,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sea_snakes",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_crownlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sea_watch",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "shadow_raiders",
+      "population_cost": 8,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "shadow_spears",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_nights_watch_maa_types.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "shans_herd",
+      "population_cost": 18,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "sharp_claws",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "she_bears",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "shepherds",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_great_grass_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "shining_cataphracts",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "spearmen",
+      "family": "spearmen",
+      "id": "shomer",
+      "population_cost": 5,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "shrikes",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "shrouded_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_rhoynar_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "silver_shields",
+      "population_cost": 10,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sistermen_pirates",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_vale_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "skahazdahn_wardens",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_ghis_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "skoutatoi",
+      "population_cost": 8,
+      "source": "AGOT/07_ep3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "slave_legion",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_doom_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "smiths_axes",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_essos_andal_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sons_of_gendel",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "spotted_spider_matriarch",
+      "population_cost": 19,
+      "source": "AAWC_Dependencies_Modpack/cos_special_regiment_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "stair_guard",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "star_carved",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_essos_andal_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "steppe_raiders",
+      "population_cost": 6,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "stepstone_sailors",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "stolen_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "stone_ranchers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_jade_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "stone_shields",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_hyrkoon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "storm_knights",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_stormlands_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "stormlands_heavy_infantry",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "summer_knights",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_cultural_reach_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "sun_guard",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_northern_free_cities_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "sun_spears",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_dorne_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "sunset_feathers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "sworn_brothers",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_nights_watch_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "tahae_toto",
+      "population_cost": 6,
+      "source": "AAWC_Dependencies_Modpack/cos_special_regiment_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "tarkhan",
+      "population_cost": 11,
+      "source": "CK3/00_fp3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "tawashi",
+      "population_cost": 8,
+      "source": "CK3/00_fp3_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "tear_sailors",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "temple_guardians",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "tiger_cloaks",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_doom_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "tolosi_slingers",
+      "population_cost": 8,
+      "source": "AAWC_Dependencies_Modpack/north_valyria-man-at-arms.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "topaz_tigers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "torch_bearers",
+      "population_cost": 8,
+      "source": "AGOT/09_mpo_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "tourmaline_tortoises",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_yitish_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "siege_weapon",
+      "family": "siege",
+      "id": "trebuchet",
+      "population_cost": 8,
+      "source": "AGOT/00_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "tree_speakers",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_summer_island_maa_types.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "triarchs_herd",
+      "population_cost": 14,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "tribute_guards",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_great_grass_sea_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "unicorn_riders",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "unsullied",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_slavers_bay_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "ursulas_screams",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "vale_heavy_infantry",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "varangian_guards",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "varangian_veterans",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "vassals_in_yellow",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "venom_bites",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "vigmen",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_elephant_pens",
+      "engine_type": "elephant_cavalry",
+      "family": "elephant_cavalry",
+      "id": "war_elephant",
+      "population_cost": 15,
+      "source": "CK3/00_regional_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "warrior_monks",
+      "population_cost": 6,
+      "source": "AGOT/10_tgp_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "warriors_sons_heavy_cav",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "warriors_sons_heavy_infantry",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_holy_order_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "waste_raiders",
+      "population_cost": 6,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_siege_works",
+      "engine_type": "anti_dragon",
+      "family": "siege",
+      "id": "water_wizards",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_dragon_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "weeping_guard",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_three_daughters_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "westerlands_knights",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "westerosi_sellswords",
+      "population_cost": 11,
+      "source": "AGOT/00_agot_innovation_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "wights",
+      "population_cost": 5,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "wildling_cavalry",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_title_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "wildling_raiders",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_wildling_maa_types.txt"
+    },
+    {
+      "chain": "aawc_stables",
+      "engine_type": "light_cavalry",
+      "family": "light_cavalry",
+      "id": "wind_demons",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_beyond_the_five_forts_maa_types.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "heavy_cavalry",
+      "family": "heavy_cavalry",
+      "id": "winged_knights",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_vale_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "winter_wolves",
+      "population_cost": 9,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "wolfswood_hunters",
+      "population_cost": 8,
+      "source": "AGOT/00_agot_cultural_north_maa_types.txt"
+    },
+    {
+      "chain": "aawc_archery_yards",
+      "engine_type": "archers",
+      "family": "archers",
+      "id": "wyven_hunters",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_warrior_lodges",
+      "engine_type": "skirmishers",
+      "family": "skirmishers",
+      "id": "zamoyos_sailors",
+      "population_cost": 7,
+      "source": "AGOT/00_agot_cultural_sothoryos_maa_types.txt"
+    },
+    {
+      "chain": "aawc_military_camps",
+      "engine_type": "heavy_infantry",
+      "family": "heavy_infantry",
+      "id": "zbrojnosh",
+      "population_cost": 4,
+      "source": "AAWC/zzzz_aawc_missing_dlc_maa_stubs.txt"
+    },
+    {
+      "chain": "aawc_cavalry_courses",
+      "engine_type": "chariot_cavalry",
+      "family": "heavy_cavalry",
+      "id": "zoqora_chariots",
+      "population_cost": 12,
+      "source": "AGOT/00_agot_cultural_sarnori_maa_types.txt"
+    },
+    {
+      "chain": "aawc_regimental_grounds",
+      "engine_type": "pikemen",
+      "family": "spearmen",
+      "id": "zupin_warrior",
+      "population_cost": 7,
+      "source": "CK3/00_fp3_maa_types.txt"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,5 +1,414 @@
 # AGOT Alternate World Compatch
 
+## CK3 interactive-session recovery attempt (2026-12-09; external runtime blocker remains)
+
+Three bounded launches at the required `2050x1183` window size used the
+unchanged Launcher `Test` playset (`CK3 1.19.0.6`).  The first exposed a
+generic rendered splash; inspection found that the runtime mod root at
+`C:/Users/sheac/Documents/Paradox Interactive/Crusader Kings III/mod` held
+the local AAWC `.89` candidate while the selected Test metadata and its AGOT
+and Dependencies descriptors were under the distinct OneDrive Documents
+profile.  A temporary, fully reverted test-profile load list referenced only
+the existing AGOT `0.5.2.1`, AAWC Dependencies `1.1.2`, and local AAWC `.89`
+payloads; the Launcher playset and its configuration were not changed.
+
+That alignment reached AGOT-specific loading artwork, but did not reach an
+interactive main menu or map after a bounded extended wait.  The active
+OneDrive runtime logs recorded broad AGOT missing-title/missing-government
+preregistration errors during content initialization; the final state capture
+timed out while CK3 remained on the AGOT loading surface.  This is evidence of
+an environment/AGOT-stack startup blocker, not a successful AAWC map-session
+or UI validation.  CK3 was force-closed after its normal close action was
+unresponsive, and a final process query confirmed no `ck3.exe`.  The three
+temporary files (`dlc_load.json` and the two dependency descriptors) were
+removed; no save, source, package, installation payload, or Launcher setting
+was retained or changed.
+
+COMPUTER_USE_PATTERN: {"goal":"Recover a usable 2050x1183 CK3 Test map session","preconditions":"CK3 closed; Launcher Test selected; local AAWC candidate and AGOT dependencies resolvable from one profile","procedure":["Launch Test without changing playset","Wait through AGOT startup","Verify main menu then a paused map session","Exit CK3 and confirm no process"],"success":"Interactive main menu and map are visible at 2050x1183"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","resolution":"2050x1183","playset":"Test","attempts":3,"launch_surface":"rendered AGOT loading artwork","interactive_surface":false,"recovery":"temporary profile descriptors tested then reverted","observed_blocker":"AGOT content-initialization errors and unresponsive loading surface","closed":true,"result":"live map validation blocked"}
+
+## 1.11.6.90 grandfathered military-cap policy (2026-12-09)
+
+Stored Recruit, Reserve, and Active personnel are now explicitly grandfathered
+when population or building changes recalculate a lower percentage cap. The
+pipeline never clamps an existing personnel total down to its cap. While a
+category is at or above its current cap, it performs no conversion and banks no
+new conversion credit. Any already-earned fractional credit remains persistent;
+when capacity becomes available again, ordinary cap-based fractional accrual
+resumes from that retained fraction. This prevents both personnel loss and a
+deferred over-cap credit burst.
+
+Focused regression coverage models all three personnel categories above newly
+lowered caps, proves their totals and existing credits remain unchanged across a
+monthly pulse, and proves a retained `0.6` Recruit fraction resumes after the
+cap rises and combines with `0.4` new credit to convert exactly one person. The
+runtime-source assertions also require explicit Recruit, Reserve, and Active
+capacity guards and reject any total-to-cap assignment.
+
+The focused military-pipeline suite passes `20/20`; `git diff --check` passes.
+The versioned `1.11.6.90` candidate has exact source/archive/manifest parity at
+`511/511/511` entries with matching inner and outer descriptors and a clean
+archive CRC. Receipt:
+`evidence/stage6/AAWC_1.11.6.90_GRANDFATHERED_CAPS_SOURCE_ARCHIVE_PARITY.json`.
+The archive SHA-256 is
+`C2DF9D04B0B51048DB41CB97CE0C122E7F55E6BB215A80355A628157182B8B50`; the
+manifest SHA-256 is
+`E716BAB2DD4E1CFC739D849CDB2CE24A121A1FAEE54B52D4D406EAF51650C93A`.
+This is focused source/model/package acceptance; no fresh CK3 runtime claim is
+made, and no installation was changed.
+
+## 1.11.6.89 responsive Population-tab repair (2026-12-09; live inspection blocked)
+
+The county Population scrollbox now keeps an eight-pixel visible margin on
+both sides and reflows its previously competing horizontal summary grids into
+stacked, full-width rows.  This applies to county summary/detail, living
+conditions, holding summary/detail, and the Stage 6 military summary in both
+the normal and Valyria GUI variants.  The existing centered combined adult row
+is retained unchanged: `Adult Population: x (y)`.  The prior separate civilian
+and military adult rows remain absent, and its existing hover localization
+continues to state that young adults supply Recruit capacity while all adults
+supply Reserve and Active capacity.
+
+Focused source validation passed `5/5`, including the new symmetric-margin and
+full-width reflow assertions. `git diff --check` passed before packaging.
+The versioned candidate is `1.11.6.89`:
+
+- archive: `release/AGOT_Alternate_World_Compatch_1.11.6.89.zip`
+- archive SHA-256: `7CC207B1752CC17B6BB3887B4C9B4F607C162B3410E33DC62380FE16B9CB3029`
+- manifest SHA-256: `D96DD79D0FEDD304EBC50B44987FAC425F7ED49FC58C1A2F24119A25334BA432`
+- source/archive/installed/manifest parity: `511/511/511/511`, matching
+  `1.11.6.89` descriptors; receipts:
+  `evidence/stage6/AAWC_1.11.6.89_POPULATION_LAYOUT_SOURCE_ARCHIVE_PARITY.json`
+  and `evidence/stage6/AAWC_1.11.6.89_POPULATION_LAYOUT_PARITY.json`.
+
+The installed `.89` candidate launched at the required `2050x1183` window
+size, but CK3 did not expose an interactive main-menu or campaign UI after the
+bounded startup wait. Therefore no visual acceptance claim is made for this
+candidate: the Population tab, its row, and its hover could not be opened.
+The normal window Close control was used and a final desktop query confirmed
+that both CK3 and the Launcher had no open windows. This is an environment
+blocker for the required direct UI observation, not a layout pass or failure.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify the .89 responsive Population tab at 2050x1183","preconditions":"Installed, parity-checked .89 candidate and responsive CK3 campaign surface","procedure":["Launch the Test playset","Load a paused Rosby checkpoint","Open the Population tab","Inspect all reflowed summary rows and the Adult Population hover","Exit to Desktop without saving"],"success":"No right-edge clipping; centered visible content; one Adult Population: x (y) row; required age-capacity help"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III","candidate":"1.11.6.89","resolution":"2050x1183","launch_surface":"targetable loading window only","interactive_surface":false,"population_tab_observed":false,"shutdown":"CK3 and Launcher windows absent","result":"live verification blocked"}
+
+## 1.11.6.88 bounded monthly retest (2026-12-09; policy decision still required)
+
+Installed the pinned .88 archive with source/archive/manifest/installed parity
+at 511 entries. Launcher Test visibly registered .88 between AGOT and the
+Dependencies Modpack. Focused suites rerun: pipeline 17/17 and building runtime
+8/8 pass after correcting the pipeline suite's stale .87 version assertion to
+.88. This test-only correction does not alter the packaged gameplay payload.
+
+Loaded AAWC_74_INNOVATION_GATE_FIXTURE at 8 Fifth Moon, 31 AD. Rosby's
+Adult Population was 239 (59), with Recruits 19/19, Reserves 14/19, Active
+26/26. After the monthly boundary, observed at 9 Sixth Moon (finally paused
+at 13 Sixth Moon), Adult Population was 240 (59), and the ledger was 19/8,
+14/0, 26/12. The stationed row now resolved Light Footmen. No personnel grew:
+all recomputed caps were already exceeded, so this checkpoint provides no
+positive capacity-permitted conversion receipt. No personnel were removed.
+
+The pre-unpause error.log prefix was retained and checked against the completed
+log. The appended interval has ZERO military-pipeline/specialist variable-scope
+errors. Other additions concern adventurer contract location and c_stygai title
+assignment; those are outside this task. This validates the scope-error repair,
+NOT the frozen no-cap-collapse requirement. The War Camps balance explanation
+above remains supported independently of the repaired errors. The user was
+asked to choose actual lower caps with retained personnel, effective-cap floors,
+or War Camps rebalance. No answer has been received and no policy was invented.
+That decision remains required before final task acceptance.
+
+Exit to Desktop was used with autosave unchecked; no save was made. CK3 exited.
+The prior .86 installation was restored with exact 510-entry hash parity,
+and Launcher Test visibly rescanned .86, preserving mod order and enablement.
+Launcher was closed. The tested copy and before/after log evidence are retained
+outside the mod root in C:/Users/sheac/AppData/Local/Temp/AAWC-monthly-88-install.
+Machine-readable receipt: evidence/stage6/AAWC_1.11.6.88_MONTHLY_SCOPE_LIVE_RESULT.json.
+
+Non-destructive hygiene review preserved existing implementation changes,
+saves, and unrelated tests. Only the current .88 release remains in release;
+no stale-checkout edits, publication, or unrelated cleanup occurred. The test
+assertion and this evidence are the only additional workspace changes here.
+
+Separate observed unmet UI requirement: at the current 2050x1183 window capture,
+the Population summary's rightmost Surplus Population and Living Conditions
+text clipped at the panel edge; the Active column also reached the clipping
+boundary. The combined Adult Population line itself remained legible. Refer
+this evidence to the population-layout task; do not treat the earlier .87
+visual receipt as proving this configuration fits. No UI repair was attempted.
+
+COMPUTER_USE_PATTERN: {"goal":"Bounded Rosby monthly scope regression check","preconditions":"Hash-pinned .88 Test stack; existing Rosby checkpoint","procedure":["Allow extended AGOT startup to reach menu","Load AAWC_74_INNOVATION_GATE_FIXTURE","Open Rosby Population tab and read baseline","Advance through one monthly boundary and reread ledger","Exit to Desktop with autosave unchecked","Compare appended log; restore prior installation and rescan Test"],"success":"Related scope errors absent; ledger and cap observations recorded without overstating acceptance"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.88","start":"8 Fifth Moon 31 AD","observed_end":"9 Sixth Moon 31 AD","paused_end":"13 Sixth Moon 31 AD","ledger_before":["19/19","14/19","26/26"],"ledger_after":["19/8","14/0","26/12"],"new_related_errors":0,"conversion_progressed":false,"cap_acceptance":false,"closed":true,"restored":"1.11.6.86"}
+
+
+## 1.11.6.88 monthly specialist scope repair (2026-12-09; live acceptance pending)
+
+The specialist generator now keeps Regiment scope only for type and exact-station
+checks. Matching-tier variable writes run directly in the station province;
+per-slot reset, existence checks, and consumption run in the calling province.
+This repairs the three invalid Regiment remove_variable operations and the
+invalid Regiment has_variable operation observed on .87, including the previously
+untested matching-tier writes through prev (which also targeted the Regiment).
+Each slot clears all three receipts before probing, preventing cross-slot bonuses.
+
+Focused coverage: building runtime 8/8 and monthly pipeline 17/17 pass. New
+regressions walk generated brace scopes for every variable operation and verify
+receipt reset/consumption ordering. Generator output was regenerated from its
+authority. Source/archive/manifest parity passes 511/511 entries with matching .88 descriptors
+and clean CRC; receipt: `evidence/stage6/AAWC_1.11.6.88_MONTHLY_SCOPE_SOURCE_ARCHIVE_PARITY.json`.
+`git diff --check` passes. Live acceptance is NOT yet claimed; CK3 has not
+been launched for .88 and the final process query found no CK3 process.
+
+Changed causal assumption: the .87 cap decrease is not established as a result
+of the scope errors. War Camps tier 1 now contributes -5% Reserve Cap to the
+5% main-building baseline and supplies no Recruit/Active cap bonus. This yields
+0% Reserve and 5% Recruit/Active independently of the invalid Regiment commands,
+consistent with the observed 19/8, 14/0, 26/12 checkpoint. No personnel deletion,
+cap floor, or balance change has been silently introduced. The existing-save
+policy question has been presented: retain actual lower caps with over-cap
+personnel, grandfather effective caps at personnel counts, or rebalance War Camps.
+The frozen no-cap-collapse acceptance remains unresolved pending that decision.
+
+Non-destructive hygiene review: pre-existing dirty and untracked implementation
+files were inventoried and preserved. The stale sibling AAWC was untouched.
+No existing saves, install roots, launcher registry, or unrelated tests changed.
+The normal single-current release builder supersedes .87 with .88; historical
+.87 hashes and live failure evidence remain above/below in this master record.
+Remaining bounded work: install/parity-check .88, load the same
+AAWC_74_INNOVATION_GATE_FIXTURE, observe Fifth Moon 8 -> Sixth Moon 9,
+record new errors and capacity-permitted progression, exit CK3, and restore
+controlled installation state. Resolve the cap-policy question before claiming
+all critical acceptance conditions.
+
+
+## 1.11.6.87 differentiated military-building candidate (2026-12-08)
+
+The Stage 6 military-building authority now uses first-class Recruit, Reserve,
+and Active effects rather than the former young/older adapter. Nineteen chains
+have distinct cumulative roles: Barracks is the only broad no-drawback cap line
+and follows `+1/+2/+3/+4/+5/+6/+8/+10%` for all three caps; Military Camps
+favor recruiting while slowing Reserve conversion; Mustering Fields deepen the
+Reserve cap and rate while slowing Active conversion; War Camps favor rapid
+mobilization at the cost of Reserve capacity; and the professional, veteran,
+faith, pirate, academy, college, and coercive lines retain separate signed
+tradeoffs. Generated building text uses compact `Label: +/-X%` rows, contains no
+`percentage points` phrasing, and leaves age eligibility to Population hover
+help.
+
+The ordinary military slice now has portable level-1/2 foundations in all eight
+slot-bearing holdings. Those tiers remove inherited holding-stage and local
+building dependencies while retaining terrain, culture, faith, region, law,
+county-capital, and government identity requirements. Level 3 and later use the
+generated non-tribal holding ceilings: city and pirate-den through 4, sacred
+holdings through 6, castle through 8, with each source chain's authored shorter
+ceiling retained. Immediate `next_building` links remain authoritative. Every
+ordinary military tier 3 has a technology route, and longer chains add later
+era-ordered gates. The regenerated symbolic construction proof covers 771
+levels in 131 acyclic chains with no unreachable or orphaned route.
+
+The missing named-MAA generator has been restored as
+`scripts/generate_aawc_stage6_maa_inventory.py`. Its repository snapshot
+classifies all 288 audited staffed MAA definitions exactly once into ten
+specialist families and regenerates both the population-cost helper and the
+exact-station specialist dispatcher. Dragons and wyverns remain absent from the
+staffed roster. Each family points to one chain and exposes a matching-only
+maximum benefit of Active Rate `+20%` and Active Staffing `-20%`, with a matching
+Reserve Cap `-5%` tradeoff. The active exact-slot pipeline consumes the matching
+Active Rate bonus only after probing the current regiment at its exact station;
+nonmatching regiments receive no specialist rate.
+
+Focused validation passes 83/83 across the differentiated audit/runtime,
+portable progression, innovation, prerequisite, presentation, and full Stage 3
+building suites. Generator parity checks pass for Stage 3 construction, the
+288-type MAA inventory, and the 771-tier military audit; the prerequisite audit
+also closes all 771 routes. The `1.11.6.87` source/archive/manifest receipt
+passes 511/511 entries with matching inner and outer descriptors, no missing,
+extra, or changed paths, and a clean archive CRC. The archive SHA-256 is
+`2CCEC269010C5AED8C5279851A42DA551918E9BDDCD0CFD3211B63F58225C5E4`; the
+manifest SHA-256 is
+`0D03A1010A071A55813190DF2C51D3EE0FFF5C032E237879D63AA4299C89F88D`.
+The broad validator parses 301 structural files with zero structural or
+encoding failures. Its nonzero aggregate result is limited to the inherited
+nine deliberate ruined-holding localization overrides and the unchanged known
+20-ID `capital_bureau_*`/oath-building reference-closure set; this redesign
+introduces no new missing building or MAA reference.
+Installation was not changed or compared. This entry records source/static
+acceptance only; no fresh CK3 gameplay or visual-building-tooltip claim is made.
+The shorter two-tier War Camps and seven-tier Cavalry Courses retain their
+authored catalogue ceilings under the matrix's short-source rule rather than
+inventing new levels.
+
+### Population-tab live inspection (2026-12-08)
+
+The installed `1.11.6.87` descriptor was directly inspected in a clean paused
+Rosby map checkpoint. The county Population tab rendered exactly one fully
+visible, centered `Adult Population: 239 (59)` line, with no separate civilian
+or military adult-count rows. Hovering that line rendered the intended help:
+only young adults supply Recruit capacity, while all adults supply Reserve and
+Active capacities; it also confirms that the parenthetical military total is
+already included in the adult value. The Population content remained within the
+visible panel width at the tested UI configuration, with no right-edge clipping.
+Focused layout validation remains `4 / 4`. CK3 was exited normally with the
+exit-autosave checkbox clear. No payload changed, so the candidate identity,
+archive, descriptor, and manifest remain `1.11.6.87`.
+
+COMPUTER_USE_PATTERN: {"goal":"Verify the compact Population-tab adult summary","preconditions":"Installed AAWC 1.11.6.87; clean paused Rosby map checkpoint","procedure":["Open Rosby's county Population view","Read the Adult Population row and inspect its horizontal placement","Hover the Adult Population row and read its help","Exit to Desktop with autosave unchecked"],"success":"One centered, unobstructed Adult Population: x (y) row with the age-capacity explanation"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III","candidate":"1.11.6.87","holding":"Rosby","row":"Adult Population: 239 (59)","former_adult_rows":"absent","hover":"Only young adults supply Recruit capacity; all adults supply Reserve and Active capacities","right_edge":"visible","shutdown":"CK3 process absent","autosave_exit":false}
+
+### 1.11.6.87 authorized military-conversion smoke attempt (2026-12-09)
+
+The Launcher Test playset's registered local AAWC path was temporarily staged
+with the existing `1.11.6.87` candidate and its registry record rescanned as
+`1.11.6.87`; Test retained AAWC enabled at position 1. CK3 launched through
+that Test stack, but its targetable, responsive window remained on the AGOT
+`Sailing the Sorrows...` screen for more than one minute. It never exposed a
+menu, save picker, or existing checkpoint. Consequently no firsthand personnel
+conversion value, monthly progression, or cap-based smoke result is claimed.
+CK3 was closed normally and a final window/process query found no `ck3.exe`.
+
+The current CK3 error log was inspected after the attempt. Startup also logged
+the inherited duplicate-localization diagnostics, which are unrelated to this
+conversion observation. Separately, it logged military-pipeline diagnostics at
+`16:12`: the `aawc_reforging_military_aging_fraction_age_*_backlog`,
+`aawc_s6_recruit_age_age_15_19`, and `aawc_s6_reserve_age_age_15_19` variables
+were reported as used but never set; it also reported
+`aawc_population_reserved_display` and `aawc_s6_fixture_observed_military` as
+set but never used. These were produced before any checkpoint could be loaded,
+so they are compiler/load diagnostics rather than evidence of a failed monthly
+conversion. No successful or failed cap-based personnel tick was observed.
+
+The original `1.11.6.86` OneDrive mod path and Test registry metadata were
+restored and rescanned; Test again has AAWC `1.11.6.86` enabled at position 1.
+The temporary candidate copy was moved outside the launcher mod root to
+`C:/Users/sheac/AppData/Local/Temp/AAWC-smoke-1.11.6.87` after exact-path
+deletion was rejected by execution policy; it is inactive and does not alter
+the playset. No repository gameplay source, package, manifest, or candidate
+version changed. This is an **INCOMPLETE** live smoke attempt, not a runtime
+acceptance receipt.
+
+COMPUTER_USE_PATTERN: {"goal":"Bounded cap-based personnel smoke using the Test playset","preconditions":"Temporarily registered AAWC 1.11.6.87 and a suitable existing checkpoint","procedure":["Confirm Test registers 1.11.6.87","Launch CK3 and wait for a playable checkpoint","Observe personnel before and after monthly progression","Inspect new error-log entries","Close CK3 and restore the original launcher state"],"success":"Checkpoint personnel progression observed with no newly relevant military-conversion script error"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.87","playset":"Test","launcher_registration":"confirmed before launch","observed":"Sailing the Sorrows loading surface only; no menu or checkpoint after more than one minute","personnel_progression_observed":false,"military_log_diagnostics":["aawc_reforging_military_aging_fraction_age_*_backlog used but never set","aawc_s6_recruit_age_age_15_19 used but never set","aawc_s6_reserve_age_age_15_19 used but never set"],"closed":true,"restored_test_candidate":"1.11.6.86"}
+
+### 1.11.6.87 extended military-conversion smoke result (2026-12-09)
+
+The earlier loading-only attempt above was superseded by one extended, bounded
+retry. Test was again temporarily staged with the existing `1.11.6.87`
+candidate, then CK3 loaded the existing `AAWC_74_INNOVATION_GATE_FIXTURE`
+checkpoint at Rosby. The live Population ledger initially showed `Adult
+Population: 239 (59)`, Recruits `19 / 19`, Reserves `14 / 19`, and Active
+`26 / 26` on `8th of Fifth Moon, 31 A.D.`. The game then advanced through the
+monthly boundary to `9th of Sixth Moon, 31 A.D.` without making a save. The
+same ledger showed `Adult Population: 240 (59)`, Recruits `19 / 8`, Reserves
+`14 / 0`, and Active `26 / 12`, with every personnel row marked at capacity.
+Thus this test **does not establish working cap-based conversion**: population
+advanced, but no personnel ledger increased and the displayed effective caps
+collapsed below their existing counts.
+
+The closed-session `error.log` contained four newly observed, relevant runtime
+errors at `16:34:49`, distinct from the pre-existing unused-variable diagnostics:
+three `remove_variable effect [ This scope does not have variables ]` errors in
+`aawc_stage6_maa_specialist_effects.txt` lines 4–6, invoked by
+`aawc_s6_pipeline_stationed_slot_effect` at
+`aawc_stage6_military_pipeline_effects.txt:260`; and one `has_variable trigger
+[ This scope doesn't support variables ]` on the `light_footmen` Regiment at
+the same pipeline's line 262. All four share the active monthly military path
+through `aawc_s6_local_monthly_character_effect` and
+`aawc_population_apply_monthly_growth_character_effect`. They are the likely
+direct explanation for the failed live smoke result and require a dedicated
+repair/retest before the candidate can claim runtime conversion acceptance.
+
+CK3 was exited through its unchecked-autosave Exit to Desktop flow; post-exit
+inspection confirmed no `ck3.exe` or Launcher process. The original `.86`
+payload was restored at the OneDrive launcher path, its descriptor was corrected
+back to `version="1.11.6.86"`, and a final Launcher rescan reopened the Test
+playset without changing its selection. The temporary `.87` copy remains
+outside the launcher mod root at
+`C:/Users/sheac/AppData/Local/Temp/AAWC-smoke-1.11.6.87-retry`; it is inactive.
+No source, archive, manifest, or version change was made by this smoke task.
+
+COMPUTER_USE_PATTERN: {"goal":"Observe bounded military conversion in a staged Test candidate","preconditions":"Test temporarily stages AAWC 1.11.6.87; existing Rosby checkpoint; no save","procedure":["Launch Test and load AAWC_74_INNOVATION_GATE_FIXTURE","Read the Rosby Population military ledger","Resume using the on-screen date/pause control through a monthly boundary","Pause and reread the same ledger","Exit to Desktop with autosave unchecked","Inspect the closed-session error log and restore the original launcher payload"],"success":"Personnel progression remains cap-valid and no new military pipeline script error appears"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.87","playset":"Test","checkpoint":"AAWC_74_INNOVATION_GATE_FIXTURE","holding":"Rosby","start":{"date":"8th of Fifth Moon, 31 A.D.","adults":"239 (59)","recruits":"19/19","reserves":"14/19","active":"26/26"},"end":{"date":"9th of Sixth Moon, 31 A.D.","adults":"240 (59)","recruits":"19/8","reserves":"14/0","active":"26/12"},"personnel_progression_observed":false,"new_runtime_errors":["remove_variable has no variable scope at maa specialist probe lines 4-6","has_variable unsupported on Light Footmen Regiment at pipeline line 262"],"closed":true,"restored_test_candidate":"1.11.6.86"}
+
+## 1.11.6.86 compact population-tab candidate (2026-12-08)
+
+The population tab now replaces the separate Military Adults and Civilian
+Adults cards with one centered `Adult Population: x (y)` line. `x` is the
+selected holding's combined young and older adults; `y` is its combined Recruit,
+Reserve, and Active personnel. The hover text makes clear that military personnel
+remain included in `x`, only young adults supply Recruit capacity, and all adults
+supply Reserve and Active capacities. The population scrollbox now uses only its
+visible width, and the station summary wraps Current MAA and Active per MAA into
+separate centered facts to avoid right-edge clipping. Focused source validation
+passes: `test_aawc_population_tab_layout.py` is `4 / 4` and the integrated
+military-pipeline suite is `17 / 17`. The `.86` source, archive, controlled
+install, descriptors, and manifest were parity-checked at 510 entries.
+
+CK3 loaded the installed `.86` checkpoint to the live map without an
+`aawc_s6_ui_military_total`, Adult Population localization, or County View GUI
+log error. The Population tab itself was not certified in that session: the
+retained save immediately surfaced unrelated tutorial/event overlays. Two
+subsequent clean-resume attempts then remained on CK3's loading screen rather
+than returning to the map; the latest was observed for roughly 85 seconds. Its
+ordinary Close request did not end the stalled process, so, after verifying the
+exact `ck3.exe` process and that no playable state or save was reached, only
+that process was terminated; a follow-up process check confirmed it was absent.
+The source and package remain ready for a clean-checkpoint visual
+confirmation of the centered line, visible scrollbox width, and hover text; do
+not interpret this entry as a completed live-layout signoff.
+
+## 1.11.6.85 cap-based military-conversion candidate (2026-12-08)
+
+The monthly military pipeline now derives each stage's throughput from that
+stage's whole-person capacity instead of from raw population or the current
+upstream ledger. Recruit capacity remains a percentage of young adults;
+Reserve and Active capacities remain percentages of young plus older adults,
+which is the project's complete adult population definition. Recruit, Reserve,
+and Active monthly credits are respectively `Recruit cap × Recruit rate`,
+`Reserve cap × Reserve rate`, and `Active cap × Active rate`. The persistent
+credit ledgers still preserve sub-whole results across monthly pulses, and
+Active conversion remains unavailable without an exact unraised stationed
+regiment. MAA growth consequently follows the Active cap, Active conversion
+rate, exact-station allocation, and six-Active staffing boundary, with adult
+population affecting it indirectly through the caps.
+
+Focused deterministic coverage now checks the three population/cap bases, the
+three cap/rate credit bases, a `0.1`-person monthly Recruit carry reaching one
+whole Recruit only on the tenth pulse, hard cap bounds, unstationed versus
+stationed Active behavior, and the existing six-Active casualty return boundary.
+The cap-based pipeline suite passes `17 / 17`, the exact-station suite passes
+`23 / 23`, and the casualty suite passes `30 / 30` (`70 / 70` combined).
+
+The 510-entry `.85` source, archive, manifest, and controlled installation
+matched exactly before the later `.86` UI candidate superseded the package.
+Archive SHA-256 was
+`3A500EB21FE65A32A8F7EC74B3ED15D953BE3D681139911E2DA0C6D5367821E2`;
+manifest SHA-256 was
+`0AF19AF05E8277E03380374AA6AD7E203C7F0723055403EEB1C59BE58FAC27DD`.
+Live CK3 validation loaded the installed `.85` Rosby fixture at `1st of First
+Moon, 34 A.D.` with Recruits `20 / 20`, Reserves `18 / 19`, Active `27 / 27`,
+and four supported stationed troops, then advanced across four monthly
+boundaries to `10th of Fifth Moon, 34 A.D.`. The closed-session error log had
+zero matches for all changed cap and persistent-credit identifiers, and no new
+CK3 crash bundle or Windows application-crash record appeared. The game later
+hung on a loading screen while closing, ignored repeated native Close requests,
+and was force-closed only after the exact test process and absence of intended
+save data were verified; CK3 and the launcher were confirmed absent. Both known
+mod roots were then restored to the newer `.86` candidate. Machine-readable
+source/archive parity, installed parity, and live results are recorded in
+`evidence/stage6/AAWC_1.11.6.85_CAP_BASED_SOURCE_ARCHIVE_PARITY.json`,
+`evidence/stage6/AAWC_1.11.6.85_CAP_BASED_INSTALLED_PARITY.json`, and
+`evidence/stage6/AAWC_1.11.6.85_CAP_BASED_LIVE_RESULT.json`.
+
+COMPUTER_USE_PATTERN: {"goal":"Validate cap-based military conversion in CK3","preconditions":"CK3 1.19.0.6, installed parity-pinned 1.11.6.85, retained Rosby checkpoint","procedure":["Load autosave_2 and confirm the Rosby military baseline","Select the fastest on-screen speed and resume with the on-screen pause control","Dismiss tutorial and character-event overlays without modifying the military fixture","Advance across four monthly boundaries","Inspect the closed-session error log and confirm CK3 shutdown"],"success":"Four monthly pulses execute with no error tied to the changed cap or persistent-credit identifiers; CK3 and launcher are absent afterward"}
+
+COMPUTER_USE_TRACE: {"candidate":"1.11.6.85","holding":"Rosby","start":"1st of First Moon, 34 A.D.","end":"10th of Fifth Moon, 34 A.D.","monthly_boundaries":4,"baseline":{"recruits":"20/20","reserves":"18/19","active":"27/27","supported_troops":4},"changed_identifier_error_matches":0,"new_crash_bundle":false,"shutdown":"verified exact ck3.exe process force-closed after native Close was ignored on loading screen; CK3 and launcher absent","restored_candidate":"1.11.6.86"}
+
 ## 1.11.6.84 Population-tab military observability candidate (2026-12-06)
 
 - Live `.83` comparison against CK3's native Military panel proved the Rosby
@@ -16962,3 +17371,35 @@ Exit to Desktop with the autosave checkbox clear.
 COMPUTER_USE_PATTERN: {"goal":"Verify the fresh Create Adventurer and Rosby preserved-identity cleanup boundary","preconditions":"Test playset selected with locally installed AAWC 1.11.6.61; CK3 closed","procedure":["Raise the existing Paradox Launcher window if PLAY is disabled, then confirm Test PLAY becomes enabled","Launch Test and wait for the rendered CK3 main menu","New Game -> After the Doom -> 1 A.D.; select the Castle Black Ranger Camp","Create your own Adventurer -> generate a name -> Finalize -> Submit -> Start","Advance briefly, dismiss Custom Strong Seed and Birthplace prompts, and verify the active player portrait","Exit to Desktop with autosave unchecked"],"success":"The created adventurer remains alive and controllable beyond startup, across the after-lobby hc_dummies cleanup boundary"}
 
 COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.61","playset":"Test","mods":["A Game of Thrones 0.5.2.1","AAWC 1.11.6.61","AAWC Dependencies Modpack 1.1.2"],"window_targetable":true,"launcher_recovery":"raised existing launcher window; PLAY enabled","route":"First Ranger Eustace -> Create your own Adventurer","created_adventurer":"Mistress Catelyn Wullton","startup_prompts":["Custom Strong Seed","Birthplace"],"observed":"alive, active player, and controllable after an unpaused interval and both prompts","fresh_create_adventurer_pass":true,"rosby_preserved_identity_boundary_pass":true,"closed":true,"autosave_exit":false}
+## Military-building progression redesign matrix (2026-12-08)
+
+The next military/building implementation now has an audited design authority at
+`catalogue/stage6/MILITARY_BUILDING_PROGRESSION_MATRIX.md`. The audit used only
+the authoritative `AAWC-dev` checkout; the stale sibling `AAWC` checkout was
+explicitly excluded.
+
+The matrix inventories all 45 military-relevant catalogue chains, their current
+personnel modifiers, holding domains, innovation schedules, terrain/site routes,
+and dependency graph. It records the current structural gaps: Barracks and
+Military Camps exclude tribal holdings, War Camps are a separate tribal-only
+two-tier chain, only 14 chains feed the two-channel Stage 6 adapter, and only
+`light_footmen` is supported by the exact-slot population authority despite 288
+named MAA definitions in the audited staffing-cost table.
+
+The target contract makes ordinary tiers 1-2 portable across all eight supported
+slot-bearing holdings, requires a direct innovation at every tier 3, retains
+sequential `next_building` progression, and uses default ceilings of tier 2 for
+tribal/settlement, tier 4 for city/pirate, tier 6 for sacred holdings, and tier 8
+for castles. The neutral general-cap line tops out at +10% to Recruit, Reserve,
+and Active caps. Other readiness and MAA-specialist lines use explicit tradeoffs.
+The specialist matrix covers every engine family visible in the checkout, the
+audited siege roster, and the deliberate dragon/wyvern population-staffing
+exclusion; implementation must generate a closed disposition for all 288 named
+human/pseudo MAA IDs.
+
+No gameplay source, descriptor, archive, or installed mod change is attributable
+to this audit. It does not choose or supersede the version of the concurrent
+implementation candidate. CK3 was not launched for this audit and no runtime
+claim is made. The matrix includes the exact source, localization, documentation,
+focused-test, packaging, and mandatory live CK3 acceptance points for the
+implementation and review phases.

@@ -1,4 +1,4 @@
-# AAWC 1.11.6.63 holding military pipeline.
+﻿# AAWC 1.11.6.85 holding military pipeline.
 #
 # Persistent states are province-local and remain members of their parent age
 # cohorts and the existing military overlay:
@@ -155,20 +155,28 @@ aawc_s6_pipeline_monthly_holding_effect = {
 		change_variable = { name = aawc_s6_reserve_cap multiply = { value = var:aawc_s6_reserve_cap_pct multiply = 0.01 } }
 		set_variable = { name = aawc_s6_reserve_cap value = { value = var:aawc_s6_reserve_cap min = 0 floor = yes } }
 
-		set_variable = { name = aawc_s6_pipeline_credit_add value = aawc_reforging_ui_young_adults }
-		change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_recruit_conversion_pct multiply = 0.01 } }
-		change_variable = { name = aawc_s6_recruit_credit add = var:aawc_s6_pipeline_credit_add }
-		set_variable = { name = aawc_s6_recruit_credit value = { value = var:aawc_s6_recruit_credit min = 0 max = 20 } }
+		# Monthly throughput is a percentage of the destination stage's
+		# whole-person cap. Population affects flow indirectly through that cap.
+		# Grandfather stored personnel above a recalculated cap. Existing fractional
+		# carry is retained, but no fresh credit is banked until capacity returns.
+		if = { limit = { var:aawc_s6_recruit_total < var:aawc_s6_recruit_cap }
+			set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_recruit_cap }
+			change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_recruit_conversion_pct multiply = 0.01 } }
+			change_variable = { name = aawc_s6_recruit_credit add = var:aawc_s6_pipeline_credit_add }
+			set_variable = { name = aawc_s6_recruit_credit value = { value = var:aawc_s6_recruit_credit min = 0 max = 20 } }
+		}
 		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
 		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
 		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
 		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
 		aawc_s6_pipeline_attempt_recruit_effect = yes aawc_s6_pipeline_attempt_recruit_effect = yes
 
-		set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_recruit_total }
-		change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_reserve_conversion_pct multiply = 0.01 } }
-		change_variable = { name = aawc_s6_reserve_credit add = var:aawc_s6_pipeline_credit_add }
-		set_variable = { name = aawc_s6_reserve_credit value = { value = var:aawc_s6_reserve_credit min = 0 max = 20 } }
+		if = { limit = { var:aawc_s6_reserve_total < var:aawc_s6_reserve_cap }
+			set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_reserve_cap }
+			change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_reserve_conversion_pct multiply = 0.01 } }
+			change_variable = { name = aawc_s6_reserve_credit add = var:aawc_s6_pipeline_credit_add }
+			set_variable = { name = aawc_s6_reserve_credit value = { value = var:aawc_s6_reserve_credit min = 0 max = 20 } }
+		}
 		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
 		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
 		aawc_s6_pipeline_attempt_reserve_effect = yes aawc_s6_pipeline_attempt_reserve_effect = yes
@@ -252,6 +260,19 @@ aawc_s6_pipeline_stationed_slot_effect = {
 	set_variable = { name = aawc_s6_ui_active_per_maa_receipt value = scope:aawc_s6_local_owner.var:aawc_s6_local_slot_$SLOT$_support_cost }
 	aawc_s6_pipeline_ensure_ledgers_effect = yes
 	aawc_s6_building_refresh_channels_effect = yes
+	# The generated specialist probe runs in the exact regiment scope and may
+	# add conversion only when this regiment's family matches a building at this
+	# exact station. Nonmatching regiments retain the ordinary holding rate.
+	# Clear province receipts before every slot so nonmatching regiments cannot inherit bonuses.
+	remove_variable = aawc_s6_specialist_active_rate_pct
+	remove_variable = aawc_s6_specialist_staffing_discount_pct
+	remove_variable = aawc_s6_specialist_reserve_cap_pct
+	scope:aawc_s6_local_current = { aawc_s6_maa_specialist_probe_effect = yes }
+	if = {
+		limit = { has_variable = aawc_s6_specialist_active_rate_pct }
+		change_variable = { name = aawc_s6_active_conversion_pct add = var:aawc_s6_specialist_active_rate_pct }
+		set_variable = { name = aawc_s6_active_conversion_pct value = { value = var:aawc_s6_active_conversion_pct min = 0 max = 100 } }
+	}
 	# Remove any native/free increase before population-backed work.
 	scope:aawc_s6_local_owner = {
 		set_variable = { name = aawc_s6_pipeline_uncharged value = scope:aawc_s6_local_current.maa_current_troops_count }
@@ -289,8 +310,11 @@ aawc_s6_pipeline_stationed_slot_effect = {
 		set_variable = { name = aawc_s6_active_cap value = var:aawc_s6_pipeline_all_adults }
 		change_variable = { name = aawc_s6_active_cap multiply = { value = var:aawc_s6_active_cap_pct multiply = 0.01 } }
 		set_variable = { name = aawc_s6_active_cap value = { value = var:aawc_s6_active_cap min = 0 floor = yes } }
-		if = { limit = { NOT = { has_variable = aawc_s6_active_credit_recent } }
-			set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_reserve_total }
+		if = { limit = {
+			NOT = { has_variable = aawc_s6_active_credit_recent }
+			var:aawc_s6_active_total < var:aawc_s6_active_cap
+		}
+			set_variable = { name = aawc_s6_pipeline_credit_add value = var:aawc_s6_active_cap }
 			change_variable = { name = aawc_s6_pipeline_credit_add multiply = { value = var:aawc_s6_active_conversion_pct multiply = 0.01 } }
 			change_variable = { name = aawc_s6_active_credit add = var:aawc_s6_pipeline_credit_add }
 			set_variable = { name = aawc_s6_active_credit value = { value = var:aawc_s6_active_credit min = 0 max = 20 } }

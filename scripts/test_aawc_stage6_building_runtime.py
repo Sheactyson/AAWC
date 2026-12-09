@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import json
 import re
 import unittest
@@ -8,110 +7,98 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = ROOT / "mod" / "AGOT_Alternate_World_Compatch"
-POLICY_PATH = ROOT / "catalogue" / "stage6" / "military_building_audit_policy.json"
-AUDIT_PATH = ROOT / "evidence" / "stage6" / "AAWC_STAGE6_BUILDING_MILITARY_AUDIT.csv"
-RUNTIME_PATH = MOD / "common" / "scripted_effects" / "aawc_stage6_building_effects.txt"
-LOCAL_PATH = MOD / "common" / "scripted_effects" / "aawc_stage6_local_maa_effects.txt"
-FIXTURE_PATH = MOD / "common" / "scripted_effects" / "aawc_stage6_local_fixture_effects.txt"
-LOC_PATH = MOD / "localization" / "english" / "aawc_stage3_buildings_l_english.yml"
-FIXTURE_LOC_PATH = MOD / "localization" / "english" / "aawc_stage6_local_fixture_l_english.yml"
+MOD = ROOT / "mod/AGOT_Alternate_World_Compatch"
+POLICY = json.loads((ROOT / "catalogue/stage6/military_building_audit_policy.json").read_text(encoding="utf-8"))
+INVENTORY = json.loads((ROOT / "catalogue/stage6/maa_specialist_inventory.json").read_text(encoding="utf-8"))
+RUNTIME = (MOD / "common/scripted_effects/aawc_stage6_building_effects.txt").read_text(encoding="utf-8-sig")
+SPECIALISTS = (MOD / "common/scripted_effects/aawc_stage6_maa_specialist_effects.txt").read_text(encoding="utf-8-sig")
+PIPELINE = (MOD / "common/scripted_effects/aawc_stage6_military_pipeline_effects.txt").read_text(encoding="utf-8-sig")
+LOCALIZATION = (MOD / "localization/english/aawc_stage3_buildings_l_english.yml").read_text(encoding="utf-8-sig")
 
 
 class Stage6BuildingRuntimeTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
-        with AUDIT_PATH.open(encoding="utf-8", newline="") as handle:
-            cls.rows = list(csv.DictReader(handle))
-        cls.runtime = RUNTIME_PATH.read_text(encoding="utf-8-sig")
-        cls.local = LOCAL_PATH.read_text(encoding="utf-8-sig")
-        cls.fixture = FIXTURE_PATH.read_text(encoding="utf-8-sig")
-        cls.loc = LOC_PATH.read_text(encoding="utf-8-sig")
-        cls.fixture_loc = FIXTURE_LOC_PATH.read_text(encoding="utf-8-sig")
+    def test_runtime_uses_first_class_personnel_fields_only(self):
+        for token in (
+            "aawc_s6_recruit_conversion_pct", "aawc_s6_reserve_conversion_pct", "aawc_s6_active_conversion_pct",
+            "aawc_s6_recruit_cap_pct", "aawc_s6_reserve_cap_pct", "aawc_s6_active_cap_pct",
+        ):
+            self.assertIn(token, RUNTIME)
+        self.assertNotIn("young_training", RUNTIME)
+        self.assertNotIn("older_training", RUNTIME)
+        self.assertNotIn("young_capacity", RUNTIME)
+        self.assertNotIn("older_capacity", RUNTIME)
 
-    def test_generated_runtime_has_exact_relevant_tier_coverage(self) -> None:
-        relevant = [row for row in self.rows if row["disposition"] != "excluded"]
-        observed = re.findall(r"has_building = (aawc_[a-z0-9_]+_\d\d)", self.runtime)
-        self.assertEqual({row["tier_id"] for row in relevant}, set(observed))
-        self.assertEqual(len(relevant), len(observed))
+    def test_distinct_top_tier_tradeoffs_are_emitted(self):
+        def tier_block(building: str) -> str:
+            start = RUNTIME.index(f"has_building = {building}")
+            return RUNTIME[start:RUNTIME.index("\n\t}", start)]
+        reserve = tier_block("aawc_mustering_fields_05")
+        self.assertIn("aawc_s6_reserve_cap_pct add = 20", reserve)
+        self.assertIn("aawc_s6_reserve_conversion_pct add = 10", reserve)
+        self.assertIn("aawc_s6_active_conversion_pct add = -10", reserve)
+        neutral = tier_block("aawc_barracks_08")
+        for field in ("recruit", "reserve", "active"):
+            self.assertIn(f"aawc_s6_{field}_cap_pct add = 10", neutral)
+        self.assertNotIn("conversion_pct", neutral)
 
-    def test_every_tier_uses_its_audited_cumulative_values(self) -> None:
-        for chain_id, assignment in self.policy["assignments"].items():
-            ladder = self.policy["ladders"][assignment["ladder"]]
-            for tier in range(1, len(ladder["young_rate_bonus_pct"]) + 1):
-                marker = f"has_building = {chain_id}_{tier:02}"
-                start = self.runtime.index(marker)
-                end = self.runtime.index("\n\t}", start)
-                tier_block = self.runtime[start:end]
-                expected = {
-                    "aawc_s6_young_training_rate_x100": ladder["young_rate_bonus_pct"][tier - 1],
-                    "aawc_s6_older_training_rate_x100": ladder["older_rate_bonus_pct"][tier - 1],
-                    "aawc_s6_young_capacity_pct": ladder["young_capacity_pp"][tier - 1],
-                    "aawc_s6_older_capacity_pct": ladder["older_capacity_pp"][tier - 1],
-                }
-                for variable, value in expected.items():
-                    token = f"name = {variable} add = {value}"
-                    if value:
-                        self.assertIn(token, tier_block, marker)
-                    else:
-                        self.assertNotRegex(tier_block, rf"name = {variable} add =", marker)
+    def test_every_inventory_id_occurs_once_in_specialist_dispatch(self):
+        observed = re.findall(r"is_maa_type = ([A-Za-z0-9_]+)", SPECIALISTS)
+        expected = [row["id"] for row in INVENTORY["roster"]]
+        self.assertEqual(set(expected), set(observed))
+        self.assertEqual(len(expected), len(observed))
+        self.assertEqual(len(observed), len(set(observed)))
 
-    def test_rate_and_capacity_channels_are_not_cross_derived(self) -> None:
-        self.assertNotRegex(self.runtime, r"training_rate[^\n]+capacity")
-        self.assertNotRegex(self.runtime, r"capacity_pct[^\n]+training")
-        self.assertIn("aawc_s6_young_training_rate_x100", self.local)
-        self.assertIn("aawc_s6_older_training_rate_x100", self.local)
-        self.assertIn("aawc_s6_young_capacity_pct", self.local)
-        self.assertIn("aawc_s6_older_capacity_pct", self.local)
-        self.assertIn("aawc_s6_local_training_rate_copy_x100 multiply = 0.01", self.local)
-        self.assertIn("add = var:aawc_s6_local_training_rate_copy_x100", self.local)
-        self.assertNotIn(
-            "add = { value = var:aawc_s6_local_training_rate_copy_x100 multiply = 0.01 }",
-            self.local,
-        )
+    def test_specialist_dispatch_is_exact_station_and_matching_only(self):
+        self.assertIn("exists = regiment_station", SPECIALISTS)
+        self.assertIn("regiment_station = {", SPECIALISTS)
+        self.assertIn("aawc_s6_specialist_active_rate_pct", SPECIALISTS)
+        self.assertIn("aawc_s6_specialist_staffing_discount_pct", SPECIALISTS)
+        self.assertIn("aawc_s6_specialist_reserve_cap_pct", SPECIALISTS)
+        for family, row in POLICY["specialist_contract"]["families"].items():
+            self.assertIn(f"has_building = {row['chain']}_", SPECIALISTS, family)
+        self.assertNotRegex(SPECIALISTS, r"is_maa_type\s*=\s*(?:dragon|wyvern)\b")
 
-    def test_rate_only_and_capacity_only_fixture_values_are_orthogonal(self) -> None:
-        self.assertIn("add_building = aawc_regimental_grounds_08", self.fixture)
-        self.assertIn("RATE ONLY B: YOUNG 140 OLDER 124; CAP 5 2", self.fixture)
-        self.assertIn("add_building = aawc_pirate_military_06", self.fixture)
-        self.assertIn("CAPACITY ONLY B: RATE 100 100; CAP 23 14", self.fixture)
+    def test_pipeline_consumes_matching_active_rate_only_for_current_regiment(self):
+        self.assertIn("scope:aawc_s6_local_current = { aawc_s6_maa_specialist_probe_effect = yes }", PIPELINE)
+        self.assertIn("add = var:aawc_s6_specialist_active_rate_pct", PIPELINE)
+        probe = PIPELINE.index("aawc_s6_maa_specialist_probe_effect")
+        credit = PIPELINE.index("aawc_s6_active_credit add", probe)
+        self.assertLess(probe, credit)
 
-    def test_military_center_fixture_is_test_rule_only_and_does_not_place_illegal_building(self) -> None:
-        start = self.fixture.index("aawc_s6_local_fixture_military_center_effect")
-        end = self.fixture.index("\n}\n", start)
-        center = self.fixture[start:end]
-        self.assertIn("var:aawc_s6_fixture_province_a", center)
-        self.assertNotIn("var:aawc_s6_fixture_province_b", center)
-        self.assertIn("has_game_rule = aawc_reforging_disposable_fixtures", center)
-        self.assertIn("aawc_s6_fixture_military_center_override", center)
-        self.assertNotIn("add_building = aawc_military_academy_03", center)
-        self.assertIn("MILITARY CENTER A ADAPTER", center)
+    def test_specialist_variable_operations_are_station_scoped(self):
+        # Walk generated brace scopes: a Regiment can test type/station, but
+        # cannot own any variable operation (including a matching-tier write).
+        stack = []
+        for line in SPECIALISTS.splitlines():
+            code = line.split("#", 1)[0]
+            if re.search(r"(?:set|remove|change|has)_variable\s*=", code):
+                self.assertIn("regiment_station", stack, line)
+                self.assertNotIn("prev", stack, line)
+            for token in re.finditer(r"([\w:]+)\s*=\s*\{|[{}]", code):
+                if token.group(0) == "}":
+                    stack.pop()
+                else:
+                    stack.append(token.group(1))
+        self.assertEqual([], stack)
+        self.assertNotRegex(PIPELINE, r"scope:aawc_s6_local_current(?:\.var:| = \{ has_variable)")
 
-    def test_military_center_changes_both_channels(self) -> None:
-        self.assertIn("MILITARY CENTER A ADAPTER: RATE 160 145; CAP 20 14", self.fixture)
-        self.assertIn("has_building = aawc_military_academy_03", self.runtime)
-        self.assertIn("has_game_rule = aawc_reforging_disposable_fixtures", self.runtime)
-        self.assertIn("has_variable = aawc_s6_fixture_military_center_override", self.runtime)
+    def test_specialist_receipts_reset_before_each_probe(self):
+        probe = PIPELINE.index("scope:aawc_s6_local_current = { aawc_s6_maa_specialist_probe_effect")
+        refresh = PIPELINE.rindex("aawc_s6_building_refresh_channels_effect = yes", 0, probe)
+        for field in ("active_rate", "staffing_discount", "reserve_cap"):
+            self.assertIn(f"remove_variable = aawc_s6_specialist_{field}_pct", PIPELINE[refresh:probe])
+        self.assertIn("limit = { has_variable = aawc_s6_specialist_active_rate_pct }", PIPELINE[probe:])
 
-    def test_player_tooltips_name_cohorts_channels_and_ineligible_ages(self) -> None:
-        for chain_id, assignment in self.policy["assignments"].items():
-            ladder = self.policy["ladders"][assignment["ladder"]]
-            for tier in range(1, len(ladder["young_rate_bonus_pct"]) + 1):
-                key = f"aawc_stage3_{chain_id}_{tier:02}_effects:0"
-                line = next(line for line in self.loc.splitlines() if key in line)
-                self.assertIn("Young-adult", line)
-                self.assertIn("Older-adult", line)
-                self.assertIn("Training Rate", line)
-                self.assertIn("Standing Capacity", line)
-                self.assertIn("Children and elderly adults are not eligible recruits", line)
-                disposition = next(row["disposition"] for row in self.rows if row["tier_id"] == f"{chain_id}_{tier:02}")
-                if disposition == "rate_only":
-                    self.assertNotIn("Standing Capacity: #P", line)
-                elif disposition == "capacity_only":
-                    self.assertNotIn("Training Rate: #P", line)
-        self.assertIn("throughput without changing standing capacity", self.fixture_loc)
-        self.assertIn("standing capacity without changing training/refill speed", self.fixture_loc)
+    def test_localization_is_concise_signed_and_age_neutral(self):
+        military_lines = [line for line in LOCALIZATION.splitlines() if "aawc_stage3_aawc_" in line and "Military" not in line]
+        relevant = "\n".join(military_lines)
+        self.assertNotIn("percentage points", relevant.lower())
+        self.assertNotIn("young-adult", relevant.lower())
+        self.assertNotIn("older-adult", relevant.lower())
+        for label in ("Recruit Rate: #", "Reserve Cap: #", "Active Rate: #", "Active Cap: #"):
+            self.assertIn(label, LOCALIZATION)
+        self.assertRegex(LOCALIZATION, r"Recruit Rate: #[PN] [+-]\d+%")
+        self.assertRegex(LOCALIZATION, r"Active Cap: #[PN] [+-]\d+%")
 
 
 if __name__ == "__main__":

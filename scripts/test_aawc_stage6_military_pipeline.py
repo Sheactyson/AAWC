@@ -4,6 +4,7 @@ import math
 import re
 import unittest
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -46,25 +47,53 @@ class Model:
     recruit: int = 0
     reserve: int = 0
     active: int = 0
-    recruit_credit: float = 0.0
-    reserve_credit: float = 0.0
-    active_credit: float = 0.0
+    recruit_credit: Decimal = Decimal(0)
+    reserve_credit: Decimal = Decimal(0)
+    active_credit: Decimal = Decimal(0)
+    recruit_cap_pct: int = 5
+    reserve_cap_pct: int = 5
+    active_cap_pct: int = 5
+    recruit_rate_pct: int = 2
+    reserve_rate_pct: int = 20
+    active_rate_pct: int = 20
+
+    @property
+    def recruit_cap(self) -> int:
+        return math.floor(self.young * self.recruit_cap_pct / 100)
+
+    @property
+    def reserve_cap(self) -> int:
+        return math.floor((self.young + self.older) * self.reserve_cap_pct / 100)
+
+    @property
+    def active_cap(self) -> int:
+        return math.floor((self.young + self.older) * self.active_cap_pct / 100)
+
+    @staticmethod
+    def monthly_credit(cap: int, rate_pct: int) -> Decimal:
+        return Decimal(cap) * Decimal(rate_pct) / Decimal(100)
 
     def month(self, stationed: bool) -> None:
-        recruit_cap = math.floor(self.young * 0.05)
-        adult_cap = math.floor((self.young + self.older) * 0.05)
-        self.recruit_credit += self.young * 0.02
-        while self.recruit_credit >= 1 and self.recruit < recruit_cap:
+        if self.recruit < self.recruit_cap:
+            self.recruit_credit = min(
+                Decimal(20), self.recruit_credit + self.monthly_credit(self.recruit_cap, self.recruit_rate_pct)
+            )
+        while self.recruit_credit >= 1 and self.recruit < self.recruit_cap:
             self.recruit += 1
             self.recruit_credit -= 1
-        self.reserve_credit += self.recruit * 0.20
-        while self.reserve_credit >= 1 and self.recruit and self.reserve < adult_cap:
+        if self.reserve < self.reserve_cap:
+            self.reserve_credit = min(
+                Decimal(20), self.reserve_credit + self.monthly_credit(self.reserve_cap, self.reserve_rate_pct)
+            )
+        while self.reserve_credit >= 1 and self.recruit and self.reserve < self.reserve_cap:
             self.recruit -= 1
             self.reserve += 1
             self.reserve_credit -= 1
-        if stationed:
-            self.active_credit += self.reserve * 0.20
-            while self.active_credit >= 1 and self.reserve and self.active < adult_cap:
+        if stationed and self.active < self.active_cap:
+            self.active_credit = min(
+                Decimal(20), self.active_credit + self.monthly_credit(self.active_cap, self.active_rate_pct)
+            )
+            while self.active_credit >= 1 and self.reserve and self.active < self.active_cap:
                 self.reserve -= 1
                 self.active += 1
                 self.active_credit -= 1
@@ -103,17 +132,17 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         for root in ("castle_01", "tribe_01", "city_01", "temple_01", "temple_citadel_01"):
             self.assertIn(f"has_building = {root}", main)
         self.assertIn("aawc_s6_main_holding_refresh_pipeline_effect = yes", self.buildings)
-        self.assertIn("aawc_s6_young_capacity_pct value = 0", self.buildings)
-        self.assertIn("aawc_s6_older_capacity_pct value = 0", self.buildings)
+        self.assertNotIn("aawc_s6_young_capacity_pct", self.buildings)
+        self.assertNotIn("aawc_s6_older_capacity_pct", self.buildings)
 
     def test_buildings_modify_all_three_stage_channels(self) -> None:
         for token in (
-            "aawc_s6_recruit_cap_pct add = var:aawc_s6_young_capacity_pct",
-            "aawc_s6_reserve_cap_pct add = var:aawc_s6_older_capacity_pct",
-            "aawc_s6_active_cap_pct add = var:aawc_s6_young_capacity_pct",
-            "aawc_s6_recruit_conversion_pct multiply",
-            "aawc_s6_reserve_conversion_pct multiply",
-            "aawc_s6_active_conversion_pct multiply",
+            "aawc_s6_recruit_cap_pct add =",
+            "aawc_s6_reserve_cap_pct add =",
+            "aawc_s6_active_cap_pct add =",
+            "aawc_s6_recruit_conversion_pct add =",
+            "aawc_s6_reserve_conversion_pct add =",
+            "aawc_s6_active_conversion_pct add =",
         ):
             self.assertIn(token, self.buildings)
 
@@ -148,6 +177,21 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         self.assertIn("aawc_s6_reserve_credit add", holding)
         self.assertIn("floor = yes", holding)
 
+    def test_cap_and_credit_bases_are_stage_specific(self) -> None:
+        holding = block(self.pipeline, "aawc_s6_pipeline_monthly_holding_effect")
+        stationed = block(self.pipeline, "aawc_s6_pipeline_stationed_slot_effect")
+        self.assertIn("aawc_s6_recruit_cap value = aawc_reforging_ui_young_adults", holding)
+        self.assertIn("aawc_s6_pipeline_all_adults value = aawc_reforging_ui_young_adults", holding)
+        self.assertIn("aawc_s6_pipeline_all_adults add = aawc_reforging_ui_older_adults", holding)
+        self.assertIn("aawc_s6_reserve_cap value = var:aawc_s6_pipeline_all_adults", holding)
+        self.assertIn("aawc_s6_active_cap value = var:aawc_s6_pipeline_all_adults", stationed)
+        self.assertIn("aawc_s6_pipeline_credit_add value = var:aawc_s6_recruit_cap", holding)
+        self.assertIn("aawc_s6_pipeline_credit_add value = var:aawc_s6_reserve_cap", holding)
+        self.assertIn("aawc_s6_pipeline_credit_add value = var:aawc_s6_active_cap", stationed)
+        self.assertNotIn("aawc_s6_pipeline_credit_add value = aawc_reforging_ui_young_adults", holding)
+        self.assertNotIn("aawc_s6_pipeline_credit_add value = var:aawc_s6_recruit_total", holding)
+        self.assertNotIn("aawc_s6_pipeline_credit_add value = var:aawc_s6_reserve_total", stationed)
+
     def test_casualty_is_six_active_to_three_reserve_and_three_dead(self) -> None:
         band = block(self.casualty, "aawc_s6_casualty_commit_band_effect")
         self.assertIn("multiply = 0.5", band)
@@ -175,20 +219,100 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         self.assertIn("has_variable = aawc_s6_reserve_age_$AGE$", active)
         self.assertIn("has_variable = aawc_s6_reserve_age_$AGE$", casualty)
 
-    def test_reference_model_unstationed_then_stationed_and_casualty(self) -> None:
+    def test_low_cap_fraction_rolls_until_one_whole_recruit(self) -> None:
+        model = Model(reserve_rate_pct=0, active_rate_pct=0)
+        self.assertEqual(model.recruit_cap, 5)
+        self.assertEqual(model.monthly_credit(model.recruit_cap, model.recruit_rate_pct), Decimal("0.1"))
+        for _ in range(9):
+            model.month(stationed=False)
+        self.assertEqual(model.recruit, 0)
+        self.assertEqual(model.recruit_credit, Decimal("0.9"))
+        model.month(stationed=False)
+        self.assertEqual(model.recruit, 1)
+        self.assertEqual(model.recruit_credit, Decimal("0.0"))
+
+    def test_lowered_caps_grandfather_all_personnel_and_block_conversion(self) -> None:
+        model = Model(
+            young=20,
+            older=20,
+            recruit=3,
+            reserve=4,
+            active=5,
+            recruit_credit=Decimal("1.75"),
+            reserve_credit=Decimal("1.50"),
+            active_credit=Decimal("1.25"),
+            recruit_cap_pct=5,
+            reserve_cap_pct=5,
+            active_cap_pct=5,
+            recruit_rate_pct=100,
+            reserve_rate_pct=100,
+            active_rate_pct=100,
+        )
+        self.assertEqual((model.recruit_cap, model.reserve_cap, model.active_cap), (1, 2, 2))
+        before = (
+            model.recruit,
+            model.reserve,
+            model.active,
+            model.recruit_credit,
+            model.reserve_credit,
+            model.active_credit,
+        )
+        model.month(stationed=True)
+        self.assertEqual(
+            (
+                model.recruit,
+                model.reserve,
+                model.active,
+                model.recruit_credit,
+                model.reserve_credit,
+                model.active_credit,
+            ),
+            before,
+        )
+
+    def test_fractional_carry_survives_over_cap_and_resumes_with_capacity(self) -> None:
+        model = Model(
+            young=100,
+            older=100,
+            recruit=6,
+            reserve=0,
+            active=0,
+            recruit_credit=Decimal("0.6"),
+            recruit_cap_pct=5,
+            reserve_rate_pct=0,
+            active_rate_pct=0,
+        )
+        model.month(stationed=False)
+        self.assertEqual((model.recruit, model.recruit_credit), (6, Decimal("0.6")))
+        model.recruit_cap_pct = 10
+        model.recruit_rate_pct = 4
+        model.month(stationed=False)
+        self.assertEqual((model.recruit, model.recruit_credit), (7, Decimal("0.0")))
+
+    def test_runtime_credit_guards_match_grandfather_policy(self) -> None:
+        holding = block(self.pipeline, "aawc_s6_pipeline_monthly_holding_effect")
+        stationed = block(self.pipeline, "aawc_s6_pipeline_stationed_slot_effect")
+        self.assertIn("var:aawc_s6_recruit_total < var:aawc_s6_recruit_cap", holding)
+        self.assertIn("var:aawc_s6_reserve_total < var:aawc_s6_reserve_cap", holding)
+        self.assertIn("var:aawc_s6_active_total < var:aawc_s6_active_cap", stationed)
+        for state in ("recruit", "reserve", "active"):
+            self.assertNotIn(f"aawc_s6_{state}_total value = var:aawc_s6_{state}_cap", self.pipeline)
+
+    def test_reference_model_caps_station_boundary_and_casualty(self) -> None:
         model = Model()
         for _ in range(36):
             model.month(stationed=False)
         self.assertGreater(model.reserve, 0)
         self.assertEqual(model.active, 0)
-        self.assertLessEqual(model.recruit, 5)
-        self.assertLessEqual(model.reserve, 10)
+        self.assertLessEqual(model.recruit, model.recruit_cap)
+        self.assertLessEqual(model.reserve, model.reserve_cap)
         before = model.reserve
         for _ in range(36):
             model.month(stationed=True)
         self.assertGreater(model.active, 0)
-        self.assertLessEqual(model.active, 10)
-        self.assertLess(model.reserve, before + 11)
+        self.assertLessEqual(model.active, model.active_cap)
+        self.assertLess(model.reserve, before + model.reserve_cap + 1)
+        self.assertEqual(model.active // 6, 1)
         model.active = 6
         model.reserve = 0
         model.active -= 6
@@ -250,9 +374,9 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         inner = read(MOD / "descriptor.mod")
         outer = read(ROOT / "mod/AGOT_Alternate_World_Compatch.mod")
         master = read(ROOT / "docs/AGOT_Alternate_World_Compatch_Documentation_Master.md")
-        self.assertIn('version="1.11.6.84"', inner)
-        self.assertIn('version="1.11.6.84"', outer)
-        self.assertIn("1.11.6.84 Population-tab military observability candidate", master)
+        self.assertIn('version="1.11.6.90"', inner)
+        self.assertIn('version="1.11.6.90"', outer)
+        self.assertIn("1.11.6.90 grandfathered military-cap policy", master)
         self.assertIn("1.11.6.65 pipeline-integrated casualty-reconciliation candidate", master)
 
 

@@ -1,0 +1,23 @@
+{
+  "candidate": "1.11.6.89",
+  "objective": "Verify the responsive Population-tab repair at 2050x1183.",
+  "resolution": "2050x1183",
+  "installed_parity": {
+    "source_entries": 511,
+    "archive_entries": 511,
+    "installed_entries": 511,
+    "manifest_entries": 511,
+    "version": "1.11.6.89"
+  },
+  "live_attempt": {
+    "ck3_window_targetable": true,
+    "interactive_menu_or_campaign_available": false,
+    "population_tab_opened": false,
+    "adult_row_observed": false,
+    "hover_observed": false,
+    "right_edge_observed": false,
+    "shutdown_confirmed": true
+  },
+  "result": "blocked_without_visual_acceptance",
+  "reason": "CK3 remained on its startup/loading surface throughout the bounded wait and did not expose an interactive campaign UI."
+}

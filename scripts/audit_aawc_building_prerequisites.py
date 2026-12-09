@@ -252,7 +252,7 @@ def independent(names, reason):
         assert name not in INDEPENDENT
         INDEPENDENT[name] = reason
 
-independent('barracks military_camps war_camps outposts stables horse_pastures camel_farms elephant_pens',
+independent('barracks outposts stables horse_pastures camel_farms elephant_pens',
             'Foundational troop organization, patrol or mount supply must be buildable before military specialization; retain native identity and land gates.')
 independent('cereal_fields hill_farms paddy_fields terraced_farms steppe_farms pastures hillside_grazing orchards apiaries coastal_fisheries river_fisheries hunting_grounds saltworks',
             'Primary food and animal production starts from suitable land or water, not a processing building; improvements follow the retained innovation and holding schedule.')
@@ -266,7 +266,7 @@ independent('building_moat curtain_walls city_walls hill_forts ramparts palisade
             'Primary defenses are an independent settlement choice; native mutually exclusive fortification routes remain intact.')
 independent('godswood megalith burial_site charnel_grounds tower_of_silence oath_faithful_building oath_poor_building oath_warriors_building citadel_shrine sacred_pool vihara_halls',
             'Faith and identity define this institution; requiring an unrelated local profession would impose an arbitrary additional gate.')
-independent('pirate_control pirate_economic pirate_fortification pirate_military pirate_supply pirate_troop idjang_forts kora_kora_yards stilted_granaries wantilan water_temples slave_camps',
+independent('pirate_control pirate_economic pirate_fortification pirate_military pirate_supply idjang_forts kora_kora_yards stilted_granaries wantilan water_temples slave_camps',
             'Retain a self-starting government-specific foundation rather than requiring institutions excluded by that government or holding.')
 independent('watermills windmills',
             'Inherited cultural, forestry or hill-farm alternatives already supply meaningful entry paths; an unconditional prerequisite would invalidate those alternatives.')

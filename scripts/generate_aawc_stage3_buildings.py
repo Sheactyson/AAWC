@@ -105,11 +105,14 @@ def progression(sources, schedule, rationale):
 
 PREREQUISITE_PROGRESSIONS = {
     # Professional military institutions grow out of basic drill and supply.
+    'military_camps': (progression('barracks', REGULAR_8, 'Recruitment camps scale from the neutral readiness foundation.'),),
+    'war_camps': (progression('military_camps', REGULAR_8, 'Rapid mobilization requires an established recruitment system.'),),
     'archery_yards': (progression('barracks', REGULAR_8, 'Professional archery training requires an established barracks system.'),),
     'cavalry_courses': (progression('barracks', REGULAR_8, 'Mounted specialization requires professional troop organization in addition to an eligible mount supply.'),),
     'mustering_fields': (progression('barracks', REGULAR_6, 'Large civilian musters require an established military administration.'),),
     'regimental_grounds': (progression('barracks', REGULAR_8, 'Regimental drill expands from the barracks hierarchy.'),),
     'warrior_lodges': (progression('barracks', REGULAR_8, 'Permanent martial societies require a supporting barracks system.'),),
+    'pirate_troop': (progression('pirate_military', REGULAR_6, 'Raider conversion requires an established reserve and logistics base.'),),
     'workshops': (progression('smiths', REGULAR_8, 'Advanced bowmaking workshops require tools from an ordinary smith; basic crafts never require advanced bowmaking.'),),
     'infirmaries': (progression('hospices', REGULAR_6, 'Professional clinical care develops from basic hospice care.'),),
     'watchtowers': (progression('outposts', REGULAR_8, 'Permanent watchtowers extend an established local patrol network.'),),
@@ -331,28 +334,47 @@ def dimension_lines(conditions, space_percent, include_zero=False):
     return rows
 
 
-def stage6_military_lines(policy, chain_id, tier):
+def _military_ladder(top, tier, count):
+    magnitude = max(1, round(abs(top) * tier / count)) if top else 0
+    return magnitude if top >= 0 else -magnitude
+
+
+def _signed_percent(value):
+    return f'{value:+d}%'
+
+
+def stage6_military_lines(policy, chain_id, tier, tier_count):
     assignment = policy['assignments'].get(chain_id)
     if not assignment:
         return []
-    ladder = policy['ladders'][assignment['ladder']]
-    index = tier - 1
-    young_rate = ladder['young_rate_bonus_pct'][index]
-    older_rate = ladder['older_rate_bonus_pct'][index]
-    young_cap = ladder['young_capacity_pp'][index]
-    older_cap = ladder['older_capacity_pp'][index]
-    rows = ['', '#T Stage 6 Military Population#!']
-    if young_rate or older_rate:
+    if chain_id == 'aawc_barracks':
+        value = policy['neutral_cap_ladder'][tier - 1]
+        effects = {field: value for field in ('recruit_cap_pct', 'reserve_cap_pct', 'active_cap_pct')}
+    else:
+        effects = {field: _military_ladder(value, tier, tier_count)
+                   for field, value in assignment['max_effects'].items()}
+    labels = {
+        'recruit_rate_pct': 'Recruit Rate', 'reserve_rate_pct': 'Reserve Rate',
+        'active_rate_pct': 'Active Rate', 'recruit_cap_pct': 'Recruit Cap',
+        'reserve_cap_pct': 'Reserve Cap', 'active_cap_pct': 'Active Cap',
+    }
+    rows = ['', f'#T {assignment["role"]}#!']
+    for field in policy['effect_fields']:
+        if field in effects:
+            value = effects[field]
+            color = '#P' if value >= 0 else '#N'
+            rows.append(f'@soldier_icon! {labels[field]}: {color} {_signed_percent(value)}#!')
+    if assignment['specialist_family']:
+        contract = policy['specialist_contract']
+        active = _military_ladder(contract['active_rate_bonus_pct_at_max'], tier, tier_count)
+        staffing = _military_ladder(contract['active_staffing_discount_pct_at_max'], tier, tier_count)
+        reserve = _military_ladder(contract['reserve_cap_drawback_pct_at_max'], tier, tier_count)
         rows += [
-            f'@soldier_icon! Young-adult Training Rate: #P +{young_rate}%#!',
-            f'@soldier_icon! Older-adult Training Rate: #P +{older_rate}%#!',
+            f'@soldier_icon! Matching Active Rate: #P {_signed_percent(active)}#!',
+            f'@soldier_icon! Matching Active Staffing: #P -{staffing}%#!',
+            f'@soldier_icon! Matching Reserve Cap: #N {_signed_percent(reserve)}#!',
         ]
-    if young_cap or older_cap:
-        rows += [
-            f'@soldier_icon! Young-adult Standing Capacity: #P +{young_cap} percentage points#!',
-            f'@soldier_icon! Older-adult Standing Capacity: #P +{older_cap} percentage points#!',
-        ]
-    rows.append('#weak Training Rate changes refill throughput only. Standing Capacity changes the cohort cap only. Children and elderly adults are not eligible recruits. The current tier replaces, rather than stacks with, its lower tier.#!')
+    rows.append('#weak Current-tier values replace lower tiers. Matching bonuses require an exactly stationed regiment of this building\'s specialist family.#!')
     return rows
 
 
@@ -594,6 +616,10 @@ def visibility_domains(data):
     predicates remain ordinary visible construction failures.
     """
     matrix = load_source(STAGE6_PREREQUISITE_MATRIX)
+    military_policy = load_source(STAGE6_MILITARY_POLICY)
+    progression = military_policy['progression_contract']
+    portable = set(progression['ordinary_military_chains'])
+    ceilings = progression['holding_tier_ceilings']
     levels = {level['id']: (chain['id'], level['tier'])
               for chain in data['chains'] for level in chain['levels']}
     require(matrix.get('schema_version') == 1, 'visibility matrix schema mismatch')
@@ -604,7 +630,10 @@ def visibility_domains(data):
         row = rows[bid]
         require(row.get('chain') == cid and row.get('tier') == tier,
                 f'{bid}: stale visibility matrix identity')
-        holdings = tuple(h for h in SUPPORTED_HOLDINGS if h in row.get('holding_paths', {}))
+        if cid in portable:
+            holdings = tuple(h for h in SUPPORTED_HOLDINGS if ceilings[h] >= tier)
+        else:
+            holdings = tuple(h for h in SUPPORTED_HOLDINGS if h in row.get('holding_paths', {}))
         require(holdings, f'{bid}: empty visibility holding domain')
         require(set(row.get('holding_paths', {})) <= set(SUPPORTED_HOLDINGS),
                 f'{bid}: unsupported visibility holding')
@@ -646,6 +675,45 @@ def visible_local_requirements(potential):
     terrain conditions are the complete usable AGOT-local site contract.
     """
     return potential
+
+
+def remove_holding_identity_gates(text):
+    """Remove inherited holding-stage locks from portable military chains.
+
+    Terrain, culture, faith, region, law, county-capital and government identity
+    remain ordinary visible requirements. The generated holding domain supplies
+    the portable U2 and later holding ceilings instead.
+    """
+    kept = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if 'has_holding_type =' in stripped:
+            continue
+        if re.search(r'\bbuilding_requirement_(?:tribal|castle_city_church|city|castle|church)\b', stripped):
+            continue
+        if re.search(r'\bhas_building_or_higher\s*=\s*(?:tribe|castle|city|temple|temple_citadel|pirate_den|settlement)_\d+', stripped):
+            continue
+        kept.append(line)
+    cleaned = '\n'.join(kept)
+    previous = None
+    while cleaned != previous:
+        previous = cleaned
+        cleaned = re.sub(r'(?ms)^\s*(?:OR|AND|NOT|NOR|NAND)\s*=\s*\{\s*\}\s*', '', cleaned)
+    return cleaned.strip()
+
+
+def remove_foundation_building_gates(text):
+    """Make portable tiers 1-2 genuine foundations, not circular specialists."""
+    kept = [line for line in text.splitlines()
+            if not re.search(r'\bhas_building(?:_or_higher)?\s*=', line)]
+    cleaned = '\n'.join(kept)
+    previous = None
+    while cleaned != previous:
+        previous = cleaned
+        cleaned = re.sub(r'(?ms)^\s*(?:OR|AND|NOT|NOR|NAND)\s*=\s*\{\s*\}\s*', '', cleaned)
+    return cleaned.strip()
 
 def holding_buildings(text, holding):
     """Read a holding's registered first-tier building IDs."""
@@ -695,6 +763,7 @@ def compile_buildings(data, contract):
     require(set(contract['symbols'])=={'scripted_triggers','culture/innovations','buildings'},'engine symbol schema')
     chains = {c['id']:c for c in data['chains']}
     military_policy = json.loads(STAGE6_MILITARY_POLICY.read_text(encoding='utf-8'))
+    portable_military = set(military_policy['progression_contract']['ordinary_military_chains'])
     require(set(contract['chains'])==set(chains),'construction chain coverage mismatch')
     mapping = {l['legacy_id']:l['id'] for c in chains.values() for l in c['levels'] if l['legacy_id']}
     # Main holdings stay main holdings; an annex is not a substitute holding tier.
@@ -737,6 +806,10 @@ def compile_buildings(data, contract):
                     for key, value in gates.items()
                 }
             gates = reconcile_inherited_site_gates(cid, gates)
+            if cid in portable_military:
+                gates = {key: remove_holding_identity_gates(value) for key, value in gates.items()}
+                if l['tier'] <= 2:
+                    gates = {key: remove_foundation_building_gates(value) for key, value in gates.items()}
             inherited_potential = visible_local_requirements(gates['can_construct_potential'].strip())
             if inherited_potential:
                 gates['can_construct_showing_failures_only'] = '\n'.join(
@@ -788,7 +861,7 @@ def compile_buildings(data, contract):
             effect_lines = [
                 '#T AAWC Structural Conditions#!',
                 *dimension_lines(l['conditions'], l['capacity']['space_percent']),
-                *stage6_military_lines(military_policy, cid, l['tier']),
+                *stage6_military_lines(military_policy, cid, l['tier'], len(c['levels'])),
             ]
             requirement_lines = prerequisite_lines(progression_rows)
             if requirement_lines:

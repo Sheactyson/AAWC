@@ -137,7 +137,7 @@ window = {
 										font = TitleFont
 										fontsize_min = 16
 									}
-									expand = {}
+										expand = {}
 								}
 
 								hbox = {
@@ -1218,7 +1218,7 @@ window = {
 								blockoverride "scrollbox_margins" {
 									margin_top = 0
 									margin_bottom = 0
-									margin_right = 0
+												margin_right = 8
 									margin_left = 0
 								}
 
@@ -1941,9 +1941,9 @@ window = {
 														kECV_compat__agot__button_view_dragonpit = {}
 													}
 												}
-											}
-											expand = {}
-										}
+															}
+																expand = {}
+														}
 
 										expand = {}
 
@@ -2680,8 +2680,8 @@ window = {
 												blockoverride "scrollbox_margins" {
 													margin_top = -2
 													margin_bottom = 0
-													margin_right = -12
-													margin_left = 0
+													margin_right = 8
+													margin_left = 8
 												}
 
 												blockoverride "scrollbox_content" {
@@ -2714,9 +2714,10 @@ window = {
 																default_format = "#high"
 															}
 
-															hbox = {
+														vbox = {
+															name = "aawc_population_county_summary"
 																layoutpolicy_horizontal = expanding
-																spacing = 8
+															spacing = 4
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -2762,11 +2763,12 @@ window = {
 																}
 															}
 
-															hbox = {
+															vbox = {
+																name = "aawc_population_county_details"
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area_Dark }
 																margin = { 6 6 }
-																spacing = 16
+																spacing = 4
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -2857,9 +2859,10 @@ window = {
 																	using = Font_Size_Small
 																}
 
-																hbox = {
+																vbox = {
+																	name = "aawc_stage2_conditions_primary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 8
+																	spacing = 4
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -2910,9 +2913,10 @@ window = {
 																	}
 																}
 
-																hbox = {
+																vbox = {
+																	name = "aawc_stage2_conditions_secondary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 8
+																	spacing = 4
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -3005,9 +3009,10 @@ window = {
 																using = Font_Size_Medium
 																default_format = "#high"
 															}
-															hbox = {
+															vbox = {
+																name = "aawc_population_holding_summary"
 																layoutpolicy_horizontal = expanding
-																spacing = 8
+																spacing = 4
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -3054,63 +3059,56 @@ window = {
 																}
 															}
 
+															text_single = {
+																layoutpolicy_horizontal = expanding
+																raw_text = "[Localize('AAWC_COHORT_ADULT_POPULATION')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_all_adults'))]#! (#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_military_total'))]#!)"
+																tooltip = "AAWC_COHORT_ADULT_POPULATION_TT"
+																align = center
+																using = Font_Size_Small
+															}
+
 															vbox = {
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area }
 																margin = { 6 6 }
 																spacing = 4
-
-																hbox = {
+																vbox = {
+																	name = "aawc_population_holding_details"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 16
-																	vbox = {
+																	spacing = 4
+																	text_single = {
 																		layoutpolicy_horizontal = expanding
-																		spacing = 4
-																		text_single = {
-																			layoutpolicy_horizontal = expanding
-																			raw_text = "[Localize('AAWC_POPULATION_LABEL_TYPE')]: [HoldingView.GetProvince.Custom('AAWC_PopulationHoldingType')]"
-																			tooltip = "AAWC_POPULATION_TT_HOLDING_WEIGHT"
-																			using = Font_Size_Small
-																		}
-
-
-
+																		raw_text = "[Localize('AAWC_POPULATION_LABEL_TYPE')]: [HoldingView.GetProvince.Custom('AAWC_PopulationHoldingType')]"
+																		tooltip = "AAWC_POPULATION_TT_HOLDING_WEIGHT"
+																		using = Font_Size_Small
 																	}
-																	vbox = {
+																	text_single = {
 																		layoutpolicy_horizontal = expanding
-																		spacing = 4
-																		text_single = {
-																			layoutpolicy_horizontal = expanding
-																			raw_text = "[Localize('AAWC_POPULATION_LABEL_INCOME')]: #Y [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_income_component'))]#!"
-																			tooltip = "AAWC_POPULATION_TT_HOLDING_BUILDING_CAPACITY_BREAKDOWN"
-																			using = Font_Size_Small
-																		}
-
-
-
-
-																		text_single = {
-																			layoutpolicy_horizontal = expanding
-																			visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
-																			raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: #P +[FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]#!"
-																			tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
-																			using = Font_Size_Small
-																		}
-																		text_single = {
-																			layoutpolicy_horizontal = expanding
-																			visible = "[LessThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
-																			raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: #N [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]#!"
-																			tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
-																			using = Font_Size_Small
-																		}
-																		text_single = {
-																			layoutpolicy_horizontal = expanding
-																			visible = "[EqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
-																			raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]"
-																			tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
-																			using = Font_Size_Small
-																		}
+																		raw_text = "[Localize('AAWC_POPULATION_LABEL_INCOME')]: #Y [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_income_component'))]#!"
+																		tooltip = "AAWC_POPULATION_TT_HOLDING_BUILDING_CAPACITY_BREAKDOWN"
+																		using = Font_Size_Small
 																	}
+																}
+																text_single = {
+																	layoutpolicy_horizontal = expanding
+																	visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
+																	raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: #P +[FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]#!"
+																	tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
+																	using = Font_Size_Small
+																}
+																text_single = {
+																	layoutpolicy_horizontal = expanding
+																	visible = "[LessThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
+																	raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: #N [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]#!"
+																	tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
+																	using = Font_Size_Small
+																}
+																text_single = {
+																	layoutpolicy_horizontal = expanding
+																	visible = "[EqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'), '(CFixedPoint)0')]"
+																	raw_text = "[Localize('AAWC_POPULATION_LABEL_HOLDING_MIGRATION')]: [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_migration_holding_projected_display'))]"
+																	tooltip = "AAWC_POPULATION_TT_HOLDING_MIGRATION"
+																	using = Font_Size_Small
 																}
 															}
 														}

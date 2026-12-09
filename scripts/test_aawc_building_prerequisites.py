@@ -45,22 +45,26 @@ class Prerequisites(unittest.TestCase):
         self.assertIsNone(model.witness('aawc_workshops_01', 0))
         model.solver.pop()
 
-    def test_specialist_requires_real_same_holding_foundation(self):
+    def test_portable_foundation_defers_same_holding_dependency_until_tier_three(self):
         model = self.castle
         self.assertIsNotNone(model.witness('aawc_shipwrights_01'))
         model.solver.push()
         model.solver.add(model.levels['aawc_smiths'] == 0)
-        self.assertIsNone(model.witness('aawc_shipwrights_01'))
+        self.assertIsNotNone(model.witness('aawc_shipwrights_01'))
+        self.assertIsNotNone(model.witness('aawc_shipwrights_02'))
+        self.assertIsNone(model.witness('aawc_shipwrights_03'))
         model.solver.pop()
 
-    def test_city_duchy_military_routes_do_not_require_castle_only_yards(self):
-        self.assertIsNone(self.city.witness('aawc_archery_yards_01'))
-        self.assertIsNone(self.city.witness('aawc_cavalry_courses_01'))
+    def test_city_has_portable_specialist_foundations_and_duchy_routes(self):
+        self.assertIsNotNone(self.city.witness('aawc_archery_yards_01'))
+        self.assertIsNotNone(self.city.witness('aawc_cavalry_courses_01'))
         self.assertIsNotNone(self.city.witness('aawc_archery_ranges_01'))
         self.assertIsNotNone(self.city.witness('aawc_jousting_lists_01'))
 
-    def test_tribal_specialists_are_not_falsely_reported_reachable(self):
+    def test_tribal_specialists_stop_after_portable_tier_two(self):
         for bid in ('aawc_archery_yards_01', 'aawc_cavalry_courses_01', 'aawc_barracks_01'):
+            self.assertIsNotNone(self.tribal.witness(bid))
+        for bid in ('aawc_archery_yards_03', 'aawc_cavalry_courses_03', 'aawc_barracks_03'):
             self.assertIsNone(self.tribal.witness(bid))
         self.assertIsNotNone(self.tribal.witness('aawc_war_camps_01'))
 

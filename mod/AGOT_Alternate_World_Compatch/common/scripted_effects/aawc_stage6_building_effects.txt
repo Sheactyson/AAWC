@@ -1,475 +1,414 @@
 ﻿# Generated from catalogue/stage6/military_building_audit_policy.json.
 # Province scope. Values are cumulative for the exact current tier only.
-# Main-holding baselines come from the pipeline adapter; this file adds building bonuses.
 aawc_s6_building_refresh_channels_effect = {
 	aawc_s6_main_holding_refresh_pipeline_effect = yes
-	set_variable = { name = aawc_s6_young_training_rate_x100 value = 100 }
-	set_variable = { name = aawc_s6_older_training_rate_x100 value = 100 }
-	set_variable = { name = aawc_s6_young_capacity_pct value = 0 }
-	set_variable = { name = aawc_s6_older_capacity_pct value = 0 }
 
-	# aawc_barracks: rate_and_capacity
+	# Neutral readiness: aawc_barracks
 	if = {
 		limit = { has_building = aawc_barracks_08 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 18 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 10 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 10 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_07 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 21 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 8 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 8 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 12 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 6 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 6 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 6 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 6 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 25 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 10 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 5 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 5 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 5 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 8 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 4 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 4 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 9 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 6 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 3 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 3 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 3 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 3 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 4 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 2 }
 	}
 	else_if = {
 		limit = { has_building = aawc_barracks_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 5 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 3 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 2 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 1 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 1 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 1 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 1 }
 	}
 
-	# aawc_military_camps: rate_and_capacity
+	# Recruitment focus: aawc_military_camps
 	if = {
 		limit = { has_building = aawc_military_camps_08 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 18 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 10 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 15 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 20 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_07 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 21 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 13 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 18 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -9 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 12 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 6 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 11 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -8 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 25 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 10 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 5 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 9 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 12 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -6 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 8 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 9 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 6 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 3 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 6 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 4 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -2 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_camps_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 5 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 3 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 2 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 1 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = -1 }
 	}
 
-	# aawc_war_camps: rate_and_capacity
+	# Reserve focus: aawc_mustering_fields
+	if = {
+		limit = { has_building = aawc_mustering_fields_05 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 20 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -10 }
+	}
+	else_if = {
+		limit = { has_building = aawc_mustering_fields_04 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 16 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -8 }
+	}
+	else_if = {
+		limit = { has_building = aawc_mustering_fields_03 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 12 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 6 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -6 }
+	}
+	else_if = {
+		limit = { has_building = aawc_mustering_fields_02 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 4 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -4 }
+	}
+	else_if = {
+		limit = { has_building = aawc_mustering_fields_01 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 4 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -2 }
+	}
+
+	# Rapid mobilization: aawc_war_camps
 	if = {
 		limit = { has_building = aawc_war_camps_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 12 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 6 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 25 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_war_camps_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 6 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 3 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 12 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -5 }
 	}
 
-	# aawc_oath_warriors_building: rate_only
-	if = {
-		limit = { has_building = aawc_oath_warriors_building_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
-	}
-	else_if = {
-		limit = { has_building = aawc_oath_warriors_building_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
-	}
-	else_if = {
-		limit = { has_building = aawc_oath_warriors_building_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-	}
-	else_if = {
-		limit = { has_building = aawc_oath_warriors_building_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
-	}
-
-	# aawc_regimental_grounds: rate_only
+	# Professional corps: aawc_regimental_grounds
 	if = {
 		limit = { has_building = aawc_regimental_grounds_08 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 15 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 20 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_07 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 21 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 13 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 18 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 11 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 25 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 9 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 12 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -3 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 8 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -2 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 9 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 6 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -2 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 4 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -1 }
 	}
 	else_if = {
 		limit = { has_building = aawc_regimental_grounds_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 5 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 3 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = -1 }
 	}
 
-	# aawc_warrior_lodges: rate_only
+	# Veteran cadre: aawc_warrior_lodges
 	if = {
 		limit = { has_building = aawc_warrior_lodges_08 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_07 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 21 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 13 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 13 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -9 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 11 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 11 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -8 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 25 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 9 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 9 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -6 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 9 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 6 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 6 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 4 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -2 }
 	}
 	else_if = {
 		limit = { has_building = aawc_warrior_lodges_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 5 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 3 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -1 }
 	}
 
-	# aawc_archery_yards: rate_only
+	# Faith cadre: aawc_oath_warriors_building
 	if = {
-		limit = { has_building = aawc_archery_yards_08 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
+		limit = { has_building = aawc_oath_warriors_building_04 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 20 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -5 }
 	}
 	else_if = {
-		limit = { has_building = aawc_archery_yards_07 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 21 }
+		limit = { has_building = aawc_oath_warriors_building_03 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 15 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -4 }
 	}
 	else_if = {
-		limit = { has_building = aawc_archery_yards_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 18 }
+		limit = { has_building = aawc_oath_warriors_building_02 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -2 }
 	}
 	else_if = {
-		limit = { has_building = aawc_archery_yards_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 25 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
-	}
-	else_if = {
-		limit = { has_building = aawc_archery_yards_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-	}
-	else_if = {
-		limit = { has_building = aawc_archery_yards_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 9 }
-	}
-	else_if = {
-		limit = { has_building = aawc_archery_yards_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 10 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 6 }
-	}
-	else_if = {
-		limit = { has_building = aawc_archery_yards_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 5 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 3 }
+		limit = { has_building = aawc_oath_warriors_building_01 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -1 }
 	}
 
-	# aawc_pirate_troop: rate_only
-	if = {
-		limit = { has_building = aawc_pirate_troop_06 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 42 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 24 }
-	}
-	else_if = {
-		limit = { has_building = aawc_pirate_troop_05 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 35 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 20 }
-	}
-	else_if = {
-		limit = { has_building = aawc_pirate_troop_04 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 28 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 16 }
-	}
-	else_if = {
-		limit = { has_building = aawc_pirate_troop_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 21 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 12 }
-	}
-	else_if = {
-		limit = { has_building = aawc_pirate_troop_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 14 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 8 }
-	}
-	else_if = {
-		limit = { has_building = aawc_pirate_troop_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 7 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 4 }
-	}
-
-	# aawc_pirate_military: capacity_only
+	# Raider reserve: aawc_pirate_military
 	if = {
 		limit = { has_building = aawc_pirate_military_06 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 18 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 12 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 18 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -8 }
 	}
 	else_if = {
 		limit = { has_building = aawc_pirate_military_05 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 15 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -7 }
 	}
 	else_if = {
 		limit = { has_building = aawc_pirate_military_04 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 12 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 12 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_pirate_military_03 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 9 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 6 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 9 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -4 }
 	}
 	else_if = {
 		limit = { has_building = aawc_pirate_military_02 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 6 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 6 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -3 }
 	}
 	else_if = {
 		limit = { has_building = aawc_pirate_military_01 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 3 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 2 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 3 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = -1 }
 	}
 
-	# aawc_archery_ranges: rate_only
+	# Raider conversion: aawc_pirate_troop
 	if = {
-		limit = { has_building = aawc_archery_ranges_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 45 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 30 }
+		limit = { has_building = aawc_pirate_troop_06 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 20 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -8 }
 	}
 	else_if = {
-		limit = { has_building = aawc_archery_ranges_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 20 }
+		limit = { has_building = aawc_pirate_troop_05 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 17 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -7 }
 	}
 	else_if = {
-		limit = { has_building = aawc_archery_ranges_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 10 }
+		limit = { has_building = aawc_pirate_troop_04 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 13 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -5 }
+	}
+	else_if = {
+		limit = { has_building = aawc_pirate_troop_03 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -4 }
+	}
+	else_if = {
+		limit = { has_building = aawc_pirate_troop_02 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 7 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -3 }
+	}
+	else_if = {
+		limit = { has_building = aawc_pirate_troop_01 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = -1 }
 	}
 
-	# aawc_jousting_lists: rate_only
+	# Command focus: aawc_military_academy
 	if = {
-		limit = { has_building = aawc_jousting_lists_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 45 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 30 }
-	}
-	else_if = {
-		limit = { has_building = aawc_jousting_lists_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 20 }
-	}
-	else_if = {
-		limit = { has_building = aawc_jousting_lists_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 10 }
-	}
-
-	# aawc_military_academy: rate_and_capacity
-	if = {
-		limit = {
-			OR = {
-				has_building = aawc_military_academy_03
-				AND = {
-					has_game_rule = aawc_reforging_disposable_fixtures
-					has_variable = aawc_s6_fixture_military_center_override
-					var:aawc_s6_fixture_military_center_override = 1
-				}
-			}
-		}
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 60 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 45 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 12 }
+		limit = { has_building = aawc_military_academy_03 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_academy_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 10 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 7 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 7 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 7 }
 	}
 	else_if = {
 		limit = { has_building = aawc_military_academy_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 5 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 3 }
 	}
 
-	# aawc_duchy_military_college: rate_and_capacity
+	# Logistics focus: aawc_duchy_military_college
 	if = {
 		limit = { has_building = aawc_duchy_military_college_03 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 60 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 45 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 12 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 5 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 5 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 5 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 5 }
 	}
 	else_if = {
 		limit = { has_building = aawc_duchy_military_college_02 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 40 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 30 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 10 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 3 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 3 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 3 }
 	}
 	else_if = {
 		limit = { has_building = aawc_duchy_military_college_01 }
-		change_variable = { name = aawc_s6_young_training_rate_x100 add = 20 }
-		change_variable = { name = aawc_s6_older_training_rate_x100 add = 15 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 5 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_reserve_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 2 }
+		change_variable = { name = aawc_s6_recruit_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 2 }
+		change_variable = { name = aawc_s6_active_cap_pct add = 2 }
 	}
 
-	# aawc_slave_martial: capacity_only
+	# Coercive reserve: aawc_slave_martial
 	if = {
 		limit = { has_building = aawc_slave_martial_03 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 15 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 12 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 20 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 10 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -15 }
 	}
 	else_if = {
 		limit = { has_building = aawc_slave_martial_02 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 10 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 8 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 13 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 7 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -10 }
 	}
 	else_if = {
 		limit = { has_building = aawc_slave_martial_01 }
-		change_variable = { name = aawc_s6_young_capacity_pct add = 5 }
-		change_variable = { name = aawc_s6_older_capacity_pct add = 4 }
+		change_variable = { name = aawc_s6_reserve_cap_pct add = 7 }
+		change_variable = { name = aawc_s6_active_conversion_pct add = 3 }
+		change_variable = { name = aawc_s6_recruit_conversion_pct add = -5 }
 	}
 
-	# Map audited bonuses into the three-state holding interface.
-	change_variable = { name = aawc_s6_recruit_cap_pct add = var:aawc_s6_young_capacity_pct }
-	change_variable = { name = aawc_s6_reserve_cap_pct add = var:aawc_s6_older_capacity_pct }
-	change_variable = { name = aawc_s6_active_cap_pct add = var:aawc_s6_young_capacity_pct }
-	change_variable = { name = aawc_s6_recruit_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }
-	change_variable = { name = aawc_s6_reserve_conversion_pct multiply = { value = var:aawc_s6_older_training_rate_x100 multiply = 0.01 } }
-	change_variable = { name = aawc_s6_active_conversion_pct multiply = { value = var:aawc_s6_young_training_rate_x100 multiply = 0.01 } }
+	# Independent safety bounds preserve explicit drawbacks without allowing invalid totals.
 	set_variable = { name = aawc_s6_recruit_cap_pct value = { value = var:aawc_s6_recruit_cap_pct min = 0 max = 100 } }
 	set_variable = { name = aawc_s6_reserve_cap_pct value = { value = var:aawc_s6_reserve_cap_pct min = 0 max = 100 } }
 	set_variable = { name = aawc_s6_active_cap_pct value = { value = var:aawc_s6_active_cap_pct min = 0 max = 100 } }
-
-	# Independent safety bounds; rate is deliberately not derived from cap.
-	set_variable = { name = aawc_s6_young_capacity_pct value = { value = var:aawc_s6_young_capacity_pct min = 0 max = 100 } }
-	set_variable = { name = aawc_s6_older_capacity_pct value = { value = var:aawc_s6_older_capacity_pct min = 0 max = 100 } }
+	set_variable = { name = aawc_s6_recruit_conversion_pct value = { value = var:aawc_s6_recruit_conversion_pct min = 0 max = 100 } }
+	set_variable = { name = aawc_s6_reserve_conversion_pct value = { value = var:aawc_s6_reserve_conversion_pct min = 0 max = 100 } }
+	set_variable = { name = aawc_s6_active_conversion_pct value = { value = var:aawc_s6_active_conversion_pct min = 0 max = 100 } }
 }

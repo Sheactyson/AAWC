@@ -1,0 +1,17 @@
+{
+  "candidate": "1.11.6.86",
+  "purpose": "Validate the compact Population-tab adult display in CK3.",
+  "observed": {
+    "installed_candidate_loaded_to_map": true,
+    "ui_parser_or_binding_log_matches": [],
+    "population_tab_visually_observed": false,
+    "reason": "The retained checkpoint surfaced unrelated tutorial/event overlays before the Population tab could be inspected. Two later clean-resume attempts remained on CK3's loading screen and never returned to the map; the latest was observed for roughly 85 seconds before CK3 was closed."
+  },
+  "validated": [
+    "Focused source GUI/binding/localization validation passed 4/4.",
+    "Integrated military pipeline validation passed 17/17.",
+    "Source/archive/install/manifest parity passed at 510 entries."
+  ],
+  "remaining_live_check": "Open a clean paused checkpoint, select the holding, open Population, confirm the sole centered Adult Population: x (y) line, hover it, and verify the right edge is visible.",
+  "shutdown": "The latest ordinary Close request did not end the stalled CK3 process. After verifying there was exactly one process at the known ck3.exe path and that no playable state or save was reached, that exact process was terminated; a follow-up process check confirmed ck3.exe was absent."
+}

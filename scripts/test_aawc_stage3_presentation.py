@@ -56,7 +56,7 @@ class Presentation(unittest.TestCase):
                             *g.dimension_lines(level['conditions'], level['capacity']['space_percent']),
                             *g.stage6_military_lines(
                                 json.loads(g.STAGE6_MILITARY_POLICY.read_text(encoding='utf-8')),
-                                chain['id'], level['tier'],
+                chain['id'], level['tier'], len(chain['levels']),
                             )]
                 rows = g.progression_requirements(
                     chain['id'].removeprefix('aawc_'), level['tier']
@@ -95,7 +95,7 @@ class Presentation(unittest.TestCase):
                     ),
                     *g.stage6_military_lines(
                         json.loads(g.STAGE6_MILITARY_POLICY.read_text(encoding='utf-8')),
-                        chain['id'], level['tier'],
+                    chain['id'], level['tier'], len(chain['levels']),
                     ),
                 ]
                 prerequisites = g.progression_requirements(
