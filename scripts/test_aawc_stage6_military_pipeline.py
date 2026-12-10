@@ -374,8 +374,9 @@ class Stage6MilitaryPipelineTests(unittest.TestCase):
         inner = read(MOD / "descriptor.mod")
         outer = read(ROOT / "mod/AGOT_Alternate_World_Compatch.mod")
         master = read(ROOT / "docs/AGOT_Alternate_World_Compatch_Documentation_Master.md")
-        self.assertIn('version="1.11.6.90"', inner)
-        self.assertIn('version="1.11.6.90"', outer)
+        self.assertIn('version="1.11.6.91"', inner)
+        self.assertIn('version="1.11.6.91"', outer)
+        self.assertIn("1.11.6.91 centered multi-column Population-tab restoration", master)
         self.assertIn("1.11.6.90 grandfathered military-cap policy", master)
         self.assertIn("1.11.6.65 pipeline-integrated casualty-reconciliation candidate", master)
 

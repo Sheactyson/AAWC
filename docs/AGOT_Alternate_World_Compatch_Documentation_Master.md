@@ -1,5 +1,91 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.91 centered multi-column Population-tab restoration (2026-12-09)
+
+The Population tab source again uses the previously accepted horizontal
+multi-column presentation for its county summary, county details, living
+conditions, holding summary, holding details, and military summary.  The
+current combined Adult Population row and all current population, living-
+condition, and military bindings remain intact; this is a presentation
+restoration rather than a data or military-system rollback.  The stationed
+regiment panel likewise restores its compact single operational row for
+current MAA and Active-per-MAA values.
+
+The horizontal-placement correction is deliberately isolated from that
+restoration.  Both normal and Valyria Population-tab variants now give the
+outer tab content equal 12-pixel left and right margins, while retaining the
+scrollbox's equal eight-pixel visible margins.  This replaces the earlier
+one-sided outer margin that shifted the complete scroll surface left.  No
+unrelated Population-tab redesign is included.
+
+The source candidate is versioned `1.11.6.91`.  The focused Population-layout
+suite passes `7/7`, including balanced GUI definitions, explicit multi-column
+containers, retained bindings, symmetric placement, and resolution of every
+AAWC localization reference in the Population blocks.  The Stage 2 Population
+UI suite passes `11/11`, the Stage 6 military-pipeline suite passes `20/20`, and
+`git diff --check` passes.
+
+The documented release builder produced
+`release/AGOT_Alternate_World_Compatch_1.11.6.91.zip` and its manifest.  Its
+SHA-256 is `FFB50A528E13B352B148B60A61C989C130664A12F66705C9962F380F31DDA6D7`;
+the manifest SHA-256 is
+`62F30A98C8DA2159A1E1C01DD7FFA145E31B33889ECF20120E42C77570E5E3C8`.
+The controlled installer placed that exact hash-pinned package in
+`C:/Users/sheac/Documents/Paradox Interactive/Crusader Kings III/mod` while
+CK3 and the Launcher were closed.  The source, archive, manifest, and installed
+mod each contain exactly `511` entries, with no missing, extra, or changed
+payloads; both descriptors report `1.11.6.91` and archive CRC verification is
+clean.  Receipts are
+`evidence/stage6/AAWC_1.11.6.91_POPULATION_LAYOUT_SOURCE_ARCHIVE_PARITY.json`
+and `evidence/stage6/AAWC_1.11.6.91_POPULATION_LAYOUT_PARITY.json`.
+Live CK3 visual acceptance remains a separate downstream step; packaging and
+parity do not imply an unperformed rendered result.
+
+### 1.11.6.91 live Population-tab inspection (2026-12-09; passed)
+
+The Launcher visibly had the `Test` playset selected, and its normal `PLAY`
+path reached CK3 `1.19.0.6`'s rendered main menu.  The retained paused Rosby
+campaign then loaded successfully at the normal `2048x1183` gameplay window
+size.  Rosby was selected as the player's only domain holding and its county
+panel was opened.
+
+The far-right tab-selection control is the Population tab.  Its live Rosby
+render shows the restored three-column county summary (`Total Population`,
+`Expected Population`, and `Surplus Population`) with the Population and
+County-of-Rosby headings centered in the available panel width.  The left and
+right edges of the summary use balanced placement, with no visible horizontal
+offset or right-edge clipping.  This is a direct normal-resolution pass for
+the requested multi-column presentation and centering correction.  The
+runtime campaign UI did not display the AAWC candidate version, so the
+already-recorded package/install parity remains the candidate-identity
+evidence.
+
+The campaign was exited through CK3's normal `Exit to Desktop` dialog with
+the `autosave_exit` checkbox clear.  A final live app inventory found no
+remaining `ck3.exe`; no save, source, package, installed payload, or stale
+checkout was changed by this attempt.
+
+COMPUTER_USE_PATTERN: {"goal":"Inspect AAWC 1.11.6.91 Population-tab centering","preconditions":"Parity-checked .91 installed; Launcher Test playset selected; retained paused Rosby campaign available","procedure":["Launch Test and reach the CK3 main menu","Continue the paused Rosby campaign","Select Rosby and open its county panel","Click the far-right Population tab","Inspect its multi-column placement","Exit to Desktop without autosaving"],"success":"Population tab is visibly available and its multi-column content has balanced left/right placement"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.91 (package/install identity verified before session)","playset":"Test","resolution":"2048x1183","campaign":"paused Rosby","interactive_surface":true,"population_tab_observed":true,"tab_location":"far-right county tab-selection control","observed_layout":"centered Population and county headings with three balanced summary columns; no visible horizontal offset or clipping","centering_result":"pass","closed":true,"autosave_exit":false}
+
+### 1.11.6.91 Git test-package publication (2026-12-09)
+
+The completed `1.11.6.91` candidate is published on the existing `1.11`
+branch at `origin/1.11` for main-PC testing.  The publication replaces the
+single-current release slot's `.90` archive and manifest with the parity-pinned
+`.91` files and includes the two Population GUI variants, matching descriptor
+versions, focused regression updates, parity receipts, and this finalized
+release record.  No stale-checkout content or unrelated working-tree change is
+part of the publication.
+
+On another checkout of the repository, fetch `origin`, switch to the local
+`1.11` branch, and fast-forward it from `origin/1.11`.  Install
+`release/AGOT_Alternate_World_Compatch_1.11.6.91.zip` and verify its SHA-256
+against the value above before testing.  This is the exact live-inspected
+Population-layout candidate; it remains a main-PC test build rather than a
+claim of broader stress or performance certification.
+
 ## CK3 interactive-session recovery attempt (2026-12-09; external runtime blocker remains)
 
 Three bounded launches at the required `2050x1183` window size used the

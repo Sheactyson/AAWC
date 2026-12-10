@@ -2656,6 +2656,7 @@ window = {
 										layoutpolicy_horizontal = expanding
 										layoutpolicy_vertical = expanding
 										margin_top = 2
+										margin_left = 12
 										margin_right = 12
 										margin_bottom = 10
 										ignoreinvisible = yes
@@ -2681,7 +2682,7 @@ window = {
 												blockoverride "scrollbox_margins" {
 													margin_top = -2
 													margin_bottom = 0
-												margin_right = 8
+													margin_right = 8
 													margin_left = 8
 												}
 
@@ -2715,10 +2716,10 @@ window = {
 																default_format = "#high"
 															}
 
-														vbox = {
-															name = "aawc_population_county_summary"
+															hbox = {
+																name = "aawc_population_county_summary"
 																layoutpolicy_horizontal = expanding
-															spacing = 4
+																spacing = 8
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -2764,12 +2765,12 @@ window = {
 																}
 															}
 
-															vbox = {
+															hbox = {
 																name = "aawc_population_county_details"
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area_Dark }
 																margin = { 6 6 }
-																spacing = 4
+																spacing = 16
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -2860,10 +2861,10 @@ window = {
 																	using = Font_Size_Small
 																}
 
-																vbox = {
+																hbox = {
 																	name = "aawc_stage2_conditions_primary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 4
+																	spacing = 8
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -2914,10 +2915,10 @@ window = {
 																	}
 																}
 
-																vbox = {
+																hbox = {
 																	name = "aawc_stage2_conditions_secondary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 4
+																	spacing = 8
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -3010,10 +3011,10 @@ window = {
 																using = Font_Size_Medium
 																default_format = "#high"
 															}
-															vbox = {
+															hbox = {
 																name = "aawc_population_holding_summary"
 																layoutpolicy_horizontal = expanding
-																spacing = 4
+																spacing = 8
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -3074,10 +3075,10 @@ window = {
 																margin = { 6 6 }
 																spacing = 4
 
-																vbox = {
+																hbox = {
 																	name = "aawc_population_holding_details"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 4
+																	spacing = 16
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		spacing = 4
@@ -3136,10 +3137,10 @@ window = {
 															spacing = 6
 															text_single = { raw_text = "@soldier_icon! [Localize('AAWC_S6_MILITARY')]" using = Font_Size_Medium default_format = "#high" }
 															text_single = { text = "AAWC_S6_MILITARY_NOTE" using = Font_Size_Small }
-																vbox = {
-																	name = "aawc_stage6_military_summary"
+															hbox = {
+																name = "aawc_stage6_military_summary"
 																layoutpolicy_horizontal = expanding
-																	spacing = 4
+																spacing = 8
 																vbox = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
@@ -3177,10 +3178,9 @@ window = {
 																margin = { 5 5 }
 																spacing = 3
 																tooltip = "AAWC_S6_STATION_TT"
-															text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #high [Localize('AAWC_S6_LIGHT_FOOTMEN')]#!" align = center using = Font_Size_Small }
-															text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #N [Localize('AAWC_S6_NO_REGIMENT')]#!" align = center using = Font_Size_Small }
-															text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_CURRENT_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed_maa'))]#!" align = center using = Font_Size_Small }
-															text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_ACTIVE_PER_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_per_maa'))]#!" align = center using = Font_Size_Small }
+																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #high [Localize('AAWC_S6_LIGHT_FOOTMEN')]#!" using = Font_Size_Small }
+																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #N [Localize('AAWC_S6_NO_REGIMENT')]#!" using = Font_Size_Small }
+																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_CURRENT_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed_maa'))]#!    [Localize('AAWC_S6_ACTIVE_PER_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_per_maa'))]#!" using = Font_Size_Small }
 															}
 														}
 														}
