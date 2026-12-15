@@ -1017,7 +1017,7 @@ window = {
 															using = tooltip_ne
 														}
 													}
-												}
+																					}
 											}
 										}
 									}
@@ -2716,16 +2716,16 @@ window = {
 																default_format = "#high"
 															}
 
-															hbox = {
+													hbox = {
 																name = "aawc_population_county_summary"
 																layoutpolicy_horizontal = expanding
-																spacing = 8
+														spacing = 8
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
-																	text_single = { text = "AAWC_POPULATION_LABEL_POP" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_POP" align = center using = Font_Size_Small }
 																	text_single = {
 																		raw_text = "#V [FixedPointToInt(HoldingView.GetCountyTitle.MakeScope.ScriptValue('aawc_population_county_total'))]#!"
 																		align = center
@@ -2737,7 +2737,7 @@ window = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
-																	text_single = { text = "AAWC_POPULATION_LABEL_EXPECTED" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_EXPECTED" align = center using = Font_Size_Small }
 																	text_single = {
 																		raw_text = "#Y [FixedPointToInt(HoldingView.GetCountyTitle.MakeScope.ScriptValue('aawc_population_county_expected'))]#!"
 																		align = center
@@ -2745,11 +2745,13 @@ window = {
 																	}
 																}
 
+																							}
 																vbox = {
+																									name = "aawc_population_county_surplus_reflow"
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
-																	text_single = { text = "AAWC_POPULATION_LABEL_SURPLUS" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_SURPLUS" align = center using = Font_Size_Small }
 																	text_single = {
 																		visible = "[GreaterThanOrEqualTo_CFixedPoint(HoldingView.GetCountyTitle.MakeScope.ScriptValue('aawc_population_county_surplus'), '(CFixedPoint)0')]"
 																		raw_text = "#P [FixedPointToInt(HoldingView.GetCountyTitle.MakeScope.ScriptValue('aawc_population_county_surplus'))]#!"
@@ -2763,14 +2765,13 @@ window = {
 																		using = Font_Size_Medium
 																	}
 																}
-															}
 
-															hbox = {
+													hbox = {
 																name = "aawc_population_county_details"
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area_Dark }
 																margin = { 6 6 }
-																spacing = 16
+														spacing = 16
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
@@ -2856,15 +2857,17 @@ window = {
 																	using = Font_Size_Medium
 																	default_format = "#high"
 																}
-																text_single = {
-																	text = "AAWC_STAGE2_EFFECTIVE_CONDITIONS_NOTE"
-																	using = Font_Size_Small
-																}
+																								text_multi = {
+																									layoutpolicy_horizontal = expanding
+																									autoresize = yes
+																									text = "AAWC_STAGE2_EFFECTIVE_CONDITIONS_NOTE"
+																									using = Font_Size_Small
+																								}
 
-																hbox = {
+														hbox = {
 																	name = "aawc_stage2_conditions_primary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 8
+															spacing = 8
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -2878,7 +2881,7 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_SUSTENANCE" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_SUSTENANCE" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_SUSTENANCE" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_sustenance_value'))]#!" align = center using = Font_Size_Medium }
 																	}
 																	vbox = {
@@ -2894,10 +2897,12 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_HABITATION" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_HABITATION" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_HABITATION" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_habitation_value'))]#!" align = center using = Font_Size_Medium }
 																	}
+																								}
 																	vbox = {
+																										name = "aawc_stage2_conditions_opportunity_reflow"
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
 																		margin = { 4 4 }
@@ -2910,15 +2915,14 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_OPPORTUNITY" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_OPPORTUNITY" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_OPPORTUNITY" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_opportunity_value'))]#!" align = center using = Font_Size_Medium }
 																	}
-																}
 
-																hbox = {
+														hbox = {
 																	name = "aawc_stage2_conditions_secondary"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 8
+															spacing = 8
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
@@ -2932,7 +2936,7 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_HEALTH" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_HEALTH" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_HEALTH" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_health_value'))]#!" align = center using = Font_Size_Medium }
 																	}
 																	vbox = {
@@ -2948,10 +2952,12 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_SECURITY" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_SECURITY" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_SECURITY" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_security_value'))]#!" align = center using = Font_Size_Medium }
 																	}
+																								}
 																	vbox = {
+																										name = "aawc_stage2_conditions_amenities_reflow"
 																		layoutpolicy_horizontal = expanding
 																		background = { using = Background_Area_Dark }
 																		margin = { 4 4 }
@@ -2964,10 +2970,9 @@ window = {
 																	blockoverride "aawc_description_text" { text = "AAWC_STAGE2_TT_AMENITIES" }
 																}
 															}
-																		text_single = { text = "AAWC_STAGE2_AMENITIES" align = center using = Font_Size_Small }
+																										text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_STAGE2_AMENITIES" align = center using = Font_Size_Small }
 																		text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_stage2_effective_amenities_value'))]#!" align = center using = Font_Size_Medium }
 																	}
-																}
 
 																text_single = {
 																	layoutpolicy_horizontal = expanding
@@ -3011,17 +3016,17 @@ window = {
 																using = Font_Size_Medium
 																default_format = "#high"
 															}
-															hbox = {
+													hbox = {
 																name = "aawc_population_holding_summary"
 																layoutpolicy_horizontal = expanding
-																spacing = 8
+														spacing = 8
 
 																vbox = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area }
 																	margin = { 4 4 }
 																	tooltip = "AAWC_COHORT_DYNAMIC_TT"
-																	text_single = { text = "AAWC_POPULATION_LABEL_POP" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_POP" align = center using = Font_Size_Small }
 																	text_single = {
 																		raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_total'))]#!"
 																		align = center
@@ -3029,11 +3034,13 @@ window = {
 																	}
 																}
 
+																							}
 																vbox = {
+																									name = "aawc_population_holding_surplus_reflow"
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area }
 																	margin = { 4 4 }
-																	text_single = { text = "AAWC_POPULATION_LABEL_EXPECTED" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_EXPECTED" align = center using = Font_Size_Small }
 																	text_single = {
 																		raw_text = "#Y [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_expected'))]#!"
 																		align = center
@@ -3045,7 +3052,7 @@ window = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area }
 																	margin = { 4 4 }
-																	text_single = { text = "AAWC_POPULATION_LABEL_SURPLUS" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_POPULATION_LABEL_SURPLUS" align = center using = Font_Size_Small }
 																	text_single = {
 																		visible = "[GreaterThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_surplus'), '(CFixedPoint)0')]"
 																		raw_text = "#P [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_population_holding_surplus'))]#!"
@@ -3059,7 +3066,6 @@ window = {
 																		using = Font_Size_Medium
 																	}
 																}
-															}
 
 															text_single = {
 																layoutpolicy_horizontal = expanding
@@ -3075,10 +3081,10 @@ window = {
 																margin = { 6 6 }
 																spacing = 4
 
-																hbox = {
+														hbox = {
 																	name = "aawc_population_holding_details"
 																	layoutpolicy_horizontal = expanding
-																	spacing = 16
+															spacing = 16
 																	vbox = {
 																		layoutpolicy_horizontal = expanding
 																		spacing = 4
@@ -3136,8 +3142,14 @@ window = {
 															margin = { 6 6 }
 															spacing = 6
 															text_single = { raw_text = "@soldier_icon! [Localize('AAWC_S6_MILITARY')]" using = Font_Size_Medium default_format = "#high" }
-															text_single = { text = "AAWC_S6_MILITARY_NOTE" using = Font_Size_Small }
-															hbox = {
+																	text_multi = {
+																		layoutpolicy_horizontal = expanding
+																		autoresize = yes
+																		text = "AAWC_S6_MILITARY_NOTE"
+																		align = center
+																		using = Font_Size_Small
+																	}
+																hbox = {
 																name = "aawc_stage6_military_summary"
 																layoutpolicy_horizontal = expanding
 																spacing = 8
@@ -3146,41 +3158,44 @@ window = {
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
 																	tooltip = "AAWC_S6_RECRUIT_TT"
-																	text_single = { text = "AAWC_S6_RECRUITS" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_S6_RECRUITS" align = center using = Font_Size_Small }
 																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_cap'))]" align = center using = Font_Size_Medium }
-																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
-																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_recruit_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
 																}
 																vbox = {
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
 																	tooltip = "AAWC_S6_RESERVE_TT"
-																	text_single = { text = "AAWC_S6_RESERVES" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_S6_RESERVES" align = center using = Font_Size_Small }
 																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_cap'))]" align = center using = Font_Size_Medium }
-																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
-																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_reserve_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
 																}
+																							}
 																vbox = {
+																									name = "aawc_stage6_active_reflow"
 																	layoutpolicy_horizontal = expanding
 																	background = { using = Background_Area_Dark }
 																	margin = { 4 4 }
 																	tooltip = "AAWC_S6_ACTIVE_TT"
-																	text_single = { text = "AAWC_S6_ACTIVE" align = center using = Font_Size_Small }
+																									text_multi = { layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 text = "AAWC_S6_ACTIVE" align = center using = Font_Size_Small }
 																	text_single = { raw_text = "#V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_total'))]#! / [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_cap'))]" align = center using = Font_Size_Medium }
-																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
-																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#P [Localize('AAWC_S6_CAN_CONVERT')]#!" align = center using = Font_Size_Small }
+																									text_multi = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_remaining'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 120 raw_text = "#N [Localize('AAWC_S6_AT_CAPACITY')]#!" align = center using = Font_Size_Small }
 																}
-															}
 															vbox = {
 																layoutpolicy_horizontal = expanding
 																background = { using = Background_Area_Dark }
 																margin = { 5 5 }
 																spacing = 3
 																tooltip = "AAWC_S6_STATION_TT"
-																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #high [Localize('AAWC_S6_LIGHT_FOOTMEN')]#!" using = Font_Size_Small }
-																	text_single = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_STATIONED')]: #N [Localize('AAWC_S6_NO_REGIMENT')]#!" using = Font_Size_Small }
-																	text_single = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" raw_text = "[Localize('AAWC_S6_CURRENT_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed_maa'))]#!    [Localize('AAWC_S6_ACTIVE_PER_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_per_maa'))]#!" using = Font_Size_Small }
+																											text_multi = { layoutpolicy_horizontal = expanding autoresize = yes raw_text = "[Localize('AAWC_S6_STATIONED')]:" align = center using = Font_Size_Small }
+																						text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes raw_text = "#high [Localize('AAWC_S6_LIGHT_FOOTMEN')]#!" align = center using = Font_Size_Small }
+																						text_multi = { visible = "[LessThanOrEqualTo_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes raw_text = "#N [Localize('AAWC_S6_NO_REGIMENT')]#!" align = center using = Font_Size_Small }
+																											text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes raw_text = "[Localize('AAWC_S6_CURRENT_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed_maa'))]#!" align = center using = Font_Size_Small }
+																											text_multi = { visible = "[GreaterThan_CFixedPoint(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_stationed'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = yes raw_text = "[Localize('AAWC_S6_ACTIVE_PER_MAA')]: #V [FixedPointToInt(HoldingView.GetProvince.MakeScope.ScriptValue('aawc_s6_ui_active_per_maa'))]#!" align = center using = Font_Size_Small }
 															}
 														}
 														}

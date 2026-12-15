@@ -1,5 +1,377 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.96 alternate-display Population validation (2026-12-14; two live configurations passed)
+
+The unusable desktop-control session was replaced with a responsive native
+session, and the exact installed `.96` candidate was exercised firsthand in
+the retained paused Rosby campaign under two graphics configurations.  This
+was a validation-only continuation: no mod or package payload changed, so no
+new AAWC version was created.
+
+The first live state was CK3 **Window** mode at configured `2560x1440` with
+GUI scaling `130%` and render scale `1.0`.  (The desktop-control capture was
+`3072x1728` because of host display scaling; CK3's own Graphics panel is the
+authoritative configured resolution.)  The Population summary kept Total
+Population `418` and Expected Population `5573` paired, with Surplus
+Population `-5155` reflowed below, wholly to the left of the panel scrollbar
+and visible right edge.  Living Conditions likewise stayed bounded:
+Sustenance `53` / Habitation `58`, Opportunity `52`, Health `50` / Security
+`53`, Amenities `50`, and Occupancy `7% (418 / 5573) — No crowding pressure`
+were all readable without right-side clipping.  Military kept Recruits
+`21 / 21` and Reserves `21 / 21` paired, Active `29 / 29` on its full-width
+row, and the entire station block—`Light Footmen`, Current MAA `4`, and Active
+per MAA `6`—inside the same visible right boundary.
+
+CK3's Graphics resolution selector was then inspected in full.  Its supported
+list contained `4096x2160`, `3840x2160`, `3264x1836`, `3200x1800`,
+`3072x1728`, `2880x1620`, `2560x1440`, `2496x1404`, `2112x1188`,
+`2048x1536`, `1920x1200`, `1920x1080`, `1760x990`, `1680x1050`,
+`1600x1280`, `1600x1200`, `1600x900`, and `1366x768`; no 21:9 mode was
+available.  The widest supported choice, `4096x2160` (about 17:9), was
+therefore used as the closest feasible wide/ultrawide stress state.  CK3
+automatically raised GUI scaling to `200%` for that selection and required a
+restart.  After the clean restart, the game visibly adopted **Window** mode,
+configured `4096x2160`, and GUI scaling `200%`; the native capture remained
+`3072x1728` because the host surface scaled the larger game window.
+
+At `4096x2160` / `200%`, the lower-height effective viewport required more
+scrolling but did not change horizontal containment.  The same Population
+summary remained entirely inside the right scrollbar.  Every Living
+Conditions row and its full-width reflow card—including Opportunity,
+Amenities, and the occupancy message—remained bounded.  Recruits
+`21 / 21`, Reserves `21 / 21`, the complete full-width Active `29 / 29 AT
+CAPACITY` card, `Stationed regiment: Light Footmen`, Current MAA `4`, and
+Active per MAA `6` were all visibly left of the panel's right edge.  No
+right-side overflow, clipping, raw localization key, or failed value was
+observed in either configuration.
+
+The exact user-reported 21:9 hardware condition remains unavailable on this
+desktop and is not claimed as directly observed.  The changed assumption is
+that CK3's widest exposed mode here is 17:9, not 21:9.  Within the feasible
+matrix, however, `.96` passed both the lower configured `2560x1440` / `130%`
+state and the widest supported `4096x2160` / `200%` state, including the
+specific Active and stationed-regiment surfaces that previously overflowed.
+CK3 exited to the desktop with the exit-autosave checkbox clear; the Paradox
+Launcher was closed; both processes were confirmed absent.  The active
+profile was restored to its original `windowed`, `2560x1440`, GUI scale `1.3`
+values after shutdown.
+
+COMPUTER_USE_PATTERN: {"goal":"Validate installed AAWC 1.11.6.96 Population bounds under distinct feasible CK3 display configurations","preconditions":"Exact .96 candidate installed; Test playset; retained paused Rosby campaign; responsive native desktop session","procedure":["Resume Rosby at 2560x1440 Window mode and 130% GUI scale","Open the Population tab and scroll through the Population summary, every Living Conditions row, Military Active, and the full stationed-regiment block","Exit without an exit autosave and inspect CK3 Graphics settings","Open the complete supported-resolution list; select the widest available 4096x2160 mode and accept the automatic 200% GUI scale","Restart CK3, resume Rosby, and repeat the complete Population-tab inspection","Exit to Desktop without an exit autosave, close the launcher, and restore the original graphics values"],"success":"Every required Population, Living Conditions, Active, and station-row surface stays left of the visible panel edge in both adopted configurations; CK3 and launcher are closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.96","desktop_session_restored":true,"configurations":[{"display_mode":"Window","configured_resolution":"2560x1440","gui_scale":"130%","render_scale":1.0,"native_capture":"3072x1728 host-scaled","population":"Total 418 and Expected 5573 paired; Surplus -5155 reflowed; bounded","living_conditions":"Sustenance/Habitation, Opportunity, Health/Security, Amenities, and Occupancy all bounded","military_active":"29 / 29 AT CAPACITY; bounded","stationed_regiment":"Light Footmen; Current MAA 4; Active per MAA 6; bounded","right_edge_clipping":false},{"display_mode":"Window","configured_resolution":"4096x2160","aspect_ratio":"about 17:9; widest supported and closest feasible wide mode","gui_scale":"200% (automatic)","native_capture":"3072x1728 host-scaled","population":"Total/Expected pair and Surplus reflow card bounded","living_conditions":"All paired and full-width reflow cards plus Occupancy bounded","military_active":"29 / 29 AT CAPACITY; bounded","stationed_regiment":"Light Footmen; Current MAA 4; Active per MAA 6; bounded","right_edge_clipping":false}],"exact_21_by_9_available":false,"raw_keys_or_failed_values":false,"profile_restored":{"display_mode":"windowed","resolution":"2560x1440","gui_scale":1.3},"closed":true,"launcher_closed":true,"save_written":false}
+
+## 1.11.6.96 display-configuration validation continuation (2026-12-14; blocked before a second state)
+
+The exact installed `.96` candidate was retained for this validation-only
+continuation.  Before launch, and again after shutdown, the active OneDrive CK3
+profile recorded `windowed` mode, `2560x1440` windowed and fullscreen
+resolutions, render scale `1.0`, and GUI scale `1.3`.  The Paradox Launcher Test
+playset was opened and its **Resume** action loaded the retained paused Rosby
+campaign.  The targetable CK3 window presented the same `2048x1152` logical
+16:9 client inside a `2050x1183` outer window used by the prior baseline.
+
+This continuation did **not** obtain the required changed display state.  The
+first request to open CK3's Escape menu ended with the native control provider
+timing out while waiting for a rendered frame.  Fresh window enumeration still
+returned exactly one CK3 window, but both supported graphics-capture providers
+then timed out on every screenshot.  OS process inspection showed that CK3 had
+become non-responsive.  The instance was closed without saving.  A second
+launch was attempted after resetting the control session; CK3 again exposed one
+targetable window, but neither provider returned a frame, and the process
+eventually remained non-responsive while consuming CPU.  It too was closed
+without saving.  Both CK3 and the Paradox Launcher were confirmed absent after
+cleanup.
+
+Consequently no alternate resolution, aspect ratio, display mode, or GUI scale
+was adopted, and no Population-tab observation was made under a changed state.
+The earlier firsthand `2048x1152` baseline below remains the only completed
+`.96` live observation.  It must not be generalized to 21:9 or to other UI
+scales, and this continuation is neither a cross-configuration pass nor a new
+layout failure.  No game, mod, package, or display-setting value was changed, so
+no new AAWC version was created.
+
+COMPUTER_USE_PATTERN: {"goal":"Live-validate installed AAWC 1.11.6.96 across CK3 display states","preconditions":"Exact .96 candidate installed; Test playset; retained paused Rosby campaign; CK3 and launcher initially closed","procedure":["Launch Test playset and resume Rosby","Allow the retained campaign to reach the paused map","Request CK3's Escape settings route","On native capture timeout, re-enumerate and rebind the exact CK3 window through both supported providers","Close the non-responsive instance without saving","Reset the control session and retry one direct launch","Close CK3 and the launcher when the second instance also provides no rendered frame"],"success":"Only configurations actually adopted and visually inspected are reported; blocked states are not claimed as passes; CK3 and launcher are closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.96","requested_matrix":"distinct feasible resolution/aspect-ratio, display-mode, and GUI-scale states including closest ultrawide","persisted_configuration":{"display_mode":"windowed","windowed_resolution":"2560x1440","fullscreen_resolution":"2560x1440","render_scale":1.0,"gui_scale":1.3},"first_rendered_surface":"2048x1152 logical client / 2050x1183 outer window","campaign_reached":true,"settings_menu_verified":false,"additional_configurations_adopted":[],"population_observed_in_changed_state":false,"capture_recovery":{"fresh_window_binding":true,"providers_attempted":2,"provider_result":"FrameArrived timeout","control_session_reset":true,"relaunch_attempted":true},"cross_configuration_result":"blocked; not claimed","display_values_changed":false,"closed":true,"launcher_closed":true,"save_written":false}
+
+## 1.11.6.96 display-configuration validation attempt (2026-12-13; baseline reconfirmed, broader matrix blocked)
+
+This validation-only pass reused the exact installed `.96` candidate and the
+retained paused Rosby campaign.  On the available `2048x1152` logical 16:9
+client surface (captured in a `2050x1183` outer window), firsthand inspection
+reconfirmed that the complete Population tab stays inside its visible right
+edge.  Total/Expected remained paired with Surplus below; every Living
+Conditions pair and reflowed full-width card remained bounded; Recruits
+`21 / 21` and Reserves `21 / 21` remained paired; and Active `29 / 29`, its
+complete `AT CAPACITY` status, `Light Footmen`, Current MAA `4`, and Active per
+MAA `6` were all readable inside the panel.  No raw localization key or failed
+value was visible.
+
+The required cross-configuration matrix could not be performed in this
+session.  CK3 accepted pointer clicks and scrolling through both available
+native-control providers, but it ignored every delivered keyboard event,
+including `Escape`, `Q`, Space, and typed text.  CK3's in-game display settings
+are behind its Escape-only pause menu, so no second resolution, aspect ratio,
+window state, or closest-ultrawide condition was actually selected or adopted.
+An attempted drag on the apparent window border affected the in-game map rather
+than resizing the native window and was not counted as a tested configuration.
+Consequently, this pass does **not** certify `.96` outside the reconfirmed
+`2048x1152` baseline, does not claim an exact 21:9 observation, and does not
+supersede the remaining display-specific risk below.  No overflow reproduced
+in the one configuration that could be inspected.
+
+CK3 was exited to the desktop with the exit-autosave checkbox clear.  The
+window disappeared first, the normal background shutdown then completed, and
+the `ck3` process was confirmed absent.  No game or mod files were changed, so
+no new package version was created for this documentation-only validation
+record.
+
+COMPUTER_USE_PATTERN: {"goal":"Reconfirm AAWC 1.11.6.96 Population bounds and exercise CK3 display states","preconditions":"Exact .96 candidate installed; retained paused Rosby campaign; 2048x1152 logical client","procedure":["Open Rosby Population tab","Inspect Population summary","Scroll through all Living Conditions rows","Inspect Recruits, Reserves, full-width Active, and stationed-regiment rows","Attempt to open CK3's Escape-only pause menu through both native-control providers","Exit to Desktop without an exit autosave"],"success":"The baseline is recorded accurately; only configurations actually adopted by CK3 are reported as tested; CK3 is closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.96","configuration":"2048x1152 logical client / 2050x1183 captured outer window","population":"Total and Expected paired; Surplus below; bounded","living_conditions":"All paired and full-width reflow cards bounded","military":{"recruits":"21 / 21 AT CAPACITY","reserves":"21 / 21 AT CAPACITY","active":"29 / 29 AT CAPACITY","stationed_regiment":"Light Footmen","current_maa":"4","active_per_maa":"6"},"right_edge_clipping":false,"settings_menu_reached":false,"keyboard_input_delivered":false,"additional_configurations_tested":[],"cross_configuration_result":"blocked; not claimed","closed":true,"autosave_exit":false}
+
+## 1.11.6.96 bounded multi-column Population-tab repair (2026-12-13; validated baseline)
+
+Live inspection of `.95` disproved the remaining three-column assumption.  CK3
+continued to allocate three expanding children wider than the scissored
+Population viewport even after their text controls were wrapping and capped.
+The top summary improved, but the Military Active card still crossed the right
+panel edge and its capacity status was visibly truncated.  The defect is thus
+the three-competing-card row at this logical panel width, not the framebuffer's
+aspect ratio alone.
+
+Version `.96` restores an intentional responsive multi-column presentation
+without retaining the unsafe three-card minimum.  Each affected section now
+uses two equal columns followed by a full-width reflowed third card: Total and
+Expected remain beside one another with Surplus below; Sustenance/Habitation,
+Health/Security, and Recruit/Reserve likewise remain paired, with Opportunity,
+Amenities, and Active respectively below.  The Active card, Military note,
+stationed-regiment value, Current MAA, and Active-per-MAA rows therefore have
+the complete panel width available and no child needs to render beyond the
+viewport.  The same Population and Living Conditions structure is applied to
+the normal and Valyria county-view variants.
+
+Focused source validation passes: Population layout `9/9`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; `git diff --check` also
+passes.  The layout suite explicitly verifies the two-column-plus-reflow
+structure and prevents the third card from remaining inside the competing
+horizontal row.
+
+The release builder produced the 511-entry
+`release/AGOT_Alternate_World_Compatch_1.11.6.96.zip` and matching manifest.
+The archive SHA-256 is
+`105C5908765F007D6B2C6FB4B5384F056E3982DB6DC7257702C945B6AB17CA2D`;
+the manifest SHA-256 is
+`33C3C10DDE5D5D4B94CA1BEC2BBFAC188CF925E656FA0629CB6956EAE3FF2820`.
+The exact package is installed in CK3's active OneDrive profile.  Source,
+archive, manifest, and installed payloads have exact `511/511/511/511` parity,
+matching `.96` descriptors, and a clean archive CRC.  Receipts are
+`evidence/stage6/AAWC_1.11.6.96_POPULATION_BOUNDS_SOURCE_ARCHIVE_PARITY.json`,
+`evidence/stage6/AAWC_1.11.6.96_POPULATION_BOUNDS_INSTALL_RECEIPT.json`, and
+`evidence/stage6/AAWC_1.11.6.96_POPULATION_BOUNDS_PARITY.json`.  The Paradox
+Launcher canonicalized only the outer descriptor's installed path while the
+game was running; after CK3 and the launcher were closed, the controlled
+installer restored the exact hash-pinned descriptor.  The post-live receipt is
+`evidence/stage6/AAWC_1.11.6.96_POPULATION_BOUNDS_POSTLIVE_INSTALL_RECEIPT.json`,
+and the final parity report is again clean at `511/511/511/511`.  Final live
+evidence is recorded after validation below.
+
+Live CK3 `1.19.0.6` validation used the exact installed `.96` package and the
+retained paused Rosby campaign in the available `2048x1152` (16:9) desktop
+surface.  The county summary visibly rendered Total Population and Expected
+Population side by side with Surplus Population centered below.  Living
+Conditions rendered Sustenance/Habitation and Health/Security as paired rows,
+with Opportunity and Amenities each reflowed below at full width.  Every label
+and value remained inside the Population panel's right edge.
+
+At the bottom of the same live tab, Recruits `21 / 21` and Reserves `21 / 21`
+remained side by side, while Active `29 / 29` and its complete `AT CAPACITY`
+status occupied a full-width row below them.  The full station block was also
+inside the panel: `Light Footmen`, Current MAA `4`, and Active per MAA `6` were
+all unobstructed and readable.  No raw localization key or failed value was
+visible.  CK3 was exited without an exit autosave, and both CK3 and the Paradox
+Launcher were confirmed closed after the test.
+
+An exact 21:9 rendered pass is not claimed.  This task session exposes only a
+16:9 desktop surface, and the earlier bounded attempt to force an exact
+`1680x720` window through the recorded profile setting was not adopted by CK3;
+that setting was restored.  The `.96` fix no longer relies on framebuffer
+width: it removes the unsafe third competing horizontal child and verifies the
+reflow structure in both county-view source variants.  Actual 21:9 hardware
+remains the only unperformed display-specific observation.
+
+COMPUTER_USE_PATTERN: {"goal":"Validate the AAWC 1.11.6.96 bounded multi-column Population layout","preconditions":"Exact 511-entry .96 package installed with source/archive/manifest/installed parity; Test playset selected; retained paused Rosby campaign; available 2048x1152 desktop surface","procedure":["Resume the retained Rosby campaign from the Paradox Launcher","Open Rosby and its Population tab","Inspect the top two-column-plus-reflow county summary","Scroll through both Living Conditions paired rows and their full-width third cards","Scroll to Military and inspect paired Recruit/Reserve, full-width Active, and every stationed-regiment row","Exit to Desktop without an exit autosave and close the launcher"],"success":"All Population, Living Conditions, Active, and stationed-regiment content remains inside the panel and CK3 is closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.96","configuration":"2048x1152 available 16:9 surface","top_summary":"Total and Expected paired; Surplus full-width below","living_conditions":"Sustenance/Habitation paired; Opportunity below; Health/Security paired; Amenities below","military":{"recruits":"21 / 21 AT CAPACITY","reserves":"21 / 21 AT CAPACITY","active":"29 / 29 AT CAPACITY","stationed_regiment":"Light Footmen","current_maa":"4","active_per_maa":"6"},"right_edge_clipping":false,"raw_keys_or_failed_values":false,"21_by_9_available":false,"closed":true,"autosave_exit":false}
+
+## 1.11.6.95 bounded multi-column Population-tab repair (2026-12-13; superseded after live reproduction)
+
+The `.94` baseline kept its rightmost `Surplus Population` and `Opportunity`
+labels clipped.  The live evidence shows that `text_multi` plus `autoresize`
+does not itself bound CK3's intrinsic row measurement: without a maximum text
+width, the control still requests its entire single-line localized width before
+the parent distributes the three columns.
+
+Version `.95` keeps the `.94` wrapping controls and adds an explicit
+`max_width = 120` to every label and capacity status that participates in a
+three-column Population, Living Conditions, or Recruit/Reserve/Active row in
+both county-view variants.  The third column can therefore never request more
+than its card's constrained share of the viewport; longer localized labels
+wrap vertically inside that share.  The wide Military note and all stationed
+regiment details remain separate full-width wrapping rows.
+
+Focused source validation passes: Population layout `8/8`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; `git diff --check` also
+passes.  The layout suite requires the seven historical horizontal grids and
+asserts `max_width = 120` on every competing three-column label/status.
+
+The release builder produced the 511-entry
+`release/AGOT_Alternate_World_Compatch_1.11.6.95.zip` and matching manifest.
+The archive SHA-256 is
+`5BDDDC51DD053BACDB5E5A460FAB2F44209EDBF5AA99E8A84A572FBD654994C3`;
+the manifest SHA-256 is
+`A61CFCB34381377E9512D71ECA9C8B9AECD72AD6D66B44DCE56831F13F448268`.
+The exact package is installed in CK3's active OneDrive profile.  Source,
+archive, manifest, and installed payloads have exact `511/511/511/511` parity,
+matching `.95` descriptors, and a clean archive CRC.  Receipts are
+`evidence/stage6/AAWC_1.11.6.95_POPULATION_BOUNDS_SOURCE_ARCHIVE_PARITY.json`,
+`evidence/stage6/AAWC_1.11.6.95_POPULATION_BOUNDS_INSTALL_RECEIPT.json`, and
+`evidence/stage6/AAWC_1.11.6.95_POPULATION_BOUNDS_PARITY.json`.  Final live
+evidence is recorded after validation below.
+
+## 1.11.6.94 bounded multi-column Population-tab repair (2026-12-13; superseded after live reproduction)
+
+The first stable `.93` baseline inspection disproved its static assumption:
+although the three-column containers themselves fit the Population viewport,
+their `text_single` labels kept intrinsic unwrapped widths.  CK3 centered the
+full `Surplus Population` string in its one-third-width child and scissored the
+string at the panel's right edge; the same behavior was visible for the
+rightmost `Opportunity` condition.  This is the remaining cause of the
+reported Active-column failure as well: a nominally expanding child cannot
+shrink below a single-line label or status string.
+
+Version `.94` retains the restored `.91` horizontal grids and the `.93` split,
+full-width station rows.  It changes every three-column Population-summary and
+Living-Conditions label in both normal and Valyria county views, plus every
+Recruit/Reserve/Active label and capacity status, to expanding autoresizing
+`text_multi` controls.  These controls wrap within the equal-width child
+instead of increasing its minimum width.  The Military note, station label,
+staffed/empty regiment value, Current MAA, and Active per MAA are likewise
+wrapping full-width rows.  This preserves an intentional multi-column layout
+while making the panel's available width authoritative.
+
+Focused source validation passes: Population layout `8/8`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; `git diff --check` also
+passes.  The layout suite now requires the historical horizontal grids and
+requires all competing three-column labels/statuses to be expanding,
+autoresizing `text_multi` controls.
+
+The release builder produced the 511-entry
+`release/AGOT_Alternate_World_Compatch_1.11.6.94.zip` and matching manifest.
+The archive SHA-256 is
+`9C9F45B0C7E52E932DA37F6145D1E4B506FC0E3BF0E299934904A5AEA0A53B9D`;
+the manifest SHA-256 is
+`E7E3E1AFE4D50604AA028F583194F9A6ACC7D2EEA4B14DD0BCB903EA26192783`.
+The exact package is installed in CK3's active OneDrive profile.  Source,
+archive, manifest, and installed payloads have exact `511/511/511/511` parity,
+matching `.94` descriptors, and a clean archive CRC.  Receipts are
+`evidence/stage6/AAWC_1.11.6.94_POPULATION_BOUNDS_SOURCE_ARCHIVE_PARITY.json`,
+`evidence/stage6/AAWC_1.11.6.94_POPULATION_BOUNDS_INSTALL_RECEIPT.json`, and
+`evidence/stage6/AAWC_1.11.6.94_POPULATION_BOUNDS_PARITY.json`.  Final live
+evidence is recorded after validation below.
+
+## 1.11.6.93 bounded multi-column Population-tab repair (2026-12-12; superseded after live reproduction)
+
+The user's screenshot invalidates the earlier `.91` visual acceptance and the
+single-column `.92` response does not restore the expected layout.  Project
+history identifies `.91` as the prior intentional multi-column design: the
+county totals, county details, Living Conditions, holding totals, holding
+details, and Recruit/Reserve/Active military cards were horizontal grids.  The
+right-edge failure was caused by long unwrapped Military text inside that
+design, not by horizontal grids in general.  In particular, the Military note,
+the combined `Stationed regiment: No supported regiment ...` line, and the
+combined Current-MAA/Active-per-MAA line contributed intrinsic minimum widths
+larger than the Population scrollbox viewport.  CK3 then clipped the oversized
+content at the viewport's scissored right edge.  A 21:9 framebuffer does not
+guarantee a wider logical county panel, so the same defect can appear on an
+ultrawide display.
+
+Version `.93` restores the `.91` horizontal grids in both normal and Valyria
+county-view assets.  It keeps the bounds-safe portions of `.92`: the Military
+note is a full-width wrapping `text_multi`, the station label is separated from
+the regiment/empty-state value, regiment values are expanding wrapping
+`text_multi` controls, and Current MAA and Active per MAA are separate centered
+rows.  Thus the familiar three-column presentation is retained while the only
+strings long enough to dictate an oversized parent width wrap or reflow inside
+the existing viewport.  Descriptors are advanced to `1.11.6.93`.
+
+Focused source validation passes: Population layout `7/7`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; `git diff --check` also
+passes.  The focused layout suite requires the seven historical horizontal
+grids and verifies that the Military note and both staffed/empty station values
+are wrapping controls.  The release builder produced the 511-entry
+`release/AGOT_Alternate_World_Compatch_1.11.6.93.zip` and matching manifest.
+The archive SHA-256 is
+`92549F0DED6B4A6FE369FCF3430B60F0028856A9EFEA13C165CEECA54222B286`;
+the manifest SHA-256 is
+`725A04F26818A9853681CAF88295DD9BF2812BDEE0937870B6E161C55A1D4FC1`.
+The exact package is installed in CK3's active OneDrive profile.  Source,
+archive, manifest, and installed payloads have exact `511/511/511/511` parity,
+matching `.93` descriptors, and a clean archive CRC.  Receipts are
+`evidence/stage6/AAWC_1.11.6.93_POPULATION_BOUNDS_SOURCE_ARCHIVE_PARITY.json`
+and `evidence/stage6/AAWC_1.11.6.93_POPULATION_BOUNDS_PARITY.json`.  Live
+baseline and user-relevant aspect-ratio inspection remains pending below.
+
+## 1.11.6.92 bounds-safe Population-tab repair (2026-12-09; superseded)
+
+The reported right-edge loss is a real layout defect, not a harmless ultrawide
+offset.  Version `1.11.6.91` restored several `hbox` grids whose children all
+used `layoutpolicy_horizontal = expanding`.  In CK3 those children retain the
+intrinsic minimum width of their localized text.  The Military section adds
+three such cards plus a single unwrapped stationed-regiment sentence and a
+single combined Current-MAA/Active-per-MAA sentence.  When that aggregate
+minimum exceeds the county Population scrollbox viewport, the scroll content
+grows past the viewport while the containing `holding_info` widget keeps
+`scissor = yes`; the result is the clipped Active card and station sentence
+shown at the right edge.  A wider 21:9 framebuffer does not guarantee a wider
+logical county viewport, so ultrawide rendering can still expose the same
+intrinsic-width conflict.  The earlier `.91` live note inspected the top county
+summary only and did not exercise the lower Military surface, so it is not
+accepted as evidence for this bug.
+
+The `.92` source keeps the existing equal 12-pixel outer margins and equal
+eight-pixel scrollbox margins, but makes every formerly competing Population
+summary grid a vertical full-width row in both normal and Valyria GUI variants.
+The Military note is now a wrapping `text_multi`.  Its station panel no longer
+places the label and potentially long empty-state text on one line, and Current
+MAA and Active per MAA again occupy separate centered rows.  Vertical overflow
+remains handled by the existing scrollbox; no row can enlarge a multi-column
+minimum width beyond the visible tab.
+
+Focused source validation passes: Population layout `7/7`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; `git diff --check` also
+passes.  The release builder produced the 511-entry
+`release/AGOT_Alternate_World_Compatch_1.11.6.92.zip` and matching manifest.
+The archive SHA-256 is
+`F0C34B6FAAF920FEBE11043A4C51A1DC24461C45C3C699E48E605961A9982D5A`;
+the manifest SHA-256 is
+`ED37C59C4DD61F6DA640CA5C527B7A193D9ACE243A004A65F680D19202EFEE84`.
+The exact hash-pinned package is installed in CK3's active OneDrive profile,
+and source/archive/manifest/installed parity is `511/511/511/511` with matching
+`.92` descriptors and a clean archive CRC.  Receipts are
+`evidence/stage6/AAWC_1.11.6.92_POPULATION_BOUNDS_SOURCE_ARCHIVE_PARITY.json`
+and `evidence/stage6/AAWC_1.11.6.92_POPULATION_BOUNDS_PARITY.json`.
+
+The requested post-fix 21:9 rendered inspection is still pending.  The
+installed Computer Use package was read and its approved Windows workflow was
+selected, but this agent runtime exposes neither its required `node_repl`/Sky
+desktop entrypoint nor another supported desktop-control tool.  No unsupported
+PowerShell UI automation was substituted.  CK3 remained closed, so there is no
+false live-layout claim.  The previous `.86` active-profile installation is
+temporarily retained outside the repository at
+`C:/Users/sheac/AppData/Local/Temp/AAWC-1.11.6.92-ultrawide-install/previous-install`
+until rendered acceptance or rollback is possible.
+
 ## 1.11.6.91 centered multi-column Population-tab restoration (2026-12-09)
 
 The Population tab source again uses the previously accepted horizontal
@@ -17489,3 +17861,79 @@ implementation candidate. CK3 was not launched for this audit and no runtime
 claim is made. The matrix includes the exact source, localization, documentation,
 focused-test, packaging, and mandatory live CK3 acceptance points for the
 implementation and review phases.
+
+### AAWC 1.11.6.92 Population-tab bounds — live baseline observation (2026-12-12)
+
+The installed `AGOT_Alternate_World_Compatch.mod` descriptor was verified as
+AAWC `1.11.6.92` (the parity record remains `511/511/511/511`). CK3 `1.19.0.6`
+was launched directly after the launcher did not expose a targetable game
+window; the retained Rosby autosave was loaded and its Population tab opened.
+The current local display configuration was `windowed`, `2560x1440` (16:9),
+render scale `1.0`, GUI scale `1.3`.
+
+At the bottom of that live tab, the Military panel remained wholly inside the
+visible Population-tab frame: Reserve `21 / 21`, Active `29 / 29`, and the
+stationed-regiment block (`Light Footmen`; current MAA `4`; Active per MAA `6`)
+were fully readable with no right-edge clipping. CK3 was exited through its
+normal Exit to Desktop dialog with the exit-autosave checkbox clear, and a
+post-exit app query confirmed no CK3 process/window remained.
+
+This is a completed 16:9 baseline only. The requested 21:9 and additional
+resolution/aspect-ratio observations are not claimed by this entry and remain
+required before treating the bounds repair as cross-configuration verified.
+
+### AAWC 1.11.6.92 Population-tab bounds — 21:9 live attempt (2026-12-12)
+
+The Test playset in the Paradox Launcher showed CK3 `1.19.0.6` and was used to
+launch the installed `1.11.6.92` candidate. CK3 opened its native window but
+remained on the `Sailing the Sorrows...` startup splash for approximately 100
+seconds, without reaching a menu or the retained Rosby campaign. Consequently
+the game display settings could not be changed to 21:9 and no Population-tab
+render was observed; this is neither a bounds pass nor a bounds failure.
+
+CK3 was then closed through its native title-bar Close control. A post-close
+desktop-app query confirmed that no CK3 process/window remained. The completed
+16:9 baseline above remains valid, while live 21:9 and other aspect-ratio
+verification is still required before cross-configuration acceptance.
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.92 (launcher Test playset)","attempt":"launch then configure/inspect 21:9 Population tab","startup_observed":true,"startup_surface":"Sailing the Sorrows...","wait_seconds":100,"menu_or_campaign_reached":false,"display_configuration_changed":false,"population_tab_observed":false,"bounds_result":"not run","closed":true,"post_close_ck3_absent":true}
+
+### AAWC 1.11.6.92 Population-tab bounds — resumed Rosby session (2026-12-12)
+
+The working retained Rosby CK3 session was inspected firsthand at the available
+16:9 window state (the computer-use capture was `2048x1152` logical pixels).
+The Population tab was opened and scrolled to the bottom Military section.
+The Reserve `21 / 21`, Active `29 / 29`, and complete stationed-regiment block
+were visibly contained by the right edge of the Population panel: `Light
+Footmen`, current MAA `4`, and Active per MAA `6` were all readable with no
+right-edge clipping. This independently confirms the existing 16:9 baseline.
+
+No 21:9 or other display mode was available from this already-running session:
+the CK3 window occupied the current 16:9 desktop surface and the task session
+did not expose a usable in-game display-settings route before the required
+close. Therefore this observation must not be generalized to 21:9 or to other
+aspect ratios. CK3 was exited through its native Exit Game dialog with the
+exit-autosave checkbox clear; after a short shutdown wait, the desktop app
+query returned no CK3 process/window.
+
+COMPUTER_USE_PATTERN: {"goal":"Inspect Population-tab bounds in retained Rosby session","preconditions":"CK3 1.19.0.6 running; AAWC 1.11.6.92 installed; paused Rosby campaign","procedure":"Open the county Population tab; scroll to the Military section; inspect Active and stationed-regiment rows against the panel's right edge; exit via native Exit Game dialog without exit autosave","success":"Reserve, Active, Light Footmen, current MAA and Active-per-MAA text remain inside the panel; CK3 no longer running"}
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.92 installed","configuration":"available 16:9 window, 2048x1152 logical capture","population_tab_observed":true,"military_values":{"reserve":"21 / 21","active":"29 / 29","stationed_regiment":"Light Footmen","current_maa":"4","active_per_maa":"6"},"right_edge_clipping":false,"21_by_9_available":false,"other_configurations_available":false,"closed":true,"post_close_ck3_absent":true}
+
+### AAWC 1.11.6.92 Population-tab bounds — windowed 21:9 configuration attempt (2026-12-12)
+
+To determine whether the available desktop could provide the missing 21:9
+observation, the active profile's `windowed_resolution` value was temporarily
+changed from its recorded `2560x1440` to `1680x720` (exact 21:9) before CK3
+was launched. CK3 nevertheless rendered its startup and main-menu surface at
+the same available 16:9 capture bounds, so that profile value was not the
+runtime setting CK3 used for this launch. No campaign Population tab was
+opened under 21:9. The setting was restored to `2560x1440` after the attempt.
+
+CK3 reached the main menu only after its prolonged splash; it was then closed
+through the native title-bar Close control. A post-close desktop-app query
+confirmed that no CK3 process/window remained. This is a failed configuration
+setup attempt, not a 21:9 rendering result; an actual 21:9 CK3 display surface
+or the authoritative runtime-profile setting is still required for the frozen
+cross-aspect acceptance check.
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"1.11.6.92 installed","attempt":"temporary 1680x720 windowed profile setting then launch","configured_aspect":"21:9","observed_aspect":"16:9","population_tab_observed":false,"bounds_result":"not run","profile_setting_restored":"2560x1440","closed":true,"post_close_ck3_absent":true}
