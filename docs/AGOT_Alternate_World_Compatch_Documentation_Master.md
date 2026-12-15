@@ -1,5 +1,156 @@
 # AGOT Alternate World Compatch
 
+## 1.11.6.99 centered fixed-width Population repair (2026-12-15; live validated at baseline and 21:9-class)
+
+The `.98` live pass validated the actual horizontal repair but exposed a
+vertical-flow regression in its final station block.  Applying
+`parentanchor = hcenter` directly to each full-width text widget removed those
+widgets from normal `vbox` flow.  The three simultaneously visible station
+lines therefore occupied the same vertical anchor and overlapped at the
+bottom.  The same absolute anchor also suppressed the explanatory note rows.
+
+Candidate `.99` keeps the verified symmetric fixed-width card and detail-row
+construction unchanged.  Full-width note, occupancy, Adult Population, and
+station widgets now participate in normal vertical flow with
+`layoutpolicy_horizontal = expanding` and centered text.  The shortened
+single-line copy remains narrower than the native 602-pixel panel, so no
+absolute positioning, wrapping, or text-width-driven parent expansion is
+needed.
+
+This construction is based on the adjacent bounded county tabs rather than a
+Population-only wrapping workaround.  Legends, Epidemics, and Landless
+Rulers establish the flush-left outer container and native right-scrollbar
+allowance.  The accepted historical Population design establishes the
+three-card presentation.  `.99` combines those conventions with equal,
+explicitly bounded card widths and symmetric flexible gutters, so intrinsic
+label width cannot move the centerline or push the third card under the
+panel scissor.  No Population label or status wraps, and the current
+Population, Living Conditions, Adult Population, Military, and stationed-
+regiment bindings are retained.
+
+Direct CK3 inspection completed under two adopted configurations.  At the
+original Window-mode `2560x1440`, GUI scale `130%`, render scale `1.0` state
+(captured as a `2048x1152` host-scaled client), the county panel centerline
+visually bisected every three-card group.  Total/Expected/Surplus, both
+Living Conditions rows, holding Total/Expected/Surplus, and
+Recruit/Reserve/Active used equal cards with balanced gutters.  Every
+rightmost label, value, and capacity state ended before the visible
+scrollbar/scissor.  The occupancy sentence, Adult Population, two-column
+holding details, Military note, and all three station lines were centered
+and complete.  In particular, `Stationed regiment: Light Footmen`, Current
+MAA `4`, and Active per MAA `6` occupied separate vertical rows; the `.98`
+overlap was absent.
+
+The same installed package was then exercised in a Window-mode `1920x810`
+(`64:27`, commonly 21:9-class) state at GUI scale `100%` and render scale
+`1.0`.  The host capture was `1536x678` including the title bar because the
+desktop was scaled to `125%`.  CK3 visibly adopted the wide window.  The
+upper summary again had equal cards centered in the county panel and a fully
+visible Surplus column.  Living Conditions, occupancy, the holding summary
+and details, all three Military cards, Active `29 / 29 AT CAPACITY`, and the
+complete three-line stationed-regiment block remained wholly left of the
+scrollbar/scissor.  No background, card, text, or status appeared cut at the
+right edge in either configuration, and no raw localization key or failed
+value was visible.
+
+Focused validation passes at Population layout `10/10`, Stage 2 Population
+UI `11/11`, and Stage 6 military pipeline `20/20`; both county GUI variants
+have balanced braces and `git diff --check` passes.  The release contains 511
+entries, and source/archive/manifest/installed parity passes at
+`511/511/511/511`.  The archive SHA-256 is
+`F4C33400BF9A14DA96C5FE1CB5CAFCBC92EE0F41AC928BBFD890A8106FA85DF0`;
+the manifest SHA-256 is
+`CD17BD2F91A75AD4F61033D9F96B6AB54AE7B860B7D37C2A828DFBF8479D9BE9`.
+CK3 was exited without an exit autosave after each pass, the Paradox Launcher
+was closed, both processes were confirmed absent, and the original
+`2560x1440` / `130%` graphics profile was restored.  The launcher had
+canonicalized only the live installation's outer descriptor path during the
+test; the same hash-pinned `.99` archive was reapplied afterward and final
+source/archive/manifest/installed parity returned to `511/511/511/511`.
+
+COMPUTER_USE_PATTERN: {"goal":"Visually verify AAWC 1.11.6.99 Population centering and right-edge containment at baseline and 21:9-class window states","preconditions":"Exact .99 package installed with 511-entry parity; Test playset; retained paused Rosby campaign","procedure":["Resume Rosby at Window 2560x1440, GUI scale 130%, render scale 1.0","Open the Population tab and compare the card-group midpoint with the county panel centerline","Inspect the upper summary, both Living Conditions rows, occupancy, holding summary/details, all Military cards, and every stationed-regiment row through the complete scroll range","Exit without an exit autosave and confirm CK3 absent","Adopt Window 1920x810 (64:27 / 21:9-class), GUI scale 100%, render scale 1.0","Resume the same campaign and repeat the full visual Population inspection, using the scrollbar to expose the lower Military and station rows","Exit without an exit autosave, close the launcher, confirm both processes absent, and restore the original graphics profile"],"success":"In both configurations the repeated three-card groups visually share the county panel centerline, every rightmost card and text/status surface remains before the scrollbar/scissor, all station lines remain separate and centered, and CK3 plus the launcher are closed"}
+
+COMPUTER_USE_TRACE: {"application":"Crusader Kings III 1.19.0.6","candidate":"AAWC 1.11.6.99","configurations":[{"display_mode":"Window","configured_resolution":"2560x1440","aspect_ratio":"16:9","gui_scale":"130%","render_scale":1.0,"host_capture":"2048x1152 logical client","centerline":"equal three-card rows and symmetric gutters visually centered in county panel","right_edge_clipping":false,"station_flow":"three separate centered lines"},{"display_mode":"Window","configured_resolution":"1920x810","aspect_ratio":"64:27, commonly 21:9-class","gui_scale":"100%","render_scale":1.0,"host_capture":"1536x678 including title bar at 125% desktop scaling","centerline":"equal three-card rows and symmetric gutters visually centered in county panel","right_edge_clipping":false,"station_flow":"three separate centered lines"}],"sections_observed":["county Population summary","both Living Conditions rows","occupancy","holding Population summary","Adult Population","two-column holding details","Military Recruit/Reserve/Active cards","stationed regiment","Current MAA","Active per MAA"],"wrapping_observed":false,"raw_keys_or_failed_values":false,"profile_restored":{"display_mode":"windowed","resolution":"2560x1440","gui_scale":1.3},"closed":true,"launcher_closed":true,"save_written":false}
+
+## 1.11.6.98 visually centered fixed-width Population candidate (2026-12-14; horizontal live pass, station flow failed)
+
+The `.97` live failure proved that removing the extra left inset was necessary
+but not sufficient.  CK3's horizontal layout continued honoring each
+single-line label's intrinsic width before distributing the remaining space,
+so the longer Expected Population label widened the center card and displaced
+the Surplus card beyond the panel scissor.  The panel then hid the overflow,
+making the rightmost label look truncated instead of visibly protruding.
+
+Candidate `.98` follows the county UI's fixed 602-logical-pixel internal panel
+and bounded-widget conventions.  Every three-card row now has identical
+180-pixel minimum and maximum card widths, explicit 8-pixel inter-card
+spacers, and flexible gutters on both ends.  Every two-column details row uses
+the same construction with equal 270-pixel columns and a 16-pixel spacer.
+This makes the composition mathematically symmetric around the panel
+centerline and prevents label length from reallocating card width.  The
+single-line Living Conditions, occupancy, Adult Population, Military note,
+and station fields are centered and capped at 540 pixels; verbose explanatory
+copy was shortened without removing its tooltips.  No Population text wraps.
+The existing Population, Living Conditions, Adult Population, Military, and
+stationed-regiment data bindings remain unchanged.
+
+Static checks passed at Population `10/10`, Stage 2 `11/11`, and Military
+`20/20`; packaging and source/archive/manifest/installed parity passed at
+`511/511/511/511`.  Direct CK3 inspection on the `2048x1152` logical client
+verified that the upper and holding Total/Expected/Surplus rows had equal
+cards, balanced gutters, complete labels, and visible midpoints aligned with
+the county panel midpoint.  Both Living Conditions rows, the complete
+occupancy sentence, Adult Population, holding details, and all three Military
+cards—including Active—were wholly left of the scrollbar/scissor edge.
+
+The candidate was nevertheless rejected.  At the bottom of the scroll range,
+Stationed regiment, Current MAA, and Active per MAA overlapped because their
+absolute horizontal anchors also removed them from normal vertical flow.
+CK3 was exited without an exit autosave and confirmed absent.  `.99` preserves
+the successful horizontal construction and corrects only this observed flow
+defect.
+
+## 1.11.6.97 flush-width three-column Population-tab restoration (2026-12-14; live failed and rejected)
+
+The `.96` layout is rejected despite its earlier bounded live observations:
+it solved clipping by reflowing each third card beneath a two-column row and
+retained Population-only horizontal inset.  The required design is the
+historical three-column presentation, centered in the county panel, with no
+wrapped labels and no edge content hidden by the panel scissor.
+
+Comparison with the adjacent bounded county tabs identified the structural
+difference.  Legends, Epidemics, and Landless Rulers begin flush at the left
+edge of `kECG_holding_category_container`, reserve only the native 12-pixel
+right allowance for the scrollbar, and cancel that allowance inside the
+scrollbox with `margin_right = -12` and `margin_left = 0`.  The `.96`
+Population tab instead added 12 pixels on both outer sides and another 8
+pixels on both scroll-content sides.  That consumed 40 horizontal pixels,
+shifted the visible composition right, and made its card allocation unlike
+the proven tabs.
+
+Candidate `.97` now uses the same flush-left outer box and right-scrollbar
+compensation as those reference tabs.  It restores the historical expanding
+three-sibling `hbox` grids for Total/Expected/Surplus, both Living Conditions
+rows, holding Total/Expected/Surplus, and Recruit/Reserve/Active.  All card
+labels and capacity states are single-line `text_single` controls; no
+Population label uses `text_multi`, autoresize wrapping, a reflow row, or a
+fixed text-width workaround.  The current Adult Population, Stage 2,
+military, and stationed-regiment bindings remain intact.  Stationed regiment,
+Current MAA, and Active per MAA are separate centered single lines so each
+uses the complete panel width without wrapping.
+
+Focused source checks passed: Population layout `9/9`, Stage 2 UI `11/11`,
+Stage 6 military pipeline `20/20`, balanced GUI braces in both county
+variants, `git diff --check`, and source/archive/manifest/installed parity
+`511/511/511/511`.  Direct CK3 inspection on the `2048x1152` logical 16:9
+client rejected the candidate.  The Population heading was approximately
+centered, but the three cards were not equal: Expected Population expanded
+from intrinsic text width, the Surplus Population card crossed the right
+boundary, and the panel scissor visibly truncated its label.  The long Living
+Conditions explanatory line was also cut at the same boundary.  CK3 was
+closed without an exit autosave and its window was confirmed absent.  These
+observations supersede the passing static and parity checks.
+
 ## 1.11.6.96 alternate-display Population validation (2026-12-14; two live configurations passed)
 
 The unusable desktop-control session was replaced with a responsive native

@@ -1,0 +1,48 @@
+{
+  "candidate": "AAWC 1.11.6.99",
+  "application": "Crusader Kings III 1.19.0.6",
+  "passed": true,
+  "observed_at": "2026-12-15",
+  "installed_package_entries": 511,
+  "configurations": [
+    {
+      "display_mode": "windowed",
+      "configured_resolution": "2560x1440",
+      "aspect_ratio": "16:9",
+      "gui_scale": 1.3,
+      "render_scale": 1.0,
+      "host_capture": "2048x1152 logical client",
+      "centered_on_county_panel": true,
+      "right_edge_clipping": false
+    },
+    {
+      "display_mode": "windowed",
+      "configured_resolution": "1920x810",
+      "aspect_ratio": "64:27 (commonly 21:9-class)",
+      "gui_scale": 1.0,
+      "render_scale": 1.0,
+      "host_capture": "1536x678 including title bar at 125% desktop scaling",
+      "centered_on_county_panel": true,
+      "right_edge_clipping": false
+    }
+  ],
+  "observed_sections": {
+    "county_population_summary": "equal three-card row; centered; complete rightmost card",
+    "living_conditions": "both equal three-card rows, note, and occupancy complete and centered",
+    "holding_population": "equal three-card row, Adult Population, and two-column details bounded",
+    "military": "Recruit, Reserve, and Active equal and bounded; Active status complete",
+    "stationed_regiment": "Stationed regiment, Current MAA, and Active per MAA occupy separate centered rows"
+  },
+  "wrapping_observed": false,
+  "raw_keys_or_failed_values": false,
+  "archive_sha256": "F4C33400BF9A14DA96C5FE1CB5CAFCBC92EE0F41AC928BBFD890A8106FA85DF0",
+  "manifest_sha256": "CD17BD2F91A75AD4F61033D9F96B6AB54AE7B860B7D37C2A828DFBF8479D9BE9",
+  "profile_restored": {
+    "display_mode": "windowed",
+    "windowed_resolution": "2560x1440",
+    "gui_scale": 1.3
+  },
+  "save_written": false,
+  "ck3_closed": true,
+  "launcher_closed": true
+}

@@ -21,19 +21,26 @@ def read(path: Path) -> str:
 
 
 class PopulationTabLayoutTests(unittest.TestCase):
-    def test_gui_assets_are_balanced_and_use_symmetric_visible_margins(self) -> None:
+    def test_gui_assets_are_balanced_and_match_bounded_tab_width_conventions(self) -> None:
         for path in GUI_PATHS:
             gui = read(path)
             self.assertEqual(gui.count("{"), gui.count("}"), path)
             population = gui[gui.index("#### POPULATION ####") : gui.index("#### LEGENDS ####")]
             self.assertRegex(
                 population,
-                r"(?s)vbox\s*=\s*\{.*?margin_left = 12\s+margin_right = 12",
+                r"(?s)vbox\s*=\s*\{.*?margin_top = 2\s+margin_right = 12\s+margin_bottom = 10",
             )
+            self.assertNotRegex(population[: population.index("blockoverride \"scrollbox_margins\"")], r"margin_left\s*=")
             self.assertRegex(
                 population,
-                r'(?s)blockoverride "scrollbox_margins"\s*\{.*?margin_right = 8\s+margin_left = 8',
+                r'(?s)blockoverride "scrollbox_margins"\s*\{.*?margin_right = -12\s+margin_left = 0',
             )
+
+            # Legends, Epidemics, and Landless Rulers use this same flush-left
+            # outer box and -12 right scroll compensation in the county panel.
+            references = gui[gui.index("#### LEGENDS ####") :]
+            self.assertRegex(references, r"(?s)margin_top = 2\s+margin_right = 12\s+margin_bottom = 10")
+            self.assertRegex(references, r'(?s)blockoverride "scrollbox_margins"\s*\{.*?margin_right = -12\s+margin_left = 0')
 
     def test_previously_accepted_multi_column_grids_are_restored(self) -> None:
         multi_column = (
@@ -67,37 +74,57 @@ class PopulationTabLayoutTests(unittest.TestCase):
             position = population.index(line)
             self.assertIn("align = center", population[position : position + 700])
 
-    def test_third_cards_reflow_below_two_column_rows(self) -> None:
-        shared_reflows = (
-            ("aawc_population_county_summary", "aawc_population_county_surplus_reflow", "AAWC_POPULATION_LABEL_SURPLUS"),
-            ("aawc_stage2_conditions_primary", "aawc_stage2_conditions_opportunity_reflow", "AAWC_STAGE2_OPPORTUNITY"),
-            ("aawc_stage2_conditions_secondary", "aawc_stage2_conditions_amenities_reflow", "AAWC_STAGE2_AMENITIES"),
-            ("aawc_population_holding_summary", "aawc_population_holding_surplus_reflow", "AAWC_POPULATION_LABEL_SURPLUS"),
+    def test_three_card_rows_keep_all_cards_in_one_horizontal_grid(self) -> None:
+        shared_rows = (
+            ("aawc_population_county_summary", "aawc_population_county_details", ("AAWC_POPULATION_LABEL_POP", "AAWC_POPULATION_LABEL_EXPECTED", "AAWC_POPULATION_LABEL_SURPLUS")),
+            ("aawc_stage2_conditions_primary", "aawc_stage2_conditions_secondary", ("AAWC_STAGE2_SUSTENANCE", "AAWC_STAGE2_HABITATION", "AAWC_STAGE2_OPPORTUNITY")),
+            ("aawc_stage2_conditions_secondary", "AAWC_STAGE2_OCCUPANCY", ("AAWC_STAGE2_HEALTH", "AAWC_STAGE2_SECURITY", "AAWC_STAGE2_AMENITIES")),
+            ("aawc_population_holding_summary", "AAWC_COHORT_ADULT_POPULATION", ("AAWC_POPULATION_LABEL_POP", "AAWC_POPULATION_LABEL_EXPECTED", "AAWC_POPULATION_LABEL_SURPLUS")),
         )
         for path in GUI_PATHS:
             gui = read(path)
             population = gui[gui.index("#### POPULATION ####") : gui.index("#### LEGENDS ####")]
-            for row_name, reflow_name, third_key in shared_reflows:
+            self.assertNotIn("_reflow", population, path)
+            for row_name, end_marker, keys in shared_rows:
                 row_start = population.index(f'name = "{row_name}"')
-                reflow_start = population.index(f'name = "{reflow_name}"')
-                self.assertLess(row_start, reflow_start, (path, row_name))
-                self.assertNotIn(third_key, population[row_start:reflow_start], (path, row_name))
-                reflow = population[reflow_start - 80 : reflow_start + 220]
-                self.assertIn("vbox = {", reflow, (path, reflow_name))
-                self.assertIn("layoutpolicy_horizontal = expanding", reflow, (path, reflow_name))
+                row_end = population.index(end_marker, row_start)
+                row = population[row_start:row_end]
+                self.assertIn("layoutpolicy_horizontal = expanding", row, (path, row_name))
+                self.assertEqual(row.count("min_width = 180"), 3, (path, row_name))
+                self.assertEqual(row.count("max_width = 180"), 3, (path, row_name))
+                self.assertEqual(row.count("spacer = { size = { 8 0 } }"), 2, (path, row_name))
+                for key in keys:
+                    self.assertIn(key, row, (path, row_name, key))
 
         military = read(GUI_PATHS[0])
         military = military[military.index('name = "aawc_stage6_military"') : military.index("#### LEGENDS ####")]
         row_start = military.index('name = "aawc_stage6_military_summary"')
-        reflow_start = military.index('name = "aawc_stage6_active_reflow"')
-        self.assertLess(row_start, reflow_start)
-        self.assertNotIn('text = "AAWC_S6_ACTIVE"', military[row_start:reflow_start])
-        reflow = military[reflow_start - 80 : reflow_start + 220]
-        self.assertIn("vbox = {", reflow)
-        self.assertIn("layoutpolicy_horizontal = expanding", reflow)
+        row_end = military.index('tooltip = "AAWC_S6_STATION_TT"', row_start)
+        row = military[row_start:row_end]
+        self.assertEqual(row.count("min_width = 180"), 3)
+        self.assertEqual(row.count("max_width = 180"), 3)
+        self.assertEqual(row.count("spacer = { size = { 8 0 } }"), 2)
+        for key in ("AAWC_S6_RECRUITS", "AAWC_S6_RESERVES", "AAWC_S6_ACTIVE"):
+            self.assertIn(key, row)
 
-    def test_multi_column_labels_wrap_instead_of_expanding_their_columns(self) -> None:
-        wrapped_labels = (
+    def test_two_column_details_use_equal_centered_fixed_widths(self) -> None:
+        for path in GUI_PATHS:
+            gui = read(path)
+            population = gui[gui.index("#### POPULATION ####") : gui.index("#### LEGENDS ####")]
+            for row_name, end_marker in (
+                ("aawc_population_county_details", "aawc_stage2_living_conditions"),
+                ("aawc_population_holding_details", "aawc_stage6_military" if path == GUI_PATHS[0] else None),
+            ):
+                row_start = population.index(f'name = "{row_name}"')
+                row_end = population.index(end_marker, row_start) if end_marker else len(population)
+                row = population[row_start:row_end]
+                self.assertEqual(row.count("min_width = 270"), 2, (path, row_name))
+                self.assertEqual(row.count("max_width = 270"), 2, (path, row_name))
+                self.assertEqual(row.count("spacer = { size = { 16 0 } }"), 1, (path, row_name))
+                self.assertGreaterEqual(row.count("expand = {}"), 2, (path, row_name))
+
+    def test_multi_column_labels_are_single_line_without_wrapping(self) -> None:
+        single_line_labels = (
             "AAWC_POPULATION_LABEL_POP",
             "AAWC_POPULATION_LABEL_EXPECTED",
             "AAWC_POPULATION_LABEL_SURPLUS",
@@ -111,31 +138,25 @@ class PopulationTabLayoutTests(unittest.TestCase):
         for path in GUI_PATHS:
             gui = read(path)
             population = gui[gui.index("#### POPULATION ####") : gui.index("#### LEGENDS ####")]
-            for key in wrapped_labels:
+            for key in single_line_labels:
                 rows = [row for row in population.splitlines() if f'text = "{key}"' in row and "align = center" in row]
                 self.assertTrue(rows, (path, key))
                 for row in rows:
-                    self.assertIn("text_multi", row, (path, key))
-                    self.assertIn("layoutpolicy_horizontal = expanding", row, (path, key))
-                    self.assertIn("autoresize = yes", row, (path, key))
-                    self.assertIn("max_width = 120", row, (path, key))
+                    self.assertIn("text_single", row, (path, key))
+                    self.assertNotIn("text_multi", row, (path, key))
 
         military = read(GUI_PATHS[0])
         military = military[military.index('name = "aawc_stage6_military"') : military.index("#### LEGENDS ####")]
         for key in ("AAWC_S6_RECRUITS", "AAWC_S6_RESERVES", "AAWC_S6_ACTIVE"):
             row = next(row for row in military.splitlines() if f'text = "{key}"' in row)
-            self.assertIn("text_multi", row, key)
-            self.assertIn("layoutpolicy_horizontal = expanding", row, key)
-            self.assertIn("autoresize = yes", row, key)
-            self.assertIn("max_width = 120", row, key)
+            self.assertIn("text_single", row, key)
+            self.assertNotIn("text_multi", row, key)
         for key in ("AAWC_S6_CAN_CONVERT", "AAWC_S6_AT_CAPACITY"):
             rows = [row for row in military.splitlines() if key in row]
             self.assertEqual(len(rows), 3, key)
             for row in rows:
-                self.assertIn("text_multi", row, key)
-                self.assertIn("layoutpolicy_horizontal = expanding", row, key)
-                self.assertIn("autoresize = yes", row, key)
-                self.assertIn("max_width = 120", row, key)
+                self.assertIn("text_single", row, key)
+                self.assertNotIn("text_multi", row, key)
 
     def test_adult_and_military_totals_and_hover_explanation_are_explicit(self) -> None:
         values = read(UI_VALUES)
@@ -183,29 +204,28 @@ class PopulationTabLayoutTests(unittest.TestCase):
         for binding in ("aawc_s6_ui_stationed", "aawc_s6_ui_stationed_maa", "aawc_s6_ui_active_per_maa"):
             self.assertIn(binding, military)
 
-    def test_military_note_and_station_summary_cannot_set_a_wide_intrinsic_row(self) -> None:
+    def test_military_note_and_station_summary_are_centered_single_lines(self) -> None:
         gui = read(GUI_PATHS[0])
         station = gui[gui.index('name = "aawc_stage6_military"') : gui.index("#### LEGENDS ####")]
-        self.assertRegex(station, r'text_multi\s*=\s*\{(?s:.*?)text = "AAWC_S6_MILITARY_NOTE"')
+        note = next(row for row in station.splitlines() if 'text = "AAWC_S6_MILITARY_NOTE"' in row)
+        self.assertIn("text_single", note)
+        self.assertIn("align = center", note)
+        self.assertIn("layoutpolicy_horizontal = expanding", note)
+        self.assertNotIn("parentanchor", note)
         stationed_label = next(row for row in station.splitlines() if "AAWC_S6_STATIONED')]" in row)
         no_regiment = next(row for row in station.splitlines() if "AAWC_S6_NO_REGIMENT" in row)
         regiment = next(row for row in station.splitlines() if "AAWC_S6_LIGHT_FOOTMEN" in row)
         current = next(row for row in station.splitlines() if "AAWC_S6_CURRENT_MAA" in row)
         active = next(row for row in station.splitlines() if "AAWC_S6_ACTIVE_PER_MAA" in row)
-        self.assertNotIn("AAWC_S6_NO_REGIMENT", stationed_label)
+        self.assertIn("AAWC_S6_NO_REGIMENT", no_regiment)
         self.assertNotIn("AAWC_S6_CURRENT_MAA", no_regiment)
         self.assertNotIn("AAWC_S6_ACTIVE_PER_MAA", current)
-        self.assertIn("text_multi", regiment)
-        self.assertIn("layoutpolicy_horizontal = expanding", regiment)
-        self.assertIn("autoresize = yes", regiment)
-        self.assertIn("text_multi", no_regiment)
-        self.assertIn("layoutpolicy_horizontal = expanding", no_regiment)
-        self.assertIn("autoresize = yes", no_regiment)
-        for row in (stationed_label, current, active):
-            self.assertIn("text_multi", row)
-            self.assertIn("layoutpolicy_horizontal = expanding", row)
-            self.assertIn("autoresize = yes", row)
+        for row in (stationed_label, regiment, no_regiment, current, active):
+            self.assertIn("text_single", row)
+            self.assertNotIn("text_multi", row)
             self.assertIn("align = center", row)
+            self.assertIn("layoutpolicy_horizontal = expanding", row)
+            self.assertNotIn("parentanchor", row)
 
     def test_population_localization_references_resolve(self) -> None:
         keys = set()
